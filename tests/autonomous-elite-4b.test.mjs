@@ -347,9 +347,11 @@ assert.ok(portalSrc.includes('Powered by Loose Ends OS'))
 assert.ok(portalSrc.includes('https://www.looseendsos.app/demo'))
 
 const mcpHubSrc = readSrc('src/features/workspaces/autopilot-billing/AutopilotBillingPage.tsx')
+const mcpConnectionSrc = readSrc('src/lib/mcpConnection.ts')
 assert.ok(mcpHubSrc.includes('BYO-Agent MCP Hub'))
-assert.ok(mcpHubSrc.includes('v2.6.0 · 32 Tools'))
-assert.ok(mcpHubSrc.includes('<YOUR_WORKSPACE_MCP_TOKEN>'))
+assert.ok(mcpHubSrc.includes('v2.6.1 · Non-expiring MCP'))
+assert.ok(mcpConnectionSrc.includes('<YOUR_WORKSPACE_MCP_TOKEN>'))
+assert.ok(mcpConnectionSrc.includes('x-mcp-token'))
 assert.equal(/\bsb_secret_|\bmcp_live_|\bsk_live_/i.test(mcpHubSrc), false)
 
 const migrationSql = readSrc('supabase/migrations/20261123200000_autonomous_elite_4b.sql')

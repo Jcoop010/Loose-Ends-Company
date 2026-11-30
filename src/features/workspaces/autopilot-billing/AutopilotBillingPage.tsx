@@ -27,6 +27,7 @@ import type {
 } from '../../../types/domain'
 import { Badge, MetricCardSkeleton } from '../../../components/ui/MetricCard'
 import { useToast } from '../../../components/ui/Toast'
+import { buildMcpClientConfig, getMcpEndpointUrl } from '../../../lib/mcpConnection'
 import { BillingSubscriptionCard } from './BillingSubscriptionCard'
 import { EventQueuesAuditPanel } from './EventQueuesAuditPanel'
 import { GrokBotsPanel } from './GrokBotsPanel'
@@ -181,25 +182,8 @@ export function AutopilotBillingPage(): React.ReactElement {
     { id: 'billing', label: 'Subscription & Billing', icon: CreditCard },
   ]
 
-  const mcpBaseUrl = String(
-    import.meta.env.VITE_SUPABASE_URL || 'https://uehfvpnnoitgybsmdgef.supabase.co',
-  ).replace(/\/+$/, '')
-  const mcpEndpointUrl = `${mcpBaseUrl}/functions/v1/loose-ends-mcp`
-  const mcpClientConfig = JSON.stringify(
-    {
-      mcpServers: {
-        'loose-ends-os': {
-          type: 'http',
-          url: mcpEndpointUrl,
-          headers: {
-            Authorization: 'Bearer <YOUR_WORKSPACE_MCP_TOKEN>',
-          },
-        },
-      },
-    },
-    null,
-    2,
-  )
+  const mcpEndpointUrl = getMcpEndpointUrl()
+  const mcpClientConfig = buildMcpClientConfig({ endpointUrl: mcpEndpointUrl })
 
   const copyHubValue = (kind: 'url' | 'config', value: string, label: string) => {
     void navigator.clipboard?.writeText(value)
@@ -222,7 +206,7 @@ export function AutopilotBillingPage(): React.ReactElement {
               <h2 className="text-base font-bold text-white">
                 BYO-Agent MCP Hub · Connect Claude, ChatGPT, or Grok in 1 Click
               </h2>
-              <Badge tone="brand">v2.6.0 · 32 Tools</Badge>
+              <Badge tone="brand">v2.6.1 · Non-expiring MCP</Badge>
               <Badge tone="emerald">
                 Autonomy Dial: {autonomyConfig.autonomy_rules.convert_signed_quote_to_invoice}
               </Badge>
@@ -294,10 +278,10 @@ export function AutopilotBillingPage(): React.ReactElement {
               Secret Safety Guard
             </p>
             <p className="mt-1 font-semibold text-emerald-300">
-              Zero Raw Tokens Printed · Scoped Tokens
+              Non-expiring · Revocable · x-mcp-token
             </p>
             <p className="text-[11px] text-slate-400">
-              Mint or revoke workspace tokens below in Grok Bots &amp; Approvals.
+              Mint or revoke in Grok Bots &amp; Approvals or Setup &amp; Integrations.
             </p>
           </div>
         </div>

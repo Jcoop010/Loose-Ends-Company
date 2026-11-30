@@ -2,7 +2,7 @@
 
 Connect each bot to the Remote HTTPS MCP server:
 - **MCP Server URL**: `https://uehfvpnnoitgybsmdgef.supabase.co/functions/v1/loose-ends-mcp`
-- **Authorization Header**: `Bearer <LOOSE_ENDS_MCP_TOKEN from .env.local>`
+- **Auth Header**: `x-mcp-token: <LOOSE_ENDS_MCP_TOKEN from .env.local>` (preferred; `Authorization: Bearer …` also works after normalize)
 
 ---
 

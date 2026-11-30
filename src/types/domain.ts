@@ -817,6 +817,8 @@ export interface WorkspaceMcpToken {
   token_hash: string
   token_prefix: string
   scopes: string[]
+  role?: 'owner' | 'admin' | string | null
+  owner_user_id?: string | null
   last_used_at: string | null
   revoked_at: string | null
   created_at: string
