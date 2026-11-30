@@ -18,6 +18,7 @@ import {
 import type { Workspace, WorkspaceSettings } from '../../../types/domain'
 import { Badge, Skeleton } from '../../../components/ui/MetricCard'
 import { useToast } from '../../../components/ui/Toast'
+import { McpTokenManager } from './McpTokenManager'
 
 const TIMEZONES = [
   'America/New_York',
@@ -151,7 +152,27 @@ export function WorkspaceSetupHealth({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div className="space-y-6">
+      <div className="exec-surface p-5 sm:p-6 space-y-3">
+        <div className="flex items-center gap-2">
+          <Link2 className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+          <h2 className="text-base font-bold text-slate-900">
+            Settings → Integrations / MCP
+          </h2>
+        </div>
+        <p className="text-xs text-slate-600">
+          Issue or revoke long-lived workspace MCP tokens for Anunnaki, Cursor, Claude, and Grok.
+          Tokens never auto-expire — revoke here to invalidate.
+        </p>
+        <McpTokenManager
+          workspaceId={workspace.id}
+          isAdminOrOwner={isAdminOrOwner}
+          timezone={timezone}
+          variant="compact"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
       {/* Left: Workspace Settings & QuickBooks Integration */}
       <div className="space-y-6 lg:col-span-5">
         <form onSubmit={handleSaveWorkspaceSetup} className="exec-surface p-5 sm:p-6 space-y-4">
@@ -366,6 +387,7 @@ export function WorkspaceSetupHealth({
           </>
         ) : null}
       </section>
+      </div>
     </div>
   )
 }

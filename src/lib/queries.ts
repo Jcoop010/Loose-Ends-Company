@@ -1056,11 +1056,28 @@ export async function mintWorkspaceMcpToken(params: {
     throw new Error('Token label must be between 2 and 120 characters.')
   }
 
+  const { data: authData, error: authError } = await supabase.auth.getUser()
+  if (authError) throw authError
+  const ownerUserId = authData.user?.id
+  if (!ownerUserId) {
+    throw new Error('Sign in is required to mint a workspace MCP token.')
+  }
+
+  const { data: membership, error: membershipError } = await supabase
+    .from('workspace_members')
+    .select('role')
+    .eq('workspace_id', workspaceId)
+    .eq('user_id', ownerUserId)
+    .maybeSingle()
+  if (membershipError) throw membershipError
+  const memberRole = String(membership?.role ?? '')
+  if (memberRole !== 'owner' && memberRole !== 'admin') {
+    throw new Error('Only workspace owners or admins can mint MCP tokens.')
+  }
+
+  // 64 hex chars after prefix → long-lived, high-entropy, never auto-expires.
   const randomPart =
-    `${crypto.randomUUID().replace(/-/g, '')}${crypto.randomUUID().replace(/-/g, '')}`.slice(
-      0,
-      40,
-    )
+    `${crypto.randomUUID().replace(/-/g, '')}${crypto.randomUUID().replace(/-/g, '')}`
   const rawToken = `le_mcp_${randomPart}`
   const tokenPrefix = rawToken.slice(0, 14)
   const tokenHash = await sha256Hex(rawToken)
@@ -1073,6 +1090,8 @@ export async function mintWorkspaceMcpToken(params: {
       token_hash: tokenHash,
       token_prefix: tokenPrefix,
       scopes: ['read_all', 'stage_actions'],
+      role: memberRole,
+      owner_user_id: ownerUserId,
     })
     .select('*')
     .single()

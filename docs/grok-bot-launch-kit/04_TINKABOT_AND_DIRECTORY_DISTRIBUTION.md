@@ -15,7 +15,7 @@ Package the Remote HTTPS MCP server for Loose Ends OS into a Cursor Marketplace 
 - Display Name: Loose Ends Operations OS (5-Workspace SMB Ledger & Revenue Recovery)
 - Description: Connect Cursor and Grok agents to Loose Ends OS (https://loose-ends-os.vercel.app) via Remote HTTPS MCP. Read-wide visibility across Pipeline, Dispatch, Inventory, Comms, and Billing; write-narrow owner-gated staging for quotes, SMS/voicemail job commands, vendor bill duplicate-charge audits, photo-to-inventory batches, and A–D Operations Readiness Scorecards.
 - Remote MCP Endpoint: https://uehfvpnnoitgybsmdgef.supabase.co/functions/v1/loose-ends-mcp
-- Auth Header: Authorization: Bearer ${env:LOOSE_ENDS_MCP_TOKEN}
+- Auth Header: x-mcp-token: ${env:LOOSE_ENDS_MCP_TOKEN}
 - Included Tools (11):
   1. get_workspace_overview (with deterministic state_hash)
   2. list_public_leads
@@ -37,7 +37,7 @@ Package the Remote HTTPS MCP server for Loose Ends OS into a Cursor Marketplace 
     "loose-ends-os": {
       "url": "https://uehfvpnnoitgybsmdgef.supabase.co/functions/v1/loose-ends-mcp",
       "headers": {
-        "Authorization": "Bearer YOUR_LOOSE_ENDS_MCP_TOKEN"
+        "x-mcp-token": "YOUR_LOOSE_ENDS_MCP_TOKEN"
       }
     }
   }

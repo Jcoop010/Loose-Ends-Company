@@ -17,7 +17,8 @@
     "scout:seed": "tsx scripts/scoutProspects.ts --seed",
     "outreach:draft": "tsx scripts/generateOutreachDrafts.ts",
     "outreach:send": "tsx scripts/sendApprovedDrafts.ts",
-    "audit:receipt-local": "tsx scripts/parseReceiptLocal.ts"
+    "audit:receipt-local": "tsx scripts/parseReceiptLocal.ts",
+    "mcp:mint-token": "tsx scripts/mintMcpToken.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0",

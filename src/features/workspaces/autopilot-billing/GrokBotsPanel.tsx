@@ -3,13 +3,10 @@ import {
   AlertTriangle,
   Bot,
   CheckCircle2,
-  Copy,
   FileSearch,
-  KeyRound,
   Printer,
   Save,
   Sparkles,
-  Trash2,
   XCircle,
 } from 'lucide-react'
 import {
@@ -22,14 +19,10 @@ import {
   fetchBotRuns,
   fetchStagedLedgerEntries,
   fetchStagedOpsActions,
-  fetchWorkspaceMcpTokens,
-  mintWorkspaceMcpToken,
   reviewStagedLedgerEntry,
   reviewStagedOpsAction,
-  revokeWorkspaceMcpToken,
   upsertBotManual,
 } from '../../../lib/queries'
-import { SUPABASE_URL } from '../../../lib/supabase'
 import type {
   BotAutonomyMode,
   BotManual,
@@ -37,10 +30,10 @@ import type {
   BotRun,
   StagedLedgerEntry,
   StagedOpsAction,
-  WorkspaceMcpToken,
 } from '../../../types/domain'
 import { Badge, EmptyState, Skeleton } from '../../../components/ui/MetricCard'
 import { useToast } from '../../../components/ui/Toast'
+import { McpTokenManager } from './McpTokenManager'
 
 export interface GrokBotsPanelProps {
   workspaceId: string
@@ -140,19 +133,12 @@ export function GrokBotsPanel({
   timezone,
 }: GrokBotsPanelProps): React.ReactElement {
   const toast = useToast()
-  const mcpEndpointUrl = `${SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/loose-ends-mcp`
 
   const [manuals, setManuals] = useState<BotManual[]>([])
   const [stagedOpsActions, setStagedOpsActions] = useState<StagedOpsAction[]>([])
   const [stagedEntries, setStagedEntries] = useState<StagedLedgerEntry[]>([])
   const [botRuns, setBotRuns] = useState<BotRun[]>([])
-  const [mcpTokens, setMcpTokens] = useState<WorkspaceMcpToken[]>([])
   const [loading, setLoading] = useState(true)
-
-  const [tokenLabel, setTokenLabel] = useState('Cursor / Grok Agent')
-  const [mintingToken, setMintingToken] = useState(false)
-  const [newlyMintedRawToken, setNewlyMintedRawToken] = useState<string | null>(null)
-  const [revokingTokenId, setRevokingTokenId] = useState<string | null>(null)
 
   const [selectedRole, setSelectedRole] = useState<BotRole>('chief_of_staff')
   const [editMode, setEditMode] = useState<BotAutonomyMode>('propose')
@@ -169,18 +155,16 @@ export function GrokBotsPanel({
   const loadAll = useCallback(async () => {
     setLoading(true)
     try {
-      const [m, ops, s, r, t] = await Promise.all([
+      const [m, ops, s, r] = await Promise.all([
         fetchBotManuals(workspaceId),
         fetchStagedOpsActions(workspaceId).catch(() => [] as StagedOpsAction[]),
         fetchStagedLedgerEntries(workspaceId),
         fetchBotRuns(workspaceId),
-        fetchWorkspaceMcpTokens(workspaceId).catch(() => [] as WorkspaceMcpToken[]),
       ])
       setManuals(m)
       setStagedOpsActions(ops)
       setStagedEntries(s)
       setBotRuns(r)
-      setMcpTokens(t)
     } catch (err) {
       toast.error(
         'Could not load Grok Bot & MCP state',
@@ -205,45 +189,6 @@ export function GrokBotsPanel({
       setEditInstructions(BOT_ROLE_META[selectedRole].defaultManual)
     }
   }, [selectedRole, manuals])
-
-  const handleMintToken = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!isAdminOrOwner || !tokenLabel.trim()) return
-    setMintingToken(true)
-    try {
-      const { rawToken, tokenRecord } = await mintWorkspaceMcpToken({
-        workspaceId,
-        label: tokenLabel,
-      })
-      setNewlyMintedRawToken(rawToken)
-      setMcpTokens(prev => [tokenRecord, ...prev])
-      toast.success(
-        'Workspace MCP Token generated',
-        'Copy the raw token now — only its SHA-256 hash is stored in the database.',
-      )
-    } catch (err) {
-      toast.error(
-        'Could not generate MCP token',
-        err instanceof Error ? err.message : 'Retry.',
-      )
-    } finally {
-      setMintingToken(false)
-    }
-  }
-
-  const handleRevokeToken = async (tokenId: string) => {
-    if (!isAdminOrOwner || revokingTokenId) return
-    setRevokingTokenId(tokenId)
-    try {
-      const updated = await revokeWorkspaceMcpToken({ workspaceId, tokenId })
-      setMcpTokens(prev => prev.map(t => (t.id === updated.id ? updated : t)))
-      toast.info('MCP token revoked', `${updated.label} (${updated.token_prefix}…)`)
-    } catch (err) {
-      toast.error('Revoke failed', err instanceof Error ? err.message : 'Retry.')
-    } finally {
-      setRevokingTokenId(null)
-    }
-  }
 
   const handleSaveManual = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -378,157 +323,12 @@ export function GrokBotsPanel({
 
   return (
     <div className="space-y-6">
-      {/* Remote HTTPS MCP Server & Token Manager */}
-      <section
-        aria-label="Remote HTTPS MCP Server and Workspace Tokens"
-        className="exec-surface p-5 sm:p-6 space-y-4"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
-              <h2 className="text-base font-bold text-slate-900">
-                Remote HTTPS MCP Server (Cursor, Claude & Grok Agents)
-              </h2>
-            </div>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Read-wide across all 5 workspaces · Write-narrow (staged proposals only) · SHA-256
-              hashed bearer tokens.
-            </p>
-          </div>
-          <Badge tone="brand">24 Scoped Tools Active</Badge>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-2.5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-slate-700">Remote HTTPS MCP Endpoint</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    void navigator.clipboard?.writeText(mcpEndpointUrl)
-                    toast.info('Copied MCP Endpoint URL', mcpEndpointUrl)
-                  }}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-700 hover:text-slate-950"
-                >
-                  <Copy className="h-3 w-3" aria-hidden="true" />
-                  Copy URL
-                </button>
-              </div>
-              <code className="block break-all font-mono text-[11px] text-slate-900">
-                {mcpEndpointUrl}
-              </code>
-            </div>
-
-            <form onSubmit={handleMintToken} className="flex flex-wrap items-end gap-2">
-              <div className="flex-1 min-w-[180px]">
-                <label htmlFor="mcp-token-label" className="exec-label">
-                  New Workspace MCP Token Label
-                </label>
-                <input
-                  id="mcp-token-label"
-                  type="text"
-                  required
-                  disabled={!isAdminOrOwner}
-                  value={tokenLabel}
-                  onChange={e => setTokenLabel(e.target.value)}
-                  className="exec-input !py-1.5 !text-xs"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={!isAdminOrOwner || mintingToken}
-                className="exec-btn-primary !px-3.5 !py-2 !text-xs touch-target"
-              >
-                <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-                {mintingToken ? 'Minting…' : 'Generate MCP Token'}
-              </button>
-            </form>
-
-            {newlyMintedRawToken ? (
-              <div
-                role="status"
-                className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs space-y-1.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-emerald-950">
-                    Copy New Token Now (Shown Once Only)
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void navigator.clipboard?.writeText(newlyMintedRawToken)
-                      toast.success('MCP Token copied to clipboard', 'Store in Cursor mcp.json')
-                    }}
-                    className="inline-flex items-center gap-1 font-semibold text-emerald-900 underline"
-                  >
-                    <Copy className="h-3 w-3" aria-hidden="true" />
-                    Copy Token
-                  </button>
-                </div>
-                <code className="block break-all font-mono text-[11px] text-emerald-950">
-                  {newlyMintedRawToken}
-                </code>
-              </div>
-            ) : null}
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="rounded-xl border border-slate-200 overflow-hidden">
-              <div className="border-b border-slate-200 bg-slate-50 px-3.5 py-2 flex items-center justify-between text-xs font-semibold text-slate-700">
-                <span>Issued Workspace MCP Tokens</span>
-                <span>{mcpTokens.filter(t => !t.revoked_at).length} active</span>
-              </div>
-              {mcpTokens.length === 0 ? (
-                <p className="p-3.5 text-xs text-slate-500">
-                  No MCP tokens minted yet for this workspace.
-                </p>
-              ) : (
-                <ul className="divide-y divide-slate-200 text-xs max-h-44 overflow-y-auto">
-                  {mcpTokens.map(tok => (
-                    <li
-                      key={tok.id}
-                      className="px-3.5 py-2.5 flex items-center justify-between gap-2"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-semibold text-slate-900 truncate">
-                            {tok.label}
-                          </span>
-                          <code className="font-mono text-[11px] text-slate-500">
-                            {tok.token_prefix}…
-                          </code>
-                          <Badge tone={tok.revoked_at ? 'rose' : 'emerald'}>
-                            {tok.revoked_at ? 'revoked' : 'active'}
-                          </Badge>
-                        </div>
-                        <p className="text-[11px] text-slate-500">
-                          Scopes: {(tok.scopes ?? []).join(', ')} · Last used:{' '}
-                          {tok.last_used_at
-                            ? formatDateTime(tok.last_used_at, timezone)
-                            : 'never'}
-                        </p>
-                      </div>
-                      {!tok.revoked_at && isAdminOrOwner ? (
-                        <button
-                          type="button"
-                          disabled={revokingTokenId === tok.id}
-                          onClick={() => void handleRevokeToken(tok.id)}
-                          className="exec-btn-secondary !px-2.5 !py-1 !text-[11px]"
-                        >
-                          <Trash2 className="h-3 w-3" aria-hidden="true" />
-                          Revoke
-                        </button>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      <McpTokenManager
+        workspaceId={workspaceId}
+        isAdminOrOwner={isAdminOrOwner}
+        timezone={timezone}
+        variant="full"
+      />
 
       {/* Middle Row: 7-Role SOP Manuals & Receipt Verification Parser */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

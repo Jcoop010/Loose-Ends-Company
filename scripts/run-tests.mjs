@@ -43,6 +43,7 @@ const testFiles = [
   'tests/revenue-recovery.test.mjs',
   'tests/local-ollama-gemma.test.mjs',
   'tests/mcp-security-hardening.test.mjs',
+  'tests/mcp-connection-helpers.test.mjs',
   'tests/autonomous-os-engine.test.mjs',
   'tests/release2-inventory-bookkeeping.test.mjs',
   'tests/release3-enterprise-vault-sops.test.mjs',

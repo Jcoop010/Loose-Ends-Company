@@ -848,14 +848,48 @@ async function callMcp(token, method, params = {}) {
 assert.equal((await callMcp(null, 'tools/list')).status, 401)
 assert.equal((await callMcp('bad_token', 'tools/list')).status, 401)
 
-// B. initialize returns v2.6.0 and tools/list returns all 32 tools including Release 5 Bank Recon, Job Margin & Bill Capture tools
+// B. initialize returns v2.6.1 and tools/list returns all 32 tools including Release 5 Bank Recon, Job Margin & Bill Capture tools
 const initRes = await callMcp(rawTokenA, 'initialize', {
   protocolVersion: '2024-11-05',
   capabilities: {},
   clientInfo: { name: 'qa-client', version: '1.0.0' },
 })
 assert.equal(initRes.status, 200)
-assert.equal(initRes.json.result.serverInfo.version, '2.6.0')
+assert.equal(initRes.json.result.serverInfo.version, '2.6.1')
+assert.equal(initRes.json.result.serverInfo.token_ttl, 'non_expiring_revocable')
+
+// B2. Quoted / double-Bearer / x-mcp-token forms must authenticate (clipboard/JSON paste hygiene)
+async function callMcpRaw(headers) {
+  const res = await handler(
+    new Request('https://example.invalid/functions/v1/loose-ends-mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }),
+    }),
+  )
+  return { status: res.status, json: await res.json() }
+}
+assert.equal(
+  (await callMcpRaw({ Authorization: `Bearer "${rawTokenA}"` })).status,
+  200,
+  'quoted Bearer token must be accepted after normalize',
+)
+assert.equal(
+  (await callMcpRaw({ Authorization: `Bearer Bearer ${rawTokenA}` })).status,
+  200,
+  'double Bearer prefix must be accepted after normalize',
+)
+assert.equal(
+  (await callMcpRaw({ 'x-mcp-token': rawTokenA })).status,
+  200,
+  'x-mcp-token header must be accepted',
+)
+const jwtReject = await callMcpRaw({
+  Authorization:
+    'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.sig',
+})
+assert.equal(jwtReject.status, 401)
+assert.match(String(jwtReject.json?.error?.message ?? ''), /JWT detected/i)
 
 const listRes = await callMcp(rawTokenA, 'tools/list')
 assert.equal(listRes.status, 200)

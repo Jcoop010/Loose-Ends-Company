@@ -1,0 +1,12 @@
+# Supabase local/project function config.
+# loose-ends-mcp authenticates via SHA-256 workspace MCP tokens (or LOOSE_ENDS_MCP_TOKEN),
+# not Supabase user JWTs — gateway JWT verification must stay disabled.
+
+[functions.loose-ends-mcp]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.inbound-bill-webhook]
+verify_jwt = false

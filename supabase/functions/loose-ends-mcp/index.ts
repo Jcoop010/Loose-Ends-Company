@@ -525,6 +525,57 @@ async function sha256Hex(raw: string): Promise<string> {
     .join("");
 }
 
+/**
+ * Normalize client-supplied MCP secrets.
+ * Agents often paste quoted values, duplicate "Bearer ", or include BOM/ZWSP
+ * from clipboard/JSON configs — those must not silently fail hash lookup.
+ */
+function normalizeMcpBearerToken(raw: string): string {
+  let token = String(raw ?? "")
+    .replace(/[\u0000-\u001F\u007F\u200B-\u200D\uFEFF]/g, "")
+    .trim();
+
+  // Peel Bearer prefixes and wrapping quotes in any order (clipboard / JSON paste).
+  for (let i = 0; i < 4; i += 1) {
+    let changed = false;
+    if (/^Bearer\s+/i.test(token)) {
+      token = token.replace(/^Bearer\s+/i, "").trim();
+      changed = true;
+    }
+    if (
+      (token.startsWith('"') && token.endsWith('"') && token.length >= 2) ||
+      (token.startsWith("'") && token.endsWith("'") && token.length >= 2)
+    ) {
+      token = token.slice(1, -1).trim();
+      changed = true;
+    }
+    if (!changed) break;
+  }
+  return token;
+}
+
+function looksLikeJwt(token: string): boolean {
+  if (token.startsWith("le_mcp_")) return false;
+  const parts = token.split(".");
+  return parts.length === 3 && parts.every((part) => part.length > 0);
+}
+
+function timingSafeEqualString(a: string, b: string): boolean {
+  const encoder = new TextEncoder();
+  const left = encoder.encode(a);
+  const right = encoder.encode(b);
+  const max = Math.max(left.length, right.length);
+  const leftPad = new Uint8Array(max);
+  const rightPad = new Uint8Array(max);
+  leftPad.set(left);
+  rightPad.set(right);
+  let mismatch = left.length === right.length ? 0 : 1;
+  for (let i = 0; i < max; i += 1) {
+    mismatch |= leftPad[i] ^ rightPad[i];
+  }
+  return mismatch === 0;
+}
+
 function canonicalizeValue(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map((item) => canonicalizeValue(item));
@@ -1878,12 +1929,18 @@ Deno.serve(async (req: Request) => {
   }
 
   const rawBearer =
-    req.headers.get("x-mcp-token") ??
-    req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "") ??
-    "";
-  const token = rawBearer.trim();
+    req.headers.get("x-mcp-token") ?? req.headers.get("Authorization") ?? "";
+  const token = normalizeMcpBearerToken(rawBearer);
   if (!token) {
     return jsonRpcError(null, -32001, "Missing Workspace MCP Bearer token", 401);
+  }
+  if (looksLikeJwt(token)) {
+    return jsonRpcError(
+      null,
+      -32001,
+      "Supabase/user JWT detected — use a non-expiring workspace MCP token (le_mcp_…) from Billing → Grok Bots / Setup → Integrations, not a session JWT",
+      401
+    );
   }
 
   const admin = createClient(supabaseUrl, serviceRoleKey, {
@@ -1898,8 +1955,40 @@ Deno.serve(async (req: Request) => {
     .is("revoked_at", null)
     .maybeSingle();
 
-  const tokenRow = rawTokenRow as WorkspaceMcpTokenRow | null;
-  if (tokenErr || !tokenRow || !tokenRow.workspace_id) {
+  if (tokenErr) {
+    return jsonRpcError(null, -32603, "Workspace MCP token lookup failed", 503);
+  }
+
+  let tokenRow = rawTokenRow as WorkspaceMcpTokenRow | null;
+  let envBackedToken = false;
+
+  // Long-lived agent fallback: LOOSE_ENDS_MCP_TOKEN (never prefix with VITE_).
+  // Revoke/rotate by changing the Edge Function secret; UI-hashed tokens remain preferred.
+  if (!tokenRow || !tokenRow.workspace_id) {
+    const envToken = normalizeMcpBearerToken(Deno.env.get("LOOSE_ENDS_MCP_TOKEN") ?? "");
+    const envWorkspaceId = String(Deno.env.get("LOOSE_ENDS_MCP_WORKSPACE_ID") ?? "").trim();
+    if (
+      envToken &&
+      envWorkspaceId &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        envWorkspaceId
+      ) &&
+      timingSafeEqualString(token, envToken)
+    ) {
+      tokenRow = {
+        id: "00000000-0000-4000-8000-0000000000env",
+        workspace_id: envWorkspaceId,
+        label: "LOOSE_ENDS_MCP_TOKEN (edge secret)",
+        scopes: ["read_all", "stage_actions"],
+        revoked_at: null,
+        owner_user_id: null,
+        role: "owner",
+      };
+      envBackedToken = true;
+    }
+  }
+
+  if (!tokenRow || !tokenRow.workspace_id) {
     return jsonRpcError(null, -32001, "Invalid or revoked Workspace MCP token", 401);
   }
 
@@ -1924,11 +2013,13 @@ Deno.serve(async (req: Request) => {
   const tokenId = tokenRow.id;
   const tokenScopes = Array.isArray(tokenRow.scopes) ? tokenRow.scopes : [];
 
-  await admin
-    .from("workspace_mcp_tokens")
-    .update({ last_used_at: new Date().toISOString() })
-    .eq("id", tokenId)
-    .eq("workspace_id", workspaceId);
+  if (!envBackedToken) {
+    await admin
+      .from("workspace_mcp_tokens")
+      .update({ last_used_at: new Date().toISOString() })
+      .eq("id", tokenId)
+      .eq("workspace_id", workspaceId);
+  }
 
   const body = (await req.json().catch(() => null)) as {
     jsonrpc?: string;
@@ -1946,8 +2037,9 @@ Deno.serve(async (req: Request) => {
       capabilities: { tools: {} },
       serverInfo: {
         name: "loose-ends-mcp",
-        version: "2.6.0",
+        version: "2.6.1",
         workspace_id: workspaceId,
+        token_ttl: "non_expiring_revocable",
       },
     });
   }
