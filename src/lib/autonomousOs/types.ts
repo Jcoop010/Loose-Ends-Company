@@ -90,7 +90,7 @@ export const AUTONOMY_ACTION_META: ReadonlyArray<{
   {
     key: 'approve_clean_vendor_bill',
     label: 'Auto-Match Clean Vendor Bills',
-    description: 'Auto-approve PO === GRN === Bill matches within basis-point tolerance and auto-cap.',
+    description: 'Auto-approve matched Purchase Order, Receipt & Vendor Bill totals within your tolerance and dollar cap.',
   },
   {
     key: 'stage_compliance_notice',

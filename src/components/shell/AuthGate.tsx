@@ -330,8 +330,8 @@ export function AuthGate({
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-slate-100/70 p-4 sm:p-6">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between py-2">
+    <div className="min-h-screen flex flex-col justify-between overflow-y-auto bg-slate-100/70 px-4 py-3 sm:px-6 sm:py-5">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between py-1">
         <button
           type="button"
           onClick={() => navigate('/')}
@@ -350,7 +350,7 @@ export function AuthGate({
         </button>
       </div>
 
-      <div className="mx-auto my-6 grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-12">
+      <div className="mx-auto my-3 grid w-full max-w-4xl grid-cols-1 rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-12">
         {/* Left Security & Value Column */}
         <div className="exec-rail flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
           <div>
@@ -479,7 +479,7 @@ export function AuthGate({
                 : tab === 'otp'
                   ? 'Passwordless sign-in link delivered straight to your inbox.'
                   : tab === 'signup'
-                    ? 'Automatically provisions an isolated workspace via bootstrap-workspace.'
+                    ? 'Automatically creates your dedicated, isolated business workspace.'
                     : 'We will email a secure recovery link to set a new password.'}
             </p>
           </div>

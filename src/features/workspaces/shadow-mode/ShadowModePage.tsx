@@ -363,7 +363,7 @@ export function ShadowModePage(): React.ReactElement {
                   Drag &amp; Drop QuickBooks, Zoho, Stripe, or Bank CSV Export
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">
-                  Auto-maps Estimate/Quote, Invoice/AR, Vendor Bill, Credit Card, and Subscription columns using exact integer-cent math.
+                  Auto-maps Estimate/Quote, Invoice/AR, Vendor Bill, Credit Card, and Subscription columns using exact penny-accurate math.
                 </p>
               </div>
             </div>

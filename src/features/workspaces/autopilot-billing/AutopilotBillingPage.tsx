@@ -215,27 +215,32 @@ export function AutopilotBillingPage(): React.ReactElement {
         aria-label="BYO-Agent MCP Hub"
         className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4 text-slate-100"
       >
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-1">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+          <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
               <h2 className="text-base font-bold text-white">
                 BYO-Agent MCP Hub · Connect Claude, ChatGPT, or Grok in 1 Click
               </h2>
-              <Badge tone="brand">v2.6.0 · 32 Tools</Badge>
+              <Badge tone="brand">v2.6.0 · 35 Tools</Badge>
               <Badge tone="emerald">
-                Autonomy Dial: {autonomyConfig.autonomy_rules.convert_signed_quote_to_invoice}
+                Autonomy Dial:{' '}
+                {autonomyConfig.autonomy_rules.convert_signed_quote_to_invoice === 'full_auto'
+                  ? 'Full Auto'
+                  : autonomyConfig.autonomy_rules.convert_signed_quote_to_invoice === 'approve_1tap'
+                    ? '1-Tap Approve'
+                    : 'Manual'}
               </Badge>
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs leading-relaxed text-slate-300">
               Your external AI connects straight to workspace{' '}
-              <span className="font-semibold text-white">{workspace.name}</span> over fail-closed
-              workspace-scoped MCP tools while enforcing your Global Autonomy Dial and auto dollar cap (
-              ${(autonomyConfig.auto_limit_cents / 100).toFixed(2)}).
+              <span className="font-semibold text-white">{workspace.name}</span> over workspace-scoped
+              agent tools while enforcing your Global Autonomy Dial and auto dollar cap (
+              {`$${(autonomyConfig.auto_limit_cents / 100).toFixed(2)}`}).
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => navigateSection('autonomy')}

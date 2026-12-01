@@ -31,7 +31,7 @@ export function Badge({
 }): React.ReactElement {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-tight ${BADGE_CLASSES[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-tight ${BADGE_CLASSES[tone]} ${className}`}
     >
       {children}
     </span>
@@ -70,12 +70,12 @@ export function MetricCard({
     <>
       <div className={`h-1 w-full ${ACCENT_TOP_BAR[accent]}`} aria-hidden="true" />
       <div className="p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+        <div className="flex items-start justify-between gap-3">
+          <span className="min-w-0 text-xs font-semibold uppercase tracking-wider leading-snug text-slate-400">
             {label}
           </span>
           {icon ? (
-            <span className="text-slate-400" aria-hidden="true">
+            <span className="shrink-0 ml-1 text-slate-400" aria-hidden="true">
               {icon}
             </span>
           ) : null}
@@ -115,6 +115,7 @@ export function PaginationBar({
   hasMore,
   onPageChange,
   label = 'Records',
+  loading = false,
 }: {
   page: number
   pageSize: number
@@ -122,6 +123,7 @@ export function PaginationBar({
   hasMore: boolean
   onPageChange: (nextPage: number) => void
   label?: string
+  loading?: boolean
 }): React.ReactElement {
   const start = currentCount === 0 ? 0 : page * pageSize + 1
   const end = page * pageSize + currentCount
@@ -132,7 +134,11 @@ export function PaginationBar({
       className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-600"
     >
       <span className="tabular-nums">
-        {currentCount === 0 ? `No ${label.toLowerCase()} on this page` : `Showing ${start}–${end}`}
+        {loading
+          ? `Loading ${label.toLowerCase()}…`
+          : currentCount === 0
+            ? `No ${label.toLowerCase()} on this page`
+            : `Showing ${start}–${end}`}
       </span>
       <div className="flex items-center gap-2">
         <button

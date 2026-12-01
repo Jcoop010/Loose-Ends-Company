@@ -488,7 +488,7 @@ export function ConsentDraftsPanel({
         `Batch approved ${res.approvedCount} compliant draft(s)`,
         res.skippedCount > 0
           ? `${res.skippedCount} skipped by compliance guard. Delivery stays gated until dispatch.`
-          : 'All selected drafts passed CAN-SPAM/consent checks (delivery_status: not_sent).',
+          : 'All selected drafts passed CAN-SPAM & consent checks (queued as unsent).',
       )
       setSelectedDraftIds([])
       await loadDraftsPage()
@@ -581,7 +581,7 @@ export function ConsentDraftsPanel({
       setComposeMessage('')
       toast.success(
         'Communication draft saved',
-        'Internal draft stored with delivery_status: not_sent.',
+        'Internal draft saved (not sent until you approve).',
       )
       await loadDraftsPage()
       await onConsentOrDraftsChanged()
@@ -688,7 +688,7 @@ export function ConsentDraftsPanel({
         )
         toast.success(
           'Approved & CAN-SPAM B2B preflight verified',
-          `${draft.subject} queued at delivery_status: not_sent.`,
+          `${draft.subject} queued (not yet sent).`,
         )
         await loadDraftsPage()
         await onConsentOrDraftsChanged()
@@ -738,7 +738,7 @@ export function ConsentDraftsPanel({
           setPreflightDraft(null)
           toast.success(
             'Approved & CAN-SPAM B2B preflight verified',
-            `${preflightDraft.subject} queued at delivery_status: not_sent.`,
+            `${preflightDraft.subject} queued (not yet sent).`,
           )
           await loadDraftsPage()
           await onConsentOrDraftsChanged()
@@ -810,10 +810,10 @@ export function ConsentDraftsPanel({
         aria-label="Sender pool and daily capacity"
         className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 text-slate-100 space-y-4"
       >
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Inbox className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <Inbox className="h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
               <h2 className="text-sm font-bold uppercase tracking-wider text-white">
                 Sender Pool &amp; Daily Capacity
               </h2>
@@ -832,7 +832,7 @@ export function ConsentDraftsPanel({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setWarmupOpen(prev => !prev)}
@@ -956,7 +956,7 @@ export function ConsentDraftsPanel({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-white">
-                  Multi-Domain Warmup Checklist (Scale 15/day -&gt; 60–100/day in Resend)
+                  Multi-Domain Warmup Checklist (Scale 15/day → 60–100/day in Resend)
                 </p>
                 <p className="text-[11px] text-slate-400">
                   Add 2–3 lookalike sending domains with strict DNS alignment before raising volume.
@@ -1129,7 +1129,7 @@ export function ConsentDraftsPanel({
                     Consent-Gated Communication Drafts
                   </h2>
                   <p className="text-xs text-slate-600">
-                    Every draft stays internal (<code>delivery_status = &apos;not_sent&apos;</code>).
+                    Every draft stays internal until you explicitly approve and send it.
                     SMS strictly requires active channel opt-in before approval; B2B email allows
                     CAN-SPAM compliance (physical address + opt-out footer) when the recipient is not
                     opted out.
@@ -1660,7 +1660,7 @@ export function ConsentDraftsPanel({
         open={composeOpen}
         onClose={() => setComposeOpen(false)}
         title="Prepare Internal Communication Draft"
-        description="Saved via ops_command('draft_save') with delivery_status = 'not_sent'."
+        description="Saved internally as an unsent draft awaiting your approval."
       >
         <form onSubmit={handleSaveDraft} className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

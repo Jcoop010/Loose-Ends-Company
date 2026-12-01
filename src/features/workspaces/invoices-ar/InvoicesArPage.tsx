@@ -539,9 +539,9 @@ export function InvoicesArPage(): React.ReactElement {
                 type="button"
                 disabled={undoingCollections}
                 onClick={() => void handleUndoCollectionsRun()}
-                className="exec-btn-secondary !px-3 !py-2 !text-xs border-amber-500/40 text-amber-300 touch-target"
+                className="exec-btn-secondary whitespace-nowrap shrink-0 !px-3 !py-2 !text-xs border-amber-500/40 text-amber-300 touch-target"
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {undoingCollections ? 'Reversing…' : '1-Click Undo Run'}
               </button>
             ) : null}
@@ -550,9 +550,9 @@ export function InvoicesArPage(): React.ReactElement {
               type="button"
               disabled={loading || stagingCollections}
               onClick={() => void handleStageCollectionsRun()}
-              className="exec-btn-primary !px-3.5 !py-2 !text-xs touch-target"
+              className="exec-btn-primary whitespace-nowrap shrink-0 !px-3.5 !py-2 !text-xs touch-target"
             >
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {stagingCollections ? 'Staging Run…' : 'Stage Collections Run'}
             </button>
           </div>

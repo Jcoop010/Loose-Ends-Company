@@ -211,14 +211,38 @@ export function AutonomyLedgerPage(): React.ReactElement {
           <div className="space-y-3">
             {AUTONOMY_ACTION_META.map(meta => {
               const currentMode = config.autonomy_rules[meta.key]
+              const requiredModule: 'inventory' | 'bookkeeping' | null =
+                meta.key === 'stage_auto_po'
+                  ? 'inventory'
+                  : meta.key === 'approve_clean_vendor_bill'
+                    ? 'bookkeeping'
+                    : null
+              const isModuleGated =
+                requiredModule !== null && !config.modules_enabled[requiredModule]
+              const requiredModuleLabel =
+                requiredModule === 'inventory'
+                  ? 'Inventory & Procurement'
+                  : requiredModule === 'bookkeeping'
+                    ? 'Bookkeeping & AP'
+                    : null
               return (
                 <div
                   key={meta.key}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2.5"
+                  aria-disabled={isModuleGated || undefined}
+                  className={`rounded-xl border p-3.5 space-y-2.5 transition ${
+                    isModuleGated
+                      ? 'border-slate-200/70 bg-slate-100/80 opacity-60'
+                      : 'border-slate-200 bg-slate-50/70'
+                  }`}
                 >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <p className="text-sm font-bold text-slate-900">{meta.label}</p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <p className="text-sm font-bold text-slate-900">{meta.label}</p>
+                        {isModuleGated && requiredModuleLabel ? (
+                          <Badge tone="neutral">Enable {requiredModuleLabel}</Badge>
+                        ) : null}
+                      </div>
                       <p className="text-xs text-slate-600">{meta.description}</p>
                     </div>
                   </div>
@@ -230,8 +254,9 @@ export function AutonomyLedgerPage(): React.ReactElement {
                         <button
                           key={item.mode}
                           type="button"
+                          disabled={isModuleGated}
                           onClick={() => setRuleMode(meta.key, item.mode)}
-                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                             active
                               ? 'bg-[#c2410c] text-white shadow-xs'
                               : 'text-slate-700 hover:bg-slate-100'
@@ -352,24 +377,50 @@ export function AutonomyLedgerPage(): React.ReactElement {
           </div>
         ) : (
           <ul className="divide-y divide-slate-200">
-            {visibleLedger.map(entry => (
+            {visibleLedger.map(entry => {
+              const isManualGmailAlreadySent =
+                entry.action_type === 'manual_gmail_send' &&
+                (/gmail message id/i.test(entry.summary) ||
+                  Boolean(
+                    entry.after_state &&
+                      typeof entry.after_state === 'object' &&
+                      ('gmail_message_id' in entry.after_state || 'message_id' in entry.after_state),
+                  ))
+              const effectiveStatus = isManualGmailAlreadySent ? 'executed' : entry.status
+              const statusLabel =
+                effectiveStatus === 'executed'
+                  ? 'Executed'
+                  : effectiveStatus === 'reversed'
+                    ? 'Reversed'
+                    : 'Pending Approval'
+              const modeLabel =
+                entry.autonomy_mode === 'full_auto'
+                  ? 'Full Auto'
+                  : entry.autonomy_mode === 'approve_1tap'
+                    ? '1-Tap Approve'
+                    : 'Manual'
+              const actionLabel =
+                entry.action_type === 'manual_gmail_send'
+                  ? 'Manual Email Sent'
+                  : entry.action_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+              return (
               <li key={entry.id} className="p-4 sm:p-5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone="brand">{entry.module}</Badge>
                     <Badge
                       tone={
-                        entry.status === 'executed'
+                        effectiveStatus === 'executed'
                           ? 'emerald'
-                          : entry.status === 'reversed'
+                          : effectiveStatus === 'reversed'
                             ? 'neutral'
                             : 'amber'
                       }
                     >
-                      {entry.status}
+                      {statusLabel}
                     </Badge>
                     <span className="text-xs font-semibold text-slate-700">
-                      {entry.agent_name} · {entry.autonomy_mode}
+                      {entry.agent_name} · {modeLabel}
                     </span>
                   </div>
 
@@ -386,15 +437,15 @@ export function AutonomyLedgerPage(): React.ReactElement {
                 <p className="text-sm font-semibold text-slate-900">{entry.summary}</p>
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-mono text-slate-500">
-                    {entry.action_type}
+                  <span className="text-[11px] text-slate-500">
+                    {actionLabel}
                     {entry.reversed_at
                       ? ` · Reversed ${formatDateTime(entry.reversed_at, settings?.timezone)}`
                       : ''}
                   </span>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    {entry.status === 'pending_approval' ? (
+                    {effectiveStatus === 'pending_approval' ? (
                       <button
                         type="button"
                         disabled={busyId === entry.id}
@@ -406,7 +457,7 @@ export function AutonomyLedgerPage(): React.ReactElement {
                       </button>
                     ) : null}
 
-                    {entry.status === 'executed' ? (
+                    {effectiveStatus === 'executed' && !isManualGmailAlreadySent ? (
                       <button
                         type="button"
                         disabled={busyId === entry.id}
@@ -420,7 +471,8 @@ export function AutonomyLedgerPage(): React.ReactElement {
                   </div>
                 </div>
               </li>
-            ))}
+              )
+            })}
           </ul>
         )}
       </section>

@@ -271,10 +271,10 @@ export function LivingSopsPage(): React.ReactElement {
           type="button"
           disabled={refreshing}
           onClick={() => void loadSops(true)}
-          className="exec-btn-secondary self-start !px-3.5 !py-2 !text-xs touch-target"
+          className="exec-btn-secondary self-start whitespace-nowrap shrink-0 !px-3.5 !py-2 !text-xs touch-target"
         >
           <RefreshCw
-            className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
+            className={`h-3.5 w-3.5 shrink-0 text-[#fb923c] ${refreshing ? 'animate-spin' : ''}`}
             aria-hidden="true"
           />
           {refreshing ? 'Syncing…' : 'Refresh'}
@@ -286,14 +286,14 @@ export function LivingSopsPage(): React.ReactElement {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
               <h3 className="text-base font-bold text-white">
-                Operations Compiler (Plain-English -&gt; Safe Executable AST)
+                Operations Rule Builder (Plain-English → Safe Automated Rules)
               </h3>
-              <Badge tone="brand">Read-Only Dry-Run + Cap Guard</Badge>
+              <Badge tone="brand">Read-Only Dry-Run + Dollar Cap</Badge>
             </div>
             <p className="mt-0.5 text-xs text-slate-400">
-              Compile natural rules into deterministic AST policies, test against live records, and activate with hard cent safety caps + 1-Click Undo.
+              Turn plain-English rules into safe, repeatable automation policies, test against live records, and activate with strict dollar safety caps and 1-Click Undo.
             </p>
           </div>
           {latestSopLedger && latestSopLedger.status === 'executed' ? (
@@ -563,7 +563,7 @@ export function LivingSopsPage(): React.ReactElement {
         <EmptyState
           icon={<FileText className="h-5 w-5" aria-hidden="true" />}
           title="No Living SOPs in this module filter"
-          description="Create a playbook above or call MCP tool upsert_living_sop from an autonomous agent as patterns emerge."
+          description="Create a playbook above or let your connected AI assistant save a new playbook as patterns emerge."
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

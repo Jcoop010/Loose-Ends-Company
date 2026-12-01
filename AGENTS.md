@@ -1,26 +1,26 @@
-# AGENTS.md — Shared Rules (Antigravity, OpenCode & Copilot)
+# AGENTS.md
 
-> Shared non-negotiable guardrails for **Loose Ends OS** (React 18 + TypeScript + Tailwind v4 + Vite + Supabase PostgreSQL/`le_ops` RLS + Edge Functions).
+## Project
+Loose Ends is an autonomous business operations OS and revenue/outreach workflow system. Core app code lives in `src/`, database migrations and edge functions in `supabase/`, tests in `tests/`, and GTM/field assets in `gtm/`. Keep money math in integer cents (`BIGINT`) and enforce owner approval gates (`observe` / `draft_and_approve`) on external actions, billing, and state mutations.
 
-## 1. Repository & Branch Scope
-- Single active repository and branch: **`Jcoop010/Loose-Ends-Company` (`main` ONLY)**.
-- **Never** read, modify, commit to, or push `profit-pulse-command`.
+## Commands (agents may run these without asking)
+- typecheck: `npm run typecheck` (or `npm.cmd run typecheck` on Windows)
+- test: `npm test` (or project test runner in `tests/`)
+- build: `npm run build`
+- secret-scan: `node scripts/scan-dist-secrets.mjs`
 
-## 2. Code, Financial & Runtime Standards
-- **Strict TypeScript everywhere:** `strict: true`, `noUnusedLocals: true`, `noUnusedParameters: true`, and **zero `any` types**.
-- **Deterministic integer-cent money math:** represent all amounts as integer `*_cents` validated with `Number.isSafeInteger`; never trust LLM arithmetic without TypeScript recomputation.
-- **Air-gapped `/demo`:** `src/features/demo/*` and `DemoStoreContext` must remain 100% in-memory—never import or call Supabase or live network SDKs.
-- **Transactional writes & storage:** route operational writes through `ops_command` RPC (with UUID idempotency keys) and revenue collections through atomic `collect_opportunity` RPC; never store workspace/customer data in `localStorage` or `sessionStorage`.
+## Ownership & Boundaries
+- `src/` and `supabase/`: Feature/schema work only when explicitly requested; never put hardcoded sandbox/mock data into authenticated views (keep demo data isolated to `/demo`).
+- `gtm/`: Field scripts, leave-behinds, and GTM collateral; keep changes scoped to GTM when asked for GTM deliverables.
+- `.env*`, secrets, billing/collection, Stripe/tax settings, and outbound messages/emails/replies: **never** modify, send, or enable without explicit owner approval.
 
-## 3. Secret Hygiene
-- **NEVER** prefix server secrets (`SUPABASE_SERVICE_ROLE_KEY`, `LOOSE_ENDS_MCP_TOKEN`, `RESEND_API_KEY`, `STRIPE_SECRET_KEY`, `XAI_API_KEY`) with `VITE_`.
-- Browser bundles may reference only `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, and optional `VITE_SENTRY_DSN`.
-- Never print, echo, log, or commit raw tokens, API keys, or service-role credentials in terminal output, tests, or documentation.
+## Done Means
+- Relevant typecheck, test, and build/secret-scan commands pass with 0 errors.
+- Every file, behavior, or metric claim cites a repo-relative path and 1-based line number, or a command output.
+- Any unmeasured or unverified item (including blocked reads, unconfirmed counts, or uncollected revenue) is explicitly marked `not measured` / `unverified`.
+- End with a concise summary under 15 lines.
 
-## 4. Outreach & Compliance Gate
-- Every outbound cold outreach draft must stay `requires_approval = true` (`status = 'draft'`, `delivery_status = 'not_sent'`)—never auto-send.
-- Enforce fail-closed consent checks against `customer_contact_consent_events` before queuing or approving any message.
-- Every outbound email must include the approved CAN-SPAM footer (`421 Hill Street, Parkersburg, WV 26104` + clear unsubscribe line).
-
-## 5. Verification Gate
-- Always run `npm run typecheck`, `npm test`, and `npm run build` (all exiting `0`) before committing or pushing.
+## Never
+- Push to `origin/main`, deploy edge functions/apps, send external messages, or trigger paid/quota-heavy runs unless explicitly instructed.
+- Invent metrics, convert draft/unpaid items or raw leads into revenue/orders, or claim "looks good" without checking the actual files/outputs.
+- Edit outside owned paths without calling out the exact files and reason.

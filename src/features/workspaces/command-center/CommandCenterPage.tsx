@@ -525,9 +525,9 @@ export function CommandCenterPage(): React.ReactElement {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Badge tone={action.tone}>{action.section}</Badge>
-                        <span className="truncate text-sm font-bold text-slate-900">
+                        <span className="text-sm font-bold leading-snug text-slate-900">
                           {action.title}
                         </span>
                       </div>

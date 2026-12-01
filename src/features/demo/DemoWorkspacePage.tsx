@@ -37,11 +37,40 @@ const DEMO_TABS: Array<{
   icon: React.ComponentType<{ className?: string }>
 }> = [
   { section: 'command', label: 'Command Center', mobileLabel: 'Command', icon: LayoutDashboard },
-  { section: 'pipeline', label: 'Pipeline & Quotes', mobileLabel: 'Pipeline', icon: FileSpreadsheet },
-  { section: 'dispatch', label: 'Dispatch & Jobs', mobileLabel: 'Dispatch', icon: CalendarClock },
-  { section: 'inventory', label: 'Inventory & POs', mobileLabel: 'Inventory', icon: Boxes },
-  { section: 'autopilot', label: 'Autopilot & Billing', mobileLabel: 'Autopilot', icon: ShieldCheck },
+  { section: 'pipeline', label: 'CRM & Pipeline', mobileLabel: 'CRM', icon: FileSpreadsheet },
+  { section: 'dispatch', label: 'Fulfillment & Jobs', mobileLabel: 'Jobs', icon: CalendarClock },
+  { section: 'inventory', label: 'Inventory & Procurement', mobileLabel: 'Inventory', icon: Boxes },
+  { section: 'autopilot', label: 'Agent Ledger & Autonomy', mobileLabel: 'Autonomy', icon: ShieldCheck },
 ]
+
+function formatAuditActionLabel(action: string): string {
+  const known: Record<string, string> = {
+    opportunity_collected: 'Opportunity Recovered',
+    recovery_draft_approved: 'Outreach Draft Approved',
+    workflow_approved: 'Workflow Approval Executed',
+    policy_updated: 'Autonomy Policy Updated',
+    quote_signed: 'Quote E-Signed',
+    invoice_paid: 'Invoice Paid',
+  }
+  return known[action] ?? action.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+}
+
+function formatAuditMetadataSummary(meta: Record<string, unknown> | null | undefined): string {
+  if (!meta || typeof meta !== 'object') return 'Recorded in workspace log'
+  const entries = Object.entries(meta)
+    .filter(([, val]) => val !== null && val !== undefined && val !== '')
+    .map(([key, val]) => {
+      const label = key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+      const value =
+        typeof val === 'string'
+          ? val.replace(/_/g, ' ')
+          : typeof val === 'number' || typeof val === 'boolean'
+            ? String(val)
+            : 'Updated'
+      return `${label}: ${value}`
+    })
+  return entries.length > 0 ? entries.join(' · ') : 'Recorded in workspace log'
+}
 
 function defaultTomorrowSlot(): { start: string; end: string } {
   const base = new Date(Date.now() + 86_400_000)
@@ -122,8 +151,8 @@ export function DemoWorkspacePage(): React.ReactElement {
 
       {/* Top Sandbox Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-3.5 py-3 sm:px-6">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={() => navigate('/')}
@@ -132,45 +161,52 @@ export function DemoWorkspacePage(): React.ReactElement {
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Overview
             </button>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
                 <h1 className="truncate text-sm sm:text-base font-bold text-slate-950">
                   {demo.state.workspace.name}
                 </h1>
                 <Badge tone="brand" className="whitespace-nowrap shrink-0">
-                  Demo
+                  Interactive Demo
                 </Badge>
               </div>
-              <p className="hidden sm:block truncate text-xs text-slate-500">
-                100% air-gapped browser state · Test real workflows without creating an account
+              <p className="hidden md:block truncate text-xs text-slate-500">
+                Interactive browser sandbox · Test real workflows without an account
               </p>
             </div>
           </div>
 
-          {/* Desktop 5-Pillar Switcher + Cmd+K Command Bar Trigger */}
+          {/* Utility Actions: Leak Estimator + Cmd+K Command Bar */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-[#fb923c]/40 bg-[rgba(234,88,12,0.12)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#fdba74] hover:border-[#fb923c] hover:bg-[rgba(234,88,12,0.2)]"
+              className="touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#fb923c]/40 bg-[rgba(234,88,12,0.12)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#fdba74] hover:border-[#fb923c] hover:bg-[rgba(234,88,12,0.2)]"
             >
-              <Calculator className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+              <Calculator className="h-3.5 w-3.5 shrink-0 text-[#fb923c]" aria-hidden="true" />
               <span className="hidden sm:inline">Leak Estimator</span>
             </button>
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open sandbox command bar (Command or Control + K)"
-              className="touch-target inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#fb923c] hover:text-slate-950"
+              className="touch-target inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#fb923c] hover:text-slate-950"
             >
-              <Search className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+              <Search className="h-3.5 w-3.5 shrink-0 text-[#ea580c]" aria-hidden="true" />
               <span className="hidden sm:inline">Command Bar</span>
               <kbd className="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
                 ⌘K
               </kbd>
             </button>
+          </div>
+        </div>
 
-            <nav aria-label="Sandbox workspaces" className="hidden lg:flex items-center gap-1 shrink-0">
+        {/* Dedicated Desktop 5-Workspace Tab Bar (zero title squeezing or pill overlap) */}
+        <div className="hidden lg:block border-t border-slate-200/80">
+          <nav
+            aria-label="Sandbox workspaces"
+            className="mx-auto flex max-w-7xl items-center gap-1.5 px-6 py-2"
+          >
             {DEMO_TABS.map(tab => {
               const Icon = tab.icon
               const active = tab.section === section
@@ -180,20 +216,18 @@ export function DemoWorkspacePage(): React.ReactElement {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => navigateSection(tab.section, { demo: true })}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl px-2.5 xl:px-3 py-2 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                     active
                       ? 'bg-[#c2410c] text-white shadow-xs'
                       : 'text-slate-600 hover:bg-[#fff7ed] hover:text-[#9a3412]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="xl:hidden">{tab.mobileLabel}</span>
-                  <span className="hidden xl:inline">{tab.label}</span>
+                  <span>{tab.label}</span>
                 </button>
               )
             })}
-            </nav>
-          </div>
+          </nav>
         </div>
       </header>
 
@@ -266,25 +300,26 @@ export function DemoWorkspacePage(): React.ReactElement {
                     <Badge tone="emerald">Strict Separation</Badge>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-900">
+                    <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/60 p-3.5">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-200">
                         Stripe Webhook Verified
                       </span>
-                      <p className="mt-1 text-xl font-bold text-emerald-950 tabular-nums">
+                      <p className="mt-1 text-xl font-bold text-white tabular-nums">
                         {formatCurrency(demo.opsSummary.verified_collections)}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-emerald-800">
-                        {demo.state.verifiedPayments.length} provider-settled payment(s)
+                      <p className="mt-0.5 text-[11px] text-emerald-200/90">
+                        {demo.state.verifiedPayments.length} provider-settled{' '}
+                        {demo.state.verifiedPayments.length === 1 ? 'payment' : 'payments'}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/80 p-3.5">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                         Owner-Reported Paid
                       </span>
-                      <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
+                      <p className="mt-1 text-xl font-bold text-white tabular-nums">
                         {formatCurrency(demo.opsSummary.owner_reported_paid)}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-[11px] text-slate-300">
                         Marked paid on workspace invoices
                       </p>
                     </div>
@@ -667,7 +702,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                   </h3>
                   <p className="text-xs text-slate-600">
                     Approving a draft verifies active channel consent (`granted`) and keeps{' '}
-                    <code>delivery_status = &apos;not_sent&apos;</code> until preflight.
+                    unsent until preflight approval.
                   </p>
                 </div>
 
@@ -714,7 +749,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                   demo.reviewDemoDraft(draft.id, 'approved')
                                   toast.success(
                                     'Draft approved after consent check',
-                                    'Audit event logged with delivery_status: not_sent.',
+                                    'Audit event logged (draft stays unsent until approved).',
                                   )
                                 } catch (err) {
                                   toast.error(
@@ -1050,15 +1085,15 @@ export function DemoWorkspacePage(): React.ReactElement {
                   const low = available <= item.reorder_threshold
                   return (
                     <li key={item.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-slate-700">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="whitespace-nowrap shrink-0 font-mono text-xs font-bold text-slate-700">
                             {item.sku}
                           </span>
                           <span className="text-sm font-bold text-slate-900">{item.name}</span>
                           {low ? (
                             <Badge tone="rose">
-                              <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                              <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
                               Low Stock
                             </Badge>
                           ) : (
@@ -1178,7 +1213,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       Human-in-the-Loop Workflow Approvals
                     </h3>
                     <p className="text-xs text-slate-600">
-                      High-value quote and recovery rules pause in <code>waiting_approval</code> until
+                      High-value quote and recovery rules pause in Pending Approval until
                       an owner approves execution.
                     </p>
                   </div>
@@ -1190,14 +1225,18 @@ export function DemoWorkspacePage(): React.ReactElement {
                     return (
                       <li key={run.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <span className="text-sm font-bold text-slate-900">
                               {wf?.name ?? 'Workflow Run'}
                             </span>
                             <Badge
                               tone={run.status === 'completed' ? 'emerald' : 'amber'}
                             >
-                              {run.status}
+                              {run.status === 'completed'
+                                ? 'Completed'
+                                : run.status === 'waiting_approval'
+                                  ? 'Pending Approval'
+                                  : run.status.replace(/_/g, ' ')}
                             </Badge>
                           </div>
                           <p className="mt-1 text-xs text-slate-600">
@@ -1484,20 +1523,26 @@ export function DemoWorkspacePage(): React.ReactElement {
 
             <div className="exec-surface p-5 sm:p-6 lg:col-span-5 space-y-4 lg:sticky lg:top-20">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-900">Immutable Audit Trail</h3>
-                <Badge tone="neutral">{demo.state.auditEvents.length} events</Badge>
+                <h3 className="text-base font-bold text-slate-900">Activity Audit Log</h3>
+                <Badge tone="neutral">
+                  {demo.state.auditEvents.length}{' '}
+                  {demo.state.auditEvents.length === 1 ? 'event' : 'events'}
+                </Badge>
               </div>
               <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 text-xs">
                 {demo.state.auditEvents.map(ev => (
                   <li key={ev.id} className="p-3 space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-slate-900">{ev.action}</span>
+                      <span className="font-semibold text-slate-900">
+                        {formatAuditActionLabel(ev.action)}
+                      </span>
                       <span className="text-slate-500 tabular-nums">
                         {formatDateTime(ev.created_at)}
                       </span>
                     </div>
                     <p className="text-slate-600">
-                      Entity: {ev.entity_type} · {JSON.stringify(ev.metadata)}
+                      {ev.entity_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())} ·{' '}
+                      {formatAuditMetadataSummary(ev.metadata as Record<string, unknown>)}
                     </p>
                   </li>
                 ))}
