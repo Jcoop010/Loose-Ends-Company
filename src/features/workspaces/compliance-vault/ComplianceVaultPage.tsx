@@ -207,7 +207,7 @@ export function ComplianceVaultPage(): React.ReactElement {
           onSubmit={e => void handleAddDoc(e)}
           className="grid grid-cols-1 gap-3 sm:grid-cols-12 items-end"
         >
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-3">
             <label htmlFor="cv-type" className="block text-[11px] font-semibold text-slate-700 mb-1">
               Document Type
             </label>
@@ -224,7 +224,7 @@ export function ComplianceVaultPage(): React.ReactElement {
               ))}
             </select>
           </div>
-          <div className="sm:col-span-3">
+          <div className="sm:col-span-5">
             <label htmlFor="cv-title" className="block text-[11px] font-semibold text-slate-700 mb-1">
               Title
             </label>
@@ -237,7 +237,7 @@ export function ComplianceVaultPage(): React.ReactElement {
               className="exec-input w-full text-xs"
             />
           </div>
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-4">
             <label htmlFor="cv-counterparty" className="block text-[11px] font-semibold text-slate-700 mb-1">
               Counterparty
             </label>
@@ -250,7 +250,7 @@ export function ComplianceVaultPage(): React.ReactElement {
               className="exec-input w-full text-xs"
             />
           </div>
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-4">
             <label htmlFor="cv-expires" className="block text-[11px] font-semibold text-slate-700 mb-1">
               Expires On
             </label>
@@ -263,9 +263,9 @@ export function ComplianceVaultPage(): React.ReactElement {
               className="exec-input w-full text-xs"
             />
           </div>
-          <div className="sm:col-span-1">
+          <div className="sm:col-span-3">
             <label htmlFor="cv-notice" className="block text-[11px] font-semibold text-slate-700 mb-1">
-              Notice (d)
+              Notice (days)
             </label>
             <input
               id="cv-notice"
@@ -276,9 +276,9 @@ export function ComplianceVaultPage(): React.ReactElement {
               className="exec-input w-full text-xs tabular-nums"
             />
           </div>
-          <div className="sm:col-span-1">
+          <div className="sm:col-span-3">
             <label htmlFor="cv-value" className="block text-[11px] font-semibold text-slate-700 mb-1">
-              Annual $
+              Annual Value ($)
             </label>
             <input
               id="cv-value"
@@ -290,11 +290,11 @@ export function ComplianceVaultPage(): React.ReactElement {
               className="exec-input w-full text-xs tabular-nums"
             />
           </div>
-          <div className="sm:col-span-1">
+          <div className="sm:col-span-2">
             <button
               type="submit"
               disabled={savingDoc}
-              className="exec-btn-primary w-full !px-2.5 !py-2 !text-xs touch-target"
+              className="exec-btn-primary w-full !px-3 !py-2 !text-xs touch-target"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               {savingDoc ? '…' : 'Add'}
@@ -330,7 +330,7 @@ export function ComplianceVaultPage(): React.ReactElement {
           <h3 className="text-base font-bold text-slate-900">
             Deadline &amp; Notice-Window Countdown ({evaluation.total_docs_count})
           </h3>
-          <Badge tone="brand">Integer-Cent Risk Tracking</Badge>
+          <Badge tone="brand">Exact Risk Tracking</Badge>
         </div>
 
         {evaluation.evaluated_items.length === 0 ? (

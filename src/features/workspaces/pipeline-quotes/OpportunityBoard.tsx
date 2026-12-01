@@ -149,7 +149,7 @@ export function OpportunityBoard({
       } else {
         toast.success(
           'Revenue collection recorded',
-          `${formatCurrency(numeric)} atomically logged via collect_opportunity RPC.`,
+          `${formatCurrency(numeric)} recorded in your recovery ledger.`,
         )
       }
       await onDataChanged()
@@ -219,7 +219,7 @@ export function OpportunityBoard({
             {formatCurrency(recoveredSum)}
           </p>
           <p className="mt-0.5 text-xs text-slate-600">
-            Recorded atomically via <code>collect_opportunity</code>
+            Recorded in your recovery ledger
           </p>
         </div>
 
@@ -469,7 +469,7 @@ export function OpportunityBoard({
         open={collectTarget !== null}
         onClose={() => setCollectTarget(null)}
         title="Record Collected Revenue"
-        description="Executes atomic collect_opportunity RPC to mark this opportunity recovered and append an immutable recovery_events ledger entry."
+        description="Marks this opportunity as recovered and appends a permanent entry to your recovery ledger."
       >
         {collectTarget ? (
           <form onSubmit={handleConfirmCollect} className="space-y-4">

@@ -89,7 +89,7 @@ export function AppShell({
 }: {
   children: React.ReactNode
 }): React.ReactElement {
-  const { section, navigate, navigateSection } = useAppRouter()
+  const { section, getParam, navigate, navigateSection } = useAppRouter()
   const {
     user,
     workspace,
@@ -100,7 +100,7 @@ export function AppShell({
     role,
     isAdminOrOwner,
     settings,
-    hasActiveSubscription,
+    subscription,
     switchWorkspace,
     switchEntity,
     createEntity,
@@ -175,7 +175,7 @@ export function AppShell({
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="hidden md:flex md:w-64 lg:w-68 shrink-0 flex-col justify-between exec-rail border-r border-slate-800"
+        className="hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-68 shrink-0 flex-col justify-between exec-rail border-r border-slate-800"
       >
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
@@ -185,14 +185,14 @@ export function AppShell({
                 LE
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold tracking-tight text-white">
+                <p className="text-sm font-bold tracking-tight text-white leading-tight">
                   Loose Ends OS
                 </p>
-                <p className="truncate text-[11px] text-slate-400">Autonomous Business OS</p>
+                <p className="text-[11px] leading-tight text-slate-400">Autonomous Business OS</p>
               </div>
             </div>
             {role ? (
-              <span className="rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
+              <span className="shrink-0 rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
                 {role}
               </span>
             ) : null}
@@ -229,10 +229,22 @@ export function AppShell({
               </p>
             )}
             <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
-              <span>{hasActiveSubscription ? 'Plan Active' : 'Billing Setup'}</span>
+              <span>
+                {subscription?.status === 'active'
+                  ? 'Plan Active'
+                  : subscription?.status === 'trialing'
+                    ? 'Trial'
+                    : subscription?.status === 'past_due'
+                      ? 'Past Due'
+                      : 'Billing Setup'}
+              </span>
               <span
                 className={`inline-block h-2 w-2 rounded-full ${
-                  hasActiveSubscription ? 'bg-emerald-400' : 'bg-amber-400'
+                  subscription?.status === 'active'
+                    ? 'bg-emerald-400'
+                    : subscription?.status === 'past_due'
+                      ? 'bg-rose-400'
+                      : 'bg-amber-400'
                 }`}
                 aria-hidden="true"
               />
@@ -243,7 +255,8 @@ export function AppShell({
           <nav aria-label="Workspaces" className="space-y-1">
             {visibleRailItems.map(item => {
               const Icon = item.icon
-              const isActive = item.section === section
+              const isModulesView = section === 'autonomy' && getParam('view') === 'modules'
+              const isActive = item.section === section && !(item.section === 'autonomy' && isModulesView)
               return (
                 <button
                   key={item.section}
@@ -394,10 +407,20 @@ export function AppShell({
 
               <button
                 type="button"
-                onClick={() => navigate('/dashboard/autonomy')}
-                className="flex w-full items-center gap-3 rounded-xl border border-transparent px-3.5 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800/70 hover:text-slate-200 transition"
+                aria-current={section === 'autonomy' && getParam('view') === 'modules' ? 'page' : undefined}
+                onClick={() => navigate('/dashboard/autonomy?view=modules')}
+                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
+                  section === 'autonomy' && getParam('view') === 'modules'
+                    ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                    : 'border border-transparent text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+                }`}
               >
-                <Settings2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <Settings2
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    section === 'autonomy' && getParam('view') === 'modules' ? 'text-[#fb923c]' : ''
+                  }`}
+                  aria-hidden="true"
+                />
                 <span className="truncate">Module Toggles</span>
               </button>
             </div>
@@ -425,8 +448,8 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
         {/* Sticky Executive Top Header */}
         <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1320]/95 backdrop-blur-xs">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <div className="min-w-0">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+            <div className="min-w-[180px] flex-1">
               <div className="flex items-center gap-2">
                 <h1 className="truncate text-base sm:text-lg font-bold text-slate-50">
                   {activeNavTitle}
@@ -443,7 +466,7 @@ export function AppShell({
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0e1726] px-2.5 py-1.5">
                 <Building2 className="h-3.5 w-3.5 shrink-0 text-[#fb923c]" aria-hidden="true" />
                 <select
@@ -451,7 +474,8 @@ export function AppShell({
                   aria-label="Multi-Entity Switcher"
                   value={activeEntityId}
                   onChange={e => switchEntity(e.target.value)}
-                  className="bg-transparent text-xs font-semibold text-slate-100 focus:outline-none"
+                  style={{ colorScheme: 'dark' }}
+                  className="max-w-[175px] truncate rounded-md bg-[#0e1726] pr-1 text-xs font-semibold text-slate-100 focus:outline-none"
                 >
                   <option value="consolidated" className="bg-[#0e1726] text-slate-100">
                     Consolidated View
@@ -471,7 +495,7 @@ export function AppShell({
                       setEntityModalOpen(true)
                     }}
                     aria-label="Add legal entity"
-                    className="ml-1 inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2 py-0.5 text-[11px] font-semibold text-[#fdba74] hover:border-[#fb923c]/50"
+                    className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2 py-0.5 text-[11px] font-semibold text-[#fdba74] hover:border-[#fb923c]/50"
                   >
                     <Plus className="h-3 w-3" aria-hidden="true" />
                     Entity

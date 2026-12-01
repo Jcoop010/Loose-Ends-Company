@@ -92,32 +92,32 @@ export function VerifiedRevenueCard({
 
       {/* Dual Separated Ledger Cards */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/55 p-4">
+        <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/60 p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
+            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-200">
               Provider-Verified (Webhook)
             </span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
           </div>
-          <p className="mt-2 text-2xl font-extrabold tracking-tight text-emerald-950 tabular-nums">
+          <p className="mt-2 text-2xl font-extrabold tracking-tight text-white tabular-nums">
             {formatCurrency(displayedVerifiedTotal)}
           </p>
-          <p className="mt-1 text-xs text-emerald-800">
+          <p className="mt-1 text-xs text-emerald-200/90">
             Confirmed via Stripe / payment provider settlement receipt
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-4">
+        <div className="rounded-xl border border-slate-700 bg-slate-900/80 p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Owner-Reported Paid
             </span>
-            <FileCheck2 className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <FileCheck2 className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
           </div>
-          <p className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+          <p className="mt-2 text-2xl font-extrabold tracking-tight text-white tabular-nums">
             {formatCurrency(summary.owner_reported_paid)}
           </p>
-          <p className="mt-1 text-xs text-slate-600">
+          <p className="mt-1 text-xs text-slate-300">
             Invoices marked paid manually (check, cash, or external ACH)
           </p>
         </div>

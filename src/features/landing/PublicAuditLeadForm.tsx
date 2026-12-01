@@ -3,11 +3,11 @@ import { CheckCircle2, ClipboardCheck, Send } from 'lucide-react'
 import { submitPublicLead } from '../../lib/queries'
 
 const BUSINESS_TYPES = [
+  'Service & Field Operations',
   'Agency / Consulting',
   'E-Commerce & Retail',
   'Wholesale & Distribution',
   'Medical / Dental / Clinic',
-  'Service & Field Operations',
   'SaaS / B2B Operations',
   'Other Business',
 ]

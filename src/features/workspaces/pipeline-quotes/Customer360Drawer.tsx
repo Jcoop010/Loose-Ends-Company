@@ -345,7 +345,7 @@ export function Customer360Drawer({
           </ul>
         )}
 
-        {!isSearching ? (
+        {!isSearching && !directoryLoading ? (
           <PaginationBar
             page={page}
             pageSize={PAGE_SIZE}
@@ -353,6 +353,7 @@ export function Customer360Drawer({
             hasMore={directoryRows.length === PAGE_SIZE}
             onPageChange={setPage}
             label="Customers"
+            loading={directoryLoading}
           />
         ) : null}
       </section>

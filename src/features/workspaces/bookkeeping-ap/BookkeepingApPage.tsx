@@ -328,7 +328,7 @@ export function BookkeepingApPage(): React.ReactElement {
         <div>
           <h2 className="text-lg font-bold text-slate-900">Bookkeeping, 90-Day Cashflow &amp; AP</h2>
           <p className="text-xs text-slate-600">
-            Deterministic integer-cent ledger, 30/60/90-day cash runway projection, and 3-way matched vendor bills logged to your Agent Action Ledger.
+            Exact cent-accurate ledger, 30/60/90-day cash runway projection, and 3-way matched vendor bills logged to your Agent Action Ledger.
           </p>
         </div>
 
@@ -675,7 +675,7 @@ export function BookkeepingApPage(): React.ReactElement {
           <EmptyState
             icon={<BookOpenCheck className="h-5 w-5" aria-hidden="true" />}
             title="No vendor bills in AP queue"
-            description="Record and verify vendor bills inside Inventory & Procurement -> 3-Way Match Queue."
+            description="Record and verify vendor bills inside Inventory & Procurement → 3-Way Match Queue."
           />
         ) : (
           <div className="overflow-x-auto">
@@ -962,7 +962,7 @@ export function BookkeepingApPage(): React.ReactElement {
             <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                  Deterministic Integer-Cent Trial Balance Verification
+                  Exact Cent-Accurate Trial Balance Verification
                 </span>
                 <Badge tone="emerald">
                   Variance {formatExactCents(cpaPacket.trial_balance.variance_cents)}

@@ -112,7 +112,7 @@ const WORKSPACE_QUICK_JUMPS: Array<{
     section: 'dispatch',
     route: '/dashboard/jobs?tab=margins',
     title: 'Live Job Margin Tracker',
-    subtitle: 'Integer-cent margin bars & 1-click change orders',
+    subtitle: 'Exact margin bars & 1-click change orders',
     icon: <TrendingUp className="h-4 w-4" />,
   },
   {
@@ -259,8 +259,8 @@ export function CommandBarModal({
       title="Global Command Bar & What-If Simulator"
       description={
         isDemo
-          ? '100% air-gapped natural command router, quick navigation & integer-cent 90-day cashflow simulator.'
-          : 'Plain-English workspace command router, instant search & 90-day integer-cent What-If simulator.'
+          ? 'Interactive workspace command router, quick navigation & 90-day cashflow simulator.'
+          : 'Plain-English workspace command router, instant search & 90-day cashflow What-If simulator.'
       }
       maxWidthClass="max-w-2xl"
       initialFocusRef={inputRef}
@@ -343,7 +343,9 @@ export function CommandBarModal({
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Badge tone="brand">{routed.intent}</Badge>
+                    <Badge tone="brand">
+                      {routed.intent.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}
+                    </Badge>
                     <h4 className="text-sm font-bold text-slate-900">{routed.headline}</h4>
                   </div>
                   <p className="mt-1 text-xs text-slate-600">{routed.summary}</p>

@@ -161,7 +161,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-bold text-slate-900">
-              Autonomous Revenue-to-Cash Sandbox (Quotes -&gt; Invoices -&gt; 1-Click Undo)
+              Autonomous Revenue-to-Cash Sandbox (Quotes → Invoices → 1-Click Undo)
             </h3>
             <Badge tone="brand">Air-Gapped Live Preview</Badge>
           </div>
@@ -529,7 +529,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-xs font-bold text-slate-900">
-                  {threeWaySim.po_number} -&gt; {threeWaySim.invoice_number}
+                  {threeWaySim.po_number} → {threeWaySim.invoice_number}
                 </span>
                 <Badge tone="rose">{threeWaySim.match_result.match_status}</Badge>
                 <Badge tone="amber">{threeWaySim.bill_status}</Badge>
@@ -1243,7 +1243,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
                     <Cpu className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
-                    Operations Compiler (Plain-English AST)
+                    Operations Rule Builder (Plain-English Rules)
                   </span>
                   <Badge tone="brand">
                     {executableSops.filter(s => s.status === 'active').length} Active
@@ -2003,7 +2003,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
               <div className="rounded-lg border border-slate-700 bg-[#0b1320] p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-white">
-                    1-Click Quote -&gt; Invoice ({m10ApprovedQuote.quote_number} ·{' '}
+                    1-Click Quote → Invoice ({m10ApprovedQuote.quote_number} ·{' '}
                     {formatExactCents(m10ApprovedQuote.total_cents)})
                   </span>
                   <Badge tone="emerald">{m10ApprovedQuote.status}</Badge>
@@ -2029,7 +2029,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                       if (inv) {
                         setDemoPayInvoiceId(inv.id)
                         toast.success(
-                          `Converted ${m10ApprovedQuote.quote_number} -> ${inv.invoice_number}`,
+                          `Converted ${m10ApprovedQuote.quote_number} → ${inv.invoice_number}`,
                           `Deposit Req: ${formatExactCents(inv.deposit_cents ?? 0)}`,
                         )
                       }

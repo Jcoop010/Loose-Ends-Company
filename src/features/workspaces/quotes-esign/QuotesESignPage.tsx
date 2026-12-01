@@ -9,6 +9,7 @@ import {
   RefreshCw,
   Send,
   Trash2,
+  X,
 } from 'lucide-react'
 import {
   calculateLineTotals,
@@ -295,8 +296,15 @@ export function QuotesESignPage(): React.ReactElement {
         <div>
           <h2 className="text-lg font-bold text-slate-900">Quotes &amp; Branded Client E-Sign</h2>
           <p className="text-xs text-slate-600">
-            Itemized integer-cent quotes with instant <code>/portal/[token]</code> signatures. Auto-convert mode:{' '}
-            <strong>{conversionMode}</strong> (up to {formatCents(autonomyConfig.auto_limit_cents)}).
+            Itemized quotes with instant branded client e-sign links. Auto-convert mode:{' '}
+            <strong>
+              {conversionMode === 'full_auto'
+                ? 'Full Auto'
+                : conversionMode === 'approve_1tap'
+                  ? '1-Tap Approve'
+                  : 'Manual'}
+            </strong>{' '}
+            (up to {formatCents(autonomyConfig.auto_limit_cents)}).
           </p>
         </div>
 
@@ -314,7 +322,11 @@ export function QuotesESignPage(): React.ReactElement {
             onClick={() => setShowBuilder(v => !v)}
             className="exec-btn-primary !px-3.5 !py-2 !text-xs touch-target"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            {showBuilder ? (
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
             {showBuilder ? 'Close Builder' : 'New Itemized Quote'}
           </button>
         </div>
