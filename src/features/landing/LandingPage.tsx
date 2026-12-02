@@ -1,18 +1,27 @@
 import React, { useEffect } from 'react'
 import {
   ArrowRight,
+  BookOpenCheck,
+  Bot,
   Boxes,
   CalendarClock,
   Check,
-  FileSpreadsheet,
+  Contact,
+  FileSignature,
+  Landmark,
   LayoutDashboard,
   Lock,
   Minus,
+  Package,
   Play,
+  Receipt,
   ScanSearch,
+  ScrollText,
   ShieldCheck,
+  SlidersHorizontal,
   Undo2,
   Upload,
+  UsersRound,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
@@ -59,43 +68,118 @@ const PILOT_STEPS = [
   },
 ]
 
-const FIVE_PILLARS = [
+/** Every module below is built and reachable in the signed-in app (verified against the repo). */
+const HERO_HEADLINE = 'One system for every part of running your business.'
+
+const HERO_MODULES = [
+  'Customers',
+  'Quotes',
+  'Jobs & scheduling',
+  'Team',
+  'Inventory',
+  'Invoicing',
+  'Bookkeeping',
+  'Compliance',
+  'Automation',
+]
+
+const PLATFORM_GROUPS = [
   {
-    title: 'Command Center',
-    icon: LayoutDashboard,
-    summary:
-      'Every leak at a glance: unpaid invoices, unbilled work, and stalled quotes, each tied to the record behind it.',
+    title: 'Sell',
+    summary: 'From first inquiry to an approved quote.',
+    items: [
+      {
+        title: 'Customers & CRM',
+        icon: Contact,
+        line: 'One profile per customer: jobs, quotes, documents, consent, and every follow-up. Import your list from a CSV.',
+      },
+      {
+        title: 'Quotes & e-sign',
+        icon: FileSignature,
+        line: 'Itemized quotes with every revision kept. Clients approve and sign from a private link.',
+      },
+    ],
   },
   {
-    title: 'Customers & pipeline',
-    icon: FileSpreadsheet,
-    summary:
-      "Each customer's full history, every quote revision, and follow-up drafts that only go to people who said yes.",
+    title: 'Deliver',
+    summary: 'Schedule the work, equip the team, track the stock.',
+    items: [
+      {
+        title: 'Jobs & scheduling',
+        icon: CalendarClock,
+        line: 'A work pipeline and dispatch calendar that prevents double-booking, with checklists for eight trades and live job margins.',
+      },
+      {
+        title: 'Team',
+        icon: UsersRound,
+        line: 'Profiles, skills, shifts, and time off, so you can see who is free and how loaded everyone is.',
+      },
+      {
+        title: 'Inventory & purchasing',
+        icon: Package,
+        line: 'Stock by location, barcode receiving, restock drafts, and three-way matching of orders, receipts, and bills.',
+      },
+    ],
   },
   {
-    title: 'Quotes & e-sign',
-    icon: ShieldCheck,
-    summary: 'Send a branded quote link. Clients sign online, and the invoice follows on your terms.',
+    title: 'Get paid, keep the books',
+    summary: 'Invoice, collect, reconcile, and stay compliant.',
+    items: [
+      {
+        title: 'Invoices & payments',
+        icon: Receipt,
+        line: 'Card and bank payment links, a client portal to pay, aging at a glance, and overdue reminders drafted for your review.',
+      },
+      {
+        title: 'Bookkeeping & AP',
+        icon: BookOpenCheck,
+        line: 'Vendor bills, a 90-day cash projection, bank statement import with auto-matching, and a packet for your CPA.',
+      },
+      {
+        title: 'Compliance vault',
+        icon: Landmark,
+        line: 'Contracts, insurance certificates, licenses, and renewals, tracked ahead of every notice window.',
+      },
+    ],
   },
   {
-    title: 'Invoices & collections',
-    icon: CalendarClock,
-    summary:
-      "See what's billed, collected, and overdue right now, and draft a payment reminder in one click.",
-  },
-  {
-    title: 'Automation you control',
-    icon: Boxes,
-    summary:
-      'Set each workflow to manual, one-tap approval, or automatic with a dollar limit. Undo anything.',
+    title: 'Run and automate',
+    summary: 'See the whole business, and decide how much runs on its own.',
+    items: [
+      {
+        title: 'Command Center',
+        icon: LayoutDashboard,
+        line: 'Your daily brief: cash position, what needs approval, and every documented revenue leak.',
+      },
+      {
+        title: 'Automation & approvals',
+        icon: SlidersHorizontal,
+        line: 'Set each workflow to manual, one-tap approval, or automatic under a dollar limit. Every action is logged and reversible.',
+      },
+      {
+        title: 'AI assistants',
+        icon: Bot,
+        line: 'Read receipts and bills, audit billing, and connect your own assistant. Every proposal waits for your approval.',
+      },
+      {
+        title: 'Living SOPs',
+        icon: ScrollText,
+        line: 'Versioned playbooks compiled from your live workflows, so the way you work is written down.',
+      },
+      {
+        title: 'Shadow Mode',
+        icon: ScanSearch,
+        line: 'A read-only audit of a QuickBooks, Zoho, or Stripe export that surfaces unbilled work, overdue invoices, and duplicate charges.',
+      },
+    ],
   },
 ]
 
 const COMPARISON_ROWS = [
   {
-    capability: 'Customers, quotes, e-sign, and invoices in one place',
+    capability: 'Customers, quotes, jobs, inventory, and invoices in one place',
     looseEnds: 'Included',
-    fragmented: '3–4 apps synced by hand or Zapier',
+    fragmented: 'Several apps, synced by hand',
     enterprise: 'Months of custom setup',
   },
   {
@@ -132,9 +216,9 @@ const PILOT_INCLUDES = [
 ]
 
 const PLAN_INCLUDES = [
-  'All five workspaces',
+  'Every module, from CRM to bookkeeping',
   'Unlimited seats, $0 per user',
-  'Client e-sign and payment links',
+  'Client portal with e-sign and payment links',
   'Approval controls with one-click undo',
 ]
 
@@ -186,8 +270,8 @@ export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
 
   usePageMeta(
-    'Loose Ends OS — Quotes, billing, and collections in one system',
-    'The operating system behind quotes, billing, and collections. Shadow Mode surfaces unbilled work, overdue invoices, and duplicate charges from a read-only export. $249 pilot, then $199/mo with unlimited seats.',
+    'Loose Ends OS — All-in-one business operations',
+    'Customers, quotes, jobs, team, inventory, invoicing, and bookkeeping in one system, with automation you control. $249 pilot, then $199/mo with unlimited seats.',
   )
 
   // Shared links like /#pricing should land on the section after the SPA renders.
@@ -234,11 +318,11 @@ export function LandingPage(): React.ReactElement {
           </button>
 
           <nav aria-label="Public navigation" className="hidden md:flex items-center gap-3 lg:gap-5 text-[15px] font-semibold text-white">
-            <a href="#how-it-works" className={NAV_LINK}>
-              How it works
-            </a>
             <a href="#product" className={NAV_LINK}>
               Product
+            </a>
+            <a href="#how-it-works" className={NAV_LINK}>
+              How it works
             </a>
             <a href="#pricing" className={NAV_LINK}>
               Pricing
@@ -279,34 +363,33 @@ export function LandingPage(): React.ReactElement {
             <div className="mx-auto max-w-4xl 2xl:max-w-5xl text-center">
               <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(226,232,240,0.16)] bg-[rgba(226,232,240,0.04)] px-3.5 py-1.5 text-[13px] font-medium text-[#C9D4E0]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F2541B]" aria-hidden="true" />
-                Tie up every loose end.
+                All-in-one business operations
               </p>
 
-              <h1 className="display-title mt-5 sm:mt-6 text-[2.5rem] sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] text-white">
-                The operating system behind
-                <br className="hidden sm:block" /> quotes, billing, and collections.
+              <h1 className="display-title mx-auto mt-5 sm:mt-6 max-w-[18ch] sm:max-w-none text-balance text-[2.5rem] sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] text-white">
+                {HERO_HEADLINE}
               </h1>
 
               <p className="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-xl leading-relaxed text-[#C9D4E0]">
-                One system for the revenue-to-cash chain, including e-sign, payment links, and a
-                client portal. Shadow Mode reads a QuickBooks, Zoho, or Stripe export and surfaces
-                unbilled work, overdue invoices, and duplicate charges, each tied to the source
-                record, with no changes to your live books.
+                Customers, quotes, jobs and scheduling, your team, inventory, invoicing, bookkeeping,
+                and compliance share one record, so a finished job updates stock, the invoice, and
+                the customer history without re-entry.
               </p>
 
-              <ul className="mx-auto mt-5 sm:mt-6 hidden sm:flex max-w-3xl flex-wrap items-center justify-center gap-x-0 text-sm font-medium tracking-wide text-[#A8B6C5]">
-                {['Quotes & e-sign', 'Jobs & billing', 'Invoices & collections', 'Client portal', 'Shadow Mode'].map(
-                  (label, index) => (
-                    <li key={label} className="inline-flex items-center">
-                      {index > 0 ? (
-                        <span className="mx-3 hidden text-[#4A6278] sm:inline" aria-hidden="true">
-                          ·
-                        </span>
-                      ) : null}
-                      {label}
-                    </li>
-                  ),
-                )}
+              <ul
+                aria-label="Modules"
+                className="mx-auto mt-6 hidden max-w-none flex-nowrap whitespace-nowrap items-center justify-center text-[13px] font-medium tracking-wide text-[#A8B6C5] lg:flex"
+              >
+                {HERO_MODULES.map((label, index) => (
+                  <li key={label} className="inline-flex items-center">
+                    {index > 0 ? (
+                      <span className="mx-2 text-[#4A6278]" aria-hidden="true">
+                        ·
+                      </span>
+                    ) : null}
+                    {label}
+                  </li>
+                ))}
               </ul>
 
               <p className="mx-auto mt-6 sm:mt-7 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-[rgba(242,84,27,0.35)] bg-[rgba(242,84,27,0.08)] px-4 py-2.5 text-[15px] leading-snug">
@@ -385,8 +468,65 @@ export function LandingPage(): React.ReactElement {
           </div>
         </section>
 
+        {/* Platform: every real module */}
+        <section id="product" aria-labelledby="product-heading" className="le-section bg-[#0F1F31]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionHeading
+              id="product-heading"
+              eyebrow="The platform"
+              title="Everything the business runs on, connected."
+              body="Every module works from the same customer and job record. Turn on what you need today and add the rest as you grow."
+            />
+
+            <div className="mt-12 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+              {PLATFORM_GROUPS.map(group => (
+                <div key={group.title} className="grid grid-cols-1 gap-6 py-9 lg:grid-cols-12 lg:gap-10 lg:py-11">
+                  <div className="lg:col-span-3">
+                    <h3 className="text-lg font-semibold tracking-tight text-white">{group.title}</h3>
+                    <p className="mt-1.5 max-w-[26ch] text-[15px] leading-relaxed text-[#A8B6C5]">{group.summary}</p>
+                  </div>
+                  <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-9">
+                    {group.items.map(item => {
+                      const Icon = item.icon
+                      return (
+                        <li key={item.title} className="flex items-start gap-4">
+                          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
+                            <Icon className="h-5 w-5 text-white" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h4 className="text-base font-semibold tracking-tight text-white">{item.title}</h4>
+                            <p className="mt-1 text-[15px] leading-relaxed text-[#A8B6C5]">{item.line}</p>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[16px] border border-[rgba(226,232,240,0.18)] bg-[var(--surface-raised)] p-6 sm:flex-row sm:items-center sm:p-8">
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight text-white">See it work in two minutes</h3>
+                <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#C9D4E0]">
+                  Sign a sample quote as the client, watch the invoice appear, set an approval limit,
+                  and undo an action, all in your browser. No sign-up.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/demo')}
+                className="le-btn-light w-full shrink-0 touch-target sm:w-auto"
+              >
+                Open the live demo
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </section>
+
         {/* How the pilot works */}
-        <section id="how-it-works" aria-labelledby="how-heading" className="le-section">
+        <section id="how-it-works" aria-labelledby="how-heading" className="le-section border-t border-[var(--border-hairline)]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <SectionHeading
               id="how-heading"
@@ -414,52 +554,6 @@ export function LandingPage(): React.ReactElement {
           </div>
         </section>
 
-        {/* Product */}
-        <section id="product" aria-labelledby="product-heading" className="le-section border-t border-[var(--border-hairline)] bg-[#0F1F31]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <SectionHeading
-              id="product-heading"
-              eyebrow="Five workspaces, one system"
-              title="Run the whole business from one place."
-              body="Finish a job and your schedule, inventory, invoice, and customer history update together. No double entry."
-            />
-
-            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {FIVE_PILLARS.map(pillar => {
-                const Icon = pillar.icon
-                return (
-                  <article key={pillar.title} className="le-card p-6 sm:p-7">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
-                      <Icon className="h-5 w-5 text-white" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-6 text-lg font-semibold tracking-tight text-white">{pillar.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#A8B6C5]">{pillar.summary}</p>
-                  </article>
-                )
-              })}
-
-              <article className="le-card flex flex-col justify-between border-[rgba(226,232,240,0.18)] bg-[var(--surface-raised)] p-6 sm:p-7">
-                <div>
-                  <p className="text-[13px] font-semibold text-[#FF8A5C]">Live demo</p>
-                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-white">See it work in two minutes</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#C9D4E0]">
-                    Sign a sample quote as the client, watch the invoice appear, set an approval
-                    limit, and undo an action, all in your browser. No sign-up.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('/demo')}
-                  className="le-btn-light mt-6 w-full touch-target"
-                >
-                  Open the live demo
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </button>
-              </article>
-            </div>
-          </div>
-        </section>
-
         {/* Comparison */}
         <section id="compare" aria-labelledby="compare-heading" className="le-section border-t border-[var(--border-hairline)]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -467,7 +561,7 @@ export function LandingPage(): React.ReactElement {
               id="compare-heading"
               eyebrow="How Loose Ends OS compares"
               title="One system instead of four subscriptions."
-              body="Stop paying per seat and copying data between your CRM, quoting tool, invoicing, and accounting. Built for service teams, agencies, wholesalers, retailers, and clinics."
+              body="Stop paying per seat and copying data between your CRM, scheduling, inventory, invoicing, and accounting tools. Built for trades, field services, and small businesses that run on jobs and invoices."
             />
 
             {/* Mobile stacked cards */}
@@ -679,7 +773,7 @@ export function LandingPage(): React.ReactElement {
                 <span className="whitespace-nowrap text-[17px] font-bold tracking-tight text-white">Loose Ends</span>
               </span>
               <p className="mt-4 max-w-sm text-[15px] font-medium leading-relaxed text-[#0D1B2A]">
-                Operations, closed cleanly. Quotes, jobs, invoices, and collections in one system.
+                Operations, closed cleanly. Customers, jobs, inventory, invoices, and books in one system.
               </p>
             </div>
             <nav aria-label="Product" className="md:col-span-3">

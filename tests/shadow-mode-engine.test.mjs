@@ -138,8 +138,10 @@ assert.equal(
 assert.equal(parseAppLocation('/dashboard/shadow').section, 'shadow')
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
-  'The operating system behind quotes, billing, and collections.',
-  'Shadow Mode reads a QuickBooks, Zoho, or Stripe export',
+  "const HERO_HEADLINE = 'One system for every part of running your business.'",
+  '{HERO_HEADLINE}',
+  'a finished job updates stock, the invoice, and',
+  'Shadow Mode finds the leaks',
   'No migration',
   'Start read-only',
   '$199/mo, unlimited seats',

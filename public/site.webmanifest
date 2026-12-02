@@ -1,7 +1,7 @@
 {
   "name": "Loose Ends OS",
   "short_name": "Loose Ends",
-  "description": "The operating system behind quotes, billing, and collections.",
+  "description": "All-in-one business operations: customers, jobs, inventory, invoicing, and books.",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#0D1B2A",
