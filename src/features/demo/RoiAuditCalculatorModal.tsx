@@ -60,12 +60,12 @@ export function RoiAuditCalculatorModal({
     <Dialog
       open={open}
       onClose={onClose}
-      title="Conservative Monthly Leak Sizing Calculator"
-      description="Transparent arithmetic using your own shop inputs—zero hidden multipliers."
+      title="Monthly leak estimate"
+      description="Simple math on your numbers. Nothing hidden."
       maxWidthClass="max-w-2xl"
       footer={
         <button type="button" onClick={onClose} className="exec-btn-primary touch-target">
-          Close Calculator
+          Close calculator
         </button>
       }
     >
@@ -189,7 +189,7 @@ export function RoiAuditCalculatorModal({
 
         {/* Transparent Formula Breakdown */}
         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
-          <p className="font-semibold text-slate-900">Exact Formula Breakdown</p>
+          <p className="font-semibold text-slate-900">How it adds up</p>
           <div className="flex items-center justify-between text-slate-600 tabular-nums">
             <span>
               Stalled Quotes ({stalledQuotesCount} × {formatCurrency(avgQuoteValue)} ×{' '}
@@ -214,23 +214,23 @@ export function RoiAuditCalculatorModal({
             </span>
           </div>
           <div className="border-t border-slate-200 pt-2.5 flex items-center justify-between tabular-nums">
-            <span className="font-semibold text-slate-900">Estimated Monthly Recovered Cashflow</span>
+            <span className="font-semibold text-slate-900">Estimated monthly recovery</span>
             <span className="text-lg font-bold text-slate-950">
               {formatCurrency(math.totalMonthly)}/mo
             </span>
           </div>
           <div className="flex items-center justify-between text-slate-600 tabular-nums">
-            <span>Less Flat Loose Ends Workspace Plan</span>
+            <span>Minus Loose Ends OS ($199/mo)</span>
             <span>-{formatCurrency(WORKSPACE_MONTHLY_COST)}/mo</span>
           </div>
           <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 flex items-center justify-between tabular-nums">
-            <span className="font-semibold text-emerald-950">Net Monthly Impact</span>
+            <span className="font-semibold text-emerald-950">Net per month</span>
             <span className="text-base font-extrabold text-emerald-800">
               {formatCurrency(math.netAfterSubscription)}/mo
             </span>
           </div>
           <p className="pt-1 text-[11px] text-slate-500 leading-relaxed">
-            Sizing figures reflect your selected inputs and are not a guarantee of future collections.
+            Estimates are based on your inputs and aren&apos;t a guarantee of future collections.
           </p>
         </div>
       </div>

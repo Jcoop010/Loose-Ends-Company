@@ -42,10 +42,12 @@ export function AuthGate({
     clearPasswordRecovery,
     signOut,
   } = useSession()
-  const { navigate } = useAppRouter()
+  const { navigate, searchParams } = useAppRouter()
   const toast = useToast()
 
-  const [tab, setTab] = useState<AuthTab>('signin')
+  const [tab, setTab] = useState<AuthTab>(() =>
+    searchParams.get('mode') === 'signup' ? 'signup' : 'signin',
+  )
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -67,7 +69,7 @@ export function AuthGate({
     try {
       await screenPasswordSafety(candidate)
       setScreeningState('safe')
-      setScreeningMessage('Verified clean against k-anonymity breach corpus (5-char SHA-1 prefix only).')
+      setScreeningMessage('Not found in any known breach.')
     } catch (err) {
       setScreeningState('unsafe')
       setScreeningMessage(err instanceof Error ? err.message : 'Password screening failed.')
@@ -87,7 +89,7 @@ export function AuthGate({
         setPassword('')
         setConfirmPassword('')
         toast.success(
-          'Password updated securely',
+          'Password updated',
           'Sign in with your new password to open your workspace.',
         )
         setTab('signin')
@@ -106,14 +108,14 @@ export function AuthGate({
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <Badge tone="amber">Password Recovery Active</Badge>
-              <h1 className="mt-1 text-lg font-bold text-slate-900">Set a New Account Password</h1>
+              <Badge tone="amber">Password reset</Badge>
+              <h1 className="mt-1 text-lg font-bold text-slate-900">Choose a new password</h1>
             </div>
           </div>
 
           <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Choose a unique 12+ character password. Your browser checks only a 5-character SHA-1
-            prefix against known breach lists before updating your credentials.
+            Choose a unique password of 12 or more characters. We check it against known breach
+            lists without ever sending your password.
           </p>
 
           {formError ? (
@@ -195,7 +197,7 @@ export function AuthGate({
         className="min-h-screen flex flex-col items-center justify-center gap-3 p-6"
       >
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
-        <p className="text-sm font-medium text-slate-700">Verifying workspace session…</p>
+        <p className="text-sm font-medium text-slate-700">Signing you in…</p>
       </div>
     )
   }
@@ -214,7 +216,7 @@ export function AuthGate({
       try {
         await bootstrapWorkspace({ name: businessName.trim() || 'My Service Workspace' })
         await refreshWorkspaceContext()
-        toast.success('Workspace provisioned', 'Your operational ledger is ready.')
+        toast.success("You're all set", 'Your workspace is ready.')
       } catch (err) {
         setFormError(err instanceof Error ? err.message : 'Unable to initialize workspace.')
       } finally {
@@ -226,10 +228,9 @@ export function AuthGate({
       <div className="min-h-screen flex items-center justify-center p-4 sm:p-6">
         <div className="exec-surface w-full max-w-md p-6 sm:p-8">
           <Badge tone="brand">Signed in as {user.email}</Badge>
-          <h1 className="mt-2 text-xl font-bold text-slate-900">Initialize Your Workspace</h1>
+          <h1 className="mt-2 text-xl font-bold text-slate-900">Name your workspace</h1>
           <p className="mt-1.5 text-sm text-slate-600">
-            Create your isolated company workspace to unlock quotes, inventory, dispatch, and
-            owner-approved revenue recovery.
+            Add your company name to get started.
           </p>
 
           {sessionError || formError ? (
@@ -244,7 +245,7 @@ export function AuthGate({
           <form onSubmit={handleManualBootstrap} className="mt-5 space-y-4">
             <div>
               <label htmlFor="bootstrap-business-name" className="exec-label">
-                Company / Workspace Name
+                Company name
               </label>
               <input
                 id="bootstrap-business-name"
@@ -263,7 +264,7 @@ export function AuthGate({
                 disabled={submitting}
                 className="exec-btn-primary flex-1 touch-target"
               >
-                {submitting ? 'Provisioning…' : 'Create Workspace'}
+                {submitting ? 'Setting up…' : 'Create Workspace'}
               </button>
               <button
                 type="button"
@@ -297,7 +298,7 @@ export function AuthGate({
     try {
       if (tab === 'signin') {
         await signInWithPassword(email, password)
-        toast.success('Signed in', 'Loading your workspace ledger.')
+        toast.success('Signed in', 'Loading your workspace.')
       } else if (tab === 'otp') {
         await signInWithOtp(email)
         setNotice(
@@ -339,7 +340,7 @@ export function AuthGate({
           className="exec-btn-secondary !py-1.5 !px-3 text-xs touch-target"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Public Overview
+          Back to home
         </button>
         <button
           type="button"
@@ -347,7 +348,7 @@ export function AuthGate({
           className="exec-btn-primary !py-1.5 !px-3.5 text-xs touch-target"
         >
           <Play className="h-3.5 w-3.5" aria-hidden="true" />
-          Launch Interactive Sandbox
+          Try the demo
         </button>
       </div>
 
@@ -356,7 +357,7 @@ export function AuthGate({
         <div className="bg-[#0D1B2A] flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 text-white">
           <div>
             <div className="mb-4">
-              <BrandLogo variant="dark" theme="dark" height={40} />
+              <BrandLogo variant="lockup" theme="dark" height={32} />
             </div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -366,38 +367,36 @@ export function AuthGate({
               Tie up every loose end.
             </h1>
             <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-              Quotes, technician dispatch, part reservations, invoice aging, and consent-verified
-              revenue recovery in one isolated workspace.
+              Quotes, scheduling, inventory, invoices, and collections in one secure workspace.
             </p>
 
             <ul className="mt-6 space-y-3 text-xs text-slate-300">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                <span>Row-level workspace isolation with owner/admin role enforcement</span>
+                <span>Your company&apos;s data is kept separate, with owner and admin roles</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                <span>Zero customer records cached in browser storage</span>
+                <span>Customer records are never stored in your browser</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                <span>K-anonymity SHA-1 prefix password breach screening before account creation</span>
+                <span>Passwords are checked against known breaches</span>
               </li>
             </ul>
           </div>
 
           <div className="mt-8 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-xs text-slate-400">
-            <p className="font-semibold text-slate-200">Evaluating Loose Ends first?</p>
+            <p className="font-semibold text-slate-200">Still deciding?</p>
             <p className="mt-1">
-              Test all 5 workspaces with pre-seeded HVAC quotes, dispatch jobs, and POs—no sign-up
-              required.
+              Try all five workspaces with sample data. No sign-up needed.
             </p>
             <button
               type="button"
               onClick={() => navigate('/demo')}
               className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#FF7849] hover:text-[#FF9F7A]"
             >
-              Open Live Sandbox (/demo) →
+              Open the live demo →
             </button>
           </div>
         </div>
@@ -409,7 +408,7 @@ export function AuthGate({
               role="alert"
               className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900"
             >
-              Supabase environment credentials are not configured in this build. Use the air-gapped{' '}
+              Supabase environment credentials are not configured in this build. Use the{' '}
               <button
                 type="button"
                 onClick={() => navigate('/demo')}
@@ -449,9 +448,7 @@ export function AuthGate({
                   ? 'bg-[#D9430E] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
-            >
-              Magic Link
-            </button>
+            > Email link </button>
             <button
               type="button"
               role="tab"
@@ -462,9 +459,7 @@ export function AuthGate({
                   ? 'bg-[#D9430E] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
-            >
-              Start Workspace
-            </button>
+            > Create account </button>
           </div>
 
           <div className="mt-5">
@@ -472,18 +467,18 @@ export function AuthGate({
               {tab === 'signin'
                 ? 'Sign in to your workspace'
                 : tab === 'otp'
-                  ? 'Email me a one-time magic link'
+                  ? 'Email me a sign-in link'
                   : tab === 'signup'
-                    ? 'Create your workspace owner account'
+                    ? 'Create your account'
                     : 'Reset your account password'}
             </h2>
             <p className="mt-1 text-xs text-slate-600">
               {tab === 'signin'
                 ? 'Enter your work email and password.'
                 : tab === 'otp'
-                  ? 'Passwordless sign-in link delivered straight to your inbox.'
+                  ? "We'll email you a one-time sign-in link."
                   : tab === 'signup'
-                    ? 'Automatically creates your dedicated, isolated business workspace.'
+                    ? "We'll set up a private workspace for your business."
                     : 'We will email a secure recovery link to set a new password.'}
             </p>
           </div>
@@ -510,7 +505,7 @@ export function AuthGate({
             {tab === 'signup' ? (
               <div>
                 <label htmlFor="auth-business-name" className="exec-label">
-                  Business Name
+                  Business name
                 </label>
                 <input
                   id="auth-business-name"
@@ -525,7 +520,7 @@ export function AuthGate({
 
             <div>
               <label htmlFor="auth-email" className="exec-label">
-                Work Email
+                Work email
               </label>
               <div className="relative">
                 <input
@@ -598,17 +593,15 @@ export function AuthGate({
                       }`}
                     >
                       {screeningState === 'checking'
-                        ? 'Checking k-anonymity breach range…'
+                        ? 'Checking password…'
                         : screeningMessage ??
-                          'Screened locally via Web Crypto SHA-1 5-char prefix.'}
+                          'Checked securely on your device.'}
                     </span>
                     <button
                       type="button"
                       onClick={() => void runLiveBreachCheck(password)}
                       className="shrink-0 text-xs font-semibold text-slate-700 underline hover:text-slate-900"
-                    >
-                      Verify safety
-                    </button>
+                    > Check password </button>
                   </div>
                 ) : null}
               </div>
@@ -617,7 +610,7 @@ export function AuthGate({
             {tab === 'signup' ? (
               <div>
                 <label htmlFor="auth-confirm-password" className="exec-label">
-                  Confirm Password
+                  Confirm password
                 </label>
                 <input
                   id="auth-confirm-password"
@@ -640,14 +633,14 @@ export function AuthGate({
               {submitting ? (
                 'Processing…'
               ) : tab === 'signin' ? (
-                'Sign In to Workspace'
+                'Sign in'
               ) : tab === 'otp' ? (
                 <>
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Send Magic Sign-In Link
+                  Email me a link
                 </>
               ) : tab === 'signup' ? (
-                'Screen Password & Create Workspace'
+                'Create my workspace'
               ) : (
                 'Send Password Recovery Link'
               )}
@@ -659,7 +652,7 @@ export function AuthGate({
                 onClick={() => switchTab('signin')}
                 className="exec-btn-secondary w-full touch-target"
               >
-                Back to Password Sign-In
+                Back to password sign-in
               </button>
             ) : null}
           </form>
@@ -667,7 +660,7 @@ export function AuthGate({
       </div>
 
       <p className="text-center text-xs text-slate-500 py-2">
-        Loose Ends Co. · Single-Ledger Operations & Owner-Approved Revenue Recovery
+        Loose Ends · Operations, closed cleanly.
       </p>
     </div>
   )

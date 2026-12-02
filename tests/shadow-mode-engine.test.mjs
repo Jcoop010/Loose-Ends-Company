@@ -138,13 +138,13 @@ assert.equal(
 assert.equal(parseAppLocation('/dashboard/shadow').section, 'shadow')
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
-  'The Autonomous Business OS That Pays for Itself Before You Migrate.',
-  'Zero Migration Risk',
-  'Start in Read-Only Shadow Mode',
-  'Zero AI Credit Traps',
-  '$199/mo flat, unlimited seats',
-  'Zero Black-Box Mistakes',
-  'Deterministic cent math + 1-Click Undo',
+  'Stop losing money to unbilled work and unpaid invoices.',
+  'Shadow Mode flags unbilled work',
+  'No migration',
+  'Start read-only',
+  '$199/mo, unlimited seats',
+  'Proof you can check',
+  'undo any action in one click',
 ]) {
   assert.ok(landingSrc.includes(phrase), `LandingPage.tsx missing required positioning copy: ${phrase}`)
 }

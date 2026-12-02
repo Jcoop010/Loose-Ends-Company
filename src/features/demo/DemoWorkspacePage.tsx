@@ -30,6 +30,7 @@ import { useToast } from '../../components/ui/Toast'
 import { RoiAuditCalculatorModal } from './RoiAuditCalculatorModal'
 import { AutonomousSandboxPanel } from './AutonomousSandboxPanel'
 import { WalkthroughBanner } from './WalkthroughBanner'
+import { usePageMeta } from '../../lib/usePageMeta'
 
 const DEMO_TABS: Array<{
   section: DashboardSection
@@ -86,6 +87,10 @@ function defaultTomorrowSlot(): { start: string; end: string } {
 }
 
 export function DemoWorkspacePage(): React.ReactElement {
+  usePageMeta(
+    'Live demo — Loose Ends OS',
+    'Try Loose Ends OS with sample data from a fictional HVAC company. No account needed.',
+  )
   const { section, navigate, navigateSection } = useAppRouter()
   const demo = useDemoStore()
   const toast = useToast()
@@ -151,8 +156,8 @@ export function DemoWorkspacePage(): React.ReactElement {
       </a>
 
       {/* Top Sandbox Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#0D1B2A]/95 backdrop-blur-xs">
+        <div className="page-wrap flex items-center justify-between gap-3 py-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
               type="button"
@@ -162,8 +167,8 @@ export function DemoWorkspacePage(): React.ReactElement {
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Overview
             </button>
-            <span className="hidden sm:inline-flex shrink-0">
-              <BrandLogo variant="mark" theme="dark" height={30} />
+            <span className="inline-flex shrink-0">
+              <BrandLogo variant="lockup" theme="dark" height={24} />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
@@ -175,30 +180,30 @@ export function DemoWorkspacePage(): React.ReactElement {
                 </Badge>
               </div>
               <p className="hidden md:block truncate text-xs text-slate-500">
-                Interactive browser sandbox · Test real workflows without an account
+                Live demo · No account needed
               </p>
             </div>
           </div>
 
-          {/* Utility Actions: Leak Estimator + Cmd+K Command Bar */}
+          {/* Utility Actions: Leak calculator + Cmd+K Command Bar */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.12)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#FF9F7A] hover:border-[#FF7849] hover:bg-[rgba(242, 84, 27,0.2)]"
+              className="exec-btn-secondary !px-2.5 sm:!px-3 !py-1.5 !text-xs !min-h-11 touch-target"
             >
               <Calculator className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
-              <span className="hidden sm:inline">Leak Estimator</span>
+              <span className="hidden sm:inline">Leak calculator</span>
             </button>
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open sandbox command bar (Command or Control + K)"
-              className="touch-target inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#FF7849] hover:text-slate-950"
+              className="exec-btn-secondary !px-2.5 sm:!px-3 !py-1.5 !text-xs !min-h-11 touch-target"
             >
               <Search className="h-3.5 w-3.5 shrink-0 text-[#F2541B]" aria-hidden="true" />
               <span className="hidden sm:inline">Command Bar</span>
-              <kbd className="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
+              <kbd className="inline-flex items-center rounded border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-muted)]">
                 ⌘K
               </kbd>
             </button>
@@ -206,10 +211,10 @@ export function DemoWorkspacePage(): React.ReactElement {
         </div>
 
         {/* Dedicated Desktop 5-Workspace Tab Bar (zero title squeezing or pill overlap) */}
-        <div className="hidden lg:block border-t border-slate-200/80">
+        <div className="hidden lg:block border-t border-[var(--border-hairline)]">
           <nav
             aria-label="Sandbox workspaces"
-            className="mx-auto flex max-w-7xl items-center gap-1.5 px-6 py-2"
+            className="page-wrap flex items-center gap-1.5 py-2"
           >
             {DEMO_TABS.map(tab => {
               const Icon = tab.icon
@@ -220,10 +225,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => navigateSection(tab.section, { demo: true })}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-[10px] px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'bg-[#D9430E] text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-[#FFF3EE] hover:text-[#B8360A]'
+                      ? 'bg-[var(--surface-raised)] text-white border border-[var(--border-strong)]'
+                      : 'text-[var(--ink-muted)] border border-transparent hover:bg-[var(--surface-subtle)] hover:text-white'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -238,7 +243,7 @@ export function DemoWorkspacePage(): React.ReactElement {
       <main
         id="demo-main-content"
         tabIndex={-1}
-        className="mx-auto max-w-7xl px-4 py-5 sm:px-6 space-y-6 outline-none"
+        className="page-wrap py-6 sm:py-8 space-y-6 outline-none"
       >
         <WalkthroughBanner
           onOpenCalculator={() => setRoiOpen(true)}
@@ -299,7 +304,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="exec-surface p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-bold text-slate-900">
-                      Verified vs. Self-Reported Collections
+                      Stripe-confirmed vs. marked paid
                     </h3>
                     <Badge tone="emerald">Strict Separation</Badge>
                   </div>
@@ -371,10 +376,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
-                      Live Revenue &amp; Billing Leak Scanner
+                      Leak scanner
                     </h3>
                     <p className="text-xs text-slate-600">
-                      Every signal links to an actual invoice, quote, completed job, or past booking.
+                      Every item links to the invoice, quote, or job behind it.
                     </p>
                   </div>
                   <Badge tone="brand" className="whitespace-nowrap">
@@ -463,7 +468,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-bold text-slate-900">
-                      Zero-Keyboard Ops &amp; Staged Bot Approvals
+                      Approvals waiting on you
                     </h3>
                     <Badge tone="brand" className="whitespace-nowrap">
                       17 MCP Tools
@@ -1214,11 +1219,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
-                      Human-in-the-Loop Workflow Approvals
+                      Needs your approval
                     </h3>
                     <p className="text-xs text-slate-600">
-                      High-value quote and recovery rules pause in Pending Approval until
-                      an owner approves execution.
+                      High-value quotes and collection steps wait for you before they run.
                     </p>
                   </div>
                 </div>

@@ -68,7 +68,7 @@ export interface CalculatorPreset {
 export const CALCULATOR_PRESETS: readonly CalculatorPreset[] = [
   {
     id: 'small_trade',
-    label: '5-Tech HVAC / Trade ($45k/mo)',
+    label: 'Small trade shop · 5 people, $45k/mo',
     input: {
       monthlyRevenueCents: 4_500_000,
       teamSeats: 6,
@@ -77,7 +77,7 @@ export const CALCULATOR_PRESETS: readonly CalculatorPreset[] = [
   },
   {
     id: 'mid_contractor',
-    label: '12-Seat Mechanical ($120k/mo)',
+    label: 'Mid-size contractor · 12 people, $120k/mo',
     input: {
       monthlyRevenueCents: 12_000_000,
       teamSeats: 12,
@@ -86,7 +86,7 @@ export const CALCULATOR_PRESETS: readonly CalculatorPreset[] = [
   },
   {
     id: 'multi_entity',
-    label: '28-Seat Multi-Entity Clinic/GC ($320k/mo)',
+    label: 'Multi-location · 28 people, $320k/mo',
     input: {
       monthlyRevenueCents: 32_000_000,
       teamSeats: 28,
