@@ -97,7 +97,7 @@ export function LandingPage(): React.ReactElement {
       </a>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 text-white backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-2 border-[#F2541B] bg-[#0D1B2A]/95 text-white backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
