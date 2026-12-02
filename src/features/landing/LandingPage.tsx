@@ -186,8 +186,8 @@ export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
 
   usePageMeta(
-    'Loose Ends OS — Stop losing money to unbilled work',
-    'Find $500+ in hidden leaks in 48 hours, or pay $0. Loose Ends OS flags unbilled work, unpaid invoices, and duplicate charges. $199/mo, unlimited seats.',
+    'Loose Ends OS — Quotes, billing, and collections in one system',
+    'The operating system behind quotes, billing, and collections. Shadow Mode surfaces unbilled work, overdue invoices, and duplicate charges from a read-only export. $249 pilot, then $199/mo with unlimited seats.',
   )
 
   // Shared links like /#pricing should land on the section after the SPA renders.
@@ -275,24 +275,41 @@ export function LandingPage(): React.ReactElement {
       <main id="landing-main">
         {/* Hero */}
         <section className="le-hero-glow relative overflow-hidden">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-16 sm:pt-20 lg:pt-24 2xl:pt-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 sm:pt-20 lg:pt-24 2xl:pt-28">
             <div className="mx-auto max-w-4xl 2xl:max-w-5xl text-center">
               <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(226,232,240,0.16)] bg-[rgba(226,232,240,0.04)] px-3.5 py-1.5 text-[13px] font-medium text-[#C9D4E0]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F2541B]" aria-hidden="true" />
                 Tie up every loose end.
               </p>
 
-              <h1 className="display-title mt-6 text-[2.5rem] sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] text-white">
-                Stop losing money to unbilled work and unpaid invoices.
+              <h1 className="display-title mt-5 sm:mt-6 text-[2.5rem] sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] text-white">
+                The operating system behind
+                <br className="hidden sm:block" /> quotes, billing, and collections.
               </h1>
 
-              <p className="mx-auto mt-6 max-w-2xl text-lg sm:text-xl leading-relaxed text-[#C9D4E0]">
-                Upload your QuickBooks, Zoho, or Stripe export. Shadow Mode flags unbilled work,
-                unpaid invoices, and duplicate charges, with proof, while your live books stay
-                untouched.
+              <p className="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-xl leading-relaxed text-[#C9D4E0]">
+                One system for the revenue-to-cash chain, including e-sign, payment links, and a
+                client portal. Shadow Mode reads a QuickBooks, Zoho, or Stripe export and surfaces
+                unbilled work, overdue invoices, and duplicate charges, each tied to the source
+                record, with no changes to your live books.
               </p>
 
-              <p className="mx-auto mt-7 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-[rgba(242,84,27,0.35)] bg-[rgba(242,84,27,0.08)] px-4 py-2.5 text-[15px] leading-snug">
+              <ul className="mx-auto mt-5 sm:mt-6 hidden sm:flex max-w-3xl flex-wrap items-center justify-center gap-x-0 text-sm font-medium tracking-wide text-[#A8B6C5]">
+                {['Quotes & e-sign', 'Jobs & billing', 'Invoices & collections', 'Client portal', 'Shadow Mode'].map(
+                  (label, index) => (
+                    <li key={label} className="inline-flex items-center">
+                      {index > 0 ? (
+                        <span className="mx-3 hidden text-[#4A6278] sm:inline" aria-hidden="true">
+                          ·
+                        </span>
+                      ) : null}
+                      {label}
+                    </li>
+                  ),
+                )}
+              </ul>
+
+              <p className="mx-auto mt-6 sm:mt-7 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-[rgba(242,84,27,0.35)] bg-[rgba(242,84,27,0.08)] px-4 py-2.5 text-[15px] leading-snug">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#FF8A5C]" aria-hidden="true" />
                 <span className="font-semibold text-white">Find $500+ in hidden leaks in 48 hours, or pay $0.</span>
                 <span className="text-[#C9D4E0]">$249 pilot, then $199/mo with unlimited seats.</span>

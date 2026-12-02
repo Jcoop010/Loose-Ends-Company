@@ -138,8 +138,8 @@ assert.equal(
 assert.equal(parseAppLocation('/dashboard/shadow').section, 'shadow')
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
-  'Stop losing money to unbilled work and unpaid invoices.',
-  'Shadow Mode flags unbilled work',
+  'The operating system behind quotes, billing, and collections.',
+  'Shadow Mode reads a QuickBooks, Zoho, or Stripe export',
   'No migration',
   'Start read-only',
   '$199/mo, unlimited seats',
