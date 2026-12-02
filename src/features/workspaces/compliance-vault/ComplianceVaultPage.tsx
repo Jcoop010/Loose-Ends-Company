@@ -304,9 +304,9 @@ export function ComplianceVaultPage(): React.ReactElement {
       </section>
 
       {previewSubject && previewBody ? (
-        <section className="rounded-2xl border border-[#fb923c] bg-[#fff7ed] p-4 space-y-2 text-xs">
+        <section className="rounded-2xl border border-[#FF7849] bg-[#FFF3EE] p-4 space-y-2 text-xs">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-bold text-[#9a3412]">
+            <p className="font-bold text-[#B8360A]">
               Staged Counterparty Notice Draft (requires_approval: true): {previewSubject}
             </p>
             <button
@@ -315,7 +315,7 @@ export function ComplianceVaultPage(): React.ReactElement {
                 setPreviewSubject(null)
                 setPreviewBody(null)
               }}
-              className="font-semibold text-[#9a3412] underline"
+              className="font-semibold text-[#B8360A] underline"
             >
               Dismiss
             </button>

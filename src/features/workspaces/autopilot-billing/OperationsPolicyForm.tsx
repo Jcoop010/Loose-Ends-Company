@@ -241,7 +241,7 @@ export function OperationsPolicyForm({
                 setEnabled(e.target.checked)
                 coreKeyRef.current = createIdempotencyKey()
               }}
-              className="h-4 w-4 accent-[#ea580c]"
+              className="h-4 w-4 accent-[#F2541B]"
             />
           </label>
 
@@ -304,7 +304,7 @@ export function OperationsPolicyForm({
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sliders className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+              <Sliders className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h2 className="text-base font-bold text-slate-900">
                 Coordination & Dispatch Hours Guardrails
               </h2>
@@ -327,7 +327,7 @@ export function OperationsPolicyForm({
                   setCoordinateEnabled(e.target.checked)
                   coordKeyRef.current = createIdempotencyKey()
                 }}
-                className="h-4 w-4 accent-[#ea580c]"
+                className="h-4 w-4 accent-[#F2541B]"
               />
             </label>
 
@@ -343,7 +343,7 @@ export function OperationsPolicyForm({
                   setEnforceHours(e.target.checked)
                   coordKeyRef.current = createIdempotencyKey()
                 }}
-                className="h-4 w-4 accent-[#ea580c]"
+                className="h-4 w-4 accent-[#F2541B]"
               />
             </label>
           </div>
@@ -422,7 +422,7 @@ export function OperationsPolicyForm({
                       onClick={() => toggleBusinessDay(w.day)}
                       className={`touch-target rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                         active
-                          ? 'bg-[#c2410c] text-white'
+                          ? 'bg-[#D9430E] text-white'
                           : 'border border-slate-200 bg-slate-50 text-slate-600'
                       }`}
                     >

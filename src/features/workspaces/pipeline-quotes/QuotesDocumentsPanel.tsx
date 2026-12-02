@@ -425,7 +425,7 @@ export function QuotesDocumentsPanel({
                 onClick={() => setDocFilter(key)}
                 className={`touch-target rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                   docFilter === key
-                    ? 'bg-[#c2410c] text-white'
+                    ? 'bg-[#D9430E] text-white'
                     : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                 }`}
               >

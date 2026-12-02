@@ -808,12 +808,12 @@ export function ConsentDraftsPanel({
       {/* Top Bar: Sender Pool & Daily Capacity + Automated Sequencer Triggers */}
       <section
         aria-label="Sender pool and daily capacity"
-        className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 text-slate-100 space-y-4"
+        className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 text-slate-100 space-y-4"
       >
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Inbox className="h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
+              <Inbox className="h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
               <h2 className="text-sm font-bold uppercase tracking-wider text-white">
                 Sender Pool &amp; Daily Capacity
               </h2>
@@ -840,9 +840,9 @@ export function ConsentDraftsPanel({
               className="exec-btn-secondary !px-3 !py-2 !text-xs border-slate-700 bg-[#0e1726] text-slate-200 touch-target"
             >
               {warmupOpen ? (
-                <ChevronUp className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                <ChevronUp className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
               ) : (
-                <ChevronDown className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
               )}
               <span className="tabular-nums">
                 Multi-Domain Warmup ({warmupCheckedIds.length}/{MULTI_DOMAIN_WARMUP_CHECKLIST.length})
@@ -854,7 +854,7 @@ export function ConsentDraftsPanel({
               onClick={() => void handleStageFollowUps()}
               className="exec-btn-secondary !px-3 !py-2 !text-xs border-slate-700 bg-[#131f33] text-slate-100 touch-target"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
               {stagingFollowUps
                 ? 'Scanning Sequences…'
                 : 'Stage Due Follow-Ups (Day 3 / Day 7)'}
@@ -918,7 +918,7 @@ export function ConsentDraftsPanel({
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          pct >= 100 ? 'bg-rose-500' : 'bg-[#ea580c]'
+                          pct >= 100 ? 'bg-rose-500' : 'bg-[#F2541B]'
                         }`}
                         style={{ width: `${pct}%` }}
                       />
@@ -930,7 +930,7 @@ export function ConsentDraftsPanel({
                       type="button"
                       disabled={togglingInboxId === inbox.id}
                       onClick={() => void handleToggleInboxStatus(inbox)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-[#fb923c]/50 transition"
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-[#FF7849]/50 transition"
                     >
                       {isPaused ? (
                         <>
@@ -973,12 +973,12 @@ export function ConsentDraftsPanel({
                 const checked = warmupCheckedIds.includes(step.id)
                 return (
                   <li key={step.id}>
-                    <label className="flex items-start gap-2.5 rounded-lg border border-slate-800 bg-[#131f33]/75 px-3 py-2 cursor-pointer hover:border-[#fb923c]/40 transition">
+                    <label className="flex items-start gap-2.5 rounded-lg border border-slate-800 bg-[#131f33]/75 px-3 py-2 cursor-pointer hover:border-[#FF7849]/40 transition">
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleWarmupStep(step.id)}
-                        className="mt-0.5 h-4 w-4 rounded border-slate-600 accent-[#ea580c]"
+                        className="mt-0.5 h-4 w-4 rounded border-slate-600 accent-[#F2541B]"
                       />
                       <span className="space-y-0.5">
                         <span
@@ -1002,12 +1002,12 @@ export function ConsentDraftsPanel({
       {/* 48-Hour Call & Walk-In Follow-Up Queue */}
       <section
         aria-label="48-hour call and walk-in follow-up queue"
-        className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 text-slate-100 space-y-3"
+        className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 text-slate-100 space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <PhoneCall className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <PhoneCall className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
               <h2 className="text-sm font-bold uppercase tracking-wider text-white">
                 48-Hour Call &amp; Walk-In Follow-Up Queue
               </h2>
@@ -1053,7 +1053,7 @@ export function ConsentDraftsPanel({
                 </p>
 
                 <div className="rounded-lg border border-slate-800 bg-[#131f33]/85 p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#fb923c] mb-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#FF7849] mb-1">
                     30-Second Phone / Front-Desk Script
                   </p>
                   <p className="text-xs text-slate-200 leading-relaxed">{item.script_30s}</p>
@@ -1162,7 +1162,7 @@ export function ConsentDraftsPanel({
                           }}
                           className={`rounded-lg px-2.5 py-1.5 transition ${
                             selected
-                              ? 'bg-[#c2410c] text-white shadow-xs'
+                              ? 'bg-[#D9430E] text-white shadow-xs'
                               : 'text-slate-700 hover:bg-white'
                           }`}
                         >
@@ -1207,7 +1207,7 @@ export function ConsentDraftsPanel({
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Outreach lane filter">
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">
-                    <Layers className="h-3 w-3 text-[#fb923c]" aria-hidden="true" />
+                    <Layers className="h-3 w-3 text-[#FF7849]" aria-hidden="true" />
                     Lane:
                   </span>
                   {(
@@ -1231,14 +1231,14 @@ export function ConsentDraftsPanel({
                       }}
                       className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
                         laneFilter === pill.id
-                          ? 'border-[#fb923c] bg-[rgba(234,88,12,0.28)] text-white shadow-xs'
+                          ? 'border-[#FF7849] bg-[rgba(242, 84, 27,0.28)] text-white shadow-xs'
                           : pill.hot
-                            ? 'border-[#fb923c]/60 bg-[rgba(234,88,12,0.14)] text-[#fdba74] hover:bg-[rgba(234,88,12,0.22)]'
+                            ? 'border-[#FF7849]/60 bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] hover:bg-[rgba(242, 84, 27,0.22)]'
                             : 'border-slate-700 bg-[#0e1726] text-slate-300 hover:bg-[#131f33]'
                       }`}
                     >
                       {pill.hot ? (
-                        <Flame className="h-3 w-3 text-[#fb923c]" aria-hidden="true" />
+                        <Flame className="h-3 w-3 text-[#FF7849]" aria-hidden="true" />
                       ) : null}
                       {pill.label}
                     </button>
@@ -1266,7 +1266,7 @@ export function ConsentDraftsPanel({
                       }}
                       className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
                         stepFilter === pill.id
-                          ? 'border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] text-[#fdba74]'
+                          ? 'border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] text-[#FF9F7A]'
                           : 'border-slate-700 bg-[#0e1726] text-slate-300 hover:bg-[#131f33]'
                       }`}
                     >
@@ -1278,10 +1278,10 @@ export function ConsentDraftsPanel({
             </div>
 
           {(laneFilter === 'all' || laneFilter === 'inbound_calculator') && inboundCalculatorLeads.length > 0 ? (
-            <div className="border-b border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-2.5 text-slate-100">
+            <div className="border-b border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-2.5 text-slate-100">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Flame className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                  <Flame className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   <span className="text-xs font-bold uppercase tracking-wider text-white">
                     Priority Inbound Calculator Leads ({inboundCalculatorLeads.length})
                   </span>
@@ -1292,13 +1292,13 @@ export function ConsentDraftsPanel({
                 {inboundCalculatorLeads.slice(0, 6).map(lead => (
                   <div
                     key={lead.id}
-                    className="rounded-xl border border-[#fb923c]/35 bg-[#0e1726] p-3 space-y-2"
+                    className="rounded-xl border border-[#FF7849]/35 bg-[#0e1726] p-3 space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-white truncate">{lead.business}</span>
                       <Badge tone="emerald">{lead.status}</Badge>
                     </div>
-                    <p className="font-mono text-[11px] text-[#fdba74] truncate">
+                    <p className="font-mono text-[11px] text-[#FF9F7A] truncate">
                       {lead.contact_email ?? lead.email ?? 'No email'}
                     </p>
                     <p className="text-[11px] text-slate-300 leading-snug">
@@ -1402,7 +1402,7 @@ export function ConsentDraftsPanel({
                                   : prev.filter(id => id !== draft.id),
                               )
                             }}
-                            className="h-4 w-4 rounded border-slate-600 accent-[#ea580c] disabled:opacity-35"
+                            className="h-4 w-4 rounded border-slate-600 accent-[#F2541B] disabled:opacity-35"
                           />
                         ) : null}
                         <span className="text-xs font-bold uppercase tracking-wider text-slate-700">

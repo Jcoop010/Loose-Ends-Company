@@ -368,11 +368,11 @@ export function CommandCenterPage(): React.ReactElement {
           {snapshot.morningBrief ? (
             <section
               aria-label="60-Second Owner Morning Brief"
-              className="exec-surface border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-3 text-slate-100"
+              className="exec-surface border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-3 text-slate-100"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   <h2 className="text-sm font-bold text-white">60-Second Owner Morning Brief</h2>
                   <Badge
                     tone={snapshot.morningBrief.runway_status === 'healthy' ? 'emerald' : 'rose'}
@@ -406,7 +406,7 @@ export function CommandCenterPage(): React.ReactElement {
                   <p className="text-[10px] font-semibold uppercase text-slate-400">
                     1-Click Approvals
                   </p>
-                  <p className="mt-1 text-lg font-extrabold text-[#fb923c]">
+                  <p className="mt-1 text-lg font-extrabold text-[#FF7849]">
                     {snapshot.morningBrief.pending_approval_count} (
                     {formatExactCents(snapshot.morningBrief.pending_approval_total_cents)})
                   </p>
@@ -428,10 +428,10 @@ export function CommandCenterPage(): React.ReactElement {
                       key={item.id}
                       type="button"
                       onClick={() => navigate(item.route)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#131f33] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#fb923c] hover:text-white transition"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#131f33] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#FF7849] hover:text-white transition"
                     >
                       <span>{item.title}</span>
-                      <span className="font-mono text-[#fdba74] tabular-nums">
+                      <span className="font-mono text-[#FF9F7A] tabular-nums">
                         {formatExactCents(item.amount_cents)}
                       </span>
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />

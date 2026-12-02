@@ -296,7 +296,7 @@ export function Mission10CashflowPanels({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <TrendingUp className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
               <h3 className="text-base font-bold text-slate-50">
                 AR / AP Aging &amp; Net Cashflow Forecast (Integer Cents)
               </h3>
@@ -310,7 +310,7 @@ export function Mission10CashflowPanels({
 
         {/* Summary KPIs */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
-          <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-4">
+          <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Open Receivables (AR)
             </p>
@@ -318,7 +318,7 @@ export function Mission10CashflowPanels({
               {formatCents(snapshot.total_open_ar_cents)}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-4">
+          <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Open Payables (AP)
             </p>
@@ -326,7 +326,7 @@ export function Mission10CashflowPanels({
               {formatCents(snapshot.total_open_ap_cents)}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-4">
+          <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               30-Day Net Cashflow
             </p>
@@ -338,11 +338,11 @@ export function Mission10CashflowPanels({
               {formatCents(projection30d.net_cashflow_cents)}
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-4">
+          <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Early-Pay AP Discounts
             </p>
-            <p className="mt-1 text-2xl font-extrabold text-[#fb923c]">
+            <p className="mt-1 text-2xl font-extrabold text-[#FF7849]">
               {formatCents(snapshot.total_early_pay_savings_cents)}
             </p>
           </div>
@@ -353,7 +353,7 @@ export function Mission10CashflowPanels({
           {snapshot.projections.map(win => (
             <div
               key={win.horizon_days}
-              className="rounded-xl border border-slate-800 bg-[#0b1320]/90 p-3.5 space-y-1.5"
+              className="rounded-xl border border-slate-800 bg-[#0D1B2A]/90 p-3.5 space-y-1.5"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-100">{win.label}</span>
@@ -394,7 +394,7 @@ export function Mission10CashflowPanels({
               {snapshot.early_pay_opportunities.map(opp => (
                 <div
                   key={opp.bill_id}
-                  className="rounded-lg border border-slate-800 bg-[#0b1320] p-3 flex items-center justify-between gap-3 text-xs tabular-nums"
+                  className="rounded-lg border border-slate-800 bg-[#0D1B2A] p-3 flex items-center justify-between gap-3 text-xs tabular-nums"
                 >
                   <div>
                     <p className="font-bold text-slate-100">
@@ -430,8 +430,8 @@ export function Mission10CashflowPanels({
                 onClick={() => setBucketFilter('all')}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                   bucketFilter === 'all'
-                    ? 'bg-[#c2410c] text-white'
-                    : 'border border-slate-700 bg-[#0b1320] text-slate-300 hover:bg-slate-800'
+                    ? 'bg-[#D9430E] text-white'
+                    : 'border border-slate-700 bg-[#0D1B2A] text-slate-300 hover:bg-slate-800'
                 }`}
               >
                 All Buckets
@@ -445,8 +445,8 @@ export function Mission10CashflowPanels({
                   onClick={() => setBucketFilter(bucket.bucket)}
                   className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold tabular-nums transition ${
                     bucketFilter === bucket.bucket
-                      ? 'bg-[#c2410c] text-white'
-                      : 'border border-slate-700 bg-[#0b1320] text-slate-300 hover:bg-slate-800'
+                      ? 'bg-[#D9430E] text-white'
+                      : 'border border-slate-700 bg-[#0D1B2A] text-slate-300 hover:bg-slate-800'
                   }`}
                 >
                   {bucket.label} ({bucket.ar_count + bucket.ap_count})
@@ -463,7 +463,7 @@ export function Mission10CashflowPanels({
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                     kindFilter === kind
                       ? 'bg-slate-200 text-slate-950'
-                      : 'border border-slate-700 bg-[#0b1320] text-slate-300 hover:bg-slate-800'
+                      : 'border border-slate-700 bg-[#0D1B2A] text-slate-300 hover:bg-slate-800'
                   }`}
                 >
                   {kind === 'all' ? 'AR + AP' : kind === 'ar_invoice' ? 'Receivables' : 'Payables'}
@@ -475,7 +475,7 @@ export function Mission10CashflowPanels({
           {/* 5-Bucket Summary Table */}
           <div className="overflow-x-auto rounded-xl border border-slate-800">
             <table className="w-full text-left text-xs tabular-nums">
-              <thead className="bg-[#0b1320] text-slate-400 uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#0D1B2A] text-slate-400 uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="px-3.5 py-2.5">Aging Bucket</th>
                   <th className="px-3.5 py-2.5">AR Invoices</th>
@@ -522,7 +522,7 @@ export function Mission10CashflowPanels({
               {filteredAgingRows.map(row => (
                 <div
                   key={`${row.kind}:${row.id}`}
-                  className="rounded-lg border border-slate-800 bg-[#0b1320]/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums"
+                  className="rounded-lg border border-slate-800 bg-[#0D1B2A]/80 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums"
                 >
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <Badge tone={row.kind === 'ar_invoice' ? 'emerald' : 'amber'}>
@@ -558,7 +558,7 @@ export function Mission10CashflowPanels({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <CalendarClock className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <CalendarClock className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
               <h3 className="text-base font-bold text-slate-50">
                 AR Dunning Approval Queue (Pre-Due / +3d / +14d / +30d)
               </h3>
@@ -616,7 +616,7 @@ export function Mission10CashflowPanels({
               return (
                 <div
                   key={action.id}
-                  className="rounded-xl border border-slate-800 bg-[#0b1320]/90 p-4 space-y-3"
+                  className="rounded-xl border border-slate-800 bg-[#0D1B2A]/90 p-4 space-y-3"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1">
@@ -737,30 +737,30 @@ export function Mission10CashflowPanels({
         {paymentDrawerInvoice ? (
           <div className="space-y-5 text-slate-100">
             <div className="grid grid-cols-3 gap-2.5 tabular-nums text-center">
-              <div className="rounded-lg border border-slate-800 bg-[#0b1320] p-2.5">
+              <div className="rounded-lg border border-slate-800 bg-[#0D1B2A] p-2.5">
                 <p className="text-[10px] uppercase text-slate-400">Total</p>
                 <p className="text-sm font-bold text-white">
                   {formatCents(paymentDrawerInvoice.total_cents)}
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-[#0b1320] p-2.5">
+              <div className="rounded-lg border border-slate-800 bg-[#0D1B2A] p-2.5">
                 <p className="text-[10px] uppercase text-slate-400">Paid</p>
                 <p className="text-sm font-bold text-emerald-300">
                   {formatCents(paymentDrawerInvoice.amount_paid_cents)}
                 </p>
               </div>
-              <div className="rounded-lg border border-slate-800 bg-[#0b1320] p-2.5">
+              <div className="rounded-lg border border-slate-800 bg-[#0D1B2A] p-2.5">
                 <p className="text-[10px] uppercase text-slate-400">Balance Due</p>
-                <p className="text-sm font-bold text-[#fb923c]">
+                <p className="text-sm font-bold text-[#FF7849]">
                   {formatCents(drawerBalanceCents)}
                 </p>
               </div>
             </div>
 
             {drawerBalanceCents > 0 ? (
-              <form onSubmit={handleRecordPayment} className="space-y-3 rounded-xl border border-slate-800 bg-[#0b1320] p-4">
+              <form onSubmit={handleRecordPayment} className="space-y-3 rounded-xl border border-slate-800 bg-[#0D1B2A] p-4">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <DollarSign className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                  <DollarSign className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
                   Record Partial Payment / Deposit
                 </h4>
 
@@ -838,7 +838,7 @@ export function Mission10CashflowPanels({
                         setPaymentAmountDollars((paymentDrawerInvoice.deposit_cents! / 100).toFixed(2))
                         setPaymentType('deposit')
                       }}
-                      className="text-[11px] font-semibold text-[#fb923c] hover:underline"
+                      className="text-[11px] font-semibold text-[#FF7849] hover:underline"
                     >
                       Fill Required Deposit ({formatCents(paymentDrawerInvoice.deposit_cents)})
                     </button>
@@ -849,7 +849,7 @@ export function Mission10CashflowPanels({
                         setPaymentAmountDollars((drawerBalanceCents / 100).toFixed(2))
                         setPaymentType('final')
                       }}
-                      className="text-[11px] font-semibold text-[#fb923c] hover:underline"
+                      className="text-[11px] font-semibold text-[#FF7849] hover:underline"
                     >
                       Fill Full Balance ({formatCents(drawerBalanceCents)})
                     </button>
@@ -881,7 +881,7 @@ export function Mission10CashflowPanels({
                   {drawerPayments.map(p => (
                     <li
                       key={p.id}
-                      className="rounded-lg border border-slate-800 bg-[#0b1320] px-3 py-2.5 flex items-center justify-between gap-2 text-xs"
+                      className="rounded-lg border border-slate-800 bg-[#0D1B2A] px-3 py-2.5 flex items-center justify-between gap-2 text-xs"
                     >
                       <div>
                         <div className="flex items-center gap-1.5">

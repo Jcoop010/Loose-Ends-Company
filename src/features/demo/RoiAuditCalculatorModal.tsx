@@ -114,7 +114,7 @@ export function RoiAuditCalculatorModal({
                 step={1}
                 value={quoteCloseLiftPct}
                 onChange={e => setQuoteCloseLiftPct(Number(e.target.value))}
-                className="w-full accent-[#ea580c]"
+                className="w-full accent-[#F2541B]"
               />
             </div>
           </div>
@@ -148,7 +148,7 @@ export function RoiAuditCalculatorModal({
                 step={5}
                 value={invoiceRecoveryPct}
                 onChange={e => setInvoiceRecoveryPct(Number(e.target.value))}
-                className="w-full accent-[#ea580c]"
+                className="w-full accent-[#F2541B]"
               />
             </div>
           </div>

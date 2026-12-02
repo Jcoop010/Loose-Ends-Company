@@ -340,7 +340,7 @@ export function QuotesESignPage(): React.ReactElement {
         </div>
         <div className="exec-surface p-4">
           <p className="text-xs font-medium text-slate-500">Open Sent Pipeline</p>
-          <p className="mt-1 text-2xl font-bold text-[#c2410c] tabular-nums">
+          <p className="mt-1 text-2xl font-bold text-[#D9430E] tabular-nums">
             {formatCents(kpis.openSentCents)}
           </p>
         </div>
@@ -461,7 +461,7 @@ export function QuotesESignPage(): React.ReactElement {
                   type="checkbox"
                   checked={markSent}
                   onChange={e => setMarkSent(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-[#ea580c] focus:ring-[#fb923c]"
+                  className="h-4 w-4 rounded border-slate-300 text-[#F2541B] focus:ring-[#FF7849]"
                 />
                 Mark sent immediately (enable portal signing)
               </label>
@@ -608,7 +608,7 @@ export function QuotesESignPage(): React.ReactElement {
                 onClick={() => setStatusFilter(tab)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
                   statusFilter === tab
-                    ? 'bg-[#c2410c] text-white'
+                    ? 'bg-[#D9430E] text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -696,7 +696,7 @@ export function QuotesESignPage(): React.ReactElement {
                       onClick={() => void handleCopyPortalLink(quote.portal_token)}
                       className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
                     >
-                      <Copy className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                      <Copy className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                       Copy /portal Link
                     </button>
 

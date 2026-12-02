@@ -189,7 +189,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
-                <FileSignature className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                <FileSignature className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                 Client Quotes &amp; E-Sign Simulation
               </span>
               <input
@@ -269,7 +269,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <ReceiptText className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+              <ReceiptText className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
               Live Sandbox Invoices &amp; AR ({invoices.length})
             </span>
 
@@ -343,7 +343,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                 Live Autonomy Dial
               </span>
 
@@ -382,7 +382,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                           onClick={() => demo.setDemoAutonomyRule(meta.key, m.mode)}
                           className={`rounded-md px-2 py-1 text-[11px] font-semibold transition ${
                             active
-                              ? 'bg-[#c2410c] text-white'
+                              ? 'bg-[#D9430E] text-white'
                               : 'text-slate-600 hover:bg-slate-100'
                           }`}
                         >
@@ -405,7 +405,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                     onClick={() => demo.toggleDemoModule(mod.key)}
                     className={`rounded-full px-2.5 py-1 text-[11px] font-semibold border transition ${
                       on
-                        ? 'border-[#fb923c] bg-[#fff7ed] text-[#9a3412]'
+                        ? 'border-[#FF7849] bg-[#FFF3EE] text-[#B8360A]'
                         : 'border-slate-200 bg-white text-slate-500'
                     }`}
                   >
@@ -480,7 +480,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                           }}
                           className="exec-btn-secondary !px-2.5 !py-1 !text-[11px]"
                         >
-                          <RotateCcw className="h-3 w-3 text-[#ea580c]" aria-hidden="true" />
+                          <RotateCcw className="h-3 w-3 text-[#F2541B]" aria-hidden="true" />
                           1-Click Undo
                         </button>
                       ) : null}
@@ -498,7 +498,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <FileCheck2 className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+              <FileCheck2 className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h4 className="text-sm font-bold text-slate-900">
                 Procurement 3-Way Match Sandbox (PO vs. Goods Receipt vs. Vendor Bill)
               </h4>
@@ -546,7 +546,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   }}
                   className="exec-btn-secondary !px-2.5 !py-1 !text-[11px]"
                 >
-                  <RotateCcw className="h-3 w-3 text-[#ea580c]" aria-hidden="true" />
+                  <RotateCcw className="h-3 w-3 text-[#F2541B]" aria-hidden="true" />
                   1-Click Undo
                 </button>
               </div>
@@ -596,7 +596,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         <div className="lg:col-span-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <Lock className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+              <Lock className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
               Compliance &amp; COI Vault ({complianceEval.total_docs_count})
             </span>
             <Badge tone="rose">
@@ -666,7 +666,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         <div className="lg:col-span-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
-              <FileText className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+              <FileText className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
               Living Operational SOPs ({livingSops.length})
             </span>
             <Badge tone="brand">Auto-Compiled</Badge>
@@ -700,13 +700,13 @@ export function AutonomousSandboxPanel(): React.ReactElement {
       {/* Release 4: Shadow Mode Zero-Migration Onboarding Preview */}
       <div
         id="shadow-mode-sandbox"
-        className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100"
+        className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                <Radar className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                <Radar className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                 Zero-Migration Shadow Mode (Read-Only CSV Leak Engine)
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
@@ -750,7 +750,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
               onClick={() => shadowFileInputRef.current?.click()}
               className="exec-btn-secondary !px-3 !py-1.5 !text-xs"
             >
-              <FileSpreadsheet className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+              <FileSpreadsheet className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
               Upload CSV
             </button>
             <button
@@ -848,7 +848,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   onClick={() => setShadowCategoryFilter(tab.key)}
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold border transition ${
                     shadowCategoryFilter === tab.key
-                      ? 'border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] text-[#fdba74]'
+                      ? 'border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] text-[#FF9F7A]'
                       : 'border-slate-700 bg-[#0e1726] text-slate-300 hover:bg-[#131f33]'
                   }`}
                 >
@@ -903,10 +903,10 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                     </span>
                   </div>
 
-                  <div className="rounded-lg border border-slate-700/80 bg-[#0b1320] px-2.5 py-2 space-y-1">
+                  <div className="rounded-lg border border-slate-700/80 bg-[#0D1B2A] px-2.5 py-2 space-y-1">
                     <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                       <span>Deterministic Cent Proof</span>
-                      <span className="font-mono text-[#fdba74] tabular-nums">
+                      <span className="font-mono text-[#FF9F7A] tabular-nums">
                         {item.amount_cents.toLocaleString('en-US')} cents
                       </span>
                     </div>
@@ -941,12 +941,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start"
       >
         {/* Card 1: 1-Click CPA Tax & Audit Packet */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+        <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                  <FileCheck2 className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                  <FileCheck2 className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   1-Click CPA Tax &amp; Audit Packet
                 </span>
                 <Badge tone="emerald">Double-Entry Proof</Badge>
@@ -1024,7 +1024,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   }
                   className="exec-btn-secondary !px-3 !py-1.5 !text-xs"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                  <Download className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
                   Download JSON
                 </button>
                 <button
@@ -1047,12 +1047,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         </div>
 
         {/* Card 2: Autonomous Collections Engine */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+        <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                  <ShieldCheck className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   Autonomous Collections Engine
                 </span>
                 <Badge tone="brand">
@@ -1181,12 +1181,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
       {/* Release 4B: 60-Second Morning Brief, Operations Compiler & Vendor Fraud Shield */}
       <div id="release-4b-sandbox" className="space-y-5">
         {/* 60-Second Owner Morning Brief Live Strip */}
-        <div className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+        <div className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                  <Sun className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                  <Sun className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   60-Second Owner Morning Brief
                 </span>
                 <Badge tone={morningBrief.runway_status === 'healthy' ? 'emerald' : 'amber'}>
@@ -1220,7 +1220,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 1-Click Approvals
               </p>
-              <p className="mt-1 text-base font-bold text-[#fdba74] tabular-nums">
+              <p className="mt-1 text-base font-bold text-[#FF9F7A] tabular-nums">
                 {morningBrief.pending_approval_count} ({formatExactCents(morningBrief.pending_approval_total_cents)})
               </p>
             </div>
@@ -1237,12 +1237,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
           {/* Operations Compiler */}
-          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                    <Cpu className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                    <Cpu className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                     Operations Rule Builder (Plain-English Rules)
                   </span>
                   <Badge tone="brand">
@@ -1277,7 +1277,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                     setSopPrompt(preset.prompt)
                     setSopCapDollars(String(Math.round(preset.safety_cap_cents / 100)))
                   }}
-                  className="rounded-lg border border-slate-700 bg-[#0e1726] px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-[#fb923c]/50 hover:bg-[#131f33] transition"
+                  className="rounded-lg border border-slate-700 bg-[#0e1726] px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 hover:border-[#FF7849]/50 hover:bg-[#131f33] transition"
                 >
                   {preset.label}
                 </button>
@@ -1293,7 +1293,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   value={sopPrompt}
                   onChange={e => setSopPrompt(e.target.value)}
                   rows={2}
-                  className="w-full rounded-xl border border-slate-700 bg-[#0e1726] px-3 py-2 text-xs text-slate-100 focus:border-[#fb923c] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-700 bg-[#0e1726] px-3 py-2 text-xs text-slate-100 focus:border-[#FF7849] focus:outline-none"
                 />
               </label>
 
@@ -1359,7 +1359,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                       <Badge tone="brand">{SOP_TRIGGER_LABELS[sopSimulation.rule.trigger]}</Badge>
                       <Badge tone="neutral">{SOP_ACTION_LABELS[sopSimulation.rule.action]}</Badge>
                     </div>
-                    <span className="text-xs font-bold text-[#fdba74] tabular-nums">
+                    <span className="text-xs font-bold text-[#FF9F7A] tabular-nums">
                       Cap: {formatExactCents(sopSimulation.rule.safety_cap_cents)}
                     </span>
                   </div>
@@ -1391,12 +1391,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
           </div>
 
           {/* Vendor Fraud Shield */}
-          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                    <ShieldAlert className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                    <ShieldAlert className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                     Vendor Fraud Shield
                   </span>
                   <Badge tone={fraudAlerts.some(a => a.status === 'frozen') ? 'rose' : 'emerald'}>
@@ -1508,11 +1508,11 @@ export function AutonomousSandboxPanel(): React.ReactElement {
       {/* Release 5: Multi-Entity Switcher, Inbox-to-Ledger, Bank Feed Auto-Reconcile & Live Job Margin Tracker */}
       <div id="release-5-sandbox" className="space-y-5">
         {/* Multi-Entity Switcher Bar */}
-        <div className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-3 text-slate-100">
+        <div className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-3 text-slate-100">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <Building2 className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                <Building2 className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-200">
                   Multi-Entity Books Switcher
                 </span>
@@ -1533,7 +1533,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                 onClick={() => demo.switchDemoEntity('consolidated')}
                 className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
                   activeEntityId === 'consolidated'
-                    ? 'border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] text-[#fdba74]'
+                    ? 'border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] text-[#FF9F7A]'
                     : 'border-slate-700 bg-[#0e1726] text-slate-300 hover:bg-[#131f33]'
                 }`}
               >
@@ -1546,7 +1546,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   onClick={() => demo.switchDemoEntity(ent.id)}
                   className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
                     activeEntityId === ent.id
-                      ? 'border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] text-[#fdba74]'
+                      ? 'border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] text-[#FF9F7A]'
                       : 'border-slate-700 bg-[#0e1726] text-slate-300 hover:bg-[#131f33]'
                   }`}
                 >
@@ -1559,12 +1559,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
           {/* Card 1: Inbox-to-Ledger PDF Capture */}
-          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                    <Inbox className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                    <Inbox className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                     Inbox-to-Ledger PDF Capture
                   </span>
                   <Badge tone="brand">bills@ridgeway-hvac-demo.looseendsos.app</Badge>
@@ -1670,12 +1670,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
           </div>
 
           {/* Card 2: Bank Feed Auto-Reconciliation */}
-          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+          <div className="lg:col-span-6 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                    <Landmark className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                    <Landmark className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                     Bank Feed Auto-Reconcile
                   </span>
                   <Badge tone="emerald">Bank CSV / OFX / JSON (Sandbox)</Badge>
@@ -1777,12 +1777,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         </div>
 
         {/* Full Width Live Job Margin Tracker Card */}
-        <div className="rounded-2xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-4 text-slate-100">
+        <div className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-4 text-slate-100">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
-                  <TrendingUp className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                  <TrendingUp className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   Live Job Margin Tracker &amp; Change-Order Guard
                 </span>
                 <Badge tone={jobMarginPortfolio.warning_count > 0 ? 'amber' : 'emerald'}>
@@ -1844,7 +1844,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                       {formatExactCents(item.total_cost_cents)} · Net{' '}
                       {formatExactCents(item.net_margin_cents)}
                     </span>
-                    <span className="font-bold text-[#fdba74]">
+                    <span className="font-bold text-[#FF9F7A]">
                       {(item.actual_margin_bps / 100).toFixed(1)}% /{' '}
                       {(item.target_margin_bps / 100).toFixed(1)}% target
                     </span>
@@ -1883,12 +1883,12 @@ export function AutonomousSandboxPanel(): React.ReactElement {
       {/* Mission 10: Elite AR/AP Aging, Partial Payments, Stripe Pay Links & Dunning Sandbox */}
       <div
         id="mission-10-cashflow-sandbox"
-        className="rounded-xl border border-slate-800 bg-[#0b1320] p-4 sm:p-5 space-y-5 text-slate-100"
+        className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-5 text-slate-100"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+              <TrendingUp className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
               <h4 className="text-sm font-bold text-white">
                 Elite AR/AP Cashflow Suite (Aging, Deposits, Pay Links &amp; Dunning Sandbox)
               </h4>
@@ -1942,7 +1942,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
             onClick={() => setDemoBucketFilter('all')}
             className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
               demoBucketFilter === 'all'
-                ? 'bg-[#c2410c] text-white'
+                ? 'bg-[#D9430E] text-white'
                 : 'border border-slate-700 bg-[#131f33] text-slate-300'
             }`}
           >
@@ -1955,7 +1955,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
               onClick={() => setDemoBucketFilter(b.bucket)}
               className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                 demoBucketFilter === b.bucket
-                  ? 'bg-[#c2410c] text-white'
+                  ? 'bg-[#D9430E] text-white'
                   : 'border border-slate-700 bg-[#131f33] text-slate-300'
               }`}
             >
@@ -2000,7 +2000,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
           {/* Quote-to-Invoice with Deposit + Partial Payment + Pay Link */}
           <div className="rounded-xl border border-slate-800 bg-[#131f33]/85 p-4 space-y-4">
             {m10ApprovedQuote ? (
-              <div className="rounded-lg border border-slate-700 bg-[#0b1320] p-3 space-y-2">
+              <div className="rounded-lg border border-slate-700 bg-[#0D1B2A] p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-white">
                     1-Click Quote → Invoice ({m10ApprovedQuote.quote_number} ·{' '}
@@ -2051,7 +2051,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                     <CreditCard className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                     Partial Payment &amp; Pay Link Sandbox
                   </span>
-                  <span className="text-xs font-bold text-[#fb923c] tabular-nums">
+                  <span className="text-xs font-bold text-[#FF7849] tabular-nums">
                     Balance Due:{' '}
                     {formatExactCents(computeInvoiceBalanceDueCents(m10SelectedPayInvoice))}
                   </span>
@@ -2150,7 +2150,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                     }}
                     className="exec-btn-secondary !px-3 !py-1.5 !text-xs"
                   >
-                    <Link2 className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                    <Link2 className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
                     Copy / Generate Pay Link
                   </button>
                 </div>
@@ -2216,7 +2216,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   return (
                     <div
                       key={item.id}
-                      className="rounded-lg border border-slate-800 bg-[#0b1320] p-2.5 space-y-2 text-xs"
+                      className="rounded-lg border border-slate-800 bg-[#0D1B2A] p-2.5 space-y-2 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">

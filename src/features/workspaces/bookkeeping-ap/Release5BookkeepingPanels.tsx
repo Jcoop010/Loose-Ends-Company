@@ -352,12 +352,12 @@ export function Release5BookkeepingPanels({
       {viewMode === 'both' || viewMode === 'inbox' ? (
         <section
           aria-label="Inbox-to-Ledger bill capture"
-          className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4 text-slate-100"
+          className="exec-surface border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4 text-slate-100"
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between border-b border-slate-800 pb-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <Inbox className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                <Inbox className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                 <h3 className="text-base font-bold text-white">
                   Inbox-to-Ledger Bill Capture
                 </h3>
@@ -365,7 +365,7 @@ export function Release5BookkeepingPanels({
               </div>
               <p className="text-xs text-slate-300">
                 Upload PDF/text supplier invoices below to extract cents, match against workspace POs/receipts, and auto-freeze hikes &gt;10%. Forwarding to{' '}
-                <code className="font-mono text-[#fdba74]">{captureAddress}</code> requires inbound email webhook MX routing + signing secret.
+                <code className="font-mono text-[#FF9F7A]">{captureAddress}</code> requires inbound email webhook MX routing + signing secret.
               </p>
             </div>
 
@@ -388,7 +388,7 @@ export function Release5BookkeepingPanels({
                 {copiedAddr ? (
                   <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 ) : (
-                  <Copy className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                  <Copy className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
                 )}
                 Copy Capture Email
               </button>
@@ -454,7 +454,7 @@ export function Release5BookkeepingPanels({
                 <button
                   type="button"
                   onClick={() => billFileRef.current?.click()}
-                  className="rounded-lg border border-slate-700 bg-[#131f33] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-[#fb923c]/50"
+                  className="rounded-lg border border-slate-700 bg-[#131f33] px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-[#FF7849]/50"
                 >
                   <Upload className="inline h-3 w-3 mr-1" aria-hidden="true" />
                   Drop / Upload File
@@ -500,7 +500,7 @@ export function Release5BookkeepingPanels({
                   setBillExtractionMeta(null)
                   setBillRawText(e.target.value)
                 }}
-                className="w-full rounded-xl border border-slate-700 bg-[#0b1320] px-3 py-2 font-mono text-[11px] text-slate-100"
+                className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 font-mono text-[11px] text-slate-100"
               />
 
               <button
@@ -560,7 +560,7 @@ export function Release5BookkeepingPanels({
                       <p className="text-[11px] text-slate-300 leading-snug">{cap.proof_summary}</p>
 
                       {isEditing ? (
-                        <div className="rounded-xl border border-slate-700 bg-[#0b1320] p-3 space-y-2.5">
+                        <div className="rounded-xl border border-slate-700 bg-[#0D1B2A] p-3 space-y-2.5">
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                             <div>
                               <label className="block text-[11px] font-semibold text-slate-300 mb-1">
@@ -601,7 +601,7 @@ export function Release5BookkeepingPanels({
                               type="checkbox"
                               checked={editVerified}
                               onChange={e => setEditVerified(e.target.checked)}
-                              className="h-3.5 w-3.5 accent-[#fb923c]"
+                              className="h-3.5 w-3.5 accent-[#FF7849]"
                             />
                             Human verified against source document before GL posting
                           </label>
@@ -665,12 +665,12 @@ export function Release5BookkeepingPanels({
       {viewMode === 'both' || viewMode === 'bank' ? (
         <section
           aria-label="Bank Feed and Auto-Reconciliation"
-          className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4 text-slate-100"
+          className="exec-surface border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4 text-slate-100"
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between border-b border-slate-800 pb-3">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <Landmark className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                <Landmark className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                 <h3 className="text-base font-bold text-white">
                   Bank Feed &amp; Auto-Reconciliation
                 </h3>
@@ -720,7 +720,7 @@ export function Release5BookkeepingPanels({
                       if (next === 'plaid_webhook') setFeedPayload(SAMPLE_PLAID_WEBHOOK_JSON)
                       else if (next === 'bank_csv') setFeedPayload(SAMPLE_BANK_FEED_CSV)
                     }}
-                    className="rounded-lg border border-slate-700 bg-[#0b1320] px-2 py-1 text-[11px] font-semibold text-slate-200"
+                    className="rounded-lg border border-slate-700 bg-[#0D1B2A] px-2 py-1 text-[11px] font-semibold text-slate-200"
                   >
                     <option value="bank_csv">Bank CSV</option>
                     <option value="ofx_qbo">OFX / QBO</option>
@@ -763,7 +763,7 @@ export function Release5BookkeepingPanels({
                 aria-label="Bank feed statement payload"
                 value={feedPayload}
                 onChange={e => setFeedPayload(e.target.value)}
-                className="w-full rounded-xl border border-slate-700 bg-[#0b1320] px-3 py-2 font-mono text-[11px] text-slate-100"
+                className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 font-mono text-[11px] text-slate-100"
               />
 
               <button

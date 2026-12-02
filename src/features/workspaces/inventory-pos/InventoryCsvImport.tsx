@@ -193,7 +193,7 @@ export function InventoryCsvImport({
             type="button"
             disabled={importing}
             onClick={() => void analyzeInput(SAMPLE_SKU_CSV)}
-            className="text-xs font-semibold text-[#c2410c] underline hover:text-[#9a3412]"
+            className="text-xs font-semibold text-[#D9430E] underline hover:text-[#B8360A]"
           >
             Load sample HVAC parts CSV
           </button>
@@ -233,7 +233,7 @@ export function InventoryCsvImport({
                 checked={postInitialStock}
                 disabled={importing}
                 onChange={e => setPostInitialStock(e.target.checked)}
-                className="h-4 w-4 accent-[#ea580c]"
+                className="h-4 w-4 accent-[#F2541B]"
               />
               Post initial stock receipt when CSV <code>quantity &gt; 0</code>
             </label>

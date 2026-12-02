@@ -120,7 +120,7 @@ export function ToastProvider({
                     ? 'text-rose-400'
                     : isSuccess
                       ? 'text-emerald-400'
-                      : 'text-[#fb923c]'
+                      : 'text-[#FF7849]'
                 }`}
                 aria-hidden="true"
               >

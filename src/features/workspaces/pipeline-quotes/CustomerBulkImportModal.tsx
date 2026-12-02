@@ -165,7 +165,7 @@ export function CustomerBulkImportModal({
               </div>
               <div className="rounded-lg bg-white p-2.5 border border-emerald-200">
                 <span className="block text-slate-500">Matched</span>
-                <strong className="text-sm text-[#c2410c]">{completedSummary.matched}</strong>
+                <strong className="text-sm text-[#D9430E]">{completedSummary.matched}</strong>
               </div>
               <div className="rounded-lg bg-white p-2.5 border border-emerald-200">
                 <span className="block text-slate-500">Rejected</span>
@@ -192,7 +192,7 @@ export function CustomerBulkImportModal({
             type="button"
             disabled={importing}
             onClick={() => void analyzeCsv(SAMPLE_CSV)}
-            className="text-xs font-semibold text-[#c2410c] underline hover:text-[#9a3412]"
+            className="text-xs font-semibold text-[#D9430E] underline hover:text-[#B8360A]"
           >
             Load 2-row sample template
           </button>

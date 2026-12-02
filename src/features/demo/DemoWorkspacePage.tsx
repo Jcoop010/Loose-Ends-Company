@@ -23,6 +23,7 @@ import { calculateJobBillableTotal } from '../../lib/leakScanner'
 import { useDemoStore } from '../../state/DemoStoreContext'
 import { useAppRouter, type DashboardSection } from '../../state/RouterContext'
 import type { ConsentChannel, ConsentDecision } from '../../types/domain'
+import { BrandLogo } from '../../components/ui/BrandLogo'
 import { Badge, MetricCard } from '../../components/ui/MetricCard'
 import { CommandBarModal } from '../../components/shell/CommandBarModal'
 import { useToast } from '../../components/ui/Toast'
@@ -161,6 +162,9 @@ export function DemoWorkspacePage(): React.ReactElement {
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Overview
             </button>
+            <span className="hidden sm:inline-flex shrink-0">
+              <BrandLogo variant="mark" theme="dark" height={30} />
+            </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
                 <h1 className="truncate text-sm sm:text-base font-bold text-slate-950">
@@ -181,18 +185,18 @@ export function DemoWorkspacePage(): React.ReactElement {
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#fb923c]/40 bg-[rgba(234,88,12,0.12)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#fdba74] hover:border-[#fb923c] hover:bg-[rgba(234,88,12,0.2)]"
+              className="touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.12)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#FF9F7A] hover:border-[#FF7849] hover:bg-[rgba(242, 84, 27,0.2)]"
             >
-              <Calculator className="h-3.5 w-3.5 shrink-0 text-[#fb923c]" aria-hidden="true" />
+              <Calculator className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
               <span className="hidden sm:inline">Leak Estimator</span>
             </button>
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open sandbox command bar (Command or Control + K)"
-              className="touch-target inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#fb923c] hover:text-slate-950"
+              className="touch-target inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#FF7849] hover:text-slate-950"
             >
-              <Search className="h-3.5 w-3.5 shrink-0 text-[#ea580c]" aria-hidden="true" />
+              <Search className="h-3.5 w-3.5 shrink-0 text-[#F2541B]" aria-hidden="true" />
               <span className="hidden sm:inline">Command Bar</span>
               <kbd className="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
                 ⌘K
@@ -218,8 +222,8 @@ export function DemoWorkspacePage(): React.ReactElement {
                   onClick={() => navigateSection(tab.section, { demo: true })}
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'bg-[#c2410c] text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-[#fff7ed] hover:text-[#9a3412]'
+                      ? 'bg-[#D9430E] text-white shadow-xs'
+                      : 'text-slate-600 hover:bg-[#FFF3EE] hover:text-[#B8360A]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -479,7 +483,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                     onClick={() => window.print()}
                     className="exec-btn-secondary whitespace-nowrap !px-3 !py-1.5 !text-xs touch-target"
                   >
-                    <Printer className="h-3.5 w-3.5 shrink-0 text-[#ea580c]" aria-hidden="true" />
+                    <Printer className="h-3.5 w-3.5 shrink-0 text-[#F2541B]" aria-hidden="true" />
                     Print Operations Binder
                   </button>
                   <button
@@ -1286,7 +1290,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       onClick={() => window.print()}
                       className="exec-btn-secondary whitespace-nowrap !px-3 !py-1.5 !text-xs touch-target"
                     >
-                      <Printer className="h-3.5 w-3.5 shrink-0 text-[#ea580c]" aria-hidden="true" />
+                      <Printer className="h-3.5 w-3.5 shrink-0 text-[#F2541B]" aria-hidden="true" />
                       Print Operations Binder
                     </button>
                     <Badge tone="brand" className="whitespace-nowrap">
@@ -1500,7 +1504,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       type="checkbox"
                       checked={demo.state.policy.enabled}
                       onChange={e => demo.updateDemoPolicy({ enabled: e.target.checked })}
-                      className="h-4 w-4 accent-[#ea580c]"
+                      className="h-4 w-4 accent-[#F2541B]"
                     />
                   </label>
                   <label className="flex items-center justify-between rounded-xl border border-slate-200 p-3.5 cursor-pointer">
@@ -1514,7 +1518,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       onChange={e =>
                         demo.updateDemoPolicy({ enforce_hours: e.target.checked })
                       }
-                      className="h-4 w-4 accent-[#ea580c]"
+                      className="h-4 w-4 accent-[#F2541B]"
                     />
                   </label>
                 </div>
@@ -1577,12 +1581,12 @@ export function DemoWorkspacePage(): React.ReactElement {
                 onClick={() => navigateSection(tab.section, { demo: true })}
                 className={`touch-target flex flex-col items-center justify-center gap-1 py-2 px-1 text-[11px] font-semibold transition ${
                   active
-                    ? 'text-[#9a3412] bg-[#fff7ed] border-t-2 border-[#ea580c]'
+                    ? 'text-[#B8360A] bg-[#FFF3EE] border-t-2 border-[#F2541B]'
                     : 'text-slate-500 border-t-2 border-transparent hover:text-slate-900'
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${active ? 'text-[#ea580c]' : 'text-slate-400'}`}
+                  className={`h-4 w-4 ${active ? 'text-[#F2541B]' : 'text-slate-400'}`}
                   aria-hidden="true"
                 />
                 <span className="truncate max-w-full">{tab.mobileLabel}</span>

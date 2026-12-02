@@ -245,12 +245,12 @@ export function Mission12InventorySandbox(): React.ReactElement {
   return (
     <div
       id="mission-12-inventory-sandbox"
-      className="rounded-2xl border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-5 text-slate-100"
+      className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-5 text-slate-100"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#EA580C]/20 border border-[#EA580C]/40 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#fdba74]">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F2541B]/20 border border-[#F2541B]/40 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FF9F7A]">
               <Boxes className="h-3.5 w-3.5" aria-hidden="true" />
               Mission 12 · Inventory Audit &amp; 3-Way Reconciliation
             </span>
@@ -302,7 +302,7 @@ export function Mission12InventorySandbox(): React.ReactElement {
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             Audit Status
           </p>
-          <p className="mt-1 text-lg font-bold text-[#fdba74] capitalize">
+          <p className="mt-1 text-lg font-bold text-[#FF9F7A] capitalize">
             {auditStatus.replace('_', ' ')}
           </p>
           <p className="text-[11px] text-slate-400">Human-in-the-loop gate</p>
@@ -337,7 +337,7 @@ export function Mission12InventorySandbox(): React.ReactElement {
         <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
+              <ShieldAlert className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h4 className="text-sm font-bold text-white">3-Way Reconciliation &amp; Audit Gate</h4>
             </div>
             {auditStatus === 'pending_approval' ? (
@@ -378,7 +378,7 @@ export function Mission12InventorySandbox(): React.ReactElement {
         <div className="rounded-xl border border-slate-800 bg-[#0F172A] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <ShoppingCart className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
+              <ShoppingCart className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h4 className="text-sm font-bold text-white">Autonomous Reorder Queue</h4>
             </div>
             <ClipboardCheck className="h-4 w-4 text-slate-400" aria-hidden="true" />
@@ -388,7 +388,7 @@ export function Mission12InventorySandbox(): React.ReactElement {
             {reorderQueue.map(draft => (
               <div
                 key={draft.id}
-                className="rounded-lg border border-slate-800 bg-[#0b1320] p-3 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                className="rounded-lg border border-slate-800 bg-[#0D1B2A] p-3 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
               >
                 <div>
                   <div className="flex items-center gap-2">

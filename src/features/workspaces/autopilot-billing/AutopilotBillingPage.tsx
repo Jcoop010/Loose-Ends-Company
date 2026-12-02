@@ -213,12 +213,12 @@ export function AutopilotBillingPage(): React.ReactElement {
       {/* BYO-Agent MCP Hub Card */}
       <section
         aria-label="BYO-Agent MCP Hub"
-        className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4 text-slate-100"
+        className="exec-surface border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4 text-slate-100"
       >
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div className="min-w-0 flex-1 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
               <h2 className="text-base font-bold text-white">
                 BYO-Agent MCP Hub · Connect Claude, ChatGPT, or Grok in 1 Click
               </h2>
@@ -257,7 +257,7 @@ export function AutopilotBillingPage(): React.ReactElement {
               {copiedHubKind === 'url' ? (
                 <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
               ) : (
-                <Copy className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                <Copy className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
               )}
               Copy Endpoint
             </button>
@@ -326,7 +326,7 @@ export function AutopilotBillingPage(): React.ReactElement {
                 onClick={() => switchTab(tab.id)}
                 className={`touch-target inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
                   selected
-                    ? 'bg-[#c2410c] text-white shadow-xs'
+                    ? 'bg-[#D9430E] text-white shadow-xs'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >

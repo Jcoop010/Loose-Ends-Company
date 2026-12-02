@@ -348,7 +348,7 @@ export function BookkeepingApPage(): React.ReactElement {
             onClick={() => void handleFullPortabilityExport('json')}
             className="exec-btn-secondary !px-3 !py-2 !text-xs touch-target"
           >
-            <Download className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
             Full Portability (JSON)
           </button>
           <button
@@ -389,8 +389,8 @@ export function BookkeepingApPage(): React.ReactElement {
             onClick={() => setR5Tab(tab.id)}
             className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
               r5Tab === tab.id
-                ? 'border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] text-[#fdba74]'
-                : 'border-slate-800 bg-[#0b1320] text-slate-300 hover:bg-[#131f33]'
+                ? 'border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] text-[#FF9F7A]'
+                : 'border-slate-800 bg-[#0D1B2A] text-slate-300 hover:bg-[#131f33]'
             }`}
           >
             {tab.label}
@@ -409,7 +409,7 @@ export function BookkeepingApPage(): React.ReactElement {
       />
 
       {/* Vendor Fraud Shield Queue */}
-      <section className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4 text-slate-100">
+      <section className="exec-surface border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4 text-slate-100">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -552,7 +552,7 @@ export function BookkeepingApPage(): React.ReactElement {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+              <TrendingUp className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h3 className="text-base font-bold text-slate-900">90-Day Cashflow Projection</h3>
             </div>
             <p className="text-xs text-slate-600">
@@ -636,7 +636,7 @@ export function BookkeepingApPage(): React.ReactElement {
                 <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
                   <div
                     className={`h-full rounded-full ${
-                      bucket.below_buffer ? 'bg-rose-600' : 'bg-[#ea580c]'
+                      bucket.below_buffer ? 'bg-rose-600' : 'bg-[#F2541B]'
                     }`}
                     style={{ width: `${fillPct}%` }}
                   />
@@ -749,7 +749,7 @@ export function BookkeepingApPage(): React.ReactElement {
                             onClick={() => void handleBillAction(bill, 'dispute')}
                             className="exec-btn-secondary !px-2.5 !py-1 !text-[11px]"
                           >
-                            <ShieldAlert className="h-3 w-3 text-[#ea580c]" aria-hidden="true" />
+                            <ShieldAlert className="h-3 w-3 text-[#F2541B]" aria-hidden="true" />
                             Dispute
                           </button>
                         ) : null}
@@ -935,7 +935,7 @@ export function BookkeepingApPage(): React.ReactElement {
                   }
                   className="exec-btn-secondary !px-3.5 !py-2 !text-xs"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+                  <Download className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
                   Download JSON
                 </button>
                 <button
@@ -972,8 +972,8 @@ export function BookkeepingApPage(): React.ReactElement {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-4 space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+              <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4 space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
                   Profit &amp; Loss Statement (P&amp;L)
                 </h4>
                 <dl className="space-y-1.5 text-xs tabular-nums">
@@ -1010,8 +1010,8 @@ export function BookkeepingApPage(): React.ReactElement {
                 </dl>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-4 space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+              <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-4 space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
                   Balance Sheet Snapshot
                 </h4>
                 <dl className="space-y-1.5 text-xs tabular-nums">
@@ -1049,7 +1049,7 @@ export function BookkeepingApPage(): React.ReactElement {
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0b1320]">
+            <div className="overflow-x-auto rounded-xl border border-slate-800 bg-[#0D1B2A]">
               <table className="min-w-full divide-y divide-slate-800 text-xs tabular-nums">
                 <thead className="bg-[#131f33] text-left text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   <tr>

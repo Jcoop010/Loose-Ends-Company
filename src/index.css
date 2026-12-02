@@ -4,27 +4,32 @@
 
 :root {
   color-scheme: dark;
+  --brand-navy: #0D1B2A;
+  --brand-orange: #F2541B;
+  --brand-surface-light: #FFFFFF;
+  --brand-border-light: #E2E8F0;
+  --brand-dark-text: #FFFFFF;
   --surface-canvas: #070d17;
   --surface-card: #0e1726;
   --surface-subtle: #131f33;
-  --surface-rail: #0b1320;
-  --surface-rail-elevated: #131f33;
+  --surface-rail: #0D1B2A;
+  --surface-rail-elevated: #15283D;
   --border-hairline: #1e293b;
   --border-strong: #334155;
-  --ink-primary: #f8fafc;
+  --ink-primary: #FFFFFF;
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
-  --accent-primary: #ea580c;
-  --accent-hover: #c2410c;
-  --accent-active: #9a3412;
-  --accent-highlight: #fb923c;
-  --accent-soft-bg: rgba(234, 88, 12, 0.16);
-  --accent-soft-border: rgba(251, 146, 60, 0.42);
-  --accent-soft-ink: #fdba74;
-  --accent-dark-bg: rgba(234, 88, 12, 0.16);
-  --accent-dark-border: rgba(251, 146, 60, 0.42);
-  --accent-dark-ink: #fdba74;
-  --focus-ring: #fb923c;
+  --accent-primary: #F2541B;
+  --accent-hover: #D9430E;
+  --accent-active: #B8360A;
+  --accent-highlight: #FF7849;
+  --accent-soft-bg: rgba(242, 84, 27, 0.16);
+  --accent-soft-border: rgba(242, 84, 27, 0.45);
+  --accent-soft-ink: #FF9F7A;
+  --accent-dark-bg: rgba(242, 84, 27, 0.16);
+  --accent-dark-border: rgba(242, 84, 27, 0.45);
+  --accent-dark-ink: #FF9F7A;
+  --focus-ring: #F2541B;
   --status-amber-bg: rgba(245, 158, 11, 0.14);
   --status-amber-ink: #fcd34d;
   --status-amber-border: rgba(251, 191, 36, 0.36);
@@ -118,24 +123,24 @@
     min-height: 2.625rem;
     border-radius: 0.6875rem;
     border: 1px solid var(--accent-primary);
-    background-color: var(--accent-hover);
-    color: #ffffff;
+    background-color: var(--accent-primary);
+    color: #FFFFFF;
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
     font-weight: 600;
     box-shadow:
-      inset 0 1px 0 rgba(251, 146, 60, 0.32),
-      0 1px 2px rgba(154, 52, 18, 0.18);
+      inset 0 1px 0 rgba(255, 120, 73, 0.32),
+      0 1px 2px rgba(13, 27, 42, 0.22);
     transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
   }
 
   .exec-btn-primary:hover:not(:disabled) {
-    background-color: var(--accent-active);
+    background-color: var(--accent-hover);
     border-color: var(--accent-hover);
   }
 
   .exec-btn-primary:active:not(:disabled) {
-    background-color: #7c2d12;
+    background-color: var(--accent-active);
   }
 
   .exec-btn-primary:disabled {
@@ -401,16 +406,16 @@
   }
 
   /* Brand Accent & Interactive Orange Tints */
-  .bg-\[\#fff7ed\],
-  .bg-\[\#fff7ed\]\/60,
-  .bg-\[\#fff7ed\]\/75,
-  .hover\:bg-\[\#fff7ed\]:hover,
-  .hover\:bg-\[\#fff7ed\]\/40:hover {
-    background-color: rgba(234, 88, 12, 0.16);
+  .bg-\[\#FFF3EE\],
+  .bg-\[\#FFF3EE\]\/60,
+  .bg-\[\#FFF3EE\]\/75,
+  .hover\:bg-\[\#FFF3EE\]:hover,
+  .hover\:bg-\[\#FFF3EE\]\/40:hover {
+    background-color: rgba(242, 84, 27, 0.16);
   }
 
   .hover\:bg-orange-100:hover {
-    background-color: rgba(234, 88, 12, 0.24);
+    background-color: rgba(242, 84, 27, 0.24);
   }
 
   .border-\[\#fed7aa\],
@@ -418,14 +423,14 @@
     border-color: rgba(251, 146, 60, 0.42);
   }
 
-  .text-\[\#9a3412\],
-  .hover\:text-\[\#9a3412\]:hover {
-    color: #fdba74;
+  .text-\[\#B8360A\],
+  .hover\:text-\[\#B8360A\]:hover {
+    color: #FF9F7A;
   }
 
-  .text-\[\#c2410c\],
-  .hover\:text-\[\#c2410c\]:hover {
-    color: #fb923c;
+  .text-\[\#D9430E\],
+  .hover\:text-\[\#D9430E\]:hover {
+    color: #FF7849;
   }
 
   /* Semantic Status Surfaces & Ink */

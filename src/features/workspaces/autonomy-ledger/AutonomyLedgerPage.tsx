@@ -188,7 +188,7 @@ export function AutonomyLedgerPage(): React.ReactElement {
         <section className="exec-surface p-5 sm:p-6 lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+              <SlidersHorizontal className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h3 className="text-base font-bold text-slate-900">Autonomy Dial</h3>
             </div>
 
@@ -258,7 +258,7 @@ export function AutonomyLedgerPage(): React.ReactElement {
                           onClick={() => setRuleMode(meta.key, item.mode)}
                           className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                             active
-                              ? 'bg-[#c2410c] text-white shadow-xs'
+                              ? 'bg-[#D9430E] text-white shadow-xs'
                               : 'text-slate-700 hover:bg-slate-100'
                           }`}
                         >
@@ -314,7 +314,7 @@ export function AutonomyLedgerPage(): React.ReactElement {
                     onClick={() => toggleModule(mod.key)}
                     className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-bold transition ${
                       enabled
-                        ? 'bg-[#ea580c] text-white'
+                        ? 'bg-[#F2541B] text-white'
                         : 'border border-slate-300 bg-white text-slate-600'
                     }`}
                   >
@@ -352,7 +352,7 @@ export function AutonomyLedgerPage(): React.ReactElement {
                 onClick={() => setLedgerFilter(tab.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   ledgerFilter === tab.id
-                    ? 'bg-[#c2410c] text-white'
+                    ? 'bg-[#D9430E] text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -464,7 +464,7 @@ export function AutonomyLedgerPage(): React.ReactElement {
                         onClick={() => void handleUndo(entry)}
                         className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
                       >
-                        <RotateCcw className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                        <RotateCcw className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                         1-Click Undo / Reverse
                       </button>
                     ) : null}

@@ -21,6 +21,7 @@ import { bootstrapWorkspace } from '../../lib/edgeFunctions'
 import { isSupabaseConfigured } from '../../lib/supabase'
 import { useAppRouter } from '../../state/RouterContext'
 import { useSession } from '../../state/SessionContext'
+import { BrandLogo } from '../ui/BrandLogo'
 import { Badge } from '../ui/MetricCard'
 import { useToast } from '../ui/Toast'
 
@@ -101,7 +102,7 @@ export function AuthGate({
       <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-slate-100/80">
         <div className="exec-surface w-full max-w-md p-6 sm:p-8">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#c2410c] border border-[#ea580c] text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D9430E] border border-[#F2541B] text-white">
               <KeyRound className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -352,14 +353,17 @@ export function AuthGate({
 
       <div className="mx-auto my-3 grid w-full max-w-4xl grid-cols-1 rounded-2xl border border-slate-200 bg-white shadow-xl lg:grid-cols-12">
         {/* Left Security & Value Column */}
-        <div className="exec-rail flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+        <div className="bg-[#0D1B2A] flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 text-white">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.14)] px-3 py-1 text-xs font-semibold text-[#fdba74]">
+            <div className="mb-4">
+              <BrandLogo variant="dark" theme="dark" height={40} />
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Single-Ledger Operations OS
+              Operations, closed cleanly.
             </div>
             <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">
-              Loose Ends Workspace Access
+              Tie up every loose end.
             </h1>
             <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
               Quotes, technician dispatch, part reservations, invoice aging, and consent-verified
@@ -391,7 +395,7 @@ export function AuthGate({
             <button
               type="button"
               onClick={() => navigate('/demo')}
-              className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#fb923c] hover:text-[#fdba74]"
+              className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[#FF7849] hover:text-[#FF9F7A]"
             >
               Open Live Sandbox (/demo) →
             </button>
@@ -429,7 +433,7 @@ export function AuthGate({
               onClick={() => switchTab('signin')}
               className={`touch-target rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
                 tab === 'signin'
-                  ? 'bg-[#c2410c] text-white shadow-xs'
+                  ? 'bg-[#D9430E] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -442,7 +446,7 @@ export function AuthGate({
               onClick={() => switchTab('otp')}
               className={`touch-target rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
                 tab === 'otp'
-                  ? 'bg-[#c2410c] text-white shadow-xs'
+                  ? 'bg-[#D9430E] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -455,7 +459,7 @@ export function AuthGate({
               onClick={() => switchTab('signup')}
               className={`touch-target rounded-lg px-2.5 py-2 text-xs font-semibold transition ${
                 tab === 'signup'
-                  ? 'bg-[#c2410c] text-white shadow-xs'
+                  ? 'bg-[#D9430E] text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -551,7 +555,7 @@ export function AuthGate({
                     <button
                       type="button"
                       onClick={() => switchTab('forgot')}
-                      className="mb-1 text-xs font-semibold text-[#c2410c] hover:text-[#9a3412]"
+                      className="mb-1 text-xs font-semibold text-[#D9430E] hover:text-[#B8360A]"
                     >
                       Forgot password?
                     </button>

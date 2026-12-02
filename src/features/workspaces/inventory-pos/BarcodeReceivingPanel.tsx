@@ -241,7 +241,7 @@ export function BarcodeReceivingPanel({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-4">
           <div>
             <div className="flex items-center gap-2">
-              <QrCode className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+              <QrCode className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h3 className="text-base font-bold text-slate-900">
                 Mobile Barcode &amp; QR Goods Receipt (GRN)
               </h3>
@@ -258,12 +258,12 @@ export function BarcodeReceivingPanel({
           >
             {cameraActive ? (
               <>
-                <CameraOff className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                <CameraOff className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                 Stop Camera Scanner
               </>
             ) : (
               <>
-                <Camera className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                <Camera className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                 Start Camera Scanner
               </>
             )}

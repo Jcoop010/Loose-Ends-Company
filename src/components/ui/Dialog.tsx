@@ -186,7 +186,7 @@ export function Dialog({
         <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-6">{children}</div>
 
         {footer ? (
-          <div className="border-t border-slate-800 bg-[#0b1320]/90 px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-end gap-2.5 rounded-b-2xl">
+          <div className="border-t border-slate-800 bg-[#0D1B2A]/90 px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-end gap-2.5 rounded-b-2xl">
             {footer}
           </div>
         ) : null}

@@ -10,6 +10,7 @@ import {
 import { formatCents, type PublicQuotePortalData } from '../../lib/autonomousOs'
 import * as autonomousQueries from '../../lib/autonomousOs/queries'
 import { formatDateTime } from '../../lib/format'
+import { BrandLogo } from '../../components/ui/BrandLogo'
 import { Badge } from '../../components/ui/MetricCard'
 
 export interface ClientPortalPageProps {
@@ -64,20 +65,23 @@ export function ClientPortalPage({ token }: ClientPortalPageProps): React.ReactE
 
   return (
     <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900">
-      <header className="border-b border-slate-200 bg-[#0b1320] text-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#c2410c] border border-[#fb923c]/40 font-black text-sm">
-              LE
-            </div>
-            <div>
-              <p className="text-sm font-bold tracking-tight">
+      <header className="border-b border-slate-800 bg-[#0D1B2A] text-white">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="hidden sm:inline-flex shrink-0">
+              <BrandLogo variant="dark" theme="dark" height={36} />
+            </span>
+            <span className="inline-flex sm:hidden shrink-0">
+              <BrandLogo variant="mark" theme="dark" height={32} />
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold tracking-tight text-white">
                 {portal?.workspace_name ?? 'Loose Ends OS'}
               </p>
-              <p className="text-[11px] text-slate-400">Client Quote &amp; Invoice Portal</p>
+              <p className="text-[11px] text-slate-300">Client Quote &amp; Invoice Portal</p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.14)] px-3 py-1 text-xs font-semibold text-[#fdba74]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             Verified Portal
           </span>
@@ -213,10 +217,10 @@ export function ClientPortalPage({ token }: ClientPortalPageProps): React.ReactE
               ) : (
                 <form
                   onSubmit={handleSign}
-                  className="rounded-2xl border-2 border-[#ea580c] bg-[#fff7ed] p-5 space-y-3"
+                  className="rounded-2xl border-2 border-[#F2541B] bg-[#FFF3EE] p-5 space-y-3"
                 >
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#9a3412]">
-                    <FileSignature className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#B8360A]">
+                    <FileSignature className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
                     Approve &amp; Electronically Sign Quote
                   </div>
                   <p className="text-xs text-slate-700">
@@ -251,7 +255,7 @@ export function ClientPortalPage({ token }: ClientPortalPageProps): React.ReactE
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <ReceiptText className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+                      <ReceiptText className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
                       <span className="font-mono text-xs font-bold text-slate-600">
                         {portal.invoice.invoice_number}
                       </span>
@@ -329,9 +333,9 @@ export function ClientPortalPage({ token }: ClientPortalPageProps): React.ReactE
           href="https://www.looseendsos.app/demo"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#0b1320] px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#fb923c] hover:text-white transition"
+          className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#0D1B2A] px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#FF7849] hover:text-white transition"
         >
-          <span className="inline-block h-2 w-2 rounded-full bg-[#fb923c]" aria-hidden="true" />
+          <span className="inline-block h-2 w-2 rounded-full bg-[#FF7849]" aria-hidden="true" />
           Powered by Loose Ends OS
         </a>
       </footer>

@@ -187,7 +187,7 @@ export function ThreeWayMatchPanel({
       <section className="exec-surface p-5 sm:p-6 space-y-4">
         <div className="border-b border-slate-200 pb-3">
           <div className="flex items-center gap-2">
-            <FileCheck2 className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+            <FileCheck2 className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
             <h3 className="text-base font-bold text-slate-900">
               Run 3-Way Match (PO === Goods Receipt === Supplier Bill)
             </h3>
@@ -479,7 +479,7 @@ export function ThreeWayMatchPanel({
                         onClick={() => void handleDisputeBill(bill)}
                         className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
                       >
-                        <ShieldAlert className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                        <ShieldAlert className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                         Stage Vendor Dispute
                       </button>
                     ) : null}

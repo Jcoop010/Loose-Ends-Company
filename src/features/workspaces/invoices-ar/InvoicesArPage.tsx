@@ -382,7 +382,7 @@ export function InvoicesArPage(): React.ReactElement {
                 onClick={() => setFilter(tab)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
                   filter === tab
-                    ? 'bg-[#c2410c] text-white'
+                    ? 'bg-[#D9430E] text-white'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -474,7 +474,7 @@ export function InvoicesArPage(): React.ReactElement {
                           onClick={() => void handleCopyPayLink(inv)}
                           className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
                         >
-                          <Link2 className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                          <Link2 className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                           {inv.stripe_payment_link_url || inv.stripe_checkout_url
                             ? 'Copy Pay Link'
                             : 'Copy / Send Pay Link'}
@@ -494,7 +494,7 @@ export function InvoicesArPage(): React.ReactElement {
                           onClick={() => void handleStageNudge(inv)}
                           className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
                         >
-                          <Mail className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+                          <Mail className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
                           Stage Collection Nudge
                         </button>
                         <button
@@ -560,7 +560,7 @@ export function InvoicesArPage(): React.ReactElement {
 
         {collectionsPlan ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs tabular-nums">
-            <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-3">
               <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
                 Day 3+ Friendly Nudge
               </p>
@@ -568,15 +568,15 @@ export function InvoicesArPage(): React.ReactElement {
                 {collectionsPlan.stage_counts.day_3_nudge} invoice(s)
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-3">
               <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
                 Day 10+ 2-Part Split Offer
               </p>
-              <p className="mt-1 text-lg font-bold text-[#fb923c]">
+              <p className="mt-1 text-lg font-bold text-[#FF7849]">
                 {collectionsPlan.stage_counts.day_10_split_offer} invoice(s)
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#0b1320] p-3">
+            <div className="rounded-xl border border-slate-800 bg-[#0D1B2A] p-3">
               <p className="text-slate-400 font-semibold uppercase tracking-wider text-[10px]">
                 Day 21+ Owner Escalation
               </p>
@@ -595,7 +595,7 @@ export function InvoicesArPage(): React.ReactElement {
               return (
                 <div
                   key={touch.id}
-                  className="rounded-xl border border-slate-800 bg-[#0b1320]/90 p-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="rounded-xl border border-slate-800 bg-[#0D1B2A]/90 p-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">

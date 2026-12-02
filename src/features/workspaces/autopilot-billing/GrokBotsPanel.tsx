@@ -386,7 +386,7 @@ export function GrokBotsPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+              <KeyRound className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
               <h2 className="text-base font-bold text-slate-900">
                 Remote HTTPS MCP Server (Cursor, Claude & Grok Agents)
               </h2>
@@ -539,7 +539,7 @@ export function GrokBotsPanel({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+                <Bot className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
                 <h2 className="text-base font-bold text-slate-900">
                   7-Role Scoped Bot SOP Manuals
                 </h2>
@@ -562,7 +562,7 @@ export function GrokBotsPanel({
                   onClick={() => setSelectedRole(role)}
                   className={`touch-target rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? 'bg-[#c2410c] text-white'
+                      ? 'bg-[#D9430E] text-white'
                       : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -634,7 +634,7 @@ export function GrokBotsPanel({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <FileSearch className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+                <FileSearch className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
                 <h2 className="text-base font-bold text-slate-900">
                   Receipt & Vendor Bill Verification Parser
                 </h2>
@@ -651,7 +651,7 @@ export function GrokBotsPanel({
               onClick={() => void handleAuditLeaks()}
               className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#ea580c]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
               {auditingLeaks ? 'Auditing Leaks…' : 'Audit Unbilled Leaks'}
             </button>
           </div>

@@ -50,11 +50,11 @@ export interface MetricCardProps {
 
 const ACCENT_TOP_BAR: Record<NonNullable<MetricCardProps['accent']>, string> = {
   slate: 'bg-slate-600',
-  brand: 'bg-[#ea580c]',
+  brand: 'bg-[#F2541B]',
   emerald: 'bg-emerald-600',
   amber: 'bg-amber-500',
   rose: 'bg-rose-600',
-  sky: 'bg-[#ea580c]',
+  sky: 'bg-[#F2541B]',
 }
 
 export function MetricCard({

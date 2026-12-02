@@ -273,7 +273,7 @@ export function CommandBarModal({
             onClick={() => setActiveTab('command')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
               activeTab === 'command'
-                ? 'bg-[#c2410c] text-white shadow-xs'
+                ? 'bg-[#D9430E] text-white shadow-xs'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -285,7 +285,7 @@ export function CommandBarModal({
             onClick={() => setActiveTab('what_if')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
               activeTab === 'what_if'
-                ? 'bg-[#c2410c] text-white shadow-xs'
+                ? 'bg-[#D9430E] text-white shadow-xs'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -320,7 +320,7 @@ export function CommandBarModal({
                   onClick={() => onQueryChange(cmd)}
                   className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
                     query.trim().toLowerCase() === cmd
-                      ? 'border-[#ea580c] bg-[#fff7ed] text-[#9a3412]'
+                      ? 'border-[#F2541B] bg-[#FFF3EE] text-[#B8360A]'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
                   }`}
                 >
@@ -469,7 +469,7 @@ export function CommandBarModal({
                       onClose()
                       onNavigateRoute(item.route)
                     }}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs hover:border-[#fb923c] hover:bg-[#fff7ed]/40"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs hover:border-[#FF7849] hover:bg-[#FFF3EE]/40"
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
@@ -536,7 +536,7 @@ export function CommandBarModal({
                   <label htmlFor="whatif-monthly" className="font-semibold text-slate-700">
                     Monthly Delta ($/mo)
                   </label>
-                  <span className="font-bold text-[#9a3412] tabular-nums">
+                  <span className="font-bold text-[#B8360A] tabular-nums">
                     {formatCents(whatIfResult.monthly_delta_cents)}/mo
                   </span>
                 </div>
@@ -548,7 +548,7 @@ export function CommandBarModal({
                   step="500"
                   value={monthlyDeltaDollars}
                   onChange={e => setMonthlyDeltaDollars(Number(e.target.value))}
-                  className="w-full accent-[#ea580c]"
+                  className="w-full accent-[#F2541B]"
                 />
                 <input
                   type="number"
@@ -577,7 +577,7 @@ export function CommandBarModal({
                   step="500"
                   value={oneTimeDeltaDollars}
                   onChange={e => setOneTimeDeltaDollars(Number(e.target.value))}
-                  className="w-full accent-[#ea580c]"
+                  className="w-full accent-[#F2541B]"
                 />
                 <input
                   type="number"

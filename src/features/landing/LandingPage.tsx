@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
+import { BrandLogo } from '../../components/ui/BrandLogo'
 import { Badge } from '../../components/ui/MetricCard'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 
@@ -96,40 +97,40 @@ export function LandingPage(): React.ReactElement {
       </a>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-3 sm:px-6 sm:py-3.5">
-          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
-            <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#c2410c] border border-[#fb923c]/40 text-white font-black text-xs sm:text-sm">
-              LE
-            </div>
-            <div className="min-w-0">
-              <span className="block whitespace-nowrap text-sm font-bold tracking-tight text-slate-950">
-                Loose Ends
-              </span>
-              <span className="hidden sm:block text-[11px] text-slate-500">
-                All-in-One Autonomous Business OS
-              </span>
-            </div>
-          </div>
+      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-xs">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="flex items-center gap-2 min-w-[44px] sm:min-w-[140px] shrink-0 text-left focus-visible:outline-none"
+            aria-label="Loose Ends OS Home"
+          >
+            <span className="hidden sm:inline-flex">
+              <BrandLogo variant="light" theme="light" height={42} />
+            </span>
+            <span className="inline-flex sm:hidden">
+              <BrandLogo variant="mark" theme="light" height={34} />
+            </span>
+          </button>
 
           <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-600">
-            <a href="#architecture" className="whitespace-nowrap hover:text-[#c2410c] transition-colors">
+            <a href="#architecture" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
               Modular OS
             </a>
-            <a href="#comparison" className="whitespace-nowrap hover:text-[#c2410c] transition-colors">
+            <a href="#comparison" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
               Stack Comparison
             </a>
-            <a href="#pricing" className="whitespace-nowrap hover:text-[#c2410c] transition-colors">
+            <a href="#pricing" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
               $199/mo Flat Pricing
             </a>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="whitespace-nowrap hover:text-[#c2410c] transition-colors"
+              className="whitespace-nowrap hover:text-[#D9430E] transition-colors"
             >
               Leak Calculator
             </button>
-            <a href="#audit" className="whitespace-nowrap hover:text-[#c2410c] transition-colors">
+            <a href="#audit" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
               Free Leak Audit
             </a>
           </nav>
@@ -157,17 +158,21 @@ export function LandingPage(): React.ReactElement {
 
       <main id="landing-main">
         {/* Executive Hero */}
-        <section className="exec-rail border-b border-slate-800">
+        <section className="bg-[#0D1B2A] border-b border-slate-800 text-white">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.14)] px-3.5 py-1 text-xs font-semibold text-[#fdba74]">
-                  <span>Zero-Migration Shadow Mode · QuickBooks, Zoho &amp; Stripe CSV Leak Audit</span>
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
+                  <span>Operations, closed cleanly. · Zero-Migration Shadow Mode</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
-                  The Autonomous Business OS That Pays for Itself Before You Migrate.
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                  Tie up every loose end.
                 </h1>
+
+                <p className="text-lg sm:text-xl font-semibold text-[#FF9F7A]">
+                  The Autonomous Business OS That Pays for Itself Before You Migrate.
+                </p>
 
                 <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
                   Drop in a QuickBooks, Zoho, or Stripe CSV in{' '}
@@ -183,32 +188,32 @@ export function LandingPage(): React.ReactElement {
                   <button
                     type="button"
                     onClick={() => navigate('/demo')}
-                    className="exec-btn-primary whitespace-nowrap !px-5 !py-3 !text-sm sm:!text-base touch-target shadow-lg"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
                   >
                     <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Try Shadow Mode in /demo
+                    Get Started in /demo
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate('/calculator')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#fb923c]/50 bg-[rgba(234,88,12,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#fdba74] hover:border-[#fb923c] hover:bg-[rgba(234,88,12,0.26)] touch-target transition"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#F2541B]/50 bg-[rgba(242,84,27,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#F2541B] hover:bg-[rgba(242,84,27,0.26)] touch-target transition"
                   >
-                    Estimate Seat &amp; Leak ROI
+                    Request a Demo / Leak ROI
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate('/dashboard')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-slate-900/90 px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#fb923c] hover:bg-slate-800 touch-target transition"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-[#0D1B2A] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#F2541B] hover:bg-slate-800 touch-target transition"
                   >
-                    Sign In / Start Workspace
+                    Sign In
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
                       1. Zero Migration Risk
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
@@ -289,7 +294,7 @@ export function LandingPage(): React.ReactElement {
                           <p className="font-semibold text-white">{row.stage}</p>
                           <p className="text-xs text-slate-300 leading-snug">{row.detail}</p>
                         </div>
-                        <span className="self-start sm:self-center shrink-0 rounded-md border border-[#fb923c]/30 bg-[rgba(234,88,12,0.14)] px-2 py-1 font-mono text-[11px] text-[#fdba74] tabular-nums">
+                        <span className="self-start sm:self-center shrink-0 rounded-md border border-[#FF7849]/30 bg-[rgba(242, 84, 27,0.14)] px-2 py-1 font-mono text-[11px] text-[#FF9F7A] tabular-nums">
                           {row.metric}
                         </span>
                       </li>
@@ -297,7 +302,7 @@ export function LandingPage(): React.ReactElement {
                   </ol>
 
                   <div className="flex items-start gap-2 pt-1 text-xs text-slate-300">
-                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#fb923c]" aria-hidden="true" />
+                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
                     <span>
                       Provider-verified Stripe collections are never co-mingled with self-reported
                       payments.
@@ -332,7 +337,7 @@ export function LandingPage(): React.ReactElement {
                       <span className="font-mono text-xs font-bold text-slate-500 tabular-nums">
                         WORKSPACE {pillar.step}
                       </span>
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#fff7ed] text-[#c2410c]">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                     </div>
@@ -347,7 +352,7 @@ export function LandingPage(): React.ReactElement {
 
             <div className="rounded-2xl border border-slate-900 bg-slate-900 p-5 sm:p-6 text-white flex flex-col justify-between">
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.14)] px-2.5 py-0.5 text-xs font-semibold text-[#fdba74]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-2.5 py-0.5 text-xs font-semibold text-[#FF9F7A]">
                   Interactive Preview
                 </span>
                 <h3 className="mt-3 text-base font-bold">Test-drive the Autonomous OS sandbox now</h3>
@@ -391,7 +396,7 @@ export function LandingPage(): React.ReactElement {
                   className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 text-xs"
                 >
                   <p className="font-bold text-slate-900">{row.capability}</p>
-                  <div className="rounded-lg border border-[#fed7aa] bg-[#fff7ed] px-3 py-2 text-[#9a3412] font-semibold">
+                  <div className="rounded-lg border border-[#fed7aa] bg-[#FFF3EE] px-3 py-2 text-[#B8360A] font-semibold">
                     <span className="inline-flex items-start gap-1.5">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
                       <span>Loose Ends ($199/mo): {row.looseEnds}</span>
@@ -412,7 +417,7 @@ export function LandingPage(): React.ReactElement {
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50">
                     <th className="py-3.5 px-4 font-semibold text-slate-700">Operational Requirement</th>
-                    <th className="py-3.5 px-4 font-bold text-[#9a3412] bg-[#fff7ed]">
+                    <th className="py-3.5 px-4 font-bold text-[#B8360A] bg-[#FFF3EE]">
                       Loose Ends OS ($199/mo flat)
                     </th>
                     <th className="py-3.5 px-4 font-semibold text-slate-600">
@@ -427,7 +432,7 @@ export function LandingPage(): React.ReactElement {
                   {COMPARISON_ROWS.map(row => (
                     <tr key={row.capability}>
                       <td className="py-3.5 px-4 font-medium text-slate-900">{row.capability}</td>
-                      <td className="py-3.5 px-4 bg-[#fff7ed]/60 font-semibold text-[#9a3412]">
+                      <td className="py-3.5 px-4 bg-[#FFF3EE]/60 font-semibold text-[#B8360A]">
                         <span className="inline-flex items-center gap-1.5">
                           <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                           {row.looseEnds}
@@ -500,7 +505,7 @@ export function LandingPage(): React.ReactElement {
                     onClick={() => navigate('/demo')}
                     className="exec-btn-secondary w-full touch-target"
                   >
-                    <Play className="h-4 w-4 shrink-0 text-[#ea580c]" aria-hidden="true" />
+                    <Play className="h-4 w-4 shrink-0 text-[#F2541B]" aria-hidden="true" />
                     Try Interactive Sandbox First
                   </button>
                 </div>
@@ -514,11 +519,11 @@ export function LandingPage(): React.ReactElement {
 
             {/* Full-Width Done-For-You 48-Hour Audit Pilot Banner */}
             <div className="lg:col-span-12">
-              <div className="rounded-2xl border-2 border-[#ea580c] bg-[#0b1320] p-6 sm:p-7 text-white shadow-lg">
+              <div className="rounded-2xl border-2 border-[#F2541B] bg-[#0D1B2A] p-6 sm:p-7 text-white shadow-lg">
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-8 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.14)] px-3 py-1 text-xs font-semibold text-[#fdba74]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
                         Done-For-You 48-Hour Pilot
                       </span>
                       <div className="flex items-baseline gap-1">
@@ -538,9 +543,9 @@ export function LandingPage(): React.ReactElement {
                   </div>
 
                   <div className="lg:col-span-4 space-y-3">
-                    <div className="rounded-xl border border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] px-4 py-3 text-xs sm:text-sm font-semibold text-white leading-snug">
+                    <div className="rounded-xl border border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] px-4 py-3 text-xs sm:text-sm font-semibold text-white leading-snug">
                       <span className="flex items-start gap-2.5">
-                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
+                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
                         <span>
                           48-Hour Guarantee: If we don&apos;t uncover at least $500 in recoverable
                           revenue or wasted spend, you pay $0.
@@ -559,21 +564,24 @@ export function LandingPage(): React.ReactElement {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-8">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Loose Ends Co. Single-Ledger Operations OS.</p>
+      <footer className="border-t border-[#E2E8F0] bg-[#FFFFFF] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-600">
+          <div className="flex items-center gap-3">
+            <BrandLogo variant="light" theme="light" height={32} />
+            <p>© {new Date().getFullYear()} Loose Ends Co. Operations, closed cleanly.</p>
+          </div>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => navigate('/demo')}
-              className="font-semibold text-slate-700 hover:text-[#c2410c]"
+              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
             >
               Interactive Sandbox (/demo)
             </button>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="font-semibold text-slate-700 hover:text-[#c2410c]"
+              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
             >
               Workspace Sign In
             </button>

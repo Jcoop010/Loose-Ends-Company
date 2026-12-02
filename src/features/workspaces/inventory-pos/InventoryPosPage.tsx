@@ -424,7 +424,7 @@ export function InventoryPosPage(): React.ReactElement {
                 onClick={() => switchTab(tab.id)}
                 className={`touch-target inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition ${
                   selected
-                    ? 'bg-[#c2410c] text-white shadow-xs'
+                    ? 'bg-[#D9430E] text-white shadow-xs'
                     : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
@@ -606,7 +606,7 @@ export function InventoryPosPage(): React.ReactElement {
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-[#ea580c]" aria-hidden="true" />
+                      <Sparkles className="h-4 w-4 text-[#F2541B]" aria-hidden="true" />
                       <h3 className="text-base font-bold text-slate-900">
                         Live Procurement Stock &amp; Auto-PO Matrix ({stockEvaluation.evaluated_items.length})
                       </h3>

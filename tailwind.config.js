@@ -5,11 +5,14 @@ export default {
     extend: {
       colors: {
         brand: {
-          orange: '#EA580C',
-          hover: '#C2410C',
-          active: '#9A3412',
-          highlight: '#FB923C',
-          soft: '#FFF7ED',
+          navy: '#0D1B2A',
+          orange: '#F2541B',
+          hover: '#D9430E',
+          active: '#B8360A',
+          highlight: '#FF7849',
+          surface: '#FFFFFF',
+          border: '#E2E8F0',
+          soft: '#FFF3EE',
         },
       },
       fontFamily: {

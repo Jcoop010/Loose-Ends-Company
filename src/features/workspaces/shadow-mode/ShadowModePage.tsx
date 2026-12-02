@@ -349,13 +349,13 @@ export function ShadowModePage(): React.ReactElement {
           }}
           className={`rounded-2xl border-2 border-dashed p-6 transition ${
             dragActive
-              ? 'border-[#fb923c] bg-[rgba(234,88,12,0.12)]'
-              : 'border-slate-700 bg-[#0b1320]/80 hover:border-slate-600'
+              ? 'border-[#FF7849] bg-[rgba(242, 84, 27,0.12)]'
+              : 'border-slate-700 bg-[#0D1B2A]/80 hover:border-slate-600'
           }`}
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#fb923c]/35 bg-[rgba(234,88,12,0.16)] text-[#fb923c]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF7849]/35 bg-[rgba(242, 84, 27,0.16)] text-[#FF7849]">
                 <Upload className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -387,7 +387,7 @@ export function ShadowModePage(): React.ReactElement {
                 onClick={() => fileInputRef.current?.click()}
                 className="exec-btn-secondary !text-xs touch-target"
               >
-                <FileSpreadsheet className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                <FileSpreadsheet className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                 {analyzing ? 'Scanning CSV…' : 'Choose CSV File'}
               </button>
               <button
@@ -544,8 +544,8 @@ export function ShadowModePage(): React.ReactElement {
                       onClick={() => setCategoryFilter(opt.value)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition ${
                         selected
-                          ? 'border-[#fb923c]/50 bg-[rgba(234,88,12,0.18)] text-[#fdba74]'
-                          : 'border-slate-700 bg-[#0b1320] text-slate-300 hover:bg-[#131f33]'
+                          ? 'border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] text-[#FF9F7A]'
+                          : 'border-slate-700 bg-[#0D1B2A] text-slate-300 hover:bg-[#131f33]'
                       }`}
                     >
                       {opt.label}
@@ -559,7 +559,7 @@ export function ShadowModePage(): React.ReactElement {
                   type="checkbox"
                   checked={showDismissed}
                   onChange={e => setShowDismissed(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-[#ea580c]"
+                  className="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-[#F2541B]"
                 />
                 Show Dismissed
               </label>
@@ -569,7 +569,7 @@ export function ShadowModePage(): React.ReactElement {
               <EmptyState
                 title="No matching leak findings"
                 description="Adjust category filters or load another CSV export to scan for unbilled quotes, overdue AR, duplicate charges, or recurring creep."
-                icon={<Radar className="h-5 w-5 text-[#fb923c]" aria-hidden="true" />}
+                icon={<Radar className="h-5 w-5 text-[#FF7849]" aria-hidden="true" />}
               />
             ) : (
               <div className="space-y-2.5">
@@ -597,7 +597,7 @@ export function ShadowModePage(): React.ReactElement {
                       key={item.id}
                       className={`rounded-xl border p-4 transition ${
                         item.status === 'dismissed'
-                          ? 'border-slate-800/80 bg-[#0b1320]/60 opacity-65'
+                          ? 'border-slate-800/80 bg-[#0D1B2A]/60 opacity-65'
                           : 'border-slate-800 bg-[#131f33]/75'
                       }`}
                     >
@@ -608,7 +608,7 @@ export function ShadowModePage(): React.ReactElement {
                               {SHADOW_CATEGORY_LABELS[item.category]}
                             </Badge>
                             {refLabel ? (
-                              <span className="font-mono text-[11px] text-slate-300 bg-[#0b1320] border border-slate-700 px-2 py-0.5 rounded">
+                              <span className="font-mono text-[11px] text-slate-300 bg-[#0D1B2A] border border-slate-700 px-2 py-0.5 rounded">
                                 {refLabel}
                               </span>
                             ) : null}
@@ -628,10 +628,10 @@ export function ShadowModePage(): React.ReactElement {
                           <p className="text-sm font-bold text-slate-50">{item.counterparty}</p>
 
                           {/* Plain-English Proof Card */}
-                          <div className="rounded-lg border border-slate-700/80 bg-[#0b1320]/90 px-3 py-2 space-y-1">
+                          <div className="rounded-lg border border-slate-700/80 bg-[#0D1B2A]/90 px-3 py-2 space-y-1">
                             <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                               <span>Deterministic Cent Proof</span>
-                              <span className="font-mono tabular-nums text-[#fdba74]">
+                              <span className="font-mono tabular-nums text-[#FF9F7A]">
                                 {item.amount_cents.toLocaleString('en-US')} cents
                               </span>
                             </div>
@@ -671,7 +671,7 @@ export function ShadowModePage(): React.ReactElement {
         <EmptyState
           title="No Shadow Mode scans yet"
           description="Click Load Sample QuickBooks Export or drop a QuickBooks, Zoho, Stripe, or bank CSV file above to uncover hidden leaks safely in read-only Shadow Mode."
-          icon={<Radar className="h-6 w-6 text-[#fb923c]" aria-hidden="true" />}
+          icon={<Radar className="h-6 w-6 text-[#FF7849]" aria-hidden="true" />}
         />
       )}
     </div>

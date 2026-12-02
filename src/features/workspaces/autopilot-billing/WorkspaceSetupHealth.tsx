@@ -215,7 +215,7 @@ export function WorkspaceSetupHealth({
               disabled={!isAdminOrOwner || savingSettings}
               checked={onboardingCompleted}
               onChange={e => setOnboardingCompleted(e.target.checked)}
-              className="h-4 w-4 accent-[#ea580c]"
+              className="h-4 w-4 accent-[#F2541B]"
             />
             Workspace onboarding checklist complete
           </label>

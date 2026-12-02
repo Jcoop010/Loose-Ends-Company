@@ -274,7 +274,7 @@ export function LivingSopsPage(): React.ReactElement {
           className="exec-btn-secondary self-start whitespace-nowrap shrink-0 !px-3.5 !py-2 !text-xs touch-target"
         >
           <RefreshCw
-            className={`h-3.5 w-3.5 shrink-0 text-[#fb923c] ${refreshing ? 'animate-spin' : ''}`}
+            className={`h-3.5 w-3.5 shrink-0 text-[#FF7849] ${refreshing ? 'animate-spin' : ''}`}
             aria-hidden="true"
           />
           {refreshing ? 'Syncing…' : 'Refresh'}
@@ -282,11 +282,11 @@ export function LivingSopsPage(): React.ReactElement {
       </div>
 
       {/* Operations Compiler Panel */}
-      <section className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4 text-slate-100">
+      <section className="exec-surface border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4 text-slate-100">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <Sparkles className="h-4 w-4 shrink-0 text-[#fb923c]" aria-hidden="true" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
               <h3 className="text-base font-bold text-white">
                 Operations Rule Builder (Plain-English → Safe Automated Rules)
               </h3>
@@ -319,7 +319,7 @@ export function LivingSopsPage(): React.ReactElement {
                 setCompilerCapDollars(String(Math.round(preset.safety_cap_cents / 100)))
                 void handleCompileDryRun(preset.prompt, preset.safety_cap_cents)
               }}
-              className="exec-btn-secondary !px-3 !py-1.5 !text-xs border-slate-700 bg-[#131f33] text-slate-200 hover:border-[#fb923c]"
+              className="exec-btn-secondary !px-3 !py-1.5 !text-xs border-slate-700 bg-[#131f33] text-slate-200 hover:border-[#FF7849]"
             >
               {preset.label}
             </button>
@@ -360,7 +360,7 @@ export function LivingSopsPage(): React.ReactElement {
               onClick={() => void handleCompileDryRun()}
               className="exec-btn-secondary !px-3 !py-2 !text-xs flex-1"
             >
-              <Play className="h-3.5 w-3.5 text-[#fb923c]" aria-hidden="true" />
+              <Play className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
               {compilingBusy ? 'Simulating…' : 'Compile & Dry-Run'}
             </button>
             <button
@@ -392,11 +392,11 @@ export function LivingSopsPage(): React.ReactElement {
                 {dryRunResult.proof_cards.slice(0, 4).map(card => (
                   <div
                     key={card.record_id}
-                    className="rounded-lg border border-slate-700 bg-[#0b1320] p-2.5 text-[11px] space-y-1"
+                    className="rounded-lg border border-slate-700 bg-[#0D1B2A] p-2.5 text-[11px] space-y-1"
                   >
                     <div className="flex items-center justify-between font-semibold text-white">
                       <span>{card.counterparty}</span>
-                      <span className="tabular-nums text-[#fdba74]">
+                      <span className="tabular-nums text-[#FF9F7A]">
                         {formatExactCents(card.impact_cents)}
                       </span>
                     </div>
@@ -465,7 +465,7 @@ export function LivingSopsPage(): React.ReactElement {
               onClick={() => setModuleFilter(mod.key)}
               className={`touch-target rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                 active
-                  ? 'bg-[#c2410c] text-white shadow-xs'
+                  ? 'bg-[#D9430E] text-white shadow-xs'
                   : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               }`}
             >

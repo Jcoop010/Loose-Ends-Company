@@ -133,12 +133,12 @@ export function JobMarginTrackerPanel({
   return (
     <section
       aria-label="Live Job Margin Tracker"
-      className="exec-surface border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-5 text-slate-100"
+      className="exec-surface border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-5 text-slate-100"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 pb-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+            <TrendingUp className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
             <h2 className="text-base font-bold text-white">Live Job Margin Tracker</h2>
             <Badge tone={portfolio.warning_count + portfolio.over_budget_count > 0 ? 'amber' : 'emerald'}>
               {portfolio.warning_count + portfolio.over_budget_count} Below Target
@@ -186,7 +186,7 @@ export function JobMarginTrackerPanel({
         </div>
         <div className="rounded-xl border border-slate-800 bg-[#131f33]/85 p-3">
           <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Weighted Margin %</p>
-          <p className="mt-1 text-base font-bold text-[#fdba74] tabular-nums">
+          <p className="mt-1 text-base font-bold text-[#FF9F7A] tabular-nums">
             {(portfolio.weighted_margin_bps / 100).toFixed(1)}%
           </p>
         </div>
@@ -207,7 +207,7 @@ export function JobMarginTrackerPanel({
             value={jobName}
             onChange={e => setJobName(e.target.value)}
             placeholder="RTU Compressor Swap"
-            className="w-full rounded-lg border border-slate-700 bg-[#0b1320] px-2.5 py-1.5 text-xs text-slate-100"
+            className="w-full rounded-lg border border-slate-700 bg-[#0D1B2A] px-2.5 py-1.5 text-xs text-slate-100"
           />
         </div>
         <div className="sm:col-span-2">
@@ -220,7 +220,7 @@ export function JobMarginTrackerPanel({
             value={clientName}
             onChange={e => setClientName(e.target.value)}
             placeholder="Harbor Logistics"
-            className="w-full rounded-lg border border-slate-700 bg-[#0b1320] px-2.5 py-1.5 text-xs text-slate-100"
+            className="w-full rounded-lg border border-slate-700 bg-[#0D1B2A] px-2.5 py-1.5 text-xs text-slate-100"
           />
         </div>
         <div className="sm:col-span-2">
@@ -233,7 +233,7 @@ export function JobMarginTrackerPanel({
             min="0"
             value={quotedDollars}
             onChange={e => setQuotedDollars(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-[#0b1320] px-2.5 py-1.5 text-xs text-slate-100 tabular-nums"
+            className="w-full rounded-lg border border-slate-700 bg-[#0D1B2A] px-2.5 py-1.5 text-xs text-slate-100 tabular-nums"
           />
         </div>
         <div className="sm:col-span-1">
@@ -246,7 +246,7 @@ export function JobMarginTrackerPanel({
             min="0"
             value={materialDollars}
             onChange={e => setMaterialDollars(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-[#0b1320] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
+            className="w-full rounded-lg border border-slate-700 bg-[#0D1B2A] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
           />
         </div>
         <div className="sm:col-span-1">
@@ -259,7 +259,7 @@ export function JobMarginTrackerPanel({
             min="0"
             value={billDollars}
             onChange={e => setBillDollars(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-[#0b1320] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
+            className="w-full rounded-lg border border-slate-700 bg-[#0D1B2A] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
           />
         </div>
         <div className="sm:col-span-1">
@@ -272,7 +272,7 @@ export function JobMarginTrackerPanel({
             min="0"
             value={laborDollars}
             onChange={e => setLaborDollars(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-[#0b1320] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
+            className="w-full rounded-lg border border-slate-700 bg-[#0D1B2A] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
           />
         </div>
         <div className="sm:col-span-2 flex items-center gap-1.5">
@@ -283,7 +283,7 @@ export function JobMarginTrackerPanel({
             aria-label="Target margin percent"
             value={targetPct}
             onChange={e => setTargetPct(e.target.value)}
-            className="w-14 rounded-lg border border-slate-700 bg-[#0b1320] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
+            className="w-14 rounded-lg border border-slate-700 bg-[#0D1B2A] px-2 py-1.5 text-xs text-slate-100 tabular-nums"
           />
           <button
             type="submit"

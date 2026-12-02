@@ -21,6 +21,7 @@ import { normalizeModulesEnabled, type WorkspaceEntityType } from '../../lib/aut
 import { useAppRouter, type DashboardSection } from '../../state/RouterContext'
 import { useSession } from '../../state/SessionContext'
 import { Dialog } from '../ui/Dialog'
+import { BrandLogo } from '../ui/BrandLogo'
 import { Badge } from '../ui/MetricCard'
 import { useToast } from '../ui/Toast'
 import { GlobalSearch } from './GlobalSearch'
@@ -180,19 +181,11 @@ export function AppShell({
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#c2410c] text-white border border-[#fb923c]/40 font-black text-sm">
-                LE
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-bold tracking-tight text-white leading-tight">
-                  Loose Ends OS
-                </p>
-                <p className="text-[11px] leading-tight text-slate-400">Autonomous Business OS</p>
-              </div>
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <BrandLogo variant="auto" theme="dark" height={38} />
             </div>
             {role ? (
-              <span className="shrink-0 rounded-md border border-slate-700 bg-slate-900 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
+              <span className="shrink-0 rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
                 {role}
               </span>
             ) : null}
@@ -265,12 +258,12 @@ export function AppShell({
                   onClick={() => navigateSection(item.section)}
                   className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                       : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
                   }`}
                 >
                   <Icon
-                    className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#fb923c]' : ''}`}
+                    className={`h-4 w-4 shrink-0 ${isActive ? 'text-[#FF7849]' : ''}`}
                     aria-hidden="true"
                   />
                   <span className="truncate">{item.label}</span>
@@ -286,12 +279,12 @@ export function AppShell({
                 onClick={() => navigateSection('inventory')}
                 className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                   section === 'inventory'
-                    ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                     : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
                 }`}
               >
                 <Boxes
-                  className={`h-4 w-4 shrink-0 ${section === 'inventory' ? 'text-[#fb923c]' : ''}`}
+                  className={`h-4 w-4 shrink-0 ${section === 'inventory' ? 'text-[#FF7849]' : ''}`}
                   aria-hidden="true"
                 />
                 <span className="truncate">Inventory &amp; Procurement</span>
@@ -305,12 +298,12 @@ export function AppShell({
                 onClick={() => navigateSection('bookkeeping')}
                 className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                   section === 'bookkeeping'
-                    ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                     : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
                 }`}
               >
                 <BookOpenCheck
-                  className={`h-4 w-4 shrink-0 ${section === 'bookkeeping' ? 'text-[#fb923c]' : ''}`}
+                  className={`h-4 w-4 shrink-0 ${section === 'bookkeeping' ? 'text-[#FF7849]' : ''}`}
                   aria-hidden="true"
                 />
                 <span className="truncate">Bookkeeping &amp; AP</span>
@@ -326,12 +319,12 @@ export function AppShell({
                   onClick={() => navigateSection('vault')}
                   className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     section === 'vault'
-                      ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                       : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
                   }`}
                 >
                   <Lock
-                    className={`h-4 w-4 shrink-0 ${section === 'vault' ? 'text-[#fb923c]' : ''}`}
+                    className={`h-4 w-4 shrink-0 ${section === 'vault' ? 'text-[#FF7849]' : ''}`}
                     aria-hidden="true"
                   />
                   <span className="truncate">Compliance Vault</span>
@@ -343,12 +336,12 @@ export function AppShell({
                   onClick={() => navigateSection('sops')}
                   className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     section === 'sops'
-                      ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                       : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
                   }`}
                 >
                   <FileText
-                    className={`h-4 w-4 shrink-0 ${section === 'sops' ? 'text-[#fb923c]' : ''}`}
+                    className={`h-4 w-4 shrink-0 ${section === 'sops' ? 'text-[#FF7849]' : ''}`}
                     aria-hidden="true"
                   />
                   <span className="truncate">Living SOPs</span>
@@ -363,12 +356,12 @@ export function AppShell({
               onClick={() => navigateSection('shadow')}
               className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                 section === 'shadow'
-                  ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                  ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                   : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
               }`}
             >
               <Radar
-                className={`h-4 w-4 shrink-0 ${section === 'shadow' ? 'text-[#fb923c]' : ''}`}
+                className={`h-4 w-4 shrink-0 ${section === 'shadow' ? 'text-[#FF7849]' : ''}`}
                 aria-hidden="true"
               />
               <span className="truncate">Shadow Mode</span>
@@ -382,7 +375,7 @@ export function AppShell({
                   onClick={() => navigateSection('dispatch')}
                   className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                     section === 'dispatch'
-                      ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                       : 'text-slate-400 hover:bg-slate-800/70 hover:text-white border border-transparent'
                   }`}
                 >
@@ -397,7 +390,7 @@ export function AppShell({
                 onClick={() => navigateSection('autopilot')}
                 className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                   section === 'autopilot'
-                    ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                     : 'text-slate-400 hover:bg-slate-800/70 hover:text-white border border-transparent'
                 }`}
               >
@@ -411,13 +404,13 @@ export function AppShell({
                 onClick={() => navigate('/dashboard/autonomy?view=modules')}
                 className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                   section === 'autonomy' && getParam('view') === 'modules'
-                    ? 'bg-[rgba(234,88,12,0.14)] text-[#fdba74] border border-[#fb923c]/40 font-semibold'
+                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
                     : 'border border-transparent text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
                 }`}
               >
                 <Settings2
                   className={`h-3.5 w-3.5 shrink-0 ${
-                    section === 'autonomy' && getParam('view') === 'modules' ? 'text-[#fb923c]' : ''
+                    section === 'autonomy' && getParam('view') === 'modules' ? 'text-[#FF7849]' : ''
                   }`}
                   aria-hidden="true"
                 />
@@ -447,28 +440,33 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
         {/* Sticky Executive Top Header */}
-        <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1320]/95 backdrop-blur-xs">
+        <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 backdrop-blur-xs">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-            <div className="min-w-[180px] flex-1">
-              <div className="flex items-center gap-2">
-                <h1 className="truncate text-base sm:text-lg font-bold text-slate-50">
-                  {activeNavTitle}
-                </h1>
-                {role ? (
-                  <Badge tone="neutral" className="md:hidden uppercase">
-                    {role}
-                  </Badge>
-                ) : null}
+            <div className="flex items-center gap-2.5 min-w-[180px] flex-1">
+              <span className="md:hidden shrink-0">
+                <BrandLogo variant="mark" theme="dark" height={30} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <h1 className="truncate text-base sm:text-lg font-bold text-white">
+                    {activeNavTitle}
+                  </h1>
+                  {role ? (
+                    <Badge tone="neutral" className="md:hidden uppercase">
+                      {role}
+                    </Badge>
+                  ) : null}
+                </div>
+                <p className="truncate text-xs text-slate-400">
+                  {workspace?.name ?? 'Workspace'}
+                  {activeEntity ? ` · ${activeEntity.legal_name}` : entities.length > 0 ? ' · Consolidated View' : ''}
+                </p>
               </div>
-              <p className="truncate text-xs text-slate-400">
-                {workspace?.name ?? 'Workspace'}
-                {activeEntity ? ` · ${activeEntity.legal_name}` : entities.length > 0 ? ' · Consolidated View' : ''}
-              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0e1726] px-2.5 py-1.5">
-                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#fb923c]" aria-hidden="true" />
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
                 <select
                   id="header-entity-switcher"
                   aria-label="Multi-Entity Switcher"
@@ -495,7 +493,7 @@ export function AppShell({
                       setEntityModalOpen(true)
                     }}
                     aria-label="Add legal entity"
-                    className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2 py-0.5 text-[11px] font-semibold text-[#fdba74] hover:border-[#fb923c]/50"
+                    className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2 py-0.5 text-[11px] font-semibold text-[#FF9F7A] hover:border-[#FF7849]/50"
                   >
                     <Plus className="h-3 w-3" aria-hidden="true" />
                     Entity
@@ -523,7 +521,7 @@ export function AppShell({
                 onClick={() => navigateSection('inventory')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                   section === 'inventory'
-                    ? 'border-[#fb923c]/40 bg-[rgba(234,88,12,0.16)] text-[#fdba74]'
+                    ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
                     : 'border-slate-700 bg-slate-900 text-slate-300'
                 }`}
               >
@@ -537,7 +535,7 @@ export function AppShell({
                 onClick={() => navigateSection('bookkeeping')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                   section === 'bookkeeping'
-                    ? 'border-[#fb923c]/40 bg-[rgba(234,88,12,0.16)] text-[#fdba74]'
+                    ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
                     : 'border-slate-700 bg-slate-900 text-slate-300'
                 }`}
               >
@@ -552,7 +550,7 @@ export function AppShell({
                   onClick={() => navigateSection('vault')}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                     section === 'vault'
-                      ? 'border-[#fb923c]/40 bg-[rgba(234,88,12,0.16)] text-[#fdba74]'
+                      ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
                       : 'border-slate-700 bg-slate-900 text-slate-300'
                   }`}
                 >
@@ -564,7 +562,7 @@ export function AppShell({
                   onClick={() => navigateSection('sops')}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                     section === 'sops'
-                      ? 'border-[#fb923c]/40 bg-[rgba(234,88,12,0.16)] text-[#fdba74]'
+                      ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
                       : 'border-slate-700 bg-slate-900 text-slate-300'
                   }`}
                 >
@@ -578,7 +576,7 @@ export function AppShell({
               onClick={() => navigateSection('shadow')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                 section === 'shadow'
-                  ? 'border-[#fb923c]/40 bg-[rgba(234,88,12,0.16)] text-[#fdba74]'
+                  ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
                   : 'border-slate-700 bg-slate-900 text-slate-300'
               }`}
             >
@@ -600,7 +598,7 @@ export function AppShell({
       {/* Mobile 5-Tab Bottom Navigation Bar (44x44px minimum tap targets) */}
       <nav
         aria-label="Mobile workspace navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800 bg-[#0b1320]/98 backdrop-blur-xs md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800 bg-[#0D1B2A]/98 backdrop-blur-xs md:hidden"
       >
         <div className="grid grid-cols-5">
           {WORKSPACE_NAV_ITEMS.map(item => {
@@ -615,12 +613,12 @@ export function AppShell({
                 onClick={() => navigateSection(item.section)}
                 className={`touch-target flex flex-col items-center justify-center gap-1 py-2 px-1 text-[11px] font-semibold transition ${
                   isActive
-                    ? 'text-[#fdba74] bg-[rgba(234,88,12,0.16)] border-t-2 border-[#fb923c]'
+                    ? 'text-[#FF9F7A] bg-[rgba(242, 84, 27,0.16)] border-t-2 border-[#FF7849]'
                     : 'text-slate-400 hover:text-slate-100 border-t-2 border-transparent'
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${isActive ? 'text-[#fb923c]' : 'text-slate-400'}`}
+                  className={`h-4 w-4 ${isActive ? 'text-[#FF7849]' : 'text-slate-400'}`}
                   aria-hidden="true"
                 />
                 <span className="truncate max-w-full">{item.mobileLabel}</span>
@@ -655,7 +653,7 @@ export function AppShell({
               value={newEntityName}
               onChange={e => setNewEntityName(e.target.value)}
               placeholder="e.g., Mid-Ohio Mechanical LLC"
-              className="w-full rounded-xl border border-slate-700 bg-[#0b1320] px-3 py-2 text-sm text-white placeholder:text-slate-500"
+              className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 text-sm text-white placeholder:text-slate-500"
             />
           </div>
 
@@ -668,7 +666,7 @@ export function AppShell({
                 id="new-entity-type"
                 value={newEntityType}
                 onChange={e => setNewEntityType(e.target.value as WorkspaceEntityType)}
-                className="w-full rounded-xl border border-slate-700 bg-[#0b1320] px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 text-sm text-white"
               >
                 <option value="llc">LLC</option>
                 <option value="scorp">S-Corp</option>
@@ -689,7 +687,7 @@ export function AppShell({
                 value={newEntityEin}
                 onChange={e => setNewEntityEin(e.target.value.replace(/\D/g, '').slice(0, 4))}
                 placeholder="Blank until verified"
-                className="w-full rounded-xl border border-slate-700 bg-[#0b1320] px-3 py-2 font-mono text-sm text-white placeholder:text-slate-500"
+                className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 font-mono text-sm text-white placeholder:text-slate-500"
               />
             </div>
           </div>

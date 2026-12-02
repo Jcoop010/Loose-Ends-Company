@@ -22,6 +22,7 @@ import {
   type LeakCalculatorResult,
 } from '../../lib/growth/leakCalculatorEngine'
 import { submitCalculatorLead } from '../../lib/queries'
+import { BrandLogo } from '../../components/ui/BrandLogo'
 import { useAppRouter } from '../../state/RouterContext'
 
 export interface CalculatorPageProps {
@@ -119,8 +120,8 @@ export function CalculatorPage({
         Skip to leak calculator
       </a>
 
-      {/* Sticky Obsidian Dark Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1320]/95 backdrop-blur-xs">
+      {/* Sticky Midnight Navy Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -131,12 +132,15 @@ export function CalculatorPage({
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Home
             </button>
+            <span className="hidden md:inline-flex shrink-0">
+              <BrandLogo variant="dark" theme="dark" height={34} />
+            </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="truncate text-sm sm:text-base font-bold text-white">
+                <span className="md:hidden truncate text-sm sm:text-base font-bold text-white">
                   Loose Ends OS
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.16)] px-2.5 py-0.5 text-[11px] font-semibold text-[#fdba74]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.16)] px-2.5 py-0.5 text-[11px] font-semibold text-[#FF9F7A]">
                   <Calculator className="h-3 w-3" aria-hidden="true" />
                   Leak Estimator
                 </span>
@@ -175,7 +179,7 @@ export function CalculatorPage({
         <section className="exec-rail rounded-2xl border border-slate-800 p-6 sm:p-8 space-y-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-2.5 max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#fb923c]/40 bg-[rgba(234,88,12,0.14)] px-3 py-1 text-xs font-semibold text-[#fdba74]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 No Login Required · Deterministic Integer-Cent ROI Model
               </div>
@@ -202,7 +206,7 @@ export function CalculatorPage({
                     setTeamSeats(preset.input.teamSeats)
                     setMonthlyOverdueAndBillsCents(preset.input.monthlyOverdueAndBillsCents)
                   }}
-                  className="rounded-xl border border-slate-700 bg-[#0e1726] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#fb923c]/60 hover:bg-[#131f33] transition"
+                  className="rounded-xl border border-slate-700 bg-[#0e1726] px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#FF7849]/60 hover:bg-[#131f33] transition"
                 >
                   {preset.label}
                 </button>
@@ -216,7 +220,7 @@ export function CalculatorPage({
           {/* Left: 3 Sliders */}
           <section
             aria-label="Business metrics sliders"
-            className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-6"
+            className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-6"
           >
             <div>
               <h2 className="text-base font-bold text-white">1. Tune Your Monthly Baseline</h2>
@@ -236,7 +240,7 @@ export function CalculatorPage({
                 </label>
                 <span
                   id="calc-monthly-revenue-value"
-                  className="text-base font-extrabold text-[#fdba74] tabular-nums"
+                  className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
                 >
                   {formatCalculatorDollars(monthlyRevenueCents)}/mo
                 </span>
@@ -250,7 +254,7 @@ export function CalculatorPage({
                 value={monthlyRevenueCents}
                 aria-valuetext={`${formatCalculatorDollars(monthlyRevenueCents)} per month`}
                 onChange={e => setMonthlyRevenueCents(Number(e.target.value))}
-                className="w-full h-2 cursor-pointer accent-[#ea580c] bg-slate-800 rounded-lg"
+                className="w-full h-2 cursor-pointer accent-[#F2541B] bg-slate-800 rounded-lg"
               />
               <div className="flex justify-between text-[11px] text-slate-400 tabular-nums">
                 <span>$20,000</span>
@@ -269,7 +273,7 @@ export function CalculatorPage({
                 </label>
                 <span
                   id="calc-team-seats-value"
-                  className="text-base font-extrabold text-[#fdba74] tabular-nums"
+                  className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
                 >
                   {teamSeats} seats
                 </span>
@@ -283,7 +287,7 @@ export function CalculatorPage({
                 value={teamSeats}
                 aria-valuetext={`${teamSeats} software seats`}
                 onChange={e => setTeamSeats(Number(e.target.value))}
-                className="w-full h-2 cursor-pointer accent-[#ea580c] bg-slate-800 rounded-lg"
+                className="w-full h-2 cursor-pointer accent-[#F2541B] bg-slate-800 rounded-lg"
               />
               <div className="flex justify-between text-[11px] text-slate-400 tabular-nums">
                 <span>3 seats</span>
@@ -302,7 +306,7 @@ export function CalculatorPage({
                 </label>
                 <span
                   id="calc-overdue-bills-value"
-                  className="text-base font-extrabold text-[#fdba74] tabular-nums"
+                  className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
                 >
                   {formatCalculatorDollars(monthlyOverdueAndBillsCents)}/mo
                 </span>
@@ -316,7 +320,7 @@ export function CalculatorPage({
                 value={monthlyOverdueAndBillsCents}
                 aria-valuetext={`${formatCalculatorDollars(monthlyOverdueAndBillsCents)} per month`}
                 onChange={e => setMonthlyOverdueAndBillsCents(Number(e.target.value))}
-                className="w-full h-2 cursor-pointer accent-[#ea580c] bg-slate-800 rounded-lg"
+                className="w-full h-2 cursor-pointer accent-[#F2541B] bg-slate-800 rounded-lg"
               />
               <div className="flex justify-between text-[11px] text-slate-400 tabular-nums">
                 <span>$2,000</span>
@@ -344,7 +348,7 @@ export function CalculatorPage({
           >
             {/* Primary Output Grid */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-emerald-500/35 bg-[#0b1320] p-5 space-y-1.5">
+              <div className="rounded-2xl border border-emerald-500/35 bg-[#0D1B2A] p-5 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                   <DollarSign className="h-3.5 w-3.5" aria-hidden="true" />
                   Annual Seat-Tax Savings
@@ -361,8 +365,8 @@ export function CalculatorPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#fb923c]/40 bg-[#0b1320] p-5 space-y-1.5">
-                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#fdba74]">
+              <div className="rounded-2xl border border-[#FF7849]/40 bg-[#0D1B2A] p-5 space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF9F7A]">
                   <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
                   Est. Recoverable Cash
                 </div>
@@ -378,7 +382,7 @@ export function CalculatorPage({
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-700 bg-[#0b1320] p-5 space-y-1.5">
+              <div className="rounded-2xl border border-slate-700 bg-[#0D1B2A] p-5 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   ROI Payback Period
@@ -396,7 +400,7 @@ export function CalculatorPage({
             </div>
 
             {/* Line-Item Recoverable Cash Breakdown */}
-            <div className="rounded-2xl border border-slate-800 bg-[#0b1320] p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-white">
                   Where Your Annual Cash Leaks &amp; Recovers
@@ -451,11 +455,11 @@ export function CalculatorPage({
             <form
               onSubmit={handleCaptureSubmit}
               noValidate
-              className="rounded-2xl border-2 border-[#ea580c] bg-[#0b1320] p-5 sm:p-6 space-y-4 shadow-lg"
+              className="rounded-2xl border-2 border-[#F2541B] bg-[#0D1B2A] p-5 sm:p-6 space-y-4 shadow-lg"
             >
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#fdba74]">
-                  <ShieldCheck className="h-4 w-4 text-[#fb923c]" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF9F7A]">
+                  <ShieldCheck className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
                   Step 2 · Verify On Your Own CSV in Read-Only Shadow Mode
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white">
