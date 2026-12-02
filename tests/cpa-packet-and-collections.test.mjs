@@ -354,6 +354,16 @@ try {
     await new Promise(r => setTimeout(r, 30))
   })
 
+  const expandAdvanced = Array.from(w.document.querySelectorAll('button')).find(b =>
+    b.textContent?.includes('Show advanced modules'),
+  )
+  if (expandAdvanced) {
+    await act(async () => {
+      expandAdvanced.click()
+      await new Promise(r => setTimeout(r, 20))
+    })
+  }
+
   const r4aBox = w.document.getElementById('release-4a-sandbox')
   assert.ok(r4aBox, 'Release 4A sandbox container must render')
 

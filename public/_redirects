@@ -1,0 +1,17 @@
+# SPA fallback for Netlify-compatible hosts (static assets still served as files).
+/pricing    /index.html   200
+/about      /index.html   200
+/features   /index.html   200
+/login      /index.html   200
+/workspace  /index.html   200
+/workspace/*  /index.html   200
+/app        /index.html   200
+/app/*      /index.html   200
+/dashboard  /index.html   200
+/dashboard/*  /index.html   200
+/demo       /index.html   200
+/demo/*     /index.html   200
+/calculator /index.html   200
+/calculator/* /index.html   200
+/portal/*   /index.html   200
+/*          /index.html   200

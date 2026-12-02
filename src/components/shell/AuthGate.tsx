@@ -330,7 +330,7 @@ export function AuthGate({
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-between overflow-y-auto bg-slate-100/70 px-4 py-3 sm:px-6 sm:py-5">
+    <div className="min-h-screen flex flex-col justify-between overflow-y-auto bg-[var(--surface-canvas)] px-4 py-3 sm:px-6 sm:py-5">
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between py-1">
         <button
           type="button"

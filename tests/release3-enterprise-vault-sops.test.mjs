@@ -265,6 +265,16 @@ try {
     await new Promise(r => setTimeout(r, 30))
   })
 
+  const expandAdvanced = Array.from(w.document.querySelectorAll('button')).find(b =>
+    b.textContent?.includes('Show advanced modules'),
+  )
+  if (expandAdvanced) {
+    await act(async () => {
+      expandAdvanced.click()
+      await new Promise(r => setTimeout(r, 20))
+    })
+  }
+
   assert.equal(demoApi.state.osComplianceItems.length, 3)
   assert.equal(demoApi.state.osLivingSops.length, 3)
   assert.ok(w.document.body.textContent.includes('Command Bar'))

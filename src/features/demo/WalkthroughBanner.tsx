@@ -15,7 +15,7 @@ const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     section: 'command',
     title: 'Command Center Leaks',
     instruction:
-      'Review documented leaks across overdue invoices, the unbilled Oak Street Bakery cooler job, and stalled quotes—then create a deduplicated follow-up task in 1 click.',
+      'Review documented leaks across overdue invoices, the unbilled Oak Street Kitchen cooler job, and stalled quotes—then create a deduplicated follow-up task in 1 click.',
   },
   {
     number: 2,
