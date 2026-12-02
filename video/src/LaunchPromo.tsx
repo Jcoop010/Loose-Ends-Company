@@ -13,17 +13,24 @@
  *   workflows  0:21–0:32  Live /demo/autopilot then /demo/inventory
  *   outro      0:32–0:40  Logo, closing line, looseendsos.app
  *
- * AUDIO HOOKS
- * -----------
- * Drop files into video/public/audio/ and uncomment the <Audio /> tags at the
- * bottom of this component:
+ * AUDIO
+ * -----
+ * The film plays a pre-mixed 40s program from video/public/audio/soundtrack.wav
+ * (VO + ducked music bed, about –16.5 LUFS, true peak –1.5 dBFS). Stems:
  *
- *   public/audio/voiceover.wav   — 40s VO, mixed to –14 LUFS
- *   public/audio/bed.wav         — subtle music bed, keep volume around 0.16–0.22
- *   public/audio/whoosh.wav      — optional transition accents at scene starts
+ *   public/audio/soundtrack.wav  — final mix used by <Audio />
+ *   public/audio/voiceover.wav   — 40s VO stem, –16.0 LUFS, light de-ess
+ *   public/audio/bed.wav         — 40s music stem (unducked), about –28 LUFS
  *
- * Scene-start frame numbers (for cueing VO / SFX):
- *   hook 0 | migration 240 | shadow 720 | workflows 1260 | outro 1920
+ * VO cue times (seconds from start; lines do not read the on-screen supers):
+ *   0.80  Nothing falls through.
+ *   4.80  A read-only export is enough to begin. Your live books stay untouched.
+ *  12.80  Shadow Mode catches unbilled work and unpaid invoices.
+ *  22.00  Every action waits for your approval.
+ *  27.20  Stock, orders, and fulfillment stay in one view.
+ *  33.50  This is Loose Ends.
+ *
+ * Scene-start frame numbers: hook 0 | migration 240 | shadow 720 | workflows 1260 | outro 1920
  *
  * Captures live in .video-build/captures/ (gitignored). Re-run:
  *   python3 scripts/capture-launch-promo.py
@@ -32,7 +39,7 @@
 import React from 'react';
 import {
   AbsoluteFill,
-  // Audio,
+  Audio,
   Img,
   OffthreadVideo,
   interpolate,
@@ -344,10 +351,11 @@ export const LaunchPromo: React.FC = () => {
       </Scene>
 
       {/*
-        AUDIO HOOKS — uncomment after placing files in video/public/audio/
-        <Audio src={staticFile('audio/voiceover.wav')} />
-        <Audio src={staticFile('audio/bed.wav')} volume={0.18} />
+        Stems are also in video/public/audio/ (voiceover.wav, bed.wav) if you
+        need to remix. The program mix already ducks the bed under the VO,
+        so do not play the stems at the same time as soundtrack.wav.
       */}
+      <Audio src={staticFile('audio/soundtrack.wav')} />
       {f /* keep frame hook referenced so timing comments stay accurate */ && null}
     </AbsoluteFill>
   );

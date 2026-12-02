@@ -19,7 +19,9 @@ Edit `video/src/LaunchPromo.tsx`, specifically the `SCENES` object at the top:
 | `workflows` | 0:21–0:32 | `callout` |
 | `outro` | 0:32–0:40 | `line`, `url` |
 
-`from` and `dur` are in frames at 60fps (240 frames = 4 seconds). Audio drop-in comments are in the same file.
+`from` and `dur` are in frames at 60fps (240 frames = 4 seconds).
+
+The voiceover script, cue times, and music license are in `video/public/audio/VOICEOVER.md` and `video/public/audio/LICENSE.md`. To change VO copy, regenerate the stem, rebuild `soundtrack.wav`, and re-render (or remux) the MP4. Cue times and the current script are also documented at the top of `video/src/LaunchPromo.tsx`.
 
 ## Recapture live UI
 
@@ -36,6 +38,8 @@ LE_BASE_URL=http://127.0.0.1:5177 python3 scripts/capture-launch-promo.py
 
 ```bash
 cd video
-npx remotion render src/index.ts LaunchPromo ../public/videos/loose-ends-launch.mp4 --codec=h264 --crf=16 --muted --browser-executable=/usr/bin/google-chrome
+npx remotion render src/index.ts LaunchPromo ../public/videos/loose-ends-launch.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=192k --browser-executable=/usr/bin/google-chrome
 npx remotion still src/index.ts LaunchPromo ../public/videos/loose-ends-launch-poster.jpg --frame=198 --browser-executable=/usr/bin/google-chrome
 ```
+
+A pixel-identical alternative, used for the narrated master so the picture stays exactly as already rendered, is to mux `video/public/audio/soundtrack.wav` onto the existing silent MP4 with ffmpeg (`-c:v copy -c:a aac`).
