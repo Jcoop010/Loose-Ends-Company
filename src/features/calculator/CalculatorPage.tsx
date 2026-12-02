@@ -24,6 +24,7 @@ import {
 import { submitCalculatorLead } from '../../lib/queries'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { useAppRouter } from '../../state/RouterContext'
+import { usePageMeta } from '../../lib/usePageMeta'
 
 export interface CalculatorPageProps {
   onSubmitLead?: (params: {
@@ -37,6 +38,10 @@ export function CalculatorPage({
   onSubmitLead = submitCalculatorLead,
   onHandoff,
 }: CalculatorPageProps): React.ReactElement {
+  usePageMeta(
+    'Leak calculator — Loose Ends OS',
+    'Estimate what per-seat software, unbilled work, late payments, and supplier price hikes cost you each year. No sign-up.',
+  )
   const { navigate } = useAppRouter()
 
   const [monthlyRevenueCents, setMonthlyRevenueCents] = useState<number>(
@@ -99,15 +104,15 @@ export function CalculatorPage({
       })
       setSubmittedNotice(
         res.duplicate
-          ? `Checklist already queued for ${res.email} — launching /demo sandbox…`
-          : `Shadow Audit checklist saved for ${res.email} — launching /demo sandbox…`,
+          ? `Your checklist is already on its way to ${res.email}. Opening the demo…`
+          : `Checklist on its way to ${res.email}. Opening the demo…`,
       )
       routeToLiveSandbox()
     } catch (err) {
       setFormError(
         err instanceof Error
           ? err.message
-          : 'Could not save your checklist request right now. Please try again.',
+          : "We couldn't send your checklist. Please try again.",
       )
     } finally {
       setSubmitting(false)
@@ -141,12 +146,10 @@ export function CalculatorPage({
                   Loose Ends OS
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.16)] px-2.5 py-0.5 text-[11px] font-semibold text-[#FF9F7A]">
-                  <Calculator className="h-3 w-3" aria-hidden="true" />
-                  Leak Estimator
-                </span>
+                  <Calculator className="h-3 w-3" aria-hidden="true" /> Leak calculator </span>
               </div>
               <p className="hidden sm:block truncate text-xs text-slate-400">
-                QuickBooks &amp; Ops Leak Estimator · Flat $199/mo unlimited seats
+                Estimate your leaks · $199/mo, unlimited seats
               </p>
             </div>
           </div>
@@ -165,7 +168,7 @@ export function CalculatorPage({
               className="exec-btn-primary !px-3.5 !py-1.5 !text-xs touch-target"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              Live Sandbox (/demo)
+              Live demo
             </button>
           </div>
         </div>
@@ -181,16 +184,16 @@ export function CalculatorPage({
             <div className="space-y-2.5 max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                No Login Required · Deterministic Integer-Cent ROI Model
+                No sign-up · Exact math
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-                QuickBooks &amp; Ops Leak Estimator
-              </h1>
+              How much is slipping through the cracks?
+            </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                See what per-seat QuickBooks/Zoho/CRM bloat, unbilled quotes, overdue AR, and
-                &gt;10% supplier price creep cost your shop each year — and how fast flat{' '}
+                See what per-seat software, unbilled work, late payments, and supplier price hikes
+                cost you each year, and how fast Loose Ends OS at{' '}
                 <strong className="text-white tabular-nums">
-                  {formatCalculatorDollars(LOOSE_ENDS_MONTHLY_CENTS)}/mo unlimited seats
+                  {formatCalculatorDollars(LOOSE_ENDS_MONTHLY_CENTS)}/mo with unlimited seats
                 </strong>{' '}
                 pays for itself.
               </p>
@@ -223,9 +226,9 @@ export function CalculatorPage({
             className="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-6"
           >
             <div>
-              <h2 className="text-base font-bold text-white">1. Tune Your Monthly Baseline</h2>
+              <h2 className="text-base font-bold text-white">Your numbers</h2>
               <p className="mt-1 text-xs text-slate-400">
-                Adjust all 3 sliders to model your exact team headcount and monthly AR/AP volume.
+                Move the three sliders to match your business.
               </p>
             </div>
 
@@ -235,9 +238,7 @@ export function CalculatorPage({
                 <label
                   htmlFor="calc-monthly-revenue"
                   className="text-xs font-bold uppercase tracking-wider text-slate-200"
-                >
-                  Monthly Revenue
-                </label>
+                > Monthly revenue </label>
                 <span
                   id="calc-monthly-revenue-value"
                   className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
@@ -268,9 +269,7 @@ export function CalculatorPage({
                 <label
                   htmlFor="calc-team-seats"
                   className="text-xs font-bold uppercase tracking-wider text-slate-200"
-                >
-                  Team Size / Software Seats
-                </label>
+                > Team size </label>
                 <span
                   id="calc-team-seats-value"
                   className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
@@ -291,7 +290,7 @@ export function CalculatorPage({
               />
               <div className="flex justify-between text-[11px] text-slate-400 tabular-nums">
                 <span>3 seats</span>
-                <span>50 seats (QBO/CRM tax eliminated)</span>
+                <span>50 seats</span>
               </div>
             </div>
 
@@ -302,7 +301,7 @@ export function CalculatorPage({
                   htmlFor="calc-overdue-bills"
                   className="text-xs font-bold uppercase tracking-wider text-slate-200"
                 >
-                  Monthly Overdue Invoices + Vendor Bills
+                  Overdue invoices and vendor bills per month
                 </label>
                 <span
                   id="calc-overdue-bills-value"
@@ -330,13 +329,13 @@ export function CalculatorPage({
 
             {/* Audit Basis Transparency Note */}
             <div className="rounded-xl border border-slate-800 bg-[#131f33]/70 p-3.5 text-[11px] text-slate-300 space-y-1">
-              <p className="font-semibold text-white">Deterministic Formula Basis</p>
+              <p className="font-semibold text-white">How we calculate (assumptions)</p>
               <p className="tabular-nums">
-                • Seat Tax: $150 QBO base + $79/seat/mo vs flat $199/mo unlimited seats
+                • Software: assumes $150/mo plus $79 per user for a typical per-seat setup, compared with $199/mo flat
               </p>
               <p className="tabular-nums">
-                • Recoverable Cash: 1.5% unbilled quotes + 6.0% overdue AR recovery + 4.5% vendor
-                spike/duplicate protection
+                • Recoverable cash, assumed rates: 1.5% of revenue from unbilled work, 6% of overdue balances,
+                4.5% of vendor bills
               </p>
             </div>
           </section>
@@ -351,7 +350,7 @@ export function CalculatorPage({
               <div className="rounded-2xl border border-emerald-500/35 bg-[#0D1B2A] p-5 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300">
                   <DollarSign className="h-3.5 w-3.5" aria-hidden="true" />
-                  Annual Seat-Tax Savings
+                  Software savings per year
                 </div>
                 <p
                   data-testid="calc-annual-seat-savings"
@@ -360,15 +359,15 @@ export function CalculatorPage({
                   {formatCalculatorExactCents(estimate.annual_seat_tax_savings_cents)}
                 </p>
                 <p className="text-xs text-slate-300 tabular-nums">
-                  {formatCalculatorExactCents(estimate.monthly_seat_tax_savings_cents)}/mo saved vs{' '}
-                  {formatCalculatorExactCents(estimate.legacy_monthly_cents)}/mo legacy stack
+                  {formatCalculatorExactCents(estimate.monthly_seat_tax_savings_cents)}/mo saved vs.{' '}
+                  {formatCalculatorExactCents(estimate.legacy_monthly_cents)}/mo for a per-seat setup
                 </p>
               </div>
 
               <div className="rounded-2xl border border-[#FF7849]/40 bg-[#0D1B2A] p-5 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF9F7A]">
                   <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  Est. Recoverable Cash
+                  Estimated recoverable cash
                 </div>
                 <p
                   data-testid="calc-annual-recoverable-cash"
@@ -377,15 +376,15 @@ export function CalculatorPage({
                   {formatCalculatorExactCents(estimate.annual_recoverable_cash_cents)}
                 </p>
                 <p className="text-xs text-slate-300 tabular-nums">
-                  {formatCalculatorExactCents(estimate.monthly_recoverable_cash_cents)}/mo unbilled
-                  quotes, AR &amp; AP leaks
+                  {formatCalculatorExactCents(estimate.monthly_recoverable_cash_cents)}/mo from unbilled work,
+                  late payments, and vendor bills
                 </p>
               </div>
 
               <div className="rounded-2xl border border-slate-700 bg-[#0D1B2A] p-5 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  ROI Payback Period
+                  Pays for itself in
                 </div>
                 <p
                   data-testid="calc-payback-days"
@@ -394,7 +393,7 @@ export function CalculatorPage({
                   {estimate.payback_days} day{estimate.payback_days === 1 ? '' : 's'}
                 </p>
                 <p className="text-xs text-slate-300 tabular-nums">
-                  Break-even on flat $199.00/mo ({formatCalculatorExactCents(estimate.annual_total_impact_cents)}/yr total impact)
+                  Based on $199/mo ({formatCalculatorExactCents(estimate.annual_total_impact_cents)}/yr total impact)
                 </p>
               </div>
             </div>
@@ -403,17 +402,17 @@ export function CalculatorPage({
             <div className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-                  Where Your Annual Cash Leaks &amp; Recovers
+                  Where the money goes
                 </h2>
                 <span className="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 tabular-nums">
-                  Combined Impact: {formatCalculatorExactCents(estimate.annual_total_impact_cents)}/yr
+                  Total per year: {formatCalculatorExactCents(estimate.annual_total_impact_cents)}/yr
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Unbilled Completed Quotes
+                    Unbilled work
                   </span>
                   <p className="text-lg font-bold text-white tabular-nums">
                     {formatCalculatorExactCents(estimate.annual_unbilled_quotes_cents)}/yr
@@ -425,27 +424,25 @@ export function CalculatorPage({
 
                 <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    Overdue AR Collections
+                    Late payments collected
                   </span>
                   <p className="text-lg font-bold text-white tabular-nums">
                     {formatCalculatorExactCents(estimate.annual_overdue_ar_recovery_cents)}/yr
                   </p>
                   <p className="text-[11px] text-slate-400 tabular-nums">
-                    {formatCalculatorExactCents(estimate.monthly_overdue_ar_recovery_cents)}/mo via
-                    Day 3/10/21 nudges
+                    {formatCalculatorExactCents(estimate.monthly_overdue_ar_recovery_cents)}/mo with reminders on days 3, 10, and 21
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3.5 space-y-1">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    &gt;10% Vendor Spikes Frozen
+                    Vendor price hikes over 10%
                   </span>
                   <p className="text-lg font-bold text-white tabular-nums">
                     {formatCalculatorExactCents(estimate.annual_vendor_spike_savings_cents)}/yr
                   </p>
                   <p className="text-[11px] text-slate-400 tabular-nums">
-                    {formatCalculatorExactCents(estimate.monthly_vendor_spike_savings_cents)}/mo caught
-                    via 3-Way Match
+                    {formatCalculatorExactCents(estimate.monthly_vendor_spike_savings_cents)}/mo caught by matching bills to orders
                   </p>
                 </div>
               </div>
@@ -460,14 +457,14 @@ export function CalculatorPage({
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF9F7A]">
                   <ShieldCheck className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
-                  Step 2 · Verify On Your Own CSV in Read-Only Shadow Mode
+                  Next: check it against your real numbers
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-white">
-                  Send me my custom Shadow Audit checklist
+                  Get your Shadow Mode checklist
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300">
-                  Enter your email to save this estimate and launch the interactive air-gapped
-                  sandbox immediately.
+                  We&apos;ll email your estimate and a checklist for running Shadow Mode on your own
+                export, then open the live demo.
                 </p>
               </div>
 
@@ -494,7 +491,7 @@ export function CalculatorPage({
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="flex-1">
                   <label htmlFor="calculator-lead-email" className="sr-only">
-                    Work email for Shadow Audit checklist
+                    Work email for your Shadow Mode checklist
                   </label>
                   <input
                     id="calculator-lead-email"
@@ -513,8 +510,8 @@ export function CalculatorPage({
                 >
                   <span>
                     {submitting
-                      ? 'Unlocking /demo…'
-                      : 'Email my custom Shadow Audit checklist & unlock live sandbox'}
+                      ? 'Sending…'
+                      : 'Email my checklist'}
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>

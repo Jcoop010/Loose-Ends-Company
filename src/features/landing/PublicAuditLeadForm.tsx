@@ -3,13 +3,13 @@ import { CheckCircle2, ClipboardCheck, Send } from 'lucide-react'
 import { submitPublicLead } from '../../lib/queries'
 
 const BUSINESS_TYPES = [
-  'Service & Field Operations',
-  'Agency / Consulting',
-  'E-Commerce & Retail',
-  'Wholesale & Distribution',
-  'Medical / Dental / Clinic',
-  'SaaS / B2B Operations',
-  'Other Business',
+  'Field services',
+  'Agency or consulting',
+  'E-commerce and retail',
+  'Wholesale and distribution',
+  'Medical or dental clinic',
+  'SaaS or B2B',
+  'Other',
 ]
 
 export function PublicAuditLeadForm(): React.ReactElement {
@@ -30,7 +30,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
     const trimmedEmail = email.trim()
     const trimmedPhone = phone.trim()
     if (!name.trim() || !business.trim() || !trimmedPhone || !trimmedEmail) {
-      setError('Please enter your name, company name, phone number, and work email.')
+      setError('Please add your name, company, phone, and work email.')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
@@ -38,7 +38,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       return
     }
     if (trimmedPhone.replace(/\D/g, '').length < 7) {
-      setError('Enter a valid phone number so we can share your audit summary.')
+      setError('Enter a valid phone number.')
       return
     }
 
@@ -57,7 +57,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       setError(
         err instanceof Error
           ? err.message
-          : 'Your audit request could not be submitted right now. Please try again.',
+          : "We couldn't send your request. Please try again.",
       )
     } finally {
       setSubmitting(false)
@@ -77,12 +77,11 @@ export function PublicAuditLeadForm(): React.ReactElement {
           </div>
           <div>
             <h3 className="text-lg font-bold text-slate-900">
-              Audit Request Received for {business.trim()}
+              Thanks, we&apos;ve got it.
             </h3>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              We recorded your request for <strong>{email.trim().toLowerCase()}</strong>. Our
-              onboarding team will prepare a 10-minute walkthrough showing how your quotes, parts,
-              completed jobs, and unpaid invoices reconcile in one workspace.
+              We&apos;ll contact you at <strong>{email.trim().toLowerCase()}</strong> to schedule the
+              48-hour pilot for {business.trim()}.
             </p>
             <button
               type="button"
@@ -96,7 +95,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
               }}
               className="mt-4 exec-btn-secondary !text-xs touch-target"
             >
-              Submit Another Request
+              Send another request
             </button>
           </div>
         </div>
@@ -112,10 +111,11 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <h3 className="text-base sm:text-lg font-bold text-slate-900">
-            Free 10-Minute Revenue & Billing Leak Audit
+            Start your 48-hour pilot ($249)
           </h3>
           <p className="text-xs text-slate-600">
-            See where unapproved quotes, unbilled completed jobs, and past-due invoices stall.
+            Find $500+ in hidden leaks in 48 hours, or pay $0. Tell us about your business and
+            we&apos;ll be in touch to schedule it. No payment is taken on this form.
           </p>
         </div>
       </div>
@@ -132,7 +132,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-name" className="exec-label">
-            Your Name
+            Name
           </label>
           <input
             id="lead-name"
@@ -147,7 +147,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <label htmlFor="lead-business" className="exec-label">
-            Company Name
+            Company
           </label>
           <input
             id="lead-business"
@@ -165,7 +165,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-email" className="exec-label">
-            Work Email
+            Work email
           </label>
           <input
             id="lead-email"
@@ -180,7 +180,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <label htmlFor="lead-phone" className="exec-label">
-            Direct Phone
+            Phone
           </label>
           <input
             id="lead-phone"
@@ -197,7 +197,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-trade" className="exec-label">
-          Primary Trade / Industry
+          Industry
         </label>
         <select
           id="lead-trade"
@@ -215,12 +215,12 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-problem" className="exec-label">
-          Where do jobs or invoices slip through the cracks today? (Optional)
+          Where does money slip through the cracks today? (optional)
         </label>
         <textarea
           id="lead-problem"
           rows={3}
-          placeholder="e.g., Techs finish emergency calls before parts & labor get billed, or $4k+ replacement quotes sit unapproved."
+          placeholder="For example: jobs get finished before they're billed, or big quotes sit unanswered."
           value={biggestProblem}
           onChange={e => setBiggestProblem(e.target.value)}
           className="exec-input"
@@ -233,7 +233,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
         className="exec-btn-primary w-full touch-target"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        {submitting ? 'Submitting Audit Request…' : 'Request My 10-Minute Leak Audit'}
+        {submitting ? 'Sending…' : 'Start my $249 pilot'}
       </button>
     </form>
   )

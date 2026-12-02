@@ -43,7 +43,7 @@ const CATEGORY_FILTER_OPTIONS: ReadonlyArray<{
   { value: 'unbilled_quote', label: 'Unbilled Quotes' },
   { value: 'overdue_ar', label: 'Overdue AR' },
   { value: 'duplicate_vendor_charge', label: 'Duplicate Charges' },
-  { value: 'recurring_creep', label: 'Recurring Creep' },
+  { value: 'recurring_creep', label: 'Price creep' },
 ]
 
 function categoryBadgeTone(category: ShadowFindingCategory): 'brand' | 'rose' | 'amber' | 'neutral' {
@@ -93,7 +93,7 @@ export function ShadowModePage(): React.ReactElement {
         )
       } catch (err) {
         toast.error(
-          'Unable to load Shadow Mode sessions',
+          "We couldn't load your Shadow Mode scans",
           err instanceof Error ? err.message : 'Retry loading Shadow Mode.',
         )
       } finally {
@@ -169,13 +169,13 @@ export function ShadowModePage(): React.ReactElement {
       setLastAnalysisMeta(analysis)
       setLatestPromotionLedger(null)
       toast.success(
-        'Shadow scan complete',
-        `Detected ${formatCents(saved.session.total_leak_cents)} across ${saved.findings.length} finding(s) without touching live books.`,
+        'Scan complete',
+        `Found ${formatCents(saved.session.total_leak_cents)} across ${saved.findings.length} ${saved.findings.length === 1 ? 'finding' : 'findings'}. Your books weren't touched.`,
       )
     } catch (err) {
       toast.error(
-        'Shadow CSV scan failed',
-        err instanceof Error ? err.message : 'Check CSV columns and try again.',
+        "We couldn't read that file",
+        err instanceof Error ? err.message : "Make sure it's a CSV export and try again.",
       )
     } finally {
       setAnalyzing(false)
@@ -247,8 +247,8 @@ export function ShadowModePage(): React.ReactElement {
       })
       setLatestPromotionLedger(res.ledgerEntry)
       toast.success(
-        'Promoted to Live OS + Agent Ledger',
-        `${promotableCount} verified record(s) logged with 1-Click Undo protection.`,
+        'Promoted',
+        `${promotableCount} ${promotableCount === 1 ? 'record' : 'records'} added to your workspace. You can undo this anytime.`,
       )
     } catch (err) {
       toast.error(
@@ -270,9 +270,9 @@ export function ShadowModePage(): React.ReactElement {
       })
       setLatestPromotionLedger(reversed)
       await loadShadowState(true)
-      toast.info('1-Click Undo completed', 'Shadow session restored to ready status cleanly.')
+      toast.info('Undone', 'Everything is back the way it was.')
     } catch (err) {
-      toast.error('Undo failed', err instanceof Error ? err.message : 'Retry 1-Click Undo.')
+      toast.error('Undo failed', err instanceof Error ? err.message : 'Try undoing again.')
     } finally {
       setUndoing(false)
     }
@@ -287,12 +287,13 @@ export function ShadowModePage(): React.ReactElement {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-bold text-slate-50">
-              Shadow Mode · Zero-Migration Leak Scanner
+              Shadow Mode leak scanner
             </h2>
-            <Badge tone="brand">Read-Only Sandbox</Badge>
+            <Badge tone="brand">Read-only</Badge>
           </div>
           <p className="mt-0.5 text-xs text-slate-400">
-            Drop QuickBooks, Zoho, Stripe, or bank CSV exports to uncover leaked revenue &amp; duplicate vendor spend before migrating a single live ledger row.
+            Drop in a QuickBooks, Zoho, Stripe, or bank export. Find lost revenue and duplicate
+            charges before you touch your live books.
           </p>
         </div>
 
@@ -319,10 +320,11 @@ export function ShadowModePage(): React.ReactElement {
           <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
           <div>
             <p className="text-xs font-bold text-emerald-300">
-              Shadow Mode Active — Live Books Untouched
+              Your live books are untouched
             </p>
             <p className="text-[11px] text-slate-300">
-              CSV analysis runs deterministically in integer cents inside an isolated shadow ledger. Live invoices, customer balances, and books stay untouched until you explicitly click Promote.
+              We analyze a separate copy of your data. Nothing changes in your live invoices or
+            balances until you choose Promote.
             </p>
           </div>
         </div>
@@ -360,10 +362,11 @@ export function ShadowModePage(): React.ReactElement {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-50">
-                  Drag &amp; Drop QuickBooks, Zoho, Stripe, or Bank CSV Export
+                  Drop a CSV export here
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">
-                  Auto-maps Estimate/Quote, Invoice/AR, Vendor Bill, Credit Card, and Subscription columns using exact penny-accurate math.
+                  We recognize quote, invoice, vendor bill, card, and subscription columns
+                automatically.
                 </p>
               </div>
             </div>
@@ -388,7 +391,7 @@ export function ShadowModePage(): React.ReactElement {
                 className="exec-btn-secondary !text-xs touch-target"
               >
                 <FileSpreadsheet className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
-                {analyzing ? 'Scanning CSV…' : 'Choose CSV File'}
+                {analyzing ? 'Scanning CSV…' : 'Choose file'}
               </button>
               <button
                 type="button"
@@ -396,9 +399,7 @@ export function ShadowModePage(): React.ReactElement {
                 onClick={() => void handleLoadSample()}
                 className="exec-btn-primary !text-xs touch-target"
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
-                Load Sample QuickBooks Export
-              </button>
+                <Sparkles className="h-4 w-4" aria-hidden="true" /> Try sample QuickBooks data </button>
             </div>
           </div>
         </div>
@@ -409,7 +410,7 @@ export function ShadowModePage(): React.ReactElement {
               htmlFor="shadow-session-select"
               className="text-xs font-semibold text-slate-300"
             >
-              Shadow Scan History ({sessions.length})
+              Scan history ({sessions.length})
             </label>
             <select
               id="shadow-session-select"
@@ -444,7 +445,7 @@ export function ShadowModePage(): React.ReactElement {
         <>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <MetricCard
-              label="Total Recoverable Dollars"
+              label="Total recoverable"
               value={formatCents(totalRecoverableCents)}
               subtitle={`${openFindings.length} active leak(s) · ${activeSession.row_count} rows scanned`}
               badge={{
@@ -462,19 +463,19 @@ export function ShadowModePage(): React.ReactElement {
             <MetricCard
               label="Overdue AR"
               value={formatCents(categoryTotals.overdue_ar)}
-              subtitle="Past-due open customer invoices"
+              subtitle="Customer invoices past due"
               accent={categoryTotals.overdue_ar > 0 ? 'rose' : 'slate'}
             />
             <MetricCard
-              label="Duplicate Vendor"
+              label="Duplicate charges"
               value={formatCents(categoryTotals.duplicate_vendor_charge)}
-              subtitle="Exact repeat charges <= 14 days"
+              subtitle="Same charge twice within 14 days"
               accent={categoryTotals.duplicate_vendor_charge > 0 ? 'amber' : 'slate'}
             />
             <MetricCard
-              label="Recurring Creep"
+              label="Price creep"
               value={formatCents(categoryTotals.recurring_creep)}
-              subtitle="Annualized SaaS/vendor hikes"
+              subtitle="Subscription and vendor increases, per year"
               accent={categoryTotals.recurring_creep > 0 ? 'emerald' : 'slate'}
             />
           </div>
@@ -494,7 +495,8 @@ export function ShadowModePage(): React.ReactElement {
                 ) : null}
               </div>
               <p className="text-xs text-slate-400">
-                Dismiss any false positive below, then promote verified records into the Agent Action Ledger with full 1-Click Undo.
+                Dismiss anything that isn&apos;t a real issue, then promote the rest. You can undo it in
+              one click.
               </p>
             </div>
 
@@ -507,7 +509,7 @@ export function ShadowModePage(): React.ReactElement {
                   className="exec-btn-secondary !text-xs border-amber-500/40 text-amber-300 touch-target"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  {undoing ? 'Reversing…' : '1-Click Undo Promotion'}
+                  {undoing ? 'Reversing…' : 'Undo promotion'}
                 </button>
               ) : null}
 
@@ -523,10 +525,10 @@ export function ShadowModePage(): React.ReactElement {
               >
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 {activeSession.status === 'promoted'
-                  ? 'Promoted to Live OS'
+                  ? 'Promoted'
                   : promoting
                     ? 'Promoting…'
-                    : 'Promote Clean Records to Live OS'}
+                    : 'Promote to workspace'}
               </button>
             </div>
           </section>
@@ -567,8 +569,8 @@ export function ShadowModePage(): React.ReactElement {
 
             {filteredFindings.length === 0 ? (
               <EmptyState
-                title="No matching leak findings"
-                description="Adjust category filters or load another CSV export to scan for unbilled quotes, overdue AR, duplicate charges, or recurring creep."
+                title="No findings match"
+                description="Try another filter or upload another export."
                 icon={<Radar className="h-5 w-5 text-[#FF7849]" aria-hidden="true" />}
               />
             ) : (
@@ -578,11 +580,11 @@ export function ShadowModePage(): React.ReactElement {
                     item.proof_summary ||
                     (typeof item.evidence_json.reason === 'string'
                       ? item.evidence_json.reason
-                      : 'Deterministic CSV anomaly detected')
+                      : 'Flagged from your export')
                   const recommended =
                     typeof item.evidence_json.recommended_action === 'string'
                       ? item.evidence_json.recommended_action
-                      : 'Verify record before promotion'
+                      : 'Review before promoting'
                   const refLabel =
                     typeof item.evidence_json.reference === 'string'
                       ? item.evidence_json.reference
@@ -630,7 +632,7 @@ export function ShadowModePage(): React.ReactElement {
                           {/* Plain-English Proof Card */}
                           <div className="rounded-lg border border-slate-700/80 bg-[#0D1B2A]/90 px-3 py-2 space-y-1">
                             <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                              <span>Deterministic Cent Proof</span>
+                              <span>Proof</span>
                               <span className="font-mono tabular-nums text-[#FF9F7A]">
                                 {item.amount_cents.toLocaleString('en-US')} cents
                               </span>
@@ -669,8 +671,8 @@ export function ShadowModePage(): React.ReactElement {
         </>
       ) : (
         <EmptyState
-          title="No Shadow Mode scans yet"
-          description="Click Load Sample QuickBooks Export or drop a QuickBooks, Zoho, Stripe, or bank CSV file above to uncover hidden leaks safely in read-only Shadow Mode."
+          title="No scans yet"
+          description="Upload an export or try the sample data to see what Shadow Mode finds."
           icon={<Radar className="h-6 w-6 text-[#FF7849]" aria-hidden="true" />}
         />
       )}

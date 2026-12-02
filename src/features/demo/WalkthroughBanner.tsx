@@ -13,37 +13,37 @@ const WALKTHROUGH_STEPS: WalkthroughStep[] = [
   {
     number: 1,
     section: 'command',
-    title: 'Command Center Leaks',
+    title: 'Find the leaks',
     instruction:
-      'Review documented leaks across overdue invoices, the unbilled Oak Street Bakery cooler job, and stalled quotes—then create a deduplicated follow-up task in 1 click.',
+      'Review unpaid invoices, stalled quotes, and an unbilled cooler repair for Oak Street Bakery. Turn any of them into a follow-up task in one click.',
   },
   {
     number: 2,
     section: 'pipeline',
-    title: 'Consent-Gated Pipeline',
+    title: 'Follow up the right way',
     instruction:
-      'Collect payment on an open opportunity, inspect recorded SMS/Email opt-in evidence, and test how revoked consent blocks outbound drafts automatically.',
+      "Collect on an open deal, check each customer's text and email opt-in, and watch drafts stop when consent is revoked.",
   },
   {
     number: 3,
     section: 'dispatch',
-    title: 'Dispatch & Unbilled Jobs',
+    title: 'Schedule and bill',
     instruction:
-      'Schedule a conflict-checked technician window or issue the missing invoice for the completed walk-in cooler repair to clear the leak immediately.',
+      'Book a technician without double-booking, or send the missing invoice for the finished cooler repair.',
   },
   {
     number: 4,
     section: 'inventory',
-    title: 'Low-Stock SKUs & POs',
+    title: 'Stay stocked',
     instruction:
-      'Inspect reserved EPA-608 refrigerant & capacitors, approve a draft Purchase Order, and mark a PO received to post stock back to on-hand inventory.',
+      'See which parts are reserved, approve a purchase order, and receive it into inventory.',
   },
   {
     number: 5,
     section: 'autopilot',
-    title: 'Owner-Gated Autopilot',
+    title: 'Approve the automation',
     instruction:
-      'Approve a queued high-value quote workflow run, toggle operating-hours enforcement, and inspect the immutable audit trail.',
+      'Approve a high-value quote before it runs, set business hours, and review the full audit trail.',
   },
 ]
 
@@ -60,7 +60,7 @@ export function WalkthroughBanner({
 
   return (
     <section
-      aria-label="Interactive sandbox walkthrough"
+      aria-label="Live demo tour"
       className="rounded-2xl border border-slate-800 exec-rail p-4 sm:p-5 shadow-lg"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -68,10 +68,10 @@ export function WalkthroughBanner({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-2.5 py-0.5 text-xs font-semibold tracking-tight text-[#FF9F7A]">
               <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              Air-Gapped Sandbox · Step {currentStep.number} of 5
+              Demo tour · Step {currentStep.number} of 5
             </span>
             <span className="text-xs text-slate-300">
-              In-memory HVAC sample ledger · Zero network or browser storage writes
+              Sample data from a fictional HVAC company. Nothing you do here is saved.
             </span>
           </div>
           <h2 className="text-base sm:text-lg font-bold text-white">
@@ -88,23 +88,21 @@ export function WalkthroughBanner({
             onClick={onOpenCalculator}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-100 hover:border-[#FF7849]/60 hover:bg-slate-800 touch-target transition"
           >
-            <Calculator className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" />
-            ROI Calculator
-          </button>
+            <Calculator className="h-3.5 w-3.5 text-[#FF7849]" aria-hidden="true" /> Leak calculator </button>
           <button
             type="button"
             onClick={onReset}
             className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#FF7849]/60 hover:bg-slate-800 touch-target transition"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Reset Sample Data
+            Reset demo
           </button>
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
             className="exec-btn-primary whitespace-nowrap !px-3.5 !py-2 !text-xs touch-target"
           >
-            Start Real Workspace
+            Start my workspace
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

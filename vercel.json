@@ -1,6 +1,18 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/revenue-checkup.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/revenue-checkup",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/dashboard",
@@ -54,7 +66,7 @@
       ]
     },
     {
-      "source": "/(revenue-checkup\\.html|downloads/.*)",
+      "source": "/downloads/(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",

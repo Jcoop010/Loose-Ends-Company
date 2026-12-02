@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readSrc } from './helpers/load-src-module.mjs'
 
-const checkupPage = readSrc('public/revenue-checkup.html')
+const leadForm = readSrc('src/features/landing/PublicAuditLeadForm.tsx')
 const consentPanel = readSrc('src/features/workspaces/pipeline-quotes/ConsentDraftsPanel.tsx')
 const verifiedCard = readSrc('src/features/workspaces/command-center/VerifiedRevenueCard.tsx')
 const edgeFn = readSrc('src/lib/edgeFunctions.ts')
@@ -12,6 +12,7 @@ assert.match(verifiedCard, /tracked separately from self-reported paid/)
 assert.match(edgeFn, /create-subscription-checkout/)
 assert.match(edgeFn, /checkout\.stripe\.com/)
 assert.match(html, /src="\/src\/main\.tsx"/)
-assert.match(checkupPage, /Get up and running in three steps/)
+assert.match(leadForm, /Start your 48-hour pilot \(\$249\)/)
+assert.match(leadForm, /No payment is taken on this form/)
 
 console.log('Sellable onboarding guidance and checkout path validated')

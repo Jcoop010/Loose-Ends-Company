@@ -22,68 +22,68 @@ const FIVE_PILLARS = [
     title: 'Command Center',
     icon: LayoutDashboard,
     summary:
-      'Evidence-backed leak scanner across overdue invoices, unbilled delivered work, stalled quotes, and open commitments—paired with strict separation between Stripe-verified settlements and owner-reported payments.',
+      'Every leak at a glance: unpaid invoices, unbilled work, and stalled quotes, each tied to the record behind it.',
   },
   {
     step: '02',
-    title: 'CRM & Pipeline',
+    title: 'Customers & pipeline',
     icon: FileSpreadsheet,
     summary:
-      'Customer 360 timelines, qualified lead discovery, revision-tracked quotes, and follow-up drafts gated by explicit channel consent.',
+      "Each customer's full history, every quote revision, and follow-up drafts that only go to people who said yes.",
   },
   {
     step: '03',
-    title: 'Quotes & E-Sign Portal',
+    title: 'Quotes & e-sign',
     icon: ShieldCheck,
     summary:
-      'Itemized quotes with unique /portal/[token] links where clients e-sign online and trigger automatic invoice conversion under your Autonomy Dial.',
+      'Send a branded quote link. Clients sign online, and the invoice follows on your terms.',
   },
   {
     step: '04',
-    title: 'Invoices & AR Ledger',
+    title: 'Invoices & collections',
     icon: CalendarClock,
     summary:
-      'Real-time billed, collected, and overdue AR metrics paired with 1-click collection nudges and exact penny-accurate accounting.',
+      "See what's billed, collected, and overdue right now, and draft a payment reminder in one click.",
   },
   {
     step: '05',
-    title: 'Agent Ledger & Autonomy',
+    title: 'Automation you control',
     icon: Boxes,
     summary:
-      'Dial every workflow between Manual, 1-Tap Approve, and Full Auto with dollar caps, modular feature toggles, and 1-Click Undo/Reverse.',
+      'Set each workflow to manual, one-tap approval, or automatic with a dollar limit. Undo anything.',
   },
 ]
 
 const COMPARISON_ROWS = [
   {
-    capability: 'CRM, Quotes, E-Sign, Invoices & Agents in One Database',
-    looseEnds: 'Included in single Postgres ledger',
-    fragmented: '3–4 disconnected apps + Zapier sync lag',
-    enterprise: 'Requires 6–12 month custom implementation',
+    capability: 'Customers, quotes, e-sign, and invoices in one place',
+    looseEnds: 'Included',
+    fragmented: '3–4 apps synced by hand or Zapier',
+    enterprise: 'Months of custom setup',
   },
   {
-    capability: 'Team & Collaborator Seat Pricing',
-    looseEnds: 'Unlimited workspace seats ($0/seat)',
-    fragmented: '$49–$129/user across multiple tools',
-    enterprise: '$195–$350+ per seat/month',
+    capability: 'Cost per team member',
+    looseEnds: '$0, unlimited seats',
+    fragmented: 'Charged per user, per tool',
+    enterprise: 'Charged per user',
   },
   {
-    capability: 'Autonomous Audit Trail & Reversible Actions',
-    looseEnds: 'Manual / 1-Tap / Full Auto dial + 1-Click Undo',
-    fragmented: 'Silent background automations with no rollback',
-    enterprise: 'Opaque enterprise workflow add-on',
+    capability: 'Automation you can audit and undo',
+    looseEnds: 'Autonomy Dial + one-click undo',
+    fragmented: 'Background automations, rarely reversible',
+    enterprise: 'Usually a paid add-on',
   },
   {
-    capability: 'Outbound Follow-Up Safety & TCPA/Email Consent',
-    looseEnds: 'Mandatory consent ledger check + owner approval',
-    fragmented: 'Auto-blasts risk messaging opted-out customers',
-    enterprise: 'Separate marketing add-on fee',
+    capability: 'Consent-safe follow-ups (TCPA, email)',
+    looseEnds: 'Consent checked, owner approves',
+    fragmented: 'Easy to message opted-out customers',
+    enterprise: 'Separate marketing add-on',
   },
   {
-    capability: 'Contract & Setup Commitment',
-    looseEnds: 'Month-to-month · $0 setup fee',
-    fragmented: 'Multiple overlapping annual renewals',
-    enterprise: '12–24 month lock-in + $3k–$15k onboarding',
+    capability: 'Contract and setup',
+    looseEnds: 'Month-to-month, no setup fee',
+    fragmented: 'Several annual renewals',
+    enterprise: 'Multi-year contracts and paid onboarding',
   },
 ]
 
@@ -103,7 +103,7 @@ export function LandingPage(): React.ReactElement {
             type="button"
             onClick={() => navigate('/')}
             className="flex items-center gap-2 min-w-[44px] sm:min-w-[140px] shrink-0 text-left focus-visible:outline-none"
-            aria-label="Loose Ends OS Home"
+            aria-label="Loose Ends OS home"
           >
             <span className="hidden sm:inline-flex">
               <BrandLogo variant="light" theme="light" height={42} />
@@ -114,24 +114,16 @@ export function LandingPage(): React.ReactElement {
           </button>
 
           <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-600">
-            <a href="#architecture" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
-              Modular OS
-            </a>
-            <a href="#comparison" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
-              Stack Comparison
-            </a>
-            <a href="#pricing" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
-              $199/mo Flat Pricing
-            </a>
+            <a href="#architecture" className="whitespace-nowrap hover:text-[#D9430E] transition-colors"> Product </a>
+            <a href="#comparison" className="whitespace-nowrap hover:text-[#D9430E] transition-colors"> Compare </a>
+            <a href="#pricing" className="whitespace-nowrap hover:text-[#D9430E] transition-colors"> Pricing </a>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
               className="whitespace-nowrap hover:text-[#D9430E] transition-colors"
-            >
-              Leak Calculator
-            </button>
-            <a href="#audit" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
-              Free Leak Audit
+            > Leak calculator </button>
+            <a href="#pilot" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+              48-hour pilot
             </a>
           </nav>
 
@@ -141,7 +133,7 @@ export function LandingPage(): React.ReactElement {
               onClick={() => navigate('/dashboard')}
               className="exec-btn-secondary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
             >
-              <span>Sign In</span>
+              <span>Sign in</span>
               <ArrowRight className="hidden sm:inline-block h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
             <button
@@ -150,7 +142,7 @@ export function LandingPage(): React.ReactElement {
               className="exec-btn-primary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
             >
               <Play className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" aria-hidden="true" />
-              <span>Try Live Demo</span>
+              <span>Try the demo</span>
             </button>
           </div>
         </div>
@@ -163,86 +155,86 @@ export function LandingPage(): React.ReactElement {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
-                  <span>Operations, closed cleanly. · Zero-Migration Shadow Mode</span>
+                  <span>Tie up every loose end.</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-                  Tie up every loose end.
+                  Stop losing money to unbilled work and unpaid invoices.
                 </h1>
 
                 <p className="text-lg sm:text-xl font-semibold text-[#FF9F7A]">
-                  The Autonomous Business OS That Pays for Itself Before You Migrate.
+                  Upload your QuickBooks, Zoho, or Stripe export. Shadow Mode flags unbilled work,
+                  unpaid invoices, and duplicate charges, with proof, while your live books stay
+                  untouched.
                 </p>
 
                 <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-                  Drop in a QuickBooks, Zoho, or Stripe CSV in{' '}
-                  <strong className="text-white font-semibold">Read-Only Shadow Mode</strong> to
-                  catch unbilled quotes, overdue AR, duplicate vendor charges, and creeping
-                  subscriptions with exact cent-level proof before moving a single live ledger row
-                  — all for a flat{' '}
-                  <strong className="text-white font-semibold tabular-nums">$199/month</strong> per
-                  workspace.
+                  <strong className="text-white font-semibold tabular-nums">$199/mo flat.</strong>{' '}
+                  Unlimited seats. No setup fee.
                 </p>
 
+                <div className="max-w-2xl rounded-xl border border-[#FF7849]/50 bg-[rgba(242,84,27,0.18)] px-4 py-3">
+                  <p className="flex items-start gap-2.5 text-sm sm:text-base font-semibold text-white leading-snug">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
+                    <span>
+                      Find $500+ in hidden leaks in 48 hours, or pay $0.{' '}
+                      <span className="block sm:inline font-medium text-[#FF9F7A] tabular-nums">
+                        $249 pilot, then $199/mo with unlimited seats.
+                      </span>
+                    </span>
+                  </p>
+                </div>
+
                 <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="#pilot"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
+                  >
+                    Start my $249 pilot
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
                   <button
                     type="button"
                     onClick={() => navigate('/demo')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
-                  >
-                    <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Get Started in /demo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/calculator')}
                     className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#F2541B]/50 bg-[rgba(242,84,27,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#F2541B] hover:bg-[rgba(242,84,27,0.26)] touch-target transition"
                   >
-                    Request a Demo / Leak ROI
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/dashboard')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-[#0D1B2A] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#F2541B] hover:bg-slate-800 touch-target transition"
-                  >
-                    Sign In
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Try the live demo
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
-                      1. Zero Migration Risk
+                      No migration
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
-                      Start in Read-Only Shadow Mode
+                      Start read-only
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Prove ROI on your CSV export while live books stay untouched.
+                      See results on your own export while your books stay untouched.
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                      2. Zero AI Credit Traps
+                      One flat price
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white tabular-nums">
-                      $199/mo flat, unlimited seats
+                      $199/mo, unlimited seats
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      No per-user markups, metered tokens, or onboarding lock-in.
+                      No per-user fees, usage meters, or long contracts.
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                      3. Zero Black-Box Mistakes
+                      Proof you can check
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
-                      Deterministic cent math + 1-Click Undo
+                      See the record behind every leak
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Every catch carries penny-accurate proof and instant reversal.
+                      Approve every change, and undo any action in one click.
                     </p>
                   </div>
                 </div>
@@ -253,36 +245,36 @@ export function LandingPage(): React.ReactElement {
                 <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-5 sm:p-6 shadow-2xl space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                      Autonomous Revenue-to-Cash Chain
+                      From signed quote to paid invoice
                     </span>
-                    <Badge tone="emerald">Deterministic Cent Math</Badge>
+                    <Badge tone="emerald">Exact to the cent</Badge>
                   </div>
 
                   <ol className="space-y-2.5 text-xs sm:text-sm">
                     {[
                       {
-                        stage: '1. Quote & Branded E-Sign',
-                        detail: 'Send itemized quotes with instant /portal/[token] signature',
+                        stage: '1. Quote and e-sign',
+                        detail: 'Clients review and sign itemized quotes online',
                         metric: 'QTE-2041 · $6,450',
                       },
                       {
-                        stage: '2. Autonomy Dial Gate',
-                        detail: 'Choose Manual, 1-Tap Approve, or Full Auto by dollar cap',
-                        metric: 'Full Auto <= $500',
+                        stage: '2. Autonomy Dial',
+                        detail: 'Choose manual, one-tap approval, or automatic up to a dollar limit',
+                        metric: 'Automatic up to $500',
                       },
                       {
-                        stage: '3. Auto-Generated Invoice',
-                        detail: 'Signed quote converts immediately to tracked AR with due date',
+                        stage: '3. Invoice created',
+                        detail: 'A signed quote becomes an invoice with a due date. No retyping.',
                         metric: 'INV-2041 · Issued',
                       },
                       {
-                        stage: '4. Agent Action Ledger + Undo',
-                        detail: 'Every bot action logs before/after state with 1-Click Reverse',
-                        metric: '1-Click Undo Ready',
+                        stage: '4. Every action logged',
+                        detail: 'See exactly what changed, and undo it in one click',
+                        metric: 'Undo ready',
                       },
                       {
-                        stage: '5. Consent-Gated AR Nudges',
-                        detail: 'Verifies channel opt-in before staging any payment reminder',
+                        stage: '5. Permission-first reminders',
+                        detail: 'Reminder drafts go only to customers who opted in',
                         metric: 'Audit trail logged',
                       },
                     ].map(row => (
@@ -304,8 +296,7 @@ export function LandingPage(): React.ReactElement {
                   <div className="flex items-start gap-2 pt-1 text-xs text-slate-300">
                     <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
                     <span>
-                      Provider-verified Stripe collections are never co-mingled with self-reported
-                      payments.
+                      Payments confirmed by Stripe are always kept separate from payments marked paid by hand.
                     </span>
                   </div>
                 </div>
@@ -317,13 +308,13 @@ export function LandingPage(): React.ReactElement {
         {/* 5 Unified Workspaces */}
         <section id="architecture" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="max-w-2xl">
-            <Badge tone="brand">5 Focused Workspaces · Zero Clutter</Badge>
+            <Badge tone="brand">Five workspaces, one system</Badge>
             <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              One operational database instead of five disconnected tabs
+              Run the whole business from one place
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              When a job finishes in the field, your schedule, parts inventory, invoice, and
-              customer history update together—zero double-entry, zero math errors.
+              Finish a job and your schedule, inventory, invoice, and customer history update
+              together. No double entry.
             </p>
           </div>
 
@@ -335,7 +326,7 @@ export function LandingPage(): React.ReactElement {
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-slate-500 tabular-nums">
-                        WORKSPACE {pillar.step}
+                        Workspace {pillar.step}
                       </span>
                       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
@@ -353,13 +344,12 @@ export function LandingPage(): React.ReactElement {
             <div className="rounded-2xl border border-slate-900 bg-slate-900 p-5 sm:p-6 text-white flex flex-col justify-between">
               <div>
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-2.5 py-0.5 text-xs font-semibold text-[#FF9F7A]">
-                  Interactive Preview
+                  Live demo
                 </span>
-                <h3 className="mt-3 text-base font-bold">Test-drive the Autonomous OS sandbox now</h3>
+                <h3 className="mt-3 text-base font-bold">See it work in two minutes</h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Simulate a client e-signature in <code>/portal</code>, watch the agent
-                  auto-generate the invoice, test the Autonomy Dial, and try 1-Click Undo live in
-                  your browser.
+                  Sign a sample quote as the client, watch the invoice appear, set the Autonomy Dial,
+                  and undo an action, all in your browser. No sign-up.
                 </p>
               </div>
               <button
@@ -368,7 +358,7 @@ export function LandingPage(): React.ReactElement {
                 className="mt-5 exec-btn-primary w-full touch-target"
               >
                 <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Explore /demo Sandbox
+                Open the live demo
               </button>
             </div>
           </div>
@@ -378,13 +368,13 @@ export function LandingPage(): React.ReactElement {
         <section id="comparison" className="border-y border-slate-200 bg-white py-14 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="max-w-2xl">
-              <Badge tone="neutral">Factual Architecture Comparison</Badge>
+              <Badge tone="neutral">How Loose Ends OS compares</Badge>
               <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-                Built for growing agencies, e-commerce, wholesale, clinics &amp; service teams
+                One system instead of four subscriptions
               </h2>
               <p className="mt-2 text-sm sm:text-base text-slate-600">
-                Stop paying per-seat SaaS taxes or duct-taping spreadsheets between your CRM,
-                quoting tool, invoicing, and accounting.
+                Stop paying per seat and copying data between your CRM, quoting tool, invoicing, and
+                accounting. Built for service teams, agencies, wholesalers, retailers, and clinics.
               </p>
             </div>
 
@@ -399,14 +389,14 @@ export function LandingPage(): React.ReactElement {
                   <div className="rounded-lg border border-[#fed7aa] bg-[#FFF3EE] px-3 py-2 text-[#B8360A] font-semibold">
                     <span className="inline-flex items-start gap-1.5">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-                      <span>Loose Ends ($199/mo): {row.looseEnds}</span>
+                      <span>Loose Ends OS: {row.looseEnds}</span>
                     </span>
                   </div>
                   <p className="text-slate-600 flex items-start gap-1.5">
                     <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-                    <span>Fragmented Stack: {row.fragmented}</span>
+                    <span>Separate apps: {row.fragmented}</span>
                   </p>
-                  <p className="text-slate-600">Legacy Enterprise: {row.enterprise}</p>
+                  <p className="text-slate-600">Enterprise suites: {row.enterprise}</p>
                 </div>
               ))}
             </div>
@@ -416,15 +406,15 @@ export function LandingPage(): React.ReactElement {
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-slate-200 bg-slate-50">
-                    <th className="py-3.5 px-4 font-semibold text-slate-700">Operational Requirement</th>
+                    <th className="py-3.5 px-4 font-semibold text-slate-700">What you need</th>
                     <th className="py-3.5 px-4 font-bold text-[#B8360A] bg-[#FFF3EE]">
-                      Loose Ends OS ($199/mo flat)
+                      Loose Ends OS ($199/mo)
                     </th>
                     <th className="py-3.5 px-4 font-semibold text-slate-600">
-                      Fragmented CRM + Quoting + Invoicing
+                      Separate apps
                     </th>
                     <th className="py-3.5 px-4 font-semibold text-slate-600">
-                      Legacy Per-Seat Enterprise Suites
+                      Enterprise suites
                     </th>
                   </tr>
                 </thead>
@@ -460,28 +450,28 @@ export function LandingPage(): React.ReactElement {
             <div className="lg:col-span-6 flex">
               <div className="exec-surface flex flex-col justify-between w-full p-6 sm:p-8 border-slate-300">
                 <div>
-                  <Badge tone="brand">Transparent Workspace Pricing</Badge>
+                  <Badge tone="brand">Pricing</Badge>
                   <h2 className="mt-3 text-2xl font-bold text-slate-950">
-                    One flat plan. Every module included.
+                    One flat price. Everything included.
                   </h2>
                   <div className="mt-4 flex items-baseline gap-2">
                     <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 tabular-nums">
                       $199
                     </span>
-                    <span className="text-sm font-medium text-slate-600">/ month per workspace</span>
+                    <span className="text-sm font-medium text-slate-600">/mo · unlimited seats</span>
                   </div>
                   <p className="mt-2 text-xs text-slate-500">
-                    Month-to-month subscription via Stripe · $0 setup · Cancel anytime in Billing Portal.
+                    Month-to-month. No setup fee. Cancel anytime.
                   </p>
 
                   <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700">
                     {[
-                      'Unlimited seats across your entire team ($0/seat)',
-                      'All core workspaces: Command Center, CRM & Pipeline, Quotes & E-Sign, Invoices & AR, Agent Ledger & Autonomy',
-                      'Branded Client Portal e-sign + instant payment handoff',
-                      'Manual, 1-Tap Approve & Full Auto dial with 1-Click Undo',
-                      'Consent-Gated Outbound Drafts + Full Audit Trail',
-                      'QuickBooks & Zoho CSV Shadow Audit + Stripe Collections Ledger',
+                      'Unlimited seats for your whole team',
+                      'All five workspaces: Command Center, customers & pipeline, quotes & e-sign, invoices & collections, and automation',
+                      'Branded client portal for signatures and payment',
+                      'Autonomy Dial with one-click undo',
+                      'Consent-checked follow-up drafts and a full audit trail',
+                      'Shadow Mode for QuickBooks, Zoho, and Stripe exports',
                     ].map(feature => (
                       <li key={feature} className="flex items-start gap-2.5">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
@@ -497,7 +487,7 @@ export function LandingPage(): React.ReactElement {
                     onClick={() => navigate('/dashboard')}
                     className="exec-btn-primary w-full touch-target"
                   >
-                    Start Workspace ($199/mo)
+                    Start for $199/mo
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                   <button
@@ -506,14 +496,15 @@ export function LandingPage(): React.ReactElement {
                     className="exec-btn-secondary w-full touch-target"
                   >
                     <Play className="h-4 w-4 shrink-0 text-[#F2541B]" aria-hidden="true" />
-                    Try Interactive Sandbox First
+                    Try the demo first
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Free 10-Minute Audit Lead Form */}
-            <div id="audit" className="lg:col-span-6 flex flex-col">
+            {/* 48-hour pilot request form */}
+            <div id="pilot" className="lg:col-span-6 flex flex-col scroll-mt-24">
+              <span id="audit" aria-hidden="true" />
               <PublicAuditLeadForm />
             </div>
 
@@ -524,21 +515,21 @@ export function LandingPage(): React.ReactElement {
                   <div className="lg:col-span-8 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
-                        Done-For-You 48-Hour Pilot
+                        Done for you · 48 hours
                       </span>
                       <div className="flex items-baseline gap-1">
                         <span className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
                           $249
                         </span>
-                        <span className="text-xs font-medium text-slate-300">/ one-time</span>
+                        <span className="text-xs font-medium text-slate-300">one-time</span>
                       </div>
                     </div>
                     <h3 className="text-lg sm:text-xl font-bold text-white">
-                      Revenue Recovery Audit Pilot
+                      The 48-hour pilot
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Hands-on 48-hour diagnostic across open quotes, unbilled completed jobs, and
-                      vendor overcharges with a prioritized Operations Readiness Scorecard.
+                      We run Shadow Mode on your data, check your open quotes, unbilled jobs, and vendor
+                      charges, and hand you a prioritized list of what to recover first.
                     </p>
                   </div>
 
@@ -547,13 +538,13 @@ export function LandingPage(): React.ReactElement {
                       <span className="flex items-start gap-2.5">
                         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
                         <span>
-                          48-Hour Guarantee: If we don&apos;t uncover at least $500 in recoverable
-                          revenue or wasted spend, you pay $0.
+                          Our guarantee: if we don&apos;t find at least $500 in recoverable revenue or wasted
+                          spend within 48 hours, you pay $0.
                         </span>
                       </span>
                     </div>
-                    <a href="#audit" className="exec-btn-primary w-full touch-target">
-                      Request $249 Audit Pilot
+                    <a href="#pilot" className="exec-btn-primary w-full touch-target">
+                      Start my $249 pilot
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
@@ -568,7 +559,7 @@ export function LandingPage(): React.ReactElement {
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-600">
           <div className="flex items-center gap-3">
             <BrandLogo variant="light" theme="light" height={32} />
-            <p>© {new Date().getFullYear()} Loose Ends Co. Operations, closed cleanly.</p>
+            <p>© {new Date().getFullYear()} Loose Ends. Operations, closed cleanly.</p>
           </div>
           <div className="flex items-center gap-5">
             <button
@@ -576,14 +567,14 @@ export function LandingPage(): React.ReactElement {
               onClick={() => navigate('/demo')}
               className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
             >
-              Interactive Sandbox (/demo)
+              Live demo
             </button>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
               className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
             >
-              Workspace Sign In
+              Sign in
             </button>
           </div>
         </div>

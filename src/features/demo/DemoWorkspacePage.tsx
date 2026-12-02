@@ -30,6 +30,7 @@ import { useToast } from '../../components/ui/Toast'
 import { RoiAuditCalculatorModal } from './RoiAuditCalculatorModal'
 import { AutonomousSandboxPanel } from './AutonomousSandboxPanel'
 import { WalkthroughBanner } from './WalkthroughBanner'
+import { usePageMeta } from '../../lib/usePageMeta'
 
 const DEMO_TABS: Array<{
   section: DashboardSection
@@ -86,6 +87,10 @@ function defaultTomorrowSlot(): { start: string; end: string } {
 }
 
 export function DemoWorkspacePage(): React.ReactElement {
+  usePageMeta(
+    'Live demo — Loose Ends OS',
+    'Try Loose Ends OS with sample data from a fictional HVAC company. No account needed.',
+  )
   const { section, navigate, navigateSection } = useAppRouter()
   const demo = useDemoStore()
   const toast = useToast()
@@ -175,12 +180,12 @@ export function DemoWorkspacePage(): React.ReactElement {
                 </Badge>
               </div>
               <p className="hidden md:block truncate text-xs text-slate-500">
-                Interactive browser sandbox · Test real workflows without an account
+                Live demo · No account needed
               </p>
             </div>
           </div>
 
-          {/* Utility Actions: Leak Estimator + Cmd+K Command Bar */}
+          {/* Utility Actions: Leak calculator + Cmd+K Command Bar */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -188,7 +193,7 @@ export function DemoWorkspacePage(): React.ReactElement {
               className="touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.12)] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#FF9F7A] hover:border-[#FF7849] hover:bg-[rgba(242, 84, 27,0.2)]"
             >
               <Calculator className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
-              <span className="hidden sm:inline">Leak Estimator</span>
+              <span className="hidden sm:inline">Leak calculator</span>
             </button>
             <button
               type="button"
@@ -299,7 +304,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="exec-surface p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-base font-bold text-slate-900">
-                      Verified vs. Self-Reported Collections
+                      Stripe-confirmed vs. marked paid
                     </h3>
                     <Badge tone="emerald">Strict Separation</Badge>
                   </div>
@@ -371,10 +376,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
-                      Live Revenue &amp; Billing Leak Scanner
+                      Leak scanner
                     </h3>
                     <p className="text-xs text-slate-600">
-                      Every signal links to an actual invoice, quote, completed job, or past booking.
+                      Every item links to the invoice, quote, or job behind it.
                     </p>
                   </div>
                   <Badge tone="brand" className="whitespace-nowrap">
@@ -463,7 +468,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-bold text-slate-900">
-                      Zero-Keyboard Ops &amp; Staged Bot Approvals
+                      Approvals waiting on you
                     </h3>
                     <Badge tone="brand" className="whitespace-nowrap">
                       17 MCP Tools
@@ -1214,11 +1219,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
-                      Human-in-the-Loop Workflow Approvals
+                      Needs your approval
                     </h3>
                     <p className="text-xs text-slate-600">
-                      High-value quote and recovery rules pause in Pending Approval until
-                      an owner approves execution.
+                      High-value quotes and collection steps wait for you before they run.
                     </p>
                   </div>
                 </div>
