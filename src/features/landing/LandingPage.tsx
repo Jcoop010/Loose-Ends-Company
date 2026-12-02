@@ -184,6 +184,18 @@ export function LandingPage(): React.ReactElement {
                   workspace.
                 </p>
 
+                <div className="max-w-2xl rounded-xl border border-[#FF7849]/50 bg-[rgba(242,84,27,0.18)] px-4 py-3">
+                  <p className="flex items-start gap-2.5 text-sm sm:text-base font-semibold text-white leading-snug">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
+                    <span>
+                      Find $500+ in hidden leaks in 48 hours—or pay $0.{' '}
+                      <span className="block sm:inline font-medium text-[#FF9F7A] tabular-nums">
+                        $249 48-hour pilot · then $199/mo, unlimited seats
+                      </span>
+                    </span>
+                  </p>
+                </div>
+
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="button"

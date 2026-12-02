@@ -1,6 +1,6 @@
 # Brief 001: Align public pricing and add the 48-hour guarantee to the hero
 
-**Status:** draft
+**Status:** in review
 
 ## Goal
 
@@ -87,6 +87,7 @@ This repo has no separate lint script in `package.json`. Typecheck stands in for
 
 ## Notes for reviewer
 
+- Implementation is on branch `brief/001-hero-guarantee`. The hero in `src/features/landing/LandingPage.tsx` now includes the exact guarantee and a $249 pilot line, placed before the existing /demo CTA, using the same ShieldCheck + tangerine-border treatment as the pricing-section pilot banner.
 - The $100/mo estimator issue was reported earlier, but it is **already corrected** on current `main` and on the live `/calculator` page. The valuable remaining work is (1) a regression test and a leftover-string audit, and (2) adding the guarantee to the hero.
 - If Gemini or a reviewer still sees $100/mo, ask for the exact URL and a screenshot; it may be an old preview deployment.
 - Preferred implementation branch: `brief/001-pricing-and-guarantee`.
