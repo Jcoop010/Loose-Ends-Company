@@ -1,0 +1,7 @@
+<svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Loose Ends">
+  <!-- Full wordmark for light / white surfaces. No plate, border, or shadow. -->
+  <path d="M14 14 H30 V80 L88 67 C87 74 82 79 73 81 L14 95 V14 Z" fill="#0D1B2A"/>
+  <text x="33" y="69" fill="#F2541B" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="-0.5" transform="rotate(-11 33 69)">oose</text>
+  <path d="M84 32 L152 17 L147 34 L102 44 V55 L143 46 L138 62 L102 70 V90 H150 L146 106 H84 V32 Z" fill="#F2541B"/>
+  <text x="105" y="85" fill="#0D1B2A" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="-0.4">nds</text>
+</svg>
