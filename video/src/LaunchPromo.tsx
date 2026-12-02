@@ -16,10 +16,11 @@
  * AUDIO
  * -----
  * The film plays a pre-mixed 40s program from video/public/audio/soundtrack.wav
- * (VO + ducked music bed, about –16.5 LUFS, true peak –1.5 dBFS). Stems:
+ * (ElevenLabs Daniel VO + ducked Mixkit bed, about –17 LUFS, true peak –1.5 dBFS).
+ * Stems:
  *
  *   public/audio/soundtrack.wav  — final mix used by <Audio />
- *   public/audio/voiceover.wav   — 40s VO stem, –16.0 LUFS, light de-ess
+ *   public/audio/voiceover.wav   — 40s ElevenLabs VO stem, –16.0 LUFS, light de-ess, speed 1.06
  *   public/audio/bed.wav         — 40s music stem (unducked), about –28 LUFS
  *
  * VO cue times (seconds from start; lines do not read the on-screen supers):
