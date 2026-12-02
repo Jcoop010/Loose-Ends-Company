@@ -97,7 +97,7 @@ export function LandingPage(): React.ReactElement {
       </a>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 text-white backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
@@ -106,23 +106,23 @@ export function LandingPage(): React.ReactElement {
             aria-label="Loose Ends OS home"
           >
             <span className="hidden sm:inline-flex">
-              <BrandLogo variant="light" theme="light" height={42} />
+              <BrandLogo variant="dark" theme="dark" height={42} />
             </span>
             <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" theme="light" height={34} />
+              <BrandLogo variant="mark" theme="dark" height={34} />
             </span>
           </button>
 
-          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-600">
-            <a href="#architecture" className="whitespace-nowrap hover:text-[#D9430E] transition-colors"> Product </a>
-            <a href="#comparison" className="whitespace-nowrap hover:text-[#D9430E] transition-colors"> Compare </a>
-            <a href="#pricing" className="whitespace-nowrap hover:text-[#D9430E] transition-colors"> Pricing </a>
+          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-200">
+            <a href="#architecture" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"> Product </a>
+            <a href="#comparison" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"> Compare </a>
+            <a href="#pricing" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"> Pricing </a>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="whitespace-nowrap hover:text-[#D9430E] transition-colors"
+              className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"
             > Leak calculator </button>
-            <a href="#pilot" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#pilot" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
               48-hour pilot
             </a>
           </nav>
@@ -131,7 +131,7 @@ export function LandingPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="exec-btn-secondary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
+              className="exec-btn-secondary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm border-slate-600 bg-[#131f33] text-slate-100 hover:border-[#FF7849] touch-target"
             >
               <span>Sign in</span>
               <ArrowRight className="hidden sm:inline-block h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -555,24 +555,24 @@ export function LandingPage(): React.ReactElement {
         </section>
       </main>
 
-      <footer className="border-t border-[#E2E8F0] bg-[#FFFFFF] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-600">
+      <footer className="border-t border-slate-800 bg-[#0D1B2A] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-300">
           <div className="flex items-center gap-3">
-            <BrandLogo variant="light" theme="light" height={32} />
+            <BrandLogo variant="dark" theme="dark" height={32} />
             <p>© {new Date().getFullYear()} Loose Ends. Operations, closed cleanly.</p>
           </div>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => navigate('/demo')}
-              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
+              className="font-semibold text-slate-100 hover:text-[#FF9F7A]"
             >
               Live demo
             </button>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
+              className="font-semibold text-slate-100 hover:text-[#FF9F7A]"
             >
               Sign in
             </button>
