@@ -98,7 +98,7 @@ export function LandingPage(): React.ReactElement {
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 bg-[#F2541B] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
+        <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-1.5 sm:gap-3 lg:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
             onClick={() => navigate('/')}
@@ -115,7 +115,7 @@ export function LandingPage(): React.ReactElement {
             </span>
           </button>
 
-          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-[19px] font-bold text-white">
+          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-3 lg:gap-5 text-[15px] font-semibold text-white">
             <a href="#architecture" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
               Modular OS
             </a>
