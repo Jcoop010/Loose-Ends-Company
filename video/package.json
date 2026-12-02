@@ -1,0 +1,26 @@
+{
+  "name": "loose-ends-launch-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render LaunchPromo ../public/videos/loose-ends-launch.mp4 --codec=h264 --jpeg-quality=90",
+    "still": "remotion still LaunchPromo ../public/videos/loose-ends-launch-poster.jpg --frame=120",
+    "build": "npm run render && npm run still"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.286",
+    "@remotion/google-fonts": "^4.0.286",
+    "@remotion/media-utils": "^4.0.286",
+    "@remotion/player": "^4.0.286",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.2"
+  }
+}
