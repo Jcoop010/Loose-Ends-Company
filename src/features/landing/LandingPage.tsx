@@ -276,7 +276,7 @@ export function LandingPage(): React.ReactElement {
         {/* Hero */}
         <section className="le-hero-glow relative overflow-hidden">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-16 sm:pt-20 lg:pt-24 2xl:pt-28">
-            <div className="mx-auto max-w-4xl text-center">
+            <div className="mx-auto max-w-4xl 2xl:max-w-5xl text-center">
               <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(226,232,240,0.16)] bg-[rgba(226,232,240,0.04)] px-3.5 py-1.5 text-[13px] font-medium text-[#C9D4E0]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F2541B]" aria-hidden="true" />
                 Tie up every loose end.
@@ -317,7 +317,7 @@ export function LandingPage(): React.ReactElement {
             </div>
 
             {/* Real product: live demo workspace with seeded sample data */}
-            <figure className="relative mx-auto mt-14 sm:mt-16 max-w-[1120px]">
+            <figure className="relative mx-auto mt-14 sm:mt-16 max-w-[1120px] 2xl:max-w-[1240px]">
               <div className="le-product-frame overflow-hidden">
                 <div className="flex items-center gap-1.5 border-b border-[rgba(226,232,240,0.08)] px-4 py-3" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#2A3E54]" />
@@ -328,7 +328,7 @@ export function LandingPage(): React.ReactElement {
                 <img
                   src="/product/command-center-1200.webp"
                   srcSet="/product/command-center-960.webp 960w, /product/command-center-1200.webp 1200w, /product/command-center-1600.webp 1600w"
-                  sizes="(min-width: 1200px) 1120px, 94vw"
+                  sizes="(min-width: 1536px) 1240px, (min-width: 1200px) 1120px, 94vw"
                   width={1600}
                   height={1041}
                   alt="Loose Ends OS Command Center showing $13,218 in documented leaks, open jobs, unpaid invoices, and a leak scanner listing an unbilled completed job"
