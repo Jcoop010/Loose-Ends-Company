@@ -69,10 +69,10 @@ export function ClientPortalPage({ token }: ClientPortalPageProps): React.ReactE
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <span className="hidden sm:inline-flex shrink-0">
-              <BrandLogo variant="dark" theme="dark" height={36} />
+              <BrandLogo variant="lockup" theme="dark" height={28} />
             </span>
             <span className="inline-flex sm:hidden shrink-0">
-              <BrandLogo variant="mark" theme="dark" height={32} />
+              <BrandLogo variant="lockup" theme="dark" height={24} />
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold tracking-tight text-white">

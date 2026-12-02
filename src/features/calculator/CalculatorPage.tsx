@@ -120,32 +120,29 @@ export function CalculatorPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#070d17] text-slate-100">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-100">
       <a href="#calculator-main" className="skip-link">
         Skip to leak calculator
       </a>
 
       {/* Sticky Midnight Navy Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#0D1B2A]/95 backdrop-blur-xs">
+        <div className="page-wrap flex items-center justify-between gap-3 py-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="exec-btn-secondary !px-3 !py-1.5 !text-xs border-slate-700 bg-[#131f33] text-slate-100 touch-target shrink-0"
+              className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Home
             </button>
-            <span className="hidden md:inline-flex shrink-0">
-              <BrandLogo variant="dark" theme="dark" height={34} />
+            <span className="inline-flex shrink-0">
+              <BrandLogo variant="lockup" theme="dark" height={24} />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="md:hidden truncate text-sm sm:text-base font-bold text-white">
-                  Loose Ends OS
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.16)] px-2.5 py-0.5 text-[11px] font-semibold text-[#FF9F7A]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
                   <Calculator className="h-3 w-3" aria-hidden="true" /> Leak calculator </span>
               </div>
               <p className="hidden sm:block truncate text-xs text-slate-400">
@@ -158,7 +155,7 @@ export function CalculatorPage({
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="exec-btn-secondary !px-3 !py-1.5 !text-xs border-slate-700 bg-[#0e1726] text-slate-200 touch-target"
+              className="exec-btn-secondary !px-3 !py-1.5 !text-xs touch-target"
             >
               Sign In
             </button>
@@ -176,7 +173,7 @@ export function CalculatorPage({
 
       <main
         id="calculator-main"
-        className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12 space-y-8"
+        className="page-wrap py-8 lg:py-12 space-y-8"
       >
         {/* Hero Intro */}
         <section className="exec-rail rounded-2xl border border-slate-800 p-6 sm:p-8 space-y-4">
@@ -186,7 +183,7 @@ export function CalculatorPage({
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 No sign-up · Exact math
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              <h1 className="display-title text-2xl sm:text-4xl text-white">
               How much is slipping through the cracks?
             </h1>
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
@@ -241,7 +238,7 @@ export function CalculatorPage({
                 > Monthly revenue </label>
                 <span
                   id="calc-monthly-revenue-value"
-                  className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
+                  className="text-base font-semibold text-[#FF9F7A] tabular-nums"
                 >
                   {formatCalculatorDollars(monthlyRevenueCents)}/mo
                 </span>
@@ -272,7 +269,7 @@ export function CalculatorPage({
                 > Team size </label>
                 <span
                   id="calc-team-seats-value"
-                  className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
+                  className="text-base font-semibold text-[#FF9F7A] tabular-nums"
                 >
                   {teamSeats} seats
                 </span>
@@ -305,7 +302,7 @@ export function CalculatorPage({
                 </label>
                 <span
                   id="calc-overdue-bills-value"
-                  className="text-base font-extrabold text-[#FF9F7A] tabular-nums"
+                  className="text-base font-semibold text-[#FF9F7A] tabular-nums"
                 >
                   {formatCalculatorDollars(monthlyOverdueAndBillsCents)}/mo
                 </span>
@@ -354,7 +351,7 @@ export function CalculatorPage({
                 </div>
                 <p
                   data-testid="calc-annual-seat-savings"
-                  className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums"
+                  className="text-2xl sm:text-3xl font-semibold text-white tabular-nums"
                 >
                   {formatCalculatorExactCents(estimate.annual_seat_tax_savings_cents)}
                 </p>
@@ -371,7 +368,7 @@ export function CalculatorPage({
                 </div>
                 <p
                   data-testid="calc-annual-recoverable-cash"
-                  className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums"
+                  className="text-2xl sm:text-3xl font-semibold text-white tabular-nums"
                 >
                   {formatCalculatorExactCents(estimate.annual_recoverable_cash_cents)}
                 </p>
@@ -388,7 +385,7 @@ export function CalculatorPage({
                 </div>
                 <p
                   data-testid="calc-payback-days"
-                  className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums"
+                  className="text-2xl sm:text-3xl font-semibold text-white tabular-nums"
                 >
                   {estimate.payback_days} day{estimate.payback_days === 1 ? '' : 's'}
                 </p>

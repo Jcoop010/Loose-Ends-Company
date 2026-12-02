@@ -355,7 +355,7 @@ export function AuthGate({
         <div className="bg-[#0D1B2A] flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 text-white">
           <div>
             <div className="mb-4">
-              <BrandLogo variant="dark" theme="dark" height={40} />
+              <BrandLogo variant="lockup" theme="dark" height={32} />
             </div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />

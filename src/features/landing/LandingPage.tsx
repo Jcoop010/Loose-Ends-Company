@@ -98,31 +98,26 @@ export function LandingPage(): React.ReactElement {
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 border-2 border-[#F2541B] bg-[#0D1B2A]/95 text-white backdrop-blur-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
+        <div className="page-wrap flex items-center justify-between gap-3 sm:gap-6 py-3">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center gap-2 min-w-[44px] sm:min-w-[140px] shrink-0 text-left focus-visible:outline-none"
+            className="flex items-center gap-2 min-w-[44px] shrink-0 text-left focus-visible:outline-none"
             aria-label="Loose Ends OS home"
           >
-            <span className="hidden sm:inline-flex">
-              <BrandLogo variant="dark" theme="dark" height={42} />
-            </span>
-            <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" theme="dark" height={34} />
-            </span>
+            <BrandLogo variant="lockup" theme="dark" height={28} />
           </button>
 
-          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-200">
-            <a href="#architecture" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"> Product </a>
-            <a href="#comparison" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"> Compare </a>
-            <a href="#pricing" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"> Pricing </a>
+          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-5 lg:gap-7 text-[15px] font-medium text-[#C9D4E0]">
+            <a href="#architecture" className="whitespace-nowrap hover:text-white transition-colors"> Product </a>
+            <a href="#comparison" className="whitespace-nowrap hover:text-white transition-colors"> Compare </a>
+            <a href="#pricing" className="whitespace-nowrap hover:text-white transition-colors"> Pricing </a>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"
+              className="whitespace-nowrap hover:text-white transition-colors"
             > Leak calculator </button>
-            <a href="#pilot" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
+            <a href="#pilot" className="whitespace-nowrap hover:text-white transition-colors">
               48-hour pilot
             </a>
           </nav>
@@ -131,7 +126,7 @@ export function LandingPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="exec-btn-secondary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm border-slate-600 bg-[#131f33] text-slate-100 hover:border-[#FF7849] touch-target"
+              className="exec-btn-secondary whitespace-nowrap !gap-1.5 !px-3 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
             >
               <span>Sign in</span>
               <ArrowRight className="hidden sm:inline-block h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -150,35 +145,35 @@ export function LandingPage(): React.ReactElement {
 
       <main id="landing-main">
         {/* Executive Hero */}
-        <section className="bg-[#0D1B2A] border-b border-slate-800 text-white">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
+        <section className="bg-[var(--surface-canvas)] border-b border-[var(--border-hairline)] text-white">
+          <div className="page-wrap py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 py-1 text-xs font-medium tracking-wide text-[var(--ink-secondary)]">
                   <span>Tie up every loose end.</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
+                <h1 className="display-title text-4xl sm:text-5xl lg:text-[3.5rem] text-white">
                   Stop losing money to unbilled work and unpaid invoices.
                 </h1>
 
-                <p className="text-lg sm:text-xl font-semibold text-[#FF9F7A]">
+                <p className="text-lg sm:text-xl font-normal text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
                   Upload your QuickBooks, Zoho, or Stripe export. Shadow Mode flags unbilled work,
                   unpaid invoices, and duplicate charges, with proof, while your live books stay
                   untouched.
                 </p>
 
-                <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-                  <strong className="text-white font-semibold tabular-nums">$199/mo flat.</strong>{' '}
+                <p className="max-w-2xl text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
+                  <strong className="text-[#F2541B] font-semibold tabular-nums">$199/mo flat.</strong>{' '}
                   Unlimited seats. No setup fee.
                 </p>
 
-                <div className="max-w-2xl rounded-xl border border-[#FF7849]/50 bg-[rgba(242,84,27,0.18)] px-4 py-3">
-                  <p className="flex items-start gap-2.5 text-sm sm:text-base font-semibold text-white leading-snug">
-                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
+                <div className="max-w-2xl rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-5 py-4">
+                  <p className="flex items-start gap-2.5 text-sm sm:text-base font-medium text-white leading-snug">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#F2541B]" aria-hidden="true" />
                     <span>
                       Find $500+ in hidden leaks in 48 hours, or pay $0.{' '}
-                      <span className="block sm:inline font-medium text-[#FF9F7A] tabular-nums">
+                      <span className="block sm:inline font-medium text-[var(--ink-secondary)] tabular-nums">
                         $249 pilot, then $199/mo with unlimited seats.
                       </span>
                     </span>
@@ -188,7 +183,7 @@ export function LandingPage(): React.ReactElement {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <a
                     href="#pilot"
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
+                    className="exec-btn-primary whitespace-nowrap !px-5 !py-3 !text-sm sm:!text-base touch-target"
                   >
                     Start my $249 pilot
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -196,44 +191,44 @@ export function LandingPage(): React.ReactElement {
                   <button
                     type="button"
                     onClick={() => navigate('/demo')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#F2541B]/50 bg-[rgba(242,84,27,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#F2541B] hover:bg-[rgba(242,84,27,0.26)] touch-target transition"
+                    className="exec-btn-secondary whitespace-nowrap !px-5 !py-3 !text-sm sm:!text-base touch-target"
                   >
                     <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Try the live demo
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
-                  <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-[var(--border-hairline)]">
+                  <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                       No migration
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
                       Start read-only
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-1 text-sm text-[var(--ink-muted)] leading-relaxed">
                       See results on your own export while your books stay untouched.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                  <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                       One flat price
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white tabular-nums">
                       $199/mo, unlimited seats
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-1 text-sm text-[var(--ink-muted)] leading-relaxed">
                       No per-user fees, usage meters, or long contracts.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                  <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-5">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--ink-muted)]">
                       Proof you can check
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
                       See the record behind every leak
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-1 text-sm text-[var(--ink-muted)] leading-relaxed">
                       Approve every change, and undo any action in one click.
                     </p>
                   </div>
@@ -242,7 +237,7 @@ export function LandingPage(): React.ReactElement {
 
               {/* Single-Ledger Chain Diagram Card */}
               <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-5 sm:p-6 shadow-2xl space-y-4">
+                <div className="exec-surface p-6 sm:p-7 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                       From signed quote to paid invoice
@@ -280,13 +275,13 @@ export function LandingPage(): React.ReactElement {
                     ].map(row => (
                       <li
                         key={row.stage}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/75 px-3.5 py-2.5"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-4 py-3"
                       >
                         <div className="min-w-0">
                           <p className="font-semibold text-white">{row.stage}</p>
                           <p className="text-xs text-slate-300 leading-snug">{row.detail}</p>
                         </div>
-                        <span className="self-start sm:self-center shrink-0 rounded-md border border-[#FF7849]/30 bg-[rgba(242, 84, 27,0.14)] px-2 py-1 font-mono text-[11px] text-[#FF9F7A] tabular-nums">
+                        <span className="self-start sm:self-center shrink-0 rounded-md border border-[var(--border-hairline)] bg-[var(--surface-subtle)] px-2 py-1 font-mono text-[11px] text-[var(--ink-secondary)] tabular-nums">
                           {row.metric}
                         </span>
                       </li>
@@ -294,7 +289,7 @@ export function LandingPage(): React.ReactElement {
                   </ol>
 
                   <div className="flex items-start gap-2 pt-1 text-xs text-slate-300">
-                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
+                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
                     <span>
                       Payments confirmed by Stripe are always kept separate from payments marked paid by hand.
                     </span>
@@ -306,10 +301,10 @@ export function LandingPage(): React.ReactElement {
         </section>
 
         {/* 5 Unified Workspaces */}
-        <section id="architecture" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <section id="architecture" className="page-wrap py-20 sm:py-24">
           <div className="max-w-2xl">
             <Badge tone="brand">Five workspaces, one system</Badge>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+            <h2 className="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Run the whole business from one place
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
@@ -328,11 +323,11 @@ export function LandingPage(): React.ReactElement {
                       <span className="font-mono text-xs font-bold text-slate-500 tabular-nums">
                         Workspace {pillar.step}
                       </span>
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                     </div>
-                    <h3 className="mt-3 text-base font-bold text-slate-900">{pillar.title}</h3>
+                    <h3 className="mt-3 text-base font-semibold text-white">{pillar.title}</h3>
                     <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                       {pillar.summary}
                     </p>
@@ -341,12 +336,12 @@ export function LandingPage(): React.ReactElement {
               )
             })}
 
-            <div className="rounded-2xl border border-slate-900 bg-slate-900 p-5 sm:p-6 text-white flex flex-col justify-between">
+            <div className="exec-surface p-6 sm:p-7 text-white flex flex-col justify-between">
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-2.5 py-0.5 text-xs font-semibold text-[#FF9F7A]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-secondary)]">
                   Live demo
                 </span>
-                <h3 className="mt-3 text-base font-bold">See it work in two minutes</h3>
+                <h3 className="mt-3 text-base font-semibold">See it work in two minutes</h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Sign a sample quote as the client, watch the invoice appear, set the Autonomy Dial,
                   and undo an action, all in your browser. No sign-up.
@@ -365,11 +360,11 @@ export function LandingPage(): React.ReactElement {
         </section>
 
         {/* Factual Stack Comparison Grid */}
-        <section id="comparison" className="border-y border-slate-200 bg-white py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <section id="comparison" className="border-y border-[var(--border-hairline)] bg-[var(--surface-canvas)] py-20 sm:py-24">
+          <div className="page-wrap">
             <div className="max-w-2xl">
               <Badge tone="neutral">How Loose Ends OS compares</Badge>
-              <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+              <h2 className="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                 One system instead of four subscriptions
               </h2>
               <p className="mt-2 text-sm sm:text-base text-slate-600">
@@ -444,18 +439,18 @@ export function LandingPage(): React.ReactElement {
         </section>
 
         {/* Transparent Pricing + Public Audit Form */}
-        <section id="pricing" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <section id="pricing" className="page-wrap py-20 sm:py-24">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
             {/* Flat $199/mo Plan */}
             <div className="lg:col-span-6 flex">
               <div className="exec-surface flex flex-col justify-between w-full p-6 sm:p-8 border-slate-300">
                 <div>
                   <Badge tone="brand">Pricing</Badge>
-                  <h2 className="mt-3 text-2xl font-bold text-slate-950">
+                  <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white">
                     One flat price. Everything included.
                   </h2>
                   <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 tabular-nums">
+                    <span className="display-title text-4xl sm:text-5xl text-[#F2541B] tabular-nums">
                       $199
                     </span>
                     <span className="text-sm font-medium text-slate-600">/mo · unlimited seats</span>
@@ -510,15 +505,15 @@ export function LandingPage(): React.ReactElement {
 
             {/* Full-Width Done-For-You 48-Hour Audit Pilot Banner */}
             <div className="lg:col-span-12">
-              <div className="rounded-2xl border-2 border-[#F2541B] bg-[#0D1B2A] p-6 sm:p-7 text-white shadow-lg">
+              <div className="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 text-white">
                 <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
                   <div className="lg:col-span-8 space-y-2.5">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)]">
                         Done for you · 48 hours
                       </span>
                       <div className="flex items-baseline gap-1">
-                        <span className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
+                        <span className="display-title text-2xl sm:text-3xl text-[#F2541B] tabular-nums">
                           $249
                         </span>
                         <span className="text-xs font-medium text-slate-300">one-time</span>
@@ -534,7 +529,7 @@ export function LandingPage(): React.ReactElement {
                   </div>
 
                   <div className="lg:col-span-4 space-y-3">
-                    <div className="rounded-xl border border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] px-4 py-3 text-xs sm:text-sm font-semibold text-white leading-snug">
+                    <div className="rounded-[12px] border border-[var(--border-hairline)] bg-[var(--surface-canvas)] px-4 py-3 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] leading-snug">
                       <span className="flex items-start gap-2.5">
                         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
                         <span>
@@ -555,24 +550,24 @@ export function LandingPage(): React.ReactElement {
         </section>
       </main>
 
-      <footer className="border-t border-slate-800 bg-[#0D1B2A] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-300">
+      <footer className="border-t border-[var(--border-hairline)] bg-[#0D1B2A] py-10">
+        <div className="page-wrap flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--ink-secondary)]">
           <div className="flex items-center gap-3">
-            <BrandLogo variant="dark" theme="dark" height={32} />
+            <BrandLogo variant="lockup" theme="dark" height={26} />
             <p>© {new Date().getFullYear()} Loose Ends. Operations, closed cleanly.</p>
           </div>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => navigate('/demo')}
-              className="font-semibold text-slate-100 hover:text-[#FF9F7A]"
+              className="font-medium text-white hover:text-white/80 transition-colors"
             >
               Live demo
             </button>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="font-semibold text-slate-100 hover:text-[#FF9F7A]"
+              className="font-medium text-white hover:text-white/80 transition-colors"
             >
               Sign in
             </button>
