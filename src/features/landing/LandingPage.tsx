@@ -97,40 +97,42 @@ export function LandingPage(): React.ReactElement {
       </a>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 bg-[#F2541B] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex items-center gap-2 min-w-[44px] sm:min-w-[140px] shrink-0 text-left focus-visible:outline-none"
+            className="flex items-center gap-2 min-w-[44px] shrink-0 text-left focus-visible:outline-none"
             aria-label="Loose Ends OS Home"
           >
-            <span className="hidden sm:inline-flex">
-              <BrandLogo variant="light" theme="light" height={42} />
-            </span>
-            <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" theme="light" height={34} />
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-flex [&_svg]:brightness-0 [&_svg]:invert">
+                <BrandLogo variant="mark" theme="dark" height={28} />
+              </span>
+              <span className="whitespace-nowrap text-[15px] sm:text-[17px] font-bold tracking-tight text-white leading-none">
+                Loose Ends
+              </span>
             </span>
           </button>
 
-          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-600">
-            <a href="#architecture" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-[19px] font-bold text-white">
+            <a href="#architecture" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
               Modular OS
             </a>
-            <a href="#comparison" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#comparison" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
               Stack Comparison
             </a>
-            <a href="#pricing" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#pricing" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
               $199/mo Flat Pricing
             </a>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="whitespace-nowrap hover:text-[#D9430E] transition-colors"
+              className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors"
             >
               Leak Calculator
             </button>
-            <a href="#audit" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#audit" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
               Free Leak Audit
             </a>
           </nav>
@@ -139,7 +141,7 @@ export function LandingPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="exec-btn-secondary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#0D1B2A] px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-[#15283D] touch-target"
             >
               <span>Sign In</span>
               <ArrowRight className="hidden sm:inline-block h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -147,7 +149,7 @@ export function LandingPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => navigate('/demo')}
-              className="exec-btn-primary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-[#FFFFFF] px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0D1B2A] hover:bg-[#F8FAFC] touch-target"
             >
               <Play className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" aria-hidden="true" />
               <span>Try Live Demo</span>
@@ -564,24 +566,29 @@ export function LandingPage(): React.ReactElement {
         </section>
       </main>
 
-      <footer className="border-t border-[#E2E8F0] bg-[#FFFFFF] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-600">
+      <footer className="border-t border-white/25 bg-[#F2541B] py-8">
+        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-sm font-bold text-[#0D1B2A]">
           <div className="flex items-center gap-3">
-            <BrandLogo variant="light" theme="light" height={32} />
+            <span className="inline-flex items-center gap-2 shrink-0">
+              <span className="inline-flex [&_svg]:brightness-0 [&_svg]:invert">
+                <BrandLogo variant="mark" theme="dark" height={26} />
+              </span>
+              <span className="whitespace-nowrap text-white font-bold tracking-tight">Loose Ends</span>
+            </span>
             <p>© {new Date().getFullYear()} Loose Ends Co. Operations, closed cleanly.</p>
           </div>
           <div className="flex items-center gap-5">
             <button
               type="button"
               onClick={() => navigate('/demo')}
-              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
+              className="font-bold text-[#0D1B2A] hover:underline underline-offset-4"
             >
               Interactive Sandbox (/demo)
             </button>
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
+              className="font-bold text-[#0D1B2A] hover:underline underline-offset-4"
             >
               Workspace Sign In
             </button>
