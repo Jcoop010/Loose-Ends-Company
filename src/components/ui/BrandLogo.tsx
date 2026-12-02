@@ -3,7 +3,18 @@ import React, { useEffect, useRef, useState } from 'react'
 export type BrandLogoVariant = 'auto' | 'light' | 'dark' | 'mark'
 
 export interface BrandLogoProps {
-  /** 'auto' switches between full logo (>=120px container) and compact LE mark (<120px) */
+  /**
+ * Reusable Loose Ends brand logo.
+ * Finalized interlocking wordmark (L + oose / E + nds), matching public/brand/logo-dark.jpg:
+ * - Dark surfaces (theme="dark"): #FFFFFF "L" + "nds", #F2541B "oose" + "E" on navy.
+ * - Light surfaces (theme="light"): #0D1B2A "L" + "nds", #F2541B "oose" + "E" on white.
+ * - Compact mark (<120px or variant="mark"): interlocking L + E monogram, same inks, no plate.
+ *
+ * Never wrap any variant in a border, outline box, or drop shadow.
+ * Padding on all sides is at least the E crossbar height (generous negative space).
+ * Full wordmark for headers, hero, splash/end cards, social, and large tiles.
+ * LE mark for favicons, tiny badges, and collapsed sidebars.
+ */
   variant?: BrandLogoVariant
   /** Background surface context: 'light' uses #0D1B2A navy ink, 'dark' uses #FFFFFF white ink */
   theme?: 'light' | 'dark'
@@ -20,11 +31,15 @@ const WHITE = '#FFFFFF'
 
 /**
  * Reusable Loose Ends brand logo.
- * - Full light mode: #0D1B2A "L" + "nds", #F2541B "oose" + "E"
- * - Full dark mode: #FFFFFF "L" + "nds", #F2541B "oose" + "E"
- * - Compact mark (<120px container or variant="mark"): interlocking L + E monogram
+ * Finalized interlocking wordmark (L + oose / E + nds), matching public/brand/logo-dark.jpg:
+ * - Dark surfaces (theme="dark"): #FFFFFF "L" + "nds", #F2541B "oose" + "E" on navy.
+ * - Light surfaces (theme="light"): #0D1B2A "L" + "nds", #F2541B "oose" + "E" on white.
+ * - Compact mark (<120px or variant="mark"): interlocking L + E monogram, same inks, no plate.
  *
- * Maintains clear padding >= E crossbar height on all sides, with no borders or drop shadows.
+ * Never wrap any variant in a border, outline box, or drop shadow.
+ * Padding on all sides is at least the E crossbar height (generous negative space).
+ * Full wordmark for headers, hero, splash/end cards, social, and large tiles.
+ * LE mark for favicons, tiny badges, and collapsed sidebars.
  */
 export function BrandLogo({
   variant = 'auto',
