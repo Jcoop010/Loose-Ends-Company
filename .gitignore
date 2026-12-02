@@ -6,3 +6,7 @@ supabase/.temp/
 .env.*
 !.env.example
 *.local
+.video-build/
+video/node_modules/
+video/out/
+video/public/captures/
