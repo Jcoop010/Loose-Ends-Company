@@ -92,6 +92,7 @@ export function DemoWorkspacePage(): React.ReactElement {
   const [roiOpen, setRoiOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
   const [commandQuery, setCommandQuery] = useState('')
+  const [commandPane, setCommandPane] = useState<'recover' | 'approvals' | 'autonomous'>('recover')
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
@@ -144,13 +145,13 @@ export function DemoWorkspacePage(): React.ReactElement {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--surface-canvas)] pb-24 md:pb-12">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-100 pb-24 md:pb-12">
       <a href="#demo-main-content" className="skip-link">
         Skip to sandbox content
       </a>
 
-      {/* Top Sandbox Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+      {/* Top Sandbox Header — aligned with marketing / AppShell dark rail */}
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1320]/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
@@ -163,14 +164,14 @@ export function DemoWorkspacePage(): React.ReactElement {
             </button>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
-                <h1 className="truncate text-sm sm:text-base font-bold text-slate-950">
+                <h1 className="truncate text-sm sm:text-base font-bold text-white">
                   {demo.state.workspace.name}
                 </h1>
                 <Badge tone="brand" className="whitespace-nowrap shrink-0">
                   Interactive Demo
                 </Badge>
               </div>
-              <p className="hidden md:block truncate text-xs text-slate-500">
+              <p className="hidden md:block truncate text-xs text-slate-400">
                 Interactive browser sandbox · Test real workflows without an account
               </p>
             </div>
@@ -190,11 +191,11 @@ export function DemoWorkspacePage(): React.ReactElement {
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open sandbox command bar (Command or Control + K)"
-              className="touch-target inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#fb923c] hover:text-slate-950"
+              className="touch-target inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-slate-700 bg-slate-900/80 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#fb923c] hover:text-white"
             >
               <Search className="h-3.5 w-3.5 shrink-0 text-[#ea580c]" aria-hidden="true" />
               <span className="hidden sm:inline">Command Bar</span>
-              <kbd className="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-600">
+              <kbd className="inline-flex items-center rounded border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-300">
                 ⌘K
               </kbd>
             </button>
@@ -202,7 +203,7 @@ export function DemoWorkspacePage(): React.ReactElement {
         </div>
 
         {/* Dedicated Desktop 5-Workspace Tab Bar (zero title squeezing or pill overlap) */}
-        <div className="hidden lg:block border-t border-slate-200/80">
+        <div className="hidden lg:block border-t border-slate-800">
           <nav
             aria-label="Sandbox workspaces"
             className="mx-auto flex max-w-7xl items-center gap-1.5 px-6 py-2"
@@ -219,7 +220,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                     active
                       ? 'bg-[#c2410c] text-white shadow-xs'
-                      : 'text-slate-600 hover:bg-[#fff7ed] hover:text-[#9a3412]'
+                      : 'text-slate-400 hover:bg-[rgba(234,88,12,0.16)] hover:text-[#fdba74]'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -279,7 +280,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                 value={demo.opsSummary.awaiting_approval}
                 subtitle="Draft POs, messages & rules"
                 accent="amber"
-                onClick={() => navigateSection('autopilot', { demo: true })}
+                onClick={() => setCommandPane('approvals')}
               />
               <MetricCard
                 label="Unpaid Invoices"
@@ -289,6 +290,55 @@ export function DemoWorkspacePage(): React.ReactElement {
               />
             </div>
 
+            <div
+              role="tablist"
+              aria-label="Command center focus"
+              className="flex flex-wrap gap-2 rounded-2xl border border-slate-800 bg-[#0b1320]/80 p-2"
+            >
+              {(
+                [
+                  {
+                    id: 'recover' as const,
+                    label: 'Recover Revenue',
+                    hint: 'Leaks → one-click actions',
+                  },
+                  {
+                    id: 'approvals' as const,
+                    label: 'Staged Approvals',
+                    hint: 'Bot queue & vendor bills',
+                  },
+                  {
+                    id: 'autonomous' as const,
+                    label: 'Quotes & Autonomy',
+                    hint: 'E-sign, dial, advanced modules',
+                  },
+                ] as const
+              ).map(pane => {
+                const active = commandPane === pane.id
+                return (
+                  <button
+                    key={pane.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setCommandPane(pane.id)}
+                    className={`min-w-0 flex-1 rounded-xl px-3 py-2 text-left transition touch-target ${
+                      active
+                        ? 'bg-[#c2410c] text-white shadow-xs'
+                        : 'text-slate-300 hover:bg-[rgba(234,88,12,0.14)] hover:text-[#fdba74]'
+                    }`}
+                  >
+                    <span className="block text-xs font-bold">{pane.label}</span>
+                    <span className={`block text-[11px] ${active ? 'text-orange-100/90' : 'text-slate-500'}`}>
+                      {pane.hint}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {commandPane === 'recover' ? (
+            <>
             {/* Verified vs. Owner-Reported Revenue + Balanced Leak Scanner Row */}
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
               <div className="space-y-4 lg:col-span-5">
@@ -327,17 +377,17 @@ export function DemoWorkspacePage(): React.ReactElement {
                   {demo.state.verifiedPayments.map(vp => (
                     <div
                       key={vp.id}
-                      className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-xs"
+                      className="flex items-center justify-between rounded-lg border border-slate-700 bg-slate-900/40 px-3 py-2 text-xs"
                     >
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-slate-900">
+                        <p className="truncate font-semibold text-slate-100">
                           {customerNameById(vp.customer_id)} · {vp.payment_provider.toUpperCase()}
                         </p>
-                        <p className="text-slate-500 font-mono text-[11px]">
+                        <p className="text-slate-400 font-mono text-[11px]">
                           {vp.provider_payment_id}
                         </p>
                       </div>
-                      <span className="shrink-0 font-bold text-emerald-700 tabular-nums">
+                      <span className="shrink-0 font-bold text-emerald-300 tabular-nums">
                         {formatCents(vp.amount_cents, vp.currency)}
                       </span>
                     </div>
@@ -350,10 +400,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                     {demo.invoiceAging.map(bucket => (
                       <div
                         key={bucket.key}
-                        className="flex items-center justify-between rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm"
+                        className="flex items-center justify-between rounded-xl border border-slate-700 bg-slate-900/40 px-3.5 py-2.5 text-xs sm:text-sm"
                       >
-                        <span className="font-medium text-slate-700">{bucket.label}</span>
-                        <span className="font-bold text-slate-950 tabular-nums">
+                        <span className="font-medium text-slate-300">{bucket.label}</span>
+                        <span className="font-bold text-slate-100 tabular-nums">
                           {formatCurrency(bucket.amount)}
                         </span>
                       </div>
@@ -378,7 +428,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                   </Badge>
                 </div>
 
-                <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+                <ul className="divide-y divide-slate-700 rounded-xl border border-slate-700">
                   {demo.leakScan.items.map(item => (
                     <li
                       key={item.id}
@@ -450,6 +500,27 @@ export function DemoWorkspacePage(): React.ReactElement {
               </div>
             </div>
 
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setCommandPane('approvals')}
+                className="exec-btn-secondary !text-xs touch-target"
+              >
+                Review staged bot approvals
+              </button>
+              <button
+                type="button"
+                onClick={() => setCommandPane('autonomous')}
+                className="exec-btn-primary !text-xs touch-target"
+              >
+                Open quotes, e-sign &amp; autonomy dial
+              </button>
+            </div>
+            </>
+            ) : null}
+
+            {commandPane === 'approvals' ? (
+            <>
             {/* Zero-Keyboard Ops Showcase & Print Operations Binder (10-second discoverability) */}
             <section
               aria-label="Zero-Keyboard Ops and Staged Approvals Preview"
@@ -550,8 +621,6 @@ export function DemoWorkspacePage(): React.ReactElement {
               </div>
             </section>
 
-            <AutonomousSandboxPanel />
-
             {/* Vendor Bills & Open Tasks */}
             <div className="exec-surface p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -606,7 +675,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                 </button>
               </form>
 
-              <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 text-xs">
+              <ul className="divide-y divide-slate-700 rounded-xl border border-slate-700 text-xs">
                 {demo.state.expenses.map(exp => (
                   <li key={exp.id} className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
                     <div>
@@ -627,6 +696,10 @@ export function DemoWorkspacePage(): React.ReactElement {
                 ))}
               </ul>
             </div>
+            </>
+            ) : null}
+
+            {commandPane === 'autonomous' ? <AutonomousSandboxPanel /> : null}
           </div>
         ) : null}
 
@@ -1562,7 +1635,7 @@ export function DemoWorkspacePage(): React.ReactElement {
       {/* Mobile 5-Tab Bottom Navigation Bar */}
       <nav
         aria-label="Mobile sandbox navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/98 backdrop-blur-xs lg:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800 bg-[#0b1320]/98 backdrop-blur-xs lg:hidden"
       >
         <div className="grid grid-cols-5">
           {DEMO_TABS.map(tab => {
@@ -1577,12 +1650,12 @@ export function DemoWorkspacePage(): React.ReactElement {
                 onClick={() => navigateSection(tab.section, { demo: true })}
                 className={`touch-target flex flex-col items-center justify-center gap-1 py-2 px-1 text-[11px] font-semibold transition ${
                   active
-                    ? 'text-[#9a3412] bg-[#fff7ed] border-t-2 border-[#ea580c]'
-                    : 'text-slate-500 border-t-2 border-transparent hover:text-slate-900'
+                    ? 'text-[#fdba74] bg-[rgba(234,88,12,0.16)] border-t-2 border-[#ea580c]'
+                    : 'text-slate-400 border-t-2 border-transparent hover:text-slate-100'
                 }`}
               >
                 <Icon
-                  className={`h-4 w-4 ${active ? 'text-[#ea580c]' : 'text-slate-400'}`}
+                  className={`h-4 w-4 ${active ? 'text-[#fb923c]' : 'text-slate-500'}`}
                   aria-hidden="true"
                 />
                 <span className="truncate max-w-full">{tab.mobileLabel}</span>

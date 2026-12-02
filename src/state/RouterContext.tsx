@@ -31,12 +31,23 @@ export const DASHBOARD_ROUTES: Record<DashboardSection, string> = {
   autopilot: '/dashboard/autopilot',
 }
 
+/** Marketing path aliases that resolve to the landing page (with optional in-page anchor). */
+export const LANDING_PATH_ALIASES: Record<string, string | null> = {
+  '/pricing': 'pricing',
+  '/about': 'architecture',
+  '/features': 'architecture',
+}
+
+/** Auth / product entry aliases that resolve to the authenticated workspace shell. */
+export const WORKSPACE_PATH_ALIASES = new Set(['/login', '/workspace', '/app'])
+
 export interface ParsedRoute {
   pathname: string
   search: string
   topRoute: AppTopRoute
   section: DashboardSection
   portalToken: string | null
+  landingAnchor: string | null
 }
 
 export function normalizePathname(rawPathname: string): string {
@@ -57,6 +68,7 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
         topRoute: 'portal',
         section: 'command',
         portalToken,
+        landingAnchor: null,
       }
     }
   }
@@ -68,6 +80,7 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
       topRoute: 'calculator',
       section: 'command',
       portalToken: null,
+      landingAnchor: null,
     }
   }
 
@@ -80,11 +93,24 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
       topRoute: 'demo',
       section,
       portalToken: null,
+      landingAnchor: null,
     }
   }
 
-  if (cleanPath === '/dashboard' || cleanPath.startsWith('/dashboard/')) {
-    const rawSub = cleanPath.slice('/dashboard'.length).replace(/^\/+/, '').split('/')[0] ?? ''
+  if (
+    cleanPath === '/dashboard' ||
+    cleanPath.startsWith('/dashboard/') ||
+    WORKSPACE_PATH_ALIASES.has(cleanPath) ||
+    cleanPath.startsWith('/workspace/') ||
+    cleanPath.startsWith('/app/')
+  ) {
+    const rawSub = cleanPath.startsWith('/dashboard/')
+      ? cleanPath.slice('/dashboard'.length).replace(/^\/+/, '').split('/')[0] ?? ''
+      : cleanPath.startsWith('/workspace/')
+        ? cleanPath.slice('/workspace'.length).replace(/^\/+/, '').split('/')[0] ?? ''
+        : cleanPath.startsWith('/app/')
+          ? cleanPath.slice('/app'.length).replace(/^\/+/, '').split('/')[0] ?? ''
+          : ''
     const sub =
       rawSub === 'settings'
         ? 'autopilot'
@@ -98,8 +124,14 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
       topRoute: 'dashboard',
       section,
       portalToken: null,
+      landingAnchor: null,
     }
   }
+
+  const landingAnchor =
+    Object.prototype.hasOwnProperty.call(LANDING_PATH_ALIASES, cleanPath)
+      ? LANDING_PATH_ALIASES[cleanPath] ?? null
+      : null
 
   return {
     pathname: cleanPath,
@@ -107,6 +139,7 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
     topRoute: 'landing',
     section: 'command',
     portalToken: null,
+    landingAnchor,
   }
 }
 

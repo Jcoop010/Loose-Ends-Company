@@ -183,6 +183,16 @@ try {
     await new Promise(r => setTimeout(r, 30))
   })
 
+  const expandAdvanced = Array.from(w.document.querySelectorAll('button')).find(b =>
+    b.textContent?.includes('Show advanced modules'),
+  )
+  if (expandAdvanced) {
+    await act(async () => {
+      expandAdvanced.click()
+      await new Promise(r => setTimeout(r, 20))
+    })
+  }
+
   const tryBtn = Array.from(w.document.querySelectorAll('button')).find(b =>
     b.textContent?.includes('Try Shadow Mode (QuickBooks CSV)'),
   )

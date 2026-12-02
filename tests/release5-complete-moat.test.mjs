@@ -294,6 +294,16 @@ try {
     await new Promise(r => setTimeout(r, 30))
   })
 
+  const expandAdvanced = Array.from(w.document.querySelectorAll('button')).find(b =>
+    b.textContent?.includes('Show advanced modules'),
+  )
+  if (expandAdvanced) {
+    await act(async () => {
+      expandAdvanced.click()
+      await new Promise(r => setTimeout(r, 20))
+    })
+  }
+
   const r5Box = w.document.getElementById('release-5-sandbox')
   assert.ok(r5Box, '#release-5-sandbox must render')
 

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
   ArrowRight,
   Boxes,
@@ -87,16 +87,23 @@ const COMPARISON_ROWS = [
 ]
 
 export function LandingPage(): React.ReactElement {
-  const { navigate } = useAppRouter()
+  const { navigate, landingAnchor } = useAppRouter()
+
+  useEffect(() => {
+    if (!landingAnchor || typeof document === 'undefined') return
+    const target = document.getElementById(landingAnchor)
+    if (!target) return
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [landingAnchor])
 
   return (
-    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900">
+    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-100">
       <a href="#landing-main" className="skip-link">
         Skip to main content
       </a>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1320]/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-3 sm:px-6 sm:py-3.5">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0">
             <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl bg-[#c2410c] border border-[#fb923c]/40 text-white font-black text-xs sm:text-sm">

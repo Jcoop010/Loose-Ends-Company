@@ -90,6 +90,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
   const [demoPayMethod, setDemoPayMethod] = useState<InvoicePaymentMethod>('ach_manual')
   const [editingDunningId, setEditingDunningId] = useState<string | null>(null)
   const [editDunningSummary, setEditDunningSummary] = useState('')
+  const [showAdvancedModules, setShowAdvancedModules] = useState(false)
 
   const quotes = demo.state.osQuotes
   const invoices = demo.state.osInvoices
@@ -493,6 +494,25 @@ export function AutonomousSandboxPanel(): React.ReactElement {
         </div>
       </div>
 
+      <div className="rounded-2xl border border-slate-800 bg-[#0b1320]/70 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h4 className="text-sm font-bold text-slate-100">Advanced modules</h4>
+          <p className="text-xs text-slate-400">
+            3-way match, compliance vault, living SOPs, shadow mode, CPA packet, MCP tools, photo-to-inventory, and more.
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-expanded={showAdvancedModules}
+          onClick={() => setShowAdvancedModules(prev => !prev)}
+          className="exec-btn-secondary whitespace-nowrap !text-xs touch-target"
+        >
+          {showAdvancedModules ? 'Hide advanced modules' : 'Show advanced modules'}
+        </button>
+      </div>
+
+      {showAdvancedModules ? (
+      <>
       {/* Release 2: Air-Gapped Short-Shipment 3-Way Match Sandbox */}
       <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -2305,6 +2325,8 @@ export function AutonomousSandboxPanel(): React.ReactElement {
 
       {/* Mission 12: Air-Gapped Inventory Audit & 3-Way Reconciliation Sandbox */}
       <Mission12InventorySandbox />
+      </>
+      ) : null}
     </section>
   )
 }

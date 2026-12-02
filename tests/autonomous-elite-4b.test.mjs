@@ -393,6 +393,16 @@ try {
     await new Promise(r => setTimeout(r, 30))
   })
 
+  const expandAdvanced = Array.from(w.document.querySelectorAll('button')).find(b =>
+    b.textContent?.includes('Show advanced modules'),
+  )
+  if (expandAdvanced) {
+    await act(async () => {
+      expandAdvanced.click()
+      await new Promise(r => setTimeout(r, 20))
+    })
+  }
+
   const r4bBox = w.document.getElementById('release-4b-sandbox')
   assert.ok(r4bBox, '#release-4b-sandbox container must render')
   assert.ok(r4bBox.textContent.includes('60-Second Owner Morning Brief'))
