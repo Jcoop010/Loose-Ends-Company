@@ -644,11 +644,7 @@
   }
 }
 
-/* Anchor targets clear the 68px sticky header */
-html {
-  scroll-padding-top: 88px;
-}
-
+/* Anchor targets land just below the 68px sticky header */
 [id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 68px;
 }
