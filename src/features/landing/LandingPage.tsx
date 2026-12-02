@@ -326,8 +326,8 @@ export function LandingPage(): React.ReactElement {
                   <span className="ml-3 truncate text-xs text-[#A8B6C5]">looseendsos.app/demo</span>
                 </div>
                 <img
-                  src="/product/command-center-1600.webp"
-                  srcSet="/product/command-center-960.webp 960w, /product/command-center-1600.webp 1600w"
+                  src="/product/command-center-1200.webp"
+                  srcSet="/product/command-center-960.webp 960w, /product/command-center-1200.webp 1200w, /product/command-center-1600.webp 1600w"
                   sizes="(min-width: 1200px) 1120px, 94vw"
                   width={1600}
                   height={1041}
@@ -350,6 +350,7 @@ export function LandingPage(): React.ReactElement {
 
         {/* Proof points */}
         <section aria-label="Why owners start with Loose Ends" className="border-y border-[var(--border-hairline)] bg-[#0D1B2A]">
+          <h2 className="sr-only">Why owners start with Loose Ends</h2>
           <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-3 md:divide-x md:divide-y-0">
             {PROOF_POINTS.map(point => {
               const Icon = point.icon

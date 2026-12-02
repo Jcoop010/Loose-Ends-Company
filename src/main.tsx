@@ -1,5 +1,4 @@
 import React from 'react'
-import '@fontsource-variable/inter/opsz.css'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 import { AppRoot } from './AppRoot'
