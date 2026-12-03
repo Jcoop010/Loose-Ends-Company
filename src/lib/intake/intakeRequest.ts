@@ -1,11 +1,11 @@
-import { sha256Hex } from '../csv'
-import { normalizeUniversalIntake } from './normalizeIntake'
+import { sha256Hex } from '../csv.ts'
+import { normalizeUniversalIntake } from './normalizeIntake.ts'
 import {
   IntakeKeyInactiveError,
   MAX_INTAKE_BODY_BYTES,
   type IntakeAdmin,
   type StageIntakeResult,
-} from './types'
+} from './types.ts'
 
 const INTAKE_KEY_PATTERN = /^lei_[0-9a-f]{32,128}$/
 const JSON_CONTENT_TYPE = /^application\/json(?:\s*;|$)/i

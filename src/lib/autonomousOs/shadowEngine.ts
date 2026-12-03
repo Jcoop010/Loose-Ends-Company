@@ -1,4 +1,4 @@
-import { parseCsvMatrix } from '../csv'
+import { parseCsvMatrix } from '../csv.ts'
 import type {
   AgentActionLedgerEntry,
   SampleQuickBooksExport,

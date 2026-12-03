@@ -5,7 +5,7 @@ import {
   type IntakeKeyRecord,
   type StageIntakeArgs,
   type StageIntakeResult,
-} from './types'
+} from './types.ts'
 
 interface KeyRow {
   id: string
