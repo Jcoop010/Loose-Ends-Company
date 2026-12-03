@@ -61,29 +61,33 @@ begin
     execute format('revoke all on table public.%I from public, anon', tbl);
     execute format('grant select, insert, update, delete on table public.%I to authenticated', tbl);
 
-    execute format('drop policy if exists "workspace owners select %s" on public.%I', tbl, tbl);
-    execute format(
-      'create policy "workspace owners select %s" on public.%I for select to authenticated using (public.is_workspace_owner(workspace_id))',
-      tbl, tbl
-    );
+    if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = tbl and policyname = format('workspace owners select %s', tbl)) then
+      execute format(
+        'create policy "workspace owners select %s" on public.%I for select to authenticated using (public.is_workspace_owner(workspace_id))',
+        tbl, tbl
+      );
+    end if;
 
-    execute format('drop policy if exists "workspace owners insert %s" on public.%I', tbl, tbl);
-    execute format(
-      'create policy "workspace owners insert %s" on public.%I for insert to authenticated with check (public.is_workspace_owner(workspace_id))',
-      tbl, tbl
-    );
+    if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = tbl and policyname = format('workspace owners insert %s', tbl)) then
+      execute format(
+        'create policy "workspace owners insert %s" on public.%I for insert to authenticated with check (public.is_workspace_owner(workspace_id))',
+        tbl, tbl
+      );
+    end if;
 
-    execute format('drop policy if exists "workspace owners update %s" on public.%I', tbl, tbl);
-    execute format(
-      'create policy "workspace owners update %s" on public.%I for update to authenticated using (public.is_workspace_owner(workspace_id)) with check (public.is_workspace_owner(workspace_id))',
-      tbl, tbl
-    );
+    if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = tbl and policyname = format('workspace owners update %s', tbl)) then
+      execute format(
+        'create policy "workspace owners update %s" on public.%I for update to authenticated using (public.is_workspace_owner(workspace_id)) with check (public.is_workspace_owner(workspace_id))',
+        tbl, tbl
+      );
+    end if;
 
-    execute format('drop policy if exists "workspace owners delete %s" on public.%I', tbl, tbl);
-    execute format(
-      'create policy "workspace owners delete %s" on public.%I for delete to authenticated using (public.is_workspace_owner(workspace_id))',
-      tbl, tbl
-    );
+    if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = tbl and policyname = format('workspace owners delete %s', tbl)) then
+      execute format(
+        'create policy "workspace owners delete %s" on public.%I for delete to authenticated using (public.is_workspace_owner(workspace_id))',
+        tbl, tbl
+      );
+    end if;
   end loop;
 end $$;
 
