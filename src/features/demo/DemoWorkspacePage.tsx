@@ -1573,7 +1573,7 @@ export function DemoWorkspacePage(): React.ReactElement {
             </div>
           </div>
         ) : section === 'operate' ? (
-          <OperationsOsWorkbench workspaceId={null} />
+          <OperationsOsWorkbench workspaceId={null} variant="demo" />
         ) : section === 'quotes' ||
           section === 'invoices' ||
           section === 'autonomy' ||
