@@ -7,5 +7,5 @@ supabase/.temp/
 !.env.example
 *.local
 .video-build/
-video/
+/video/
 debug.log

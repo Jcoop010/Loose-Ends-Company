@@ -161,9 +161,9 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
             </button>
           ) : null}
 
-          {/* Floating "Watch with sound (1:14)" pill while muted */}
+          {/* Floating "Watch with sound (1:14)" pill near bottom-center above caption cue area */}
           {isMuted && !hasEnded ? (
-            <div className="pointer-events-none absolute inset-x-0 bottom-5 flex justify-center px-4">
+            <div className="pointer-events-none absolute inset-x-0 bottom-20 flex justify-center px-4">
               <button
                 type="button"
                 onClick={handleWatchWithSound}
