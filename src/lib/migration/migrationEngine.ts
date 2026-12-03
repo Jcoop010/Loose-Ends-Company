@@ -1,5 +1,5 @@
-import { parseCsvMatrix } from '../csv'
-import { parseFlexibleDateToIso, parseMoneyToCents } from '../autonomousOs/shadowEngine'
+import { parseCsvMatrix } from '../csv.ts'
+import { parseFlexibleDateToIso, parseMoneyToCents } from '../autonomousOs/shadowEngine.ts'
 import type {
   MigrationBankTxInput,
   MigrationCustomerInput,

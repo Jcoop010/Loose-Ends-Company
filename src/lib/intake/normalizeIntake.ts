@@ -1,7 +1,7 @@
-import { analyzeShadowCsv, parseFlexibleDateToIso, parseMoneyToCents } from '../autonomousOs/shadowEngine'
+import { analyzeShadowCsv, parseFlexibleDateToIso, parseMoneyToCents } from '../autonomousOs/shadowEngine.ts'
 import type { ShadowFindingCategory } from '../autonomousOs/types'
-import { mapIntakeEntityHint } from '../migration/entityHints'
-import { analyzeMigrationFiles } from '../migration/migrationEngine'
+import { mapIntakeEntityHint } from '../migration/entityHints.ts'
+import { analyzeMigrationFiles } from '../migration/migrationEngine.ts'
 import type { MigrationEntityKind, MigrationNormalizedBundle } from '../migration/types'
 import {
   LIVE_INTAKE_MESSAGE,
@@ -11,7 +11,7 @@ import {
   type IntakeRecordPreservation,
   type NormalizeIntakeResult,
   type NormalizedIntake,
-} from './types'
+} from './types.ts'
 
 const IDENTIFIER_PATTERN = /^[\w][\w .@:/+-]{0,159}$/
 const DATE_KEYS = [

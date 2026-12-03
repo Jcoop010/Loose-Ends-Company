@@ -110,4 +110,6 @@ curl --request POST \
 supabase functions deploy universal-intake --project-ref uehfvpnnoitgybsmdgef
 ```
 
+The Edge runtime only resolves a relative import when the specifier includes `.ts`. Keep that extension on every value import in the function graph (`supabase/functions/universal-intake/index.ts`, `src/lib/intake/intakeRequest.ts`, `normalizeIntake.ts`, `supabaseIntakeAdmin.ts`, `src/lib/migration/migrationEngine.ts`, and `src/lib/autonomousOs/shadowEngine.ts`). Stripping it fails the boot with `503 BOOT_ERROR` (`Module not found` for a path such as `src/lib/csv`).
+
 No new secret is required. The function uses `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, which the Edge runtime already provides. Do not place the service role key in the web app.
