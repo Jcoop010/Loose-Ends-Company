@@ -184,12 +184,10 @@ export function AppShell({
       >
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0 flex-1">
-              <BrandLogo variant="full" surface="dark" height={72} />
-            </div>
+          <div className="space-y-2">
+            <BrandLogo variant="lockup" surface="dark" height={64} />
             {role ? (
-              <span className="shrink-0 rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
+              <span className="inline-flex rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
                 {role}
               </span>
             ) : null}
@@ -466,7 +464,7 @@ export function AppShell({
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2.5 min-w-[180px] flex-1">
               <span className="md:hidden shrink-0">
-                <BrandLogo variant="lockup" surface="dark" height={24} />
+                <BrandLogo variant="mark" surface="dark" height={40} />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

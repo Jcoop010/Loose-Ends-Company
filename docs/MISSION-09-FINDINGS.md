@@ -59,7 +59,7 @@ Compiled from read-only source, schema, Edge Function, script, and test audits c
 
 ### F-08: Cross-Workspace Foreign Keys, `le_ops.command` Validation & Unscoped `grok-bot-router`
 - **Files:** `supabase/migrations/20261124000000_release5_complete_moat.sql:51, 75, 97`, `supabase/migrations/20261123220000_outbound_scale_sequencer.sql:109-111, 327-359`, `supabase/functions/grok-bot-router/index.ts:251-358`, `supabase/migrations/20261120120000_release1_autonomous_os.sql:171-199, 207, 366-512`
-- **Mechanism:** Single-column FKs (`entity_id`, `bill_id`, `invoice_id`, `inventory_item_id`, `lead_id`) permit cross-tenant UUID attachment/oracles; `ops_drafts_lead_step_unique_idx` omits `workspace_id`; `agent_action_ledger` permits authenticated `UPDATE`/`DELETE`; `sign_public_quote_portal` allows signing `draft`/expired quotes and spams duplicate `pending_approval` rows; `grok-bot-router` allows non-owner members, ignores `observe` in `parse_document`, and fabricates `$249.00` receipts when xAI fails on image input.
+- **Mechanism:** Single-column FKs (`entity_id`, `bill_id`, `invoice_id`, `inventory_item_id`, `lead_id`) permit cross-tenant UUID attachment/oracles; `ops_drafts_lead_step_unique_idx` omits `workspace_id`; `agent_action_ledger` permits authenticated `UPDATE`/`DELETE`; `sign_public_quote_portal` allows signing `draft`/expired quotes and spams duplicate `pending_approval` rows; `grok-bot-router` allows non-owner members, ignores `observe` in `parse_document`, and fabricates receipt totals when xAI fails on image input.
 
 ---
 

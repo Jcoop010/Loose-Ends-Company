@@ -1,9 +1,9 @@
 // The deployed handler source executes here; Stripe and database adapters are mocked.
 import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{runInNewContext}from'node:vm';import{createHmac,webcrypto}from'node:crypto';import ts from'typescript';
 const source=readFileSync(new URL('../supabase/functions/stripe-webhook/index.ts',import.meta.url),'utf8'),compiled=ts.transpileModule(source.replace(/^import .*;?$/gm,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
-const secret='fixture-signing-secret',ws='11111111-1111-4111-8111-111111111111';let handler,claim='claimed',provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false},fetchStatus=200;const calls=[];
+const secret='fixture-signing-secret',ws='11111111-1111-4111-8111-111111111111';let handler,claim='claimed',provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false},customerBody={id:'cus_Fixture',metadata:{}},fetchStatus=200;const calls=[];
 const db={rpc:async(name,args)=>{calls.push({name,args});return{data:name==='claim_stripe_webhook_event'?claim:true}},from(){return{select(){return this},eq(){return this},maybeSingle:async()=>({data:null})}}};
-runInNewContext(compiled,{Deno:{env:{get:k=>({STRIPE_WEBHOOK_SECRET:secret,STRIPE_SECRET_KEY:'sk_test_fixture',SUPABASE_URL:'https://example.invalid',SUPABASE_SERVICE_ROLE_KEY:'fixture-service'})[k]},serve:fn=>handler=fn},createClient:()=>db,Response,Request,TextEncoder,AbortSignal,crypto:webcrypto,console:{error(){}},fetch:async()=>new Response(JSON.stringify(provider),{status:fetchStatus})});
+runInNewContext(compiled,{Deno:{env:{get:k=>({STRIPE_WEBHOOK_SECRET:secret,STRIPE_SECRET_KEY:'sk_test_fixture',SUPABASE_URL:'https://example.invalid',SUPABASE_SERVICE_ROLE_KEY:'fixture-service'})[k]},serve:fn=>handler=fn},createClient:()=>db,Response,Request,TextEncoder,AbortSignal,crypto:webcrypto,console:{error(){}},fetch:async url=>{const href=String(url);if(href.includes('/customers/'))return new Response(JSON.stringify(customerBody),{status:200});return new Response(JSON.stringify(provider),{status:fetchStatus})}});
 const base={id:'evt_Fixture',type:'customer.subscription.updated',created:123,livemode:false,data:{object:{id:'sub_Fixture',customer:'cus_Fixture',metadata:{workspace_id:ws}}}};
 async function send(event=base,opts={}){const body=JSON.stringify(event),t=Math.floor(Date.now()/1000)+(opts.offset||0),signature=opts.bad?'invalid':createHmac('sha256',secret).update(t+'.'+body).digest('hex');return handler(new Request('https://example.invalid',{method:'POST',headers:{'Stripe-Signature':'t='+t+',v1='+signature},body}));}
 assert.equal((await send(base,{bad:true})).status,400);assert.equal(calls.length,0);assert.equal((await send(base,{offset:-600})).status,400);assert.equal((await send({...base,livemode:true})).status,400);
@@ -13,4 +13,22 @@ provider={...provider,id:'sub_Fixture',metadata:{workspace_id:'22222222-2222-422
 provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'}};
 assert.equal((await send({...base,type:'invoice.payment_failed',data:{object:{subscription:'sub_Fixture',customer:'cus_Fixture',metadata:{workspace_id:ws}}}})).status,200);assert.equal(calls.at(-1).args.p_status,'active','delayed invoice failure uses current provider state');
 fetchStatus=404;provider={error:{message:'Not found'}};assert.equal((await send({...base,type:'customer.subscription.deleted'})).status,200);assert.equal(calls.at(-1).args.p_status,'canceled');
-console.log('Stripe handler regressions passed: real HMAC verification, expired/mode rejection, duplicate/busy claims, provider identity, stale invoice and deletion reconciliation. Adapters mocked; no provider charge.');
+fetchStatus=200;provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false,items:{data:[{current_period_start:1700000000,current_period_end:1702592000}]},current_period_start:1600000000,current_period_end:1600003600};
+assert.equal((await send({...base,id:'evt_PeriodItems'})).status,200);
+assert.equal(calls.at(-1).args.p_period_start,'2023-11-14T22:13:20.000Z');
+assert.equal(calls.at(-1).args.p_period_end,'2023-12-14T22:13:20.000Z');
+provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false,current_period_start:1700000000,current_period_end:1702592000};
+assert.equal((await send({...base,id:'evt_PeriodFallback'})).status,200);
+assert.equal(calls.at(-1).args.p_period_start,'2023-11-14T22:13:20.000Z');
+assert.equal(calls.at(-1).args.p_period_end,'2023-12-14T22:13:20.000Z');
+provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false,items:{data:[{current_period_start:1700000000,current_period_end:1702592000}]}};
+const paid=await send({...base,id:'evt_InvoicePaid',type:'invoice.paid',data:{object:{id:'in_Paid',customer:'cus_Fixture',parent:{subscription_details:{subscription:'sub_Fixture',metadata:{workspace_id:ws}}}}}});
+assert.equal(paid.status,200);assert.equal(calls.at(-1).name,'apply_stripe_subscription_event');assert.equal(calls.at(-1).args.p_workspace_id,ws);assert.equal(calls.at(-1).args.p_period_end,'2023-12-14T22:13:20.000Z');
+provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{},cancel_at_period_end:false};customerBody={id:'cus_Fixture',metadata:{workspace_id:ws}};
+const succeeded=await send({...base,id:'evt_InvoiceCustomer',type:'invoice.payment_succeeded',data:{object:{id:'in_Customer',customer:'cus_Fixture',parent:{subscription_details:{subscription:'sub_Fixture'}}}}});
+assert.equal(succeeded.status,200);assert.equal(calls.at(-1).name,'apply_stripe_subscription_event');assert.equal(calls.at(-1).args.p_workspace_id,ws);
+provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{},cancel_at_period_end:false};customerBody={id:'cus_Fixture',metadata:{}};
+const early=await send({...base,id:'evt_InvoiceEarly',type:'invoice.paid',data:{object:{id:'in_Early',customer:'cus_Fixture',parent:{subscription_details:{subscription:'sub_Fixture'}}}}});
+assert.equal(early.status,200);assert.equal((await early.json()).skipped,true);assert.equal(calls.at(-1).name,'finish_stripe_webhook_event');assert.equal(calls.at(-1).args.p_error,null);
+assert.equal(calls.some(call=>call.name==='apply_stripe_subscription_event'&&call.args.p_event_id==='evt_InvoiceEarly'),false);
+console.log('Stripe handler regressions passed: real HMAC verification, expired/mode rejection, duplicate/busy claims, provider identity, stale invoice and deletion reconciliation, item period dates, and early invoice skip. Adapters mocked; no provider charge.');

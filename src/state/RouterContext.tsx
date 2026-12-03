@@ -117,7 +117,9 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
           ? 'dispatch'
           : rawSub === 'migration' || rawSub === 'import'
             ? 'migrate'
-            : rawSub
+            : rawSub === 'shadow-mode'
+              ? 'shadow'
+              : rawSub
     const section = isDashboardSection(sub) ? sub : 'command'
     return {
       pathname: cleanPath,
@@ -261,6 +263,13 @@ export function RouterProvider({
     },
     [loc.pathname, loc.search],
   )
+
+  useEffect(() => {
+    const clean = normalizePathname(loc.pathname)
+    if (clean === '/dashboard/shadow-mode' || clean.startsWith('/dashboard/shadow-mode/')) {
+      navigate('/dashboard/shadow', { replace: true, preserveSearch: true })
+    }
+  }, [loc.pathname, loc.search, navigate])
 
   const parsed = useMemo(() => parseAppLocation(loc.pathname, loc.search), [loc.pathname, loc.search])
   const searchParams = useMemo(() => new URLSearchParams(loc.search), [loc.search])

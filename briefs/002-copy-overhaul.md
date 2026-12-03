@@ -4,11 +4,11 @@
 
 ## Goal
 
-Every public and demo-facing line on looseendsos.app reads like professional launch copy, written in plain English for owners. The site sells one offer: the $249 48-hour pilot, backed by "Find $500+ in hidden leaks in 48 hours, or pay $0." The live demo is the secondary path.
+Every public and demo-facing line on looseendsos.app reads like professional launch copy, written in plain English for owners. The site sells one offer: the $199/mo unlimited-seats plan, backed by "Find $500+ in hidden leaks in 48 hours, or pay $0." The live demo is the secondary path.
 
 ## Why
 
-This is Justin's first business launch. The old copy was full of engineering jargon (deterministic, integer-cent, air-gapped, k-anonymity, Live OS). It pitched four competing offers: a free 10-minute audit, the $249 pilot, the $199 plan, and the demo. One page, `/revenue-checkup.html`, said "No recovery guarantees," which contradicted the guarantee.
+This is Justin's first business launch. The old copy was full of engineering jargon (deterministic, integer-cent, air-gapped, k-anonymity, Live OS). It pitched four competing offers: a free 10-minute audit, a paid pilot, the $199 plan, and the demo. One page, `/revenue-checkup.html`, said "No recovery guarantees," which contradicted the guarantee.
 
 ## Context
 
@@ -20,7 +20,7 @@ This is Justin's first business launch. The old copy was full of engineering jar
 
 ### Owner decisions (Dec 2, 2026)
 
-1. **One offer.** The $249 48-hour pilot is the only primary CTA, and "Try the live demo" is the secondary. The free 10-minute audit and "Request a Demo / Leak ROI" framings are removed.
+1. **One offer.** The $199/mo unlimited-seats plan is the offer, Start Free Shadow Audit is the primary CTA, and "Try the live demo" is the secondary. The free 10-minute audit and "Request a Demo / Leak ROI" framings are removed.
 2. **Company name** is "Loose Ends" everywhere, not "Loose Ends Co."
 3. **Retire `/revenue-checkup.html`.** The file is deleted, and `/revenue-checkup.html` and `/revenue-checkup` 301 to `/`.
 4. **Hero.** The headline is "Stop losing money to unbilled work and unpaid invoices." The eyebrow, subhead, guarantee, and buttons are listed below.
@@ -44,12 +44,12 @@ This is Justin's first business launch. The old copy was full of engineering jar
 | Hero eyebrow | Tie up every loose end. |
 | Hero H1 | Stop losing money to unbilled work and unpaid invoices. |
 | Hero subhead | Upload your QuickBooks, Zoho, or Stripe export. Shadow Mode flags unbilled work, unpaid invoices, and duplicate charges, with proof, while your live books stay untouched. |
-| Hero guarantee | Find $500+ in hidden leaks in 48 hours, or pay $0. · $249 pilot, then $199/mo with unlimited seats. |
-| Hero CTAs | Start my $249 pilot (`#pilot`) · Try the live demo (`/demo`) |
+| Hero guarantee | Find $500+ in hidden leaks in 48 hours, or pay $0. · $199/mo with unlimited seats. |
+| Hero CTAs | Start Free Shadow Audit (`#audit`) · Try the live demo (`/demo`) |
 | Nav | Product · Compare · Pricing · Leak calculator · 48-hour pilot · Sign in · Try the demo |
 | Pricing | One flat price. Everything included. · $199/mo · unlimited seats · Month-to-month. No setup fee. Cancel anytime. |
-| Pilot | The 48-hour pilot · Our guarantee: if we don't find at least $500 in recoverable revenue or wasted spend within 48 hours, you pay $0. · Start my $249 pilot |
-| Request form (`#pilot`) | Start your 48-hour pilot ($249) · No payment is taken on this form. · Start my $249 pilot |
+| Pilot | The 48-hour pilot · Our guarantee: if we don't find at least $500 in recoverable revenue or wasted spend within 48 hours, you pay $0. · Start Free Shadow Audit |
+| Request form (`#audit`) | Start your free shadow audit · No payment is taken on this form. · Start Free Shadow Audit |
 | Calculator | One name everywhere: "Leak calculator." Assumptions are labeled as assumptions. |
 | Demo tour | Demo tour · Step N of 5 · Sample data from a fictional HVAC company. Nothing you do here is saved. |
 | Footer | © {year} Loose Ends. Operations, closed cleanly. |
@@ -79,7 +79,7 @@ This is Justin's first business launch. The old copy was full of engineering jar
 - [x] `npm run typecheck` passes with 0 errors
 - [x] `npm test` passes (53 suites)
 - [x] `npm run build` passes
-- [x] Hero shows the new H1, the guarantee, and the CTAs "Start my $249 pilot" and "Try the live demo"
+- [x] Hero shows the new H1, the guarantee, and the CTAs "Start Free Shadow Audit" and "Try the live demo"
 - [x] No "Free 10-Minute", "Request a Demo / Leak ROI", or "Loose Ends Co." in `src/` or `public/`
 - [x] `/revenue-checkup.html` is removed and redirects to `/`
 - [ ] Screenshots: desktop and mobile of the preview homepage (attached to the PR)
@@ -88,7 +88,7 @@ This is Justin's first business launch. The old copy was full of engineering jar
 
 - Do not push to `main` or merge this work unless the owner explicitly asks.
 - Do not change Stripe prices, secrets, or send outbound messages.
-- There is no real pilot checkout yet. The primary CTA goes to the existing request form, labeled honestly as the pilot request with no payment taken. A $249 payment link needs the owner's decision.
+- There is no real pilot checkout yet. The primary CTA goes to the existing request form, labeled honestly as the pilot request with no payment taken. Checkout uses the live $199/mo Stripe price.
 - Deep in-app workspace panels (AutonomousSandboxPanel and the other workspaces) get a follow-up sweep using the same style guide.
 - `docs/legal/*` keeps its current entity wording until the owner confirms the legal entity name.
 

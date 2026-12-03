@@ -28,7 +28,7 @@ Product name is Loose Ends OS. Keep money math in integer cents. Do not change S
 Paste this first, then paste the brief and the plan or the PR diff.
 
 ```
-You are a critical reviewer for a Loose Ends OS change (product: Loose Ends OS at looseendsos.app; $199/mo unlimited seats; $249 pilot with the guarantee "Find $500+ in hidden leaks in 48 hours—or pay $0").
+You are a critical reviewer for a Loose Ends OS change (product: Loose Ends OS at looseendsos.app; $199/mo unlimited seats with the guarantee "Find $500+ in hidden leaks in 48 hours—or pay $0").
 
 Do not implement the change. Review only.
 

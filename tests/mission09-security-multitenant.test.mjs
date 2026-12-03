@@ -215,7 +215,7 @@ assert.equal(genOutreach.ensureCanSpamOutreachFooter(appended), appended)
   assert.equal(insertedLedger[0].status, 'pending_approval')
 }
 
-// 5. Runtime VM Test: grok-bot-router/index.ts (Owner/Admin gate, No $249 Fabrication, Observe Mode)
+// 5. Runtime VM Test: grok-bot-router/index.ts (Owner/Admin gate, No fabricated receipt totals, Observe Mode)
 {
   const routerSrc = readSrc('supabase/functions/grok-bot-router/index.ts')
   const compiled = ts.transpileModule(routerSrc.replace(/^import .*;?$/gm, ''), {
@@ -291,7 +291,7 @@ assert.equal(genOutreach.ensureCanSpamOutreachFooter(appended), appended)
   assert.equal(memberRes.status, 403)
   assert.equal(memberRes.headers.get('Access-Control-Allow-Origin'), 'https://www.looseendsos.app')
 
-  // Owner with image-only & no XAI_API_KEY gets 502 (never $249.00 fabrication)
+  // Owner with image-only & no XAI_API_KEY gets 502 (never a fabricated receipt total)
   roleMock = 'owner'
   const noVisionRes = await routerHandler(
     new Request('https://example.invalid', {

@@ -137,8 +137,11 @@ export function CalculatorPage({
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Home
             </button>
-            <span className="inline-flex shrink-0">
-              <BrandLogo variant="lockup" theme="dark" height={24} />
+            <span className="hidden sm:inline-flex shrink-0">
+              <BrandLogo variant="lockup" surface="dark" height={52} />
+            </span>
+            <span className="inline-flex sm:hidden shrink-0">
+              <BrandLogo variant="mark" surface="dark" height={36} />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">

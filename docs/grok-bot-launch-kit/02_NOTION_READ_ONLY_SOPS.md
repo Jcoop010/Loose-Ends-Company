@@ -53,7 +53,7 @@ Copy these 4 SOP manuals into read-only Notion pages (or edit them inside `https
 - For every high-fit regional business, call `save_ops_readiness_audit` with:
   - `score_0_100` (0–100) and `grade` (`A`, `B`, `C`, or `D`)
   - 3 concrete operational findings (e.g., manual quote follow-up, unbilled field change orders, inventory stock drift)
-- Then call `queue_communication_draft` linking to `https://loose-ends-os.vercel.app/demo` and offering the **$249 Document Operations Pilot**.
+- Then call `queue_communication_draft` linking to `https://loose-ends-os.vercel.app/demo` and offering the **$199/mo Unlimited Seats** plan.
 ```
 
 ---
