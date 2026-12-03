@@ -108,10 +108,10 @@ export function LandingPage(): React.ReactElement {
             aria-label="Loose Ends OS Home"
           >
             <span className="hidden sm:inline-flex">
-              <BrandLogo variant="lockup" surface="dark" height={38} />
+              <BrandLogo variant="lockup" surface="dark" height={64} />
             </span>
             <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" surface="dark" height={32} />
+              <BrandLogo variant="mark" surface="dark" height={44} />
             </span>
           </button>
 
@@ -164,6 +164,14 @@ export function LandingPage(): React.ReactElement {
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <span className="sm:hidden">
+                    <BrandLogo variant="full" surface="dark" height={168} />
+                  </span>
+                  <span className="hidden sm:inline-flex">
+                    <BrandLogo variant="full" surface="dark" height={200} />
+                  </span>
+                </div>
                 <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
                   <span>Operations, closed cleanly. · Zero-Migration Shadow Mode</span>
                 </div>
@@ -512,7 +520,7 @@ export function LandingPage(): React.ReactElement {
       <footer className="border-t border-[#E2E8F0] bg-[#FFFFFF] py-8">
         <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-600">
           <div className="flex items-center gap-3">
-            <BrandLogo variant="light" theme="light" height={32} />
+            <BrandLogo variant="lockup" surface="light" height={72} />
             <p>© {new Date().getFullYear()} Loose Ends OS. Operations, closed cleanly.</p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">

@@ -18,7 +18,13 @@ export function LegalDocumentPage({ page }: { page: LegalPageKind }): React.Reac
             className="flex items-center gap-2 focus-visible:outline-none"
             aria-label="Loose Ends OS Home"
           >
-            <BrandLogo variant="light" theme="light" height={34} />
+            {/* bg-white/95 is remapped to navy on screen, so this bar uses the dark lockup. */}
+            <span className="hidden sm:inline-flex">
+              <BrandLogo variant="lockup" surface="dark" height={56} />
+            </span>
+            <span className="inline-flex sm:hidden">
+              <BrandLogo variant="mark" surface="dark" height={40} />
+            </span>
           </button>
 
           <nav aria-label="Legal navigation" className="flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
