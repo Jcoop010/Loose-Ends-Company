@@ -1,102 +1,304 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
   ArrowRight,
+  BookOpenCheck,
+  Bot,
   Boxes,
   CalendarClock,
   Check,
-  FileSpreadsheet,
+  Contact,
+  FileSignature,
+  Landmark,
   LayoutDashboard,
   Lock,
+  Minus,
+  Package,
   Play,
+  Receipt,
+  ScanSearch,
+  ScrollText,
   ShieldCheck,
-  X,
+  SlidersHorizontal,
+  Undo2,
+  Upload,
+  UsersRound,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
-import { Badge } from '../../components/ui/MetricCard'
+import { usePageMeta } from '../../lib/usePageMeta'
+import { PILOT_HREF, PILOT_IS_CHECKOUT, WORKSPACE_SIGNUP_PATH } from '../../lib/offers'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 
-const FIVE_PILLARS = [
+const PROOF_POINTS = [
   {
-    step: '01',
-    title: 'Command Center',
-    icon: LayoutDashboard,
-    summary:
-      'Evidence-backed leak scanner across overdue invoices, unbilled delivered work, stalled quotes, and open commitments—paired with strict separation between Stripe-verified settlements and owner-reported payments.',
+    icon: Lock,
+    eyebrow: 'No migration',
+    title: 'Start read-only',
+    body: 'See results on your own export while your books stay untouched.',
   },
   {
-    step: '02',
-    title: 'CRM & Pipeline',
-    icon: FileSpreadsheet,
-    summary:
-      'Customer 360 timelines, qualified lead discovery, revision-tracked quotes, and follow-up drafts gated by explicit channel consent.',
-  },
-  {
-    step: '03',
-    title: 'Quotes & E-Sign Portal',
-    icon: ShieldCheck,
-    summary:
-      'Itemized quotes with unique /portal/[token] links where clients e-sign online and trigger automatic invoice conversion under your Autonomy Dial.',
-  },
-  {
-    step: '04',
-    title: 'Invoices & AR Ledger',
-    icon: CalendarClock,
-    summary:
-      'Real-time billed, collected, and overdue AR metrics paired with 1-click collection nudges and exact penny-accurate accounting.',
-  },
-  {
-    step: '05',
-    title: 'Agent Ledger & Autonomy',
     icon: Boxes,
-    summary:
-      'Dial every workflow between Manual, 1-Tap Approve, and Full Auto with dollar caps, modular feature toggles, and 1-Click Undo/Reverse.',
+    eyebrow: 'One flat price',
+    title: '$199/mo, unlimited seats',
+    body: 'No per-user fees, usage meters, or long contracts.',
+  },
+  {
+    icon: Undo2,
+    eyebrow: 'Proof you can check',
+    title: 'See the record behind every leak',
+    body: 'Approve every change, and undo any action in one click.',
+  },
+]
+
+const PILOT_STEPS = [
+  {
+    icon: Upload,
+    title: 'Send a read-only export',
+    body: 'A QuickBooks, Zoho, or Stripe CSV is enough. Nothing connects to your live books.',
+  },
+  {
+    icon: ScanSearch,
+    title: 'Shadow Mode finds the leaks',
+    body: 'Unbilled work, unpaid invoices, duplicate vendor charges, and quiet price increases, each tied to the record behind it.',
+  },
+  {
+    icon: Check,
+    title: 'You decide what to recover',
+    body: 'You get a prioritized list. Invoice, remind, or dispute with one approval, and undo any action.',
+  },
+]
+
+/** Every module below is built and reachable in the signed-in app (verified against the repo). */
+const HERO_HEADLINE = 'One system for every part of running your business.'
+
+const HERO_MODULES = [
+  'Customers',
+  'Quotes',
+  'Jobs & scheduling',
+  'Team',
+  'Inventory',
+  'Invoicing',
+  'Bookkeeping',
+  'Compliance',
+  'Automation',
+]
+
+const PLATFORM_GROUPS = [
+  {
+    title: 'Sell',
+    summary: 'From first inquiry to an approved quote.',
+    items: [
+      {
+        title: 'Customers & CRM',
+        icon: Contact,
+        line: 'One profile per customer: jobs, quotes, documents, consent, and every follow-up. Import your list from a CSV.',
+      },
+      {
+        title: 'Quotes & e-sign',
+        icon: FileSignature,
+        line: 'Itemized quotes with every revision kept. Clients approve and sign from a private link.',
+      },
+    ],
+  },
+  {
+    title: 'Deliver',
+    summary: 'Schedule the work, equip the team, track the stock.',
+    items: [
+      {
+        title: 'Jobs & scheduling',
+        icon: CalendarClock,
+        line: 'A work pipeline and dispatch calendar that prevents double-booking, with checklists for eight trades and live job margins.',
+      },
+      {
+        title: 'Team',
+        icon: UsersRound,
+        line: 'Profiles, skills, shifts, and time off, so you can see who is free and how loaded everyone is.',
+      },
+      {
+        title: 'Inventory & purchasing',
+        icon: Package,
+        line: 'Stock by location, barcode receiving, restock drafts, and three-way matching of orders, receipts, and bills.',
+      },
+    ],
+  },
+  {
+    title: 'Get paid, keep the books',
+    summary: 'Invoice, collect, reconcile, and stay compliant.',
+    items: [
+      {
+        title: 'Invoices & payments',
+        icon: Receipt,
+        line: 'Card and bank payment links, a client portal to pay, aging at a glance, and overdue reminders drafted for your review.',
+      },
+      {
+        title: 'Bookkeeping & AP',
+        icon: BookOpenCheck,
+        line: 'Vendor bills, a 90-day cash projection, bank statement import with auto-matching, and a packet for your CPA.',
+      },
+      {
+        title: 'Compliance vault',
+        icon: Landmark,
+        line: 'Contracts, insurance certificates, licenses, and renewals, tracked ahead of every notice window.',
+      },
+    ],
+  },
+  {
+    title: 'Run and automate',
+    summary: 'See the whole business, and decide how much runs on its own.',
+    items: [
+      {
+        title: 'Command Center',
+        icon: LayoutDashboard,
+        line: 'Your daily brief: cash position, what needs approval, and every documented revenue leak.',
+      },
+      {
+        title: 'Automation & approvals',
+        icon: SlidersHorizontal,
+        line: 'Set each workflow to manual, one-tap approval, or automatic under a dollar limit. Every action is logged and reversible.',
+      },
+      {
+        title: 'AI assistants',
+        icon: Bot,
+        line: 'Read receipts and bills, audit billing, and connect your own assistant. Every proposal waits for your approval.',
+      },
+      {
+        title: 'Living SOPs',
+        icon: ScrollText,
+        line: 'Versioned playbooks compiled from your live workflows, so the way you work is written down.',
+      },
+      {
+        title: 'Shadow Mode',
+        icon: ScanSearch,
+        line: 'A read-only audit of a QuickBooks, Zoho, or Stripe export that surfaces unbilled work, overdue invoices, and duplicate charges.',
+      },
+    ],
   },
 ]
 
 const COMPARISON_ROWS = [
   {
-    capability: 'CRM, Quotes, E-Sign, Invoices & Agents in One Database',
-    looseEnds: 'Included in single Postgres ledger',
-    fragmented: '3–4 disconnected apps + Zapier sync lag',
-    enterprise: 'Requires 6–12 month custom implementation',
+    capability: 'Customers, quotes, jobs, inventory, and invoices in one place',
+    looseEnds: 'Included',
+    fragmented: 'Several apps, synced by hand',
+    enterprise: 'Months of custom setup',
   },
   {
-    capability: 'Team & Collaborator Seat Pricing',
-    looseEnds: 'Unlimited workspace seats ($0/seat)',
-    fragmented: '$49–$129/user across multiple tools',
-    enterprise: '$195–$350+ per seat/month',
+    capability: 'Cost per team member',
+    looseEnds: '$0, unlimited seats',
+    fragmented: 'Charged per user, per tool',
+    enterprise: 'Charged per user',
   },
   {
-    capability: 'Autonomous Audit Trail & Reversible Actions',
-    looseEnds: 'Manual / 1-Tap / Full Auto dial + 1-Click Undo',
-    fragmented: 'Silent background automations with no rollback',
-    enterprise: 'Opaque enterprise workflow add-on',
+    capability: 'Automation you can audit and undo',
+    looseEnds: 'Approval controls + one-click undo',
+    fragmented: 'Background automations, rarely reversible',
+    enterprise: 'Usually a paid add-on',
   },
   {
-    capability: 'Outbound Follow-Up Safety & TCPA/Email Consent',
-    looseEnds: 'Mandatory consent ledger check + owner approval',
-    fragmented: 'Auto-blasts risk messaging opted-out customers',
-    enterprise: 'Separate marketing add-on fee',
+    capability: 'Consent-safe follow-ups (TCPA, email)',
+    looseEnds: 'Consent checked, owner approves',
+    fragmented: 'Easy to message opted-out customers',
+    enterprise: 'Separate marketing add-on',
   },
   {
-    capability: 'Contract & Setup Commitment',
-    looseEnds: 'Month-to-month · $0 setup fee',
-    fragmented: 'Multiple overlapping annual renewals',
-    enterprise: '12–24 month lock-in + $3k–$15k onboarding',
+    capability: 'Contract and setup',
+    looseEnds: 'Month-to-month, no setup fee',
+    fragmented: 'Several annual renewals',
+    enterprise: 'Multi-year contracts and paid onboarding',
   },
 ]
+
+const PILOT_INCLUDES = [
+  'Shadow Mode run on your own export',
+  'Open quotes, unbilled jobs, and vendor charges reviewed',
+  'A prioritized list of what to recover first',
+  'Read-only from start to finish',
+]
+
+const PLAN_INCLUDES = [
+  'Every module, from CRM to bookkeeping',
+  'Unlimited seats, $0 per user',
+  'Client portal with e-sign and payment links',
+  'Approval controls with one-click undo',
+]
+
+const NAV_LINK =
+  'whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors'
+
+/** Primary pilot CTA. Points at Stripe checkout once PILOT_CHECKOUT_URL is set, otherwise the request form. */
+function PilotCta({ className = '', label = 'Start my $249 pilot' }: { className?: string; label?: string }) {
+  return (
+    <a
+      href={PILOT_HREF}
+      className={`le-btn-light touch-target ${className}`}
+      {...(PILOT_IS_CHECKOUT ? { rel: 'noopener noreferrer' } : {})}
+    >
+      {label}
+      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+    </a>
+  )
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  body,
+  id,
+}: {
+  eyebrow: string
+  title: string
+  body?: string
+  id?: string
+}) {
+  return (
+    <div className="max-w-3xl">
+      <p className="le-eyebrow">{eyebrow}</p>
+      <h2
+        id={id}
+        className="display-title mt-3 text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] text-white"
+      >
+        {title}
+      </h2>
+      {body ? (
+        <p className="mt-4 text-base sm:text-lg leading-relaxed text-[var(--ink-secondary)]">{body}</p>
+      ) : null}
+    </div>
+  )
+}
 
 export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
 
+  usePageMeta(
+    'Loose Ends OS — All-in-one business operations',
+    'Customers, quotes, jobs, team, inventory, invoicing, and bookkeeping in one system, with automation you control. $249 pilot, then $199/mo with unlimited seats.',
+  )
+
+  // Shared links like /#pricing should land on the section after the SPA renders.
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined
+    const hash = window.location.hash
+    if (!hash || hash.length < 2) return undefined
+    const id = decodeURIComponent(hash.slice(1))
+    let frame = 0
+    const timer = window.setTimeout(() => {
+      frame = window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' })
+      })
+    }, 60)
+    return () => {
+      window.clearTimeout(timer)
+      window.cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900">
+    <div className="min-h-screen bg-[#0D1B2A] text-white">
       <a href="#landing-main" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Top Navigation */}
+      {/* Top Navigation — orange bar exactly as shipped in #92 */}
       <header className="sticky top-0 z-30 bg-[#F2541B] text-white">
         <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-1.5 sm:gap-3 lg:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
@@ -106,9 +308,7 @@ export function LandingPage(): React.ReactElement {
             aria-label="Loose Ends OS Home"
           >
             <span className="inline-flex items-center gap-2">
-              <span className="inline-flex [&_svg]:brightness-0 [&_svg]:invert">
-                <BrandLogo variant="mark" theme="dark" height={28} />
-              </span>
+              <BrandLogo variant="mark" surface="orange" height={30} />
               <span className="whitespace-nowrap text-[15px] sm:text-[17px] font-bold tracking-tight text-white leading-none">
                 Loose Ends
               </span>
@@ -116,24 +316,20 @@ export function LandingPage(): React.ReactElement {
           </button>
 
           <nav aria-label="Public navigation" className="hidden md:flex items-center gap-3 lg:gap-5 text-[15px] font-semibold text-white">
-            <a href="#architecture" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
-              Modular OS
+            <a href="#product" className={NAV_LINK}>
+              Product
             </a>
-            <a href="#comparison" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
-              Stack Comparison
+            <a href="#how-it-works" className={NAV_LINK}>
+              How it works
             </a>
-            <a href="#pricing" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
-              $199/mo Flat Pricing
+            <a href="#pricing" className={NAV_LINK}>
+              Pricing
             </a>
-            <button
-              type="button"
-              onClick={() => navigate('/calculator')}
-              className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors"
-            >
-              Leak Calculator
+            <button type="button" onClick={() => navigate('/calculator')} className={NAV_LINK}>
+              Leak calculator
             </button>
-            <a href="#audit" className="whitespace-nowrap text-white hover:text-white hover:underline underline-offset-4 transition-colors">
-              Free Leak Audit
+            <a href="#pilot" className={NAV_LINK}>
+              48-hour pilot
             </a>
           </nav>
 
@@ -159,294 +355,259 @@ export function LandingPage(): React.ReactElement {
       </header>
 
       <main id="landing-main">
-        {/* Executive Hero */}
-        <section className="bg-[#0D1B2A] border-b border-slate-800 text-white">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
-                  <span>Operations, closed cleanly. · Zero-Migration Shadow Mode</span>
-                </div>
+        {/* Hero */}
+        <section className="le-hero-glow relative overflow-hidden">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 sm:pt-20 lg:pt-24 2xl:pt-28">
+            <div className="mx-auto max-w-4xl 2xl:max-w-5xl text-center">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[rgba(226,232,240,0.16)] bg-[rgba(226,232,240,0.04)] px-3.5 py-1.5 text-[13px] font-medium text-[#C9D4E0]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F2541B]" aria-hidden="true" />
+                All-in-one business operations
+              </p>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-                  Tie up every loose end.
-                </h1>
+              <h1 className="display-title mx-auto mt-5 sm:mt-6 max-w-[18ch] sm:max-w-none text-balance text-[2.5rem] sm:text-6xl lg:text-[4.25rem] 2xl:text-[4.75rem] text-white">
+                {HERO_HEADLINE}
+              </h1>
 
-                <p className="text-lg sm:text-xl font-semibold text-[#FF9F7A]">
-                  The Autonomous Business OS That Pays for Itself Before You Migrate.
-                </p>
+              <p className="mx-auto mt-5 sm:mt-6 max-w-2xl text-base sm:text-xl leading-relaxed text-[#C9D4E0]">
+                Customers, quotes, jobs and scheduling, your team, inventory, invoicing, bookkeeping,
+                and compliance share one record, so a finished job updates stock, the invoice, and
+                the customer history without re-entry.
+              </p>
 
-                <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-                  Drop in a QuickBooks, Zoho, or Stripe CSV in{' '}
-                  <strong className="text-white font-semibold">Read-Only Shadow Mode</strong> to
-                  catch unbilled quotes, overdue AR, duplicate vendor charges, and creeping
-                  subscriptions with exact cent-level proof before moving a single live ledger row
-                  — all for a flat{' '}
-                  <strong className="text-white font-semibold tabular-nums">$199/month</strong> per
-                  workspace.
-                </p>
+              <ul
+                aria-label="Modules"
+                className="mx-auto mt-6 hidden max-w-none flex-nowrap whitespace-nowrap items-center justify-center text-[13px] font-medium tracking-wide text-[#A8B6C5] lg:flex"
+              >
+                {HERO_MODULES.map((label, index) => (
+                  <li key={label} className="inline-flex items-center">
+                    {index > 0 ? (
+                      <span className="mx-2 text-[#4A6278]" aria-hidden="true">
+                        ·
+                      </span>
+                    ) : null}
+                    {label}
+                  </li>
+                ))}
+              </ul>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/demo')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
-                  >
-                    <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Get Started in /demo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/calculator')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#F2541B]/50 bg-[rgba(242,84,27,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#F2541B] hover:bg-[rgba(242,84,27,0.26)] touch-target transition"
-                  >
-                    Request a Demo / Leak ROI
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/dashboard')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-[#0D1B2A] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#F2541B] hover:bg-slate-800 touch-target transition"
-                  >
-                    Sign In
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
-                </div>
+              <p className="mx-auto mt-6 sm:mt-7 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-[rgba(242,84,27,0.35)] bg-[rgba(242,84,27,0.08)] px-4 py-2.5 text-[15px] leading-snug">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[#FF8A5C]" aria-hidden="true" />
+                <span className="font-semibold text-white">Find $500+ in hidden leaks in 48 hours, or pay $0.</span>
+                <span className="text-[#C9D4E0]">$249 pilot, then $199/mo with unlimited seats.</span>
+              </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
-                  <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
-                      1. Zero Migration Risk
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-white">
-                      Start in Read-Only Shadow Mode
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
-                      Prove ROI on your CSV export while live books stay untouched.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                      2. Zero AI Credit Traps
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-white tabular-nums">
-                      $199/mo flat, unlimited seats
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
-                      No per-user markups, metered tokens, or onboarding lock-in.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                      3. Zero Black-Box Mistakes
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-white">
-                      Deterministic cent math + 1-Click Undo
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
-                      Every catch carries penny-accurate proof and instant reversal.
-                    </p>
-                  </div>
-                </div>
+              <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+                <PilotCta />
+                <button
+                  type="button"
+                  onClick={() => navigate('/demo')}
+                  className="le-btn-ghost touch-target"
+                >
+                  <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Try the live demo
+                </button>
               </div>
-
-              {/* Single-Ledger Chain Diagram Card */}
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-5 sm:p-6 shadow-2xl space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                      Autonomous Revenue-to-Cash Chain
-                    </span>
-                    <Badge tone="emerald">Deterministic Cent Math</Badge>
-                  </div>
-
-                  <ol className="space-y-2.5 text-xs sm:text-sm">
-                    {[
-                      {
-                        stage: '1. Quote & Branded E-Sign',
-                        detail: 'Send itemized quotes with instant /portal/[token] signature',
-                        metric: 'QTE-2041 · $6,450',
-                      },
-                      {
-                        stage: '2. Autonomy Dial Gate',
-                        detail: 'Choose Manual, 1-Tap Approve, or Full Auto by dollar cap',
-                        metric: 'Full Auto <= $500',
-                      },
-                      {
-                        stage: '3. Auto-Generated Invoice',
-                        detail: 'Signed quote converts immediately to tracked AR with due date',
-                        metric: 'INV-2041 · Issued',
-                      },
-                      {
-                        stage: '4. Agent Action Ledger + Undo',
-                        detail: 'Every bot action logs before/after state with 1-Click Reverse',
-                        metric: '1-Click Undo Ready',
-                      },
-                      {
-                        stage: '5. Consent-Gated AR Nudges',
-                        detail: 'Verifies channel opt-in before staging any payment reminder',
-                        metric: 'Audit trail logged',
-                      },
-                    ].map(row => (
-                      <li
-                        key={row.stage}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/75 px-3.5 py-2.5"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-semibold text-white">{row.stage}</p>
-                          <p className="text-xs text-slate-300 leading-snug">{row.detail}</p>
-                        </div>
-                        <span className="self-start sm:self-center shrink-0 rounded-md border border-[#FF7849]/30 bg-[rgba(242, 84, 27,0.14)] px-2 py-1 font-mono text-[11px] text-[#FF9F7A] tabular-nums">
-                          {row.metric}
-                        </span>
-                      </li>
-                    ))}
-                  </ol>
-
-                  <div className="flex items-start gap-2 pt-1 text-xs text-slate-300">
-                    <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
-                    <span>
-                      Provider-verified Stripe collections are never co-mingled with self-reported
-                      payments.
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <p className="mt-4 text-[13px] text-[#A8B6C5]">
+                {PILOT_IS_CHECKOUT
+                  ? 'Secure checkout by Stripe. Read-only access to your export.'
+                  : 'Request takes two minutes. No payment is taken on the request form.'}
+              </p>
             </div>
+
+            {/* Real product: live demo workspace with seeded sample data */}
+            <figure className="relative mx-auto mt-14 sm:mt-16 max-w-[1120px] 2xl:max-w-[1240px]">
+              <div className="le-product-frame overflow-hidden">
+                <div className="flex items-center gap-1.5 border-b border-[rgba(226,232,240,0.08)] px-4 py-3" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#2A3E54]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#2A3E54]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#2A3E54]" />
+                  <span className="ml-3 truncate text-xs text-[#A8B6C5]">looseendsos.app/demo</span>
+                </div>
+                <img
+                  src="/product/command-center-1200.webp"
+                  srcSet="/product/command-center-960.webp 960w, /product/command-center-1200.webp 1200w, /product/command-center-1600.webp 1600w"
+                  sizes="(min-width: 1536px) 1240px, (min-width: 1200px) 1120px, 94vw"
+                  width={1600}
+                  height={1041}
+                  alt="Loose Ends OS Command Center showing $13,218 in documented leaks, open jobs, unpaid invoices, and a leak scanner listing an unbilled completed job"
+                  className="block h-auto w-full"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0D1B2A] to-transparent"
+                aria-hidden="true"
+              />
+              <figcaption className="sr-only">
+                The live demo workspace, using sample data from a fictional HVAC company.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* 5 Unified Workspaces */}
-        <section id="architecture" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="max-w-2xl">
-            <Badge tone="brand">5 Focused Workspaces · Zero Clutter</Badge>
-            <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              One operational database instead of five disconnected tabs
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600">
-              When a job finishes in the field, your schedule, parts inventory, invoice, and
-              customer history update together—zero double-entry, zero math errors.
-            </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {FIVE_PILLARS.map(pillar => {
-              const Icon = pillar.icon
+        {/* Proof points */}
+        <section aria-label="Why owners start with Loose Ends" className="border-y border-[var(--border-hairline)] bg-[#0D1B2A]">
+          <h2 className="sr-only">Why owners start with Loose Ends</h2>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 divide-y divide-[var(--border-hairline)] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {PROOF_POINTS.map(point => {
+              const Icon = point.icon
               return (
-                <div key={pillar.step} className="exec-surface p-5 sm:p-6 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-slate-500 tabular-nums">
-                        WORKSPACE {pillar.step}
-                      </span>
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                    </div>
-                    <h3 className="mt-3 text-base font-bold text-slate-900">{pillar.title}</h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {pillar.summary}
-                    </p>
+                <div key={point.title} className="py-8 md:px-8 md:first:pl-0 md:last:pr-0">
+                  <div className="flex items-center gap-2.5 text-[13px] font-semibold text-[#A8B6C5]">
+                    <Icon className="h-4 w-4 text-[#FF8A5C]" aria-hidden="true" />
+                    {point.eyebrow}
                   </div>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight text-white">{point.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#A8B6C5]">{point.body}</p>
                 </div>
               )
             })}
+          </div>
+        </section>
 
-            <div className="rounded-2xl border border-slate-900 bg-slate-900 p-5 sm:p-6 text-white flex flex-col justify-between">
+        {/* Platform: every real module */}
+        <section id="product" aria-labelledby="product-heading" className="le-section bg-[#0F1F31]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionHeading
+              id="product-heading"
+              eyebrow="The platform"
+              title="Everything the business runs on, connected."
+              body="Every module works from the same customer and job record. Turn on what you need today and add the rest as you grow."
+            />
+
+            <div className="mt-12 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+              {PLATFORM_GROUPS.map(group => (
+                <div key={group.title} className="grid grid-cols-1 gap-6 py-9 lg:grid-cols-12 lg:gap-10 lg:py-11">
+                  <div className="lg:col-span-3">
+                    <h3 className="text-lg font-semibold tracking-tight text-white">{group.title}</h3>
+                    <p className="mt-1.5 max-w-[26ch] text-[15px] leading-relaxed text-[#A8B6C5]">{group.summary}</p>
+                  </div>
+                  <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-9">
+                    {group.items.map(item => {
+                      const Icon = item.icon
+                      return (
+                        <li key={item.title} className="flex items-start gap-4">
+                          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
+                            <Icon className="h-5 w-5 text-white" aria-hidden="true" />
+                          </span>
+                          <div>
+                            <h4 className="text-base font-semibold tracking-tight text-white">{item.title}</h4>
+                            <p className="mt-1 text-[15px] leading-relaxed text-[#A8B6C5]">{item.line}</p>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[16px] border border-[rgba(226,232,240,0.18)] bg-[var(--surface-raised)] p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-2.5 py-0.5 text-xs font-semibold text-[#FF9F7A]">
-                  Interactive Preview
-                </span>
-                <h3 className="mt-3 text-base font-bold">Test-drive the Autonomous OS sandbox now</h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Simulate a client e-signature in <code>/portal</code>, watch the agent
-                  auto-generate the invoice, test the Autonomy Dial, and try 1-Click Undo live in
-                  your browser.
+                <h3 className="text-lg font-semibold tracking-tight text-white">See it work in two minutes</h3>
+                <p className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-[#C9D4E0]">
+                  Sign a sample quote as the client, watch the invoice appear, set an approval limit,
+                  and undo an action, all in your browser. No sign-up.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('/demo')}
-                className="mt-5 exec-btn-primary w-full touch-target"
+                className="le-btn-light w-full shrink-0 touch-target sm:w-auto"
               >
-                <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Explore /demo Sandbox
+                Open the live demo
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </div>
         </section>
 
-        {/* Factual Stack Comparison Grid */}
-        <section id="comparison" className="border-y border-slate-200 bg-white py-14 sm:py-20">
+        {/* How the pilot works */}
+        <section id="how-it-works" aria-labelledby="how-heading" className="le-section border-t border-[var(--border-hairline)]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <Badge tone="neutral">Factual Architecture Comparison</Badge>
-              <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-                Built for growing agencies, e-commerce, wholesale, clinics &amp; service teams
-              </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">
-                Stop paying per-seat SaaS taxes or duct-taping spreadsheets between your CRM,
-                quoting tool, invoicing, and accounting.
-              </p>
-            </div>
+            <SectionHeading
+              id="how-heading"
+              eyebrow="How the pilot works"
+              title="Proof in 48 hours, before you change anything."
+              body="Shadow Mode reads a copy of your data, never your live books. You see exactly what is slipping through and decide what to recover."
+            />
+            <ol className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
+              {PILOT_STEPS.map((step, index) => {
+                const Icon = step.icon
+                return (
+                  <li key={step.title} className="le-card p-6 sm:p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)]">
+                        <Icon className="h-5 w-5 text-white" aria-hidden="true" />
+                      </span>
+                      <span className="text-sm font-semibold tabular-nums text-[#FF8A5C]">0{index + 1}</span>
+                    </div>
+                    <h3 className="mt-6 text-lg font-semibold tracking-tight text-white">{step.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#A8B6C5]">{step.body}</p>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        </section>
 
-            {/* Mobile Stacked Cards (prevents cramped horizontal clipping at 375px) */}
-            <div className="mt-6 space-y-3 md:hidden">
+        {/* Comparison */}
+        <section id="compare" aria-labelledby="compare-heading" className="le-section border-t border-[var(--border-hairline)]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionHeading
+              id="compare-heading"
+              eyebrow="How Loose Ends OS compares"
+              title="One system instead of four subscriptions."
+              body="Stop paying per seat and copying data between your CRM, scheduling, inventory, invoicing, and accounting tools. Built for trades, field services, and small businesses that run on jobs and invoices."
+            />
+
+            {/* Mobile stacked cards */}
+            <div className="mt-10 space-y-3 md:hidden">
               {COMPARISON_ROWS.map(row => (
-                <div
-                  key={row.capability}
-                  className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 text-xs"
-                >
-                  <p className="font-bold text-slate-900">{row.capability}</p>
-                  <div className="rounded-lg border border-[#fed7aa] bg-[#FFF3EE] px-3 py-2 text-[#B8360A] font-semibold">
-                    <span className="inline-flex items-start gap-1.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-                      <span>Loose Ends ($199/mo): {row.looseEnds}</span>
-                    </span>
-                  </div>
-                  <p className="text-slate-600 flex items-start gap-1.5">
-                    <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-                    <span>Fragmented Stack: {row.fragmented}</span>
+                <div key={row.capability} className="le-card p-5">
+                  <p className="text-[15px] font-semibold text-white">{row.capability}</p>
+                  <p className="mt-3 flex items-start gap-2 text-[15px] font-medium text-white">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF8A5C]" aria-hidden="true" />
+                    <span>Loose Ends OS: {row.looseEnds}</span>
                   </p>
-                  <p className="text-slate-600">Legacy Enterprise: {row.enterprise}</p>
+                  <p className="mt-2 flex items-start gap-2 text-sm text-[#A8B6C5]">
+                    <Minus className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Separate apps: {row.fragmented}</span>
+                  </p>
+                  <p className="mt-1.5 flex items-start gap-2 text-sm text-[#A8B6C5]">
+                    <Minus className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Enterprise suites: {row.enterprise}</span>
+                  </p>
                 </div>
               ))}
             </div>
 
-            {/* Desktop Table */}
-            <div className="mt-8 hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            {/* Desktop table */}
+            <div className="mt-12 hidden overflow-hidden rounded-[16px] border border-[var(--border-hairline)] md:block">
+              <table className="w-full border-collapse text-left text-[15px]">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50">
-                    <th className="py-3.5 px-4 font-semibold text-slate-700">Operational Requirement</th>
-                    <th className="py-3.5 px-4 font-bold text-[#B8360A] bg-[#FFF3EE]">
-                      Loose Ends OS ($199/mo flat)
+                  <tr className="border-b border-[var(--border-hairline)] bg-[#0F1F31]">
+                    <th scope="col" className="w-[30%] px-6 py-4 text-sm font-semibold text-[#A8B6C5]">What you need</th>
+                    <th scope="col" className="w-[24%] bg-[var(--surface-raised)] px-6 py-4 text-sm font-semibold text-white">
+                      Loose Ends OS <span className="font-medium text-[#C9D4E0]">· $199/mo</span>
                     </th>
-                    <th className="py-3.5 px-4 font-semibold text-slate-600">
-                      Fragmented CRM + Quoting + Invoicing
-                    </th>
-                    <th className="py-3.5 px-4 font-semibold text-slate-600">
-                      Legacy Per-Seat Enterprise Suites
-                    </th>
+                    <th scope="col" className="px-6 py-4 text-sm font-semibold text-[#A8B6C5]">Separate apps</th>
+                    <th scope="col" className="px-6 py-4 text-sm font-semibold text-[#A8B6C5]">Enterprise suites</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody>
                   {COMPARISON_ROWS.map(row => (
-                    <tr key={row.capability}>
-                      <td className="py-3.5 px-4 font-medium text-slate-900">{row.capability}</td>
-                      <td className="py-3.5 px-4 bg-[#FFF3EE]/60 font-semibold text-[#B8360A]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <tr key={row.capability} className="border-b border-[var(--border-hairline)] last:border-b-0">
+                      <th scope="row" className="px-6 py-5 font-medium text-white">{row.capability}</th>
+                      <td className="bg-[rgba(30,53,76,0.55)] px-6 py-5 font-medium text-white">
+                        <span className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF8A5C]" aria-hidden="true" />
                           {row.looseEnds}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-slate-600">
-                        <span className="inline-flex items-center gap-1.5">
-                          <X className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                          {row.fragmented}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-slate-600">{row.enterprise}</td>
+                      <td className="px-6 py-5 text-[#A8B6C5]">{row.fragmented}</td>
+                      <td className="px-6 py-5 text-[#A8B6C5]">{row.enterprise}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -455,143 +616,205 @@ export function LandingPage(): React.ReactElement {
           </div>
         </section>
 
-        {/* Transparent Pricing + Public Audit Form */}
-        <section id="pricing" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-            {/* Flat $199/mo Plan */}
-            <div className="lg:col-span-6 flex">
-              <div className="exec-surface flex flex-col justify-between w-full p-6 sm:p-8 border-slate-300">
-                <div>
-                  <Badge tone="brand">Transparent Workspace Pricing</Badge>
-                  <h2 className="mt-3 text-2xl font-bold text-slate-950">
-                    One flat plan. Every module included.
-                  </h2>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 tabular-nums">
-                      $199
-                    </span>
-                    <span className="text-sm font-medium text-slate-600">/ month per workspace</span>
-                  </div>
-                  <p className="mt-2 text-xs text-slate-500">
-                    Month-to-month subscription via Stripe · $0 setup · Cancel anytime in Billing Portal.
-                  </p>
+        {/* Pricing */}
+        <section id="pricing" aria-labelledby="pricing-heading" className="le-section border-t border-[var(--border-hairline)] bg-[#0F1F31]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <SectionHeading
+              id="pricing-heading"
+              eyebrow="Pricing"
+              title="Start with proof. Stay for one flat price."
+            />
 
-                  <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700">
-                    {[
-                      'Unlimited seats across your entire team ($0/seat)',
-                      'All core workspaces: Command Center, CRM & Pipeline, Quotes & E-Sign, Invoices & AR, Agent Ledger & Autonomy',
-                      'Branded Client Portal e-sign + instant payment handoff',
-                      'Manual, 1-Tap Approve & Full Auto dial with 1-Click Undo',
-                      'Consent-Gated Outbound Drafts + Full Audit Trail',
-                      'QuickBooks & Zoho CSV Shadow Audit + Stripe Collections Ledger',
-                    ].map(feature => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+            <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+              {/* Pilot */}
+              <article className="le-card relative flex flex-col border-[rgba(242,84,27,0.45)] p-7 sm:p-9">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-white">The 48-hour pilot</h3>
+                  <span className="rounded-full border border-[rgba(242,84,27,0.45)] px-2.5 py-0.5 text-xs font-semibold text-[#FF8A5C]">
+                    Start here
+                  </span>
                 </div>
+                <p className="mt-6 flex items-baseline gap-2">
+                  <span className="display-title text-5xl tabular-nums text-white">$249</span>
+                  <span className="text-[15px] text-[#A8B6C5]">one-time</span>
+                </p>
+                <p className="mt-4 text-[15px] leading-relaxed text-[#C9D4E0]">
+                  We run Shadow Mode on your data, check your open quotes, unbilled jobs, and vendor
+                  charges, and hand you a prioritized list of what to recover first.
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {PILOT_INCLUDES.map(item => (
+                    <li key={item} className="flex items-start gap-3 text-[15px] text-white">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF8A5C]" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-7 flex items-start gap-3 rounded-xl border border-[var(--border-hairline)] bg-[#0D1B2A] p-4 text-[15px] leading-snug text-[#C9D4E0]">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#FF8A5C]" aria-hidden="true" />
+                  <span>
+                    <strong className="font-semibold text-white">Our guarantee:</strong> if we don&apos;t
+                    find at least $500 in recoverable revenue or wasted spend within 48 hours, you pay $0.
+                  </span>
+                </div>
+                <div className="mt-auto pt-8">
+                  <PilotCta className="w-full" />
+                </div>
+              </article>
 
-                <div className="mt-7 flex flex-col gap-2.5">
+              {/* Plan */}
+              <article className="le-card flex flex-col p-7 sm:p-9">
+                <h3 className="text-lg font-semibold text-white">Loose Ends OS</h3>
+                <p className="mt-6 flex items-baseline gap-2">
+                  <span className="display-title text-5xl tabular-nums text-white">$199</span>
+                  <span className="text-[15px] text-[#A8B6C5]">/mo · unlimited seats</span>
+                </p>
+                <p className="mt-4 text-[15px] leading-relaxed text-[#C9D4E0]">
+                  One flat price. Everything included. Month-to-month, with no setup fee.
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {PLAN_INCLUDES.map(item => (
+                    <li key={item} className="flex items-start gap-3 text-[15px] text-white">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#A8B6C5]" aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
                   <button
                     type="button"
-                    onClick={() => navigate('/dashboard')}
-                    className="exec-btn-primary w-full touch-target"
+                    onClick={() => navigate(WORKSPACE_SIGNUP_PATH)}
+                    className="le-btn-ghost flex-1 touch-target"
                   >
-                    Start Workspace ($199/mo)
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Create your workspace
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate('/demo')}
-                    className="exec-btn-secondary w-full touch-target"
+                    className="le-btn-ghost flex-1 touch-target"
                   >
-                    <Play className="h-4 w-4 shrink-0 text-[#F2541B]" aria-hidden="true" />
-                    Try Interactive Sandbox First
+                    Try the demo first
                   </button>
                 </div>
-              </div>
+              </article>
             </div>
+          </div>
+        </section>
 
-            {/* Free 10-Minute Audit Lead Form */}
-            <div id="audit" className="lg:col-span-6 flex flex-col">
+        {/* Pilot request */}
+        <section id="pilot" aria-labelledby="pilot-heading" className="le-section border-t border-[var(--border-hairline)]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="le-eyebrow">48-hour pilot</p>
+              <h2 id="pilot-heading" className="display-title mt-3 text-[2rem] sm:text-[2.5rem] text-white">
+                Find out what&apos;s slipping through.
+              </h2>
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#C9D4E0]">
+                Tell us about your business. We&apos;ll contact you to schedule the pilot and walk you
+                through a read-only export.
+              </p>
+              <dl className="mt-8 space-y-5 border-t border-[var(--border-hairline)] pt-8">
+                <div>
+                  <dt className="text-sm font-semibold text-white">What it costs</dt>
+                  <dd className="mt-1 text-[15px] text-[#A8B6C5]">
+                    $249 one-time, or $0 if we find less than $500.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-white">What we need</dt>
+                  <dd className="mt-1 text-[15px] text-[#A8B6C5]">
+                    A QuickBooks, Zoho, or Stripe export. No logins to your live books.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-white">What you get</dt>
+                  <dd className="mt-1 text-[15px] text-[#A8B6C5]">
+                    A prioritized list of leaks, each tied to the record behind it.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div className="lg:col-span-7">
               <PublicAuditLeadForm />
             </div>
+          </div>
+        </section>
 
-            {/* Full-Width Done-For-You 48-Hour Audit Pilot Banner */}
-            <div className="lg:col-span-12">
-              <div className="rounded-2xl border-2 border-[#F2541B] bg-[#0D1B2A] p-6 sm:p-7 text-white shadow-lg">
-                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-8 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
-                        Done-For-You 48-Hour Pilot
-                      </span>
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-                          $249
-                        </span>
-                        <span className="text-xs font-medium text-slate-300">/ one-time</span>
-                      </div>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white">
-                      Revenue Recovery Audit Pilot
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Hands-on 48-hour diagnostic across open quotes, unbilled completed jobs, and
-                      vendor overcharges with a prioritized Operations Readiness Scorecard.
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-4 space-y-3">
-                    <div className="rounded-xl border border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] px-4 py-3 text-xs sm:text-sm font-semibold text-white leading-snug">
-                      <span className="flex items-start gap-2.5">
-                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
-                        <span>
-                          48-Hour Guarantee: If we don&apos;t uncover at least $500 in recoverable
-                          revenue or wasted spend, you pay $0.
-                        </span>
-                      </span>
-                    </div>
-                    <a href="#audit" className="exec-btn-primary w-full touch-target">
-                      Request $249 Audit Pilot
-                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+        {/* Closing CTA */}
+        <section aria-labelledby="closing-heading" className="border-t border-[var(--border-hairline)] bg-[#0F1F31]">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-20 lg:py-24 text-center">
+            <h2 id="closing-heading" className="display-title mx-auto max-w-3xl text-[2rem] sm:text-5xl text-white">
+              Every loose end, tied up.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg text-[#C9D4E0]">
+              Find $500+ in 48 hours or pay nothing. Then run everything for $199/mo.
+            </p>
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+              <PilotCta />
+              <button type="button" onClick={() => navigate('/demo')} className="le-btn-ghost touch-target">
+                Try the live demo
+              </button>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/25 bg-[#F2541B] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-sm font-bold text-[#0D1B2A]">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 shrink-0">
-              <span className="inline-flex [&_svg]:brightness-0 [&_svg]:invert">
-                <BrandLogo variant="mark" theme="dark" height={26} />
+      {/* Footer — orange to match the header */}
+      <footer className="bg-[#F2541B] text-[#0D1B2A]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-12">
+            <div className="col-span-2 md:col-span-6">
+              <span className="inline-flex items-center gap-2">
+                <BrandLogo variant="mark" surface="orange" height={34} />
+                <span className="whitespace-nowrap text-[17px] font-bold tracking-tight text-white">Loose Ends</span>
               </span>
-              <span className="whitespace-nowrap text-white font-bold tracking-tight">Loose Ends</span>
-            </span>
-            <p>© {new Date().getFullYear()} Loose Ends Co. Operations, closed cleanly.</p>
+              <p className="mt-4 max-w-sm text-[15px] font-medium leading-relaxed text-[#0D1B2A]">
+                Operations, closed cleanly. Customers, jobs, inventory, invoices, and books in one system.
+              </p>
+            </div>
+            <nav aria-label="Product" className="md:col-span-3">
+              <p className="text-sm font-bold text-[#0D1B2A]">Product</p>
+              <ul className="mt-3 space-y-1 text-[15px] font-semibold">
+                <li>
+                  <button type="button" onClick={() => navigate('/demo')} className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4">
+                    Live demo
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate('/calculator')} className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4">
+                    Leak calculator
+                  </button>
+                </li>
+                <li>
+                  <a href="#pricing" className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4">
+                    Pricing
+                  </a>
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Get started" className="md:col-span-3">
+              <p className="text-sm font-bold text-[#0D1B2A]">Get started</p>
+              <ul className="mt-3 space-y-1 text-[15px] font-semibold">
+                <li>
+                  <a href="#pilot" className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4">
+                    48-hour pilot
+                  </a>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate(WORKSPACE_SIGNUP_PATH)} className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4">
+                    Create a workspace
+                  </button>
+                </li>
+                <li>
+                  <button type="button" onClick={() => navigate('/dashboard')} className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4">
+                    Sign in
+                  </button>
+                </li>
+              </ul>
+            </nav>
           </div>
-          <div className="flex items-center gap-5">
-            <button
-              type="button"
-              onClick={() => navigate('/demo')}
-              className="font-bold text-[#0D1B2A] hover:underline underline-offset-4"
-            >
-              Interactive Sandbox (/demo)
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/dashboard')}
-              className="font-bold text-[#0D1B2A] hover:underline underline-offset-4"
-            >
-              Workspace Sign In
-            </button>
+          <div className="mt-10 border-t border-[rgba(13,27,42,0.25)] pt-6 text-sm font-medium text-[#0D1B2A]">
+            © {new Date().getFullYear()} Loose Ends. All rights reserved.
           </div>
         </div>
       </footer>

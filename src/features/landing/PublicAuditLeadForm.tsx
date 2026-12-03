@@ -1,15 +1,15 @@
 import React, { useState } from 'react'
-import { CheckCircle2, ClipboardCheck, Send } from 'lucide-react'
+import { CheckCircle2, ClipboardCheck } from 'lucide-react'
 import { submitPublicLead } from '../../lib/queries'
 
 const BUSINESS_TYPES = [
-  'Service & Field Operations',
-  'Agency / Consulting',
-  'E-Commerce & Retail',
-  'Wholesale & Distribution',
-  'Medical / Dental / Clinic',
-  'SaaS / B2B Operations',
-  'Other Business',
+  'Field services',
+  'Agency or consulting',
+  'E-commerce and retail',
+  'Wholesale and distribution',
+  'Medical or dental clinic',
+  'SaaS or B2B',
+  'Other',
 ]
 
 export function PublicAuditLeadForm(): React.ReactElement {
@@ -30,7 +30,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
     const trimmedEmail = email.trim()
     const trimmedPhone = phone.trim()
     if (!name.trim() || !business.trim() || !trimmedPhone || !trimmedEmail) {
-      setError('Please enter your name, company name, phone number, and work email.')
+      setError('Please add your name, company, phone, and work email.')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
@@ -38,7 +38,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       return
     }
     if (trimmedPhone.replace(/\D/g, '').length < 7) {
-      setError('Enter a valid phone number so we can share your audit summary.')
+      setError('Enter a valid phone number.')
       return
     }
 
@@ -57,7 +57,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       setError(
         err instanceof Error
           ? err.message
-          : 'Your audit request could not be submitted right now. Please try again.',
+          : "We couldn't send your request. Please try again.",
       )
     } finally {
       setSubmitting(false)
@@ -69,20 +69,19 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div
         role="status"
         aria-live="polite"
-        className="exec-surface p-6 sm:p-8 border-emerald-300 bg-emerald-50/40"
+        className="le-card p-6 sm:p-8 border-[rgba(52,211,153,0.35)]"
       >
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-slate-900">
-              Audit Request Received for {business.trim()}
+            <h3 className="text-lg font-semibold text-white">
+              Thanks, we&apos;ve got it.
             </h3>
-            <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              We recorded your request for <strong>{email.trim().toLowerCase()}</strong>. Our
-              onboarding team will prepare a 10-minute walkthrough showing how your quotes, parts,
-              completed jobs, and unpaid invoices reconcile in one workspace.
+            <p className="mt-1.5 text-sm text-[#C9D4E0] leading-relaxed">
+              We&apos;ll contact you at <strong>{email.trim().toLowerCase()}</strong> to schedule the
+              48-hour pilot for {business.trim()}.
             </p>
             <button
               type="button"
@@ -94,9 +93,9 @@ export function PublicAuditLeadForm(): React.ReactElement {
                 setEmail('')
                 setBiggestProblem('')
               }}
-              className="mt-4 exec-btn-secondary !text-xs touch-target"
+              className="mt-4 le-btn-ghost !min-h-[44px] !text-sm touch-target"
             >
-              Submit Another Request
+              Send another request
             </button>
           </div>
         </div>
@@ -105,17 +104,18 @@ export function PublicAuditLeadForm(): React.ReactElement {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="exec-surface p-6 sm:p-8 space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="le-card p-6 sm:p-8 space-y-5">
       <div className="flex items-center gap-2.5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
           <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900">
-            Free 10-Minute Revenue & Billing Leak Audit
+          <h3 className="text-base sm:text-lg font-semibold text-white">
+            Start your 48-hour pilot ($249)
           </h3>
-          <p className="text-xs text-slate-600">
-            See where unapproved quotes, unbilled completed jobs, and past-due invoices stall.
+          <p className="mt-1 text-sm leading-relaxed text-[#A8B6C5]">
+            Find $500+ in hidden leaks in 48 hours, or pay $0. Tell us about your business and
+            we&apos;ll be in touch to schedule it. No payment is taken on this form.
           </p>
         </div>
       </div>
@@ -132,14 +132,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-name" className="exec-label">
-            Your Name
+            Name
           </label>
           <input
             id="lead-name"
             type="text"
             required
             autoComplete="name"
-            placeholder="Elena Vance"
+            placeholder="Your full name"
             value={name}
             onChange={e => setName(e.target.value)}
             className="exec-input"
@@ -147,14 +147,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <label htmlFor="lead-business" className="exec-label">
-            Company Name
+            Company
           </label>
           <input
             id="lead-business"
             type="text"
             required
             autoComplete="organization"
-            placeholder="Ridgeway HVAC & Mechanical"
+            placeholder="Company name"
             value={business}
             onChange={e => setBusiness(e.target.value)}
             className="exec-input"
@@ -165,14 +165,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-email" className="exec-label">
-            Work Email
+            Work email
           </label>
           <input
             id="lead-email"
             type="email"
             required
             autoComplete="email"
-            placeholder="elena@ridgewayhvac.com"
+            placeholder="you@company.com"
             value={email}
             onChange={e => setEmail(e.target.value)}
             className="exec-input"
@@ -180,14 +180,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <label htmlFor="lead-phone" className="exec-label">
-            Direct Phone
+            Phone
           </label>
           <input
             id="lead-phone"
             type="tel"
             required
             autoComplete="tel"
-            placeholder="(555) 214-8801"
+            placeholder="Best number to reach you"
             value={phone}
             onChange={e => setPhone(e.target.value)}
             className="exec-input"
@@ -197,7 +197,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-trade" className="exec-label">
-          Primary Trade / Industry
+          Industry
         </label>
         <select
           id="lead-trade"
@@ -215,12 +215,12 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-problem" className="exec-label">
-          Where do jobs or invoices slip through the cracks today? (Optional)
+          Where does money slip through the cracks today? (optional)
         </label>
         <textarea
           id="lead-problem"
           rows={3}
-          placeholder="e.g., Techs finish emergency calls before parts & labor get billed, or $4k+ replacement quotes sit unapproved."
+          placeholder="For example: jobs get finished before they're billed, or big quotes sit unanswered."
           value={biggestProblem}
           onChange={e => setBiggestProblem(e.target.value)}
           className="exec-input"
@@ -230,10 +230,9 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <button
         type="submit"
         disabled={submitting}
-        className="exec-btn-primary w-full touch-target"
+        className="le-btn-light w-full touch-target"
       >
-        <Send className="h-4 w-4" aria-hidden="true" />
-        {submitting ? 'Submitting Audit Request…' : 'Request My 10-Minute Leak Audit'}
+        {submitting ? 'Sending…' : 'Request my $249 pilot'}
       </button>
     </form>
   )

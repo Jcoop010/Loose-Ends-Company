@@ -1,158 +1,154 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React from 'react'
 
-export type BrandLogoVariant = 'auto' | 'light' | 'dark' | 'mark'
+/**
+ * Official Loose Ends logo.
+ *
+ * The artwork is the striped, interlocking "LE" logotype supplied by the brand owner,
+ * vectorised from the master file with no redraw, so the stripe rhythm, proportions and
+ * colours are exactly as designed (white "oose", orange "nds", navy ground).
+ *
+ * Files live in /public/brand:
+ *   logo-full*.svg  complete logotype (with the "oose" / "nds" lettering)
+ *   logo-mark*.svg  the same stripes without lettering, for slim bars and icons
+ *   *-light.svg     white ink recoloured to app navy, for light surfaces
+ *   *-navy.svg      pre-composited on the brand navy ground
+ *
+ * Surfaces:
+ *   'dark'   (default) navy or other dark ground: official white + orange artwork, transparent.
+ *   'light'  white or light ground: white ink swapped for navy so it never disappears.
+ *   'orange' the #F2541B brand bars: artwork sits on the navy brand chip so the orange stripes
+ *            and white ink keep their exact colours and full contrast.
+ *
+ * Legibility rule: the lettering inside the full logotype is about 10% of its height, so it
+ * is only used from ~64px tall upward. Below that use `mark` or `lockup`.
+ */
+export type BrandLogoVariant = 'full' | 'mark' | 'lockup' | 'auto' | 'light' | 'dark'
+export type BrandLogoSurface = 'dark' | 'light' | 'orange'
 
 export interface BrandLogoProps {
-  /** 'auto' switches between full logo (>=120px container) and compact LE mark (<120px) */
+  /**
+   * 'full'   complete logotype with lettering (use at 64px tall or more).
+   * 'mark'   striped LE mark, no lettering (slim bars, icons).
+   * 'lockup' mark plus a "Loose Ends" wordmark, for slim bars that need the name.
+   * 'auto' | 'light' | 'dark' are legacy aliases kept for older call sites (lockup / full / full).
+   */
   variant?: BrandLogoVariant
-  /** Background surface context: 'light' uses #0D1B2A navy ink, 'dark' uses #FFFFFF white ink */
+  /** Surface the logo sits on. Defaults to 'dark'. */
+  surface?: BrandLogoSurface
+  /** Legacy: theme="dark" means a dark surface, theme="light" a light surface. Overridden by `surface`. */
   theme?: 'light' | 'dark'
-  /** Height of the logo in pixels (width scales proportionally) */
+  /** Height of the artwork in pixels; width follows the logo's native aspect ratio. */
   height?: number
   /** Accessible label */
   label?: string
   className?: string
 }
 
-const ORANGE = '#F2541B'
-const NAVY = '#0D1B2A'
-const WHITE = '#FFFFFF'
+/** Native aspect ratio (width / height) of the official artwork, tight crop. */
+export const BRAND_LOGO_ASPECT = 416 / 340
+const BRAND_NAVY = '#101B2D'
+const WORDMARK_FONT =
+  "'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
-/**
- * Reusable Loose Ends brand logo.
- * - Full light mode: #0D1B2A "L" + "nds", #F2541B "oose" + "E"
- * - Full dark mode: #FFFFFF "L" + "nds", #F2541B "oose" + "E"
- * - Compact mark (<120px container or variant="mark"): interlocking L + E monogram
- *
- * Maintains clear padding >= E crossbar height on all sides, with no borders or drop shadows.
- */
+function assetFor(kind: 'full' | 'mark', surface: BrandLogoSurface): string {
+  const suffix = surface === 'light' ? '-light' : ''
+  return `/brand/logo-${kind}${suffix}.svg`
+}
+
+function Art({
+  kind,
+  surface,
+  height,
+}: {
+  kind: 'full' | 'mark'
+  surface: BrandLogoSurface
+  height: number
+}): React.ReactElement {
+  return (
+    <img
+      src={assetFor(kind, surface)}
+      width={Math.round(height * BRAND_LOGO_ASPECT)}
+      height={height}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      decoding="async"
+      className="block shrink-0 select-none"
+      style={{ width: Math.round(height * BRAND_LOGO_ASPECT), height }}
+    />
+  )
+}
+
+/** Reusable Loose Ends brand logo. No borders, outlines or shadows are ever drawn around the art. */
 export function BrandLogo({
-  variant = 'auto',
-  theme = 'light',
+  variant = 'lockup',
+  surface,
+  theme,
   height = 36,
-  label = 'Loose Ends OS',
+  label = 'Loose Ends',
   className = '',
 }: BrandLogoProps): React.ReactElement {
-  const containerRef = useRef<HTMLSpanElement | null>(null)
-  const [isNarrow, setIsNarrow] = useState(false)
+  const resolvedSurface: BrandLogoSurface = surface ?? (theme === 'light' ? 'light' : 'dark')
+  const kind: 'full' | 'mark' =
+    variant === 'full' || variant === 'light' || variant === 'dark' ? 'full' : 'mark'
+  const withWordmark = variant === 'lockup' || variant === 'auto'
 
-  useEffect(() => {
-    if (variant !== 'auto') return
-    const el = containerRef.current
-    if (!el || typeof ResizeObserver === 'undefined') return
+  // Orange bars: the art always sits on the navy brand chip.
+  const onChip = resolvedSurface === 'orange'
+  const artSurface: BrandLogoSurface = onChip ? 'dark' : resolvedSurface
+  const chipPad = Math.max(4, Math.round(height * 0.16))
 
-    const checkWidth = (width: number) => {
-      if (width > 0) {
-        setIsNarrow(width < 120)
-      }
-    }
+  const art = <Art kind={kind} surface={artSurface} height={height} />
+  const framed = onChip ? (
+    <span
+      className="inline-flex shrink-0 items-center justify-center"
+      style={{
+        backgroundColor: BRAND_NAVY,
+        padding: `${chipPad}px ${Math.round(chipPad * 1.15)}px`,
+        borderRadius: Math.max(8, Math.round(height * 0.34)),
+      }}
+    >
+      {art}
+    </span>
+  ) : (
+    art
+  )
 
-    checkWidth(el.getBoundingClientRect().width)
-    const observer = new ResizeObserver(entries => {
-      for (const entry of entries) {
-        checkWidth(entry.contentRect.width)
-      }
-    })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [variant])
-
-  const showMarkOnly = variant === 'mark' || (variant === 'auto' && isNarrow)
-  const primaryInk = theme === 'dark' ? WHITE : NAVY
-
-  // Clear padding around the SVG >= height of the E crossbar (~12% of logo height)
-  const padPx = Math.max(4, Math.round(height * 0.14))
-
-  if (showMarkOnly) {
-    // Interlocking LE monogram (ViewBox 140x120 with built-in safe margin)
-    const markWidth = Math.round((height * 140) / 120)
+  if (!withWordmark) {
     return (
       <span
-        ref={containerRef}
-        className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
-        style={{ padding: `${padPx}px` }}
+        className={`inline-flex shrink-0 select-none items-center ${className}`}
         role="img"
         aria-label={label}
       >
-        <svg
-          width={markWidth}
-          height={height}
-          viewBox="0 0 140 120"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="block object-contain"
-          aria-hidden="true"
-        >
-          {/* Interlocking L: vertical stem + upward-angled base bridging toward E middle bar */}
-          <path
-            d="M14 14 H30 V80 L76 69 C75 76 70 81 62 83 L14 94 V14 Z"
-            fill={primaryInk}
-          />
-          {/* Interlocking E: top angled bar, middle bar, bottom bar */}
-          <path
-            d="M66 35 L126 22 L121 38 L82 46 V57 L118 49 L114 65 L82 72 V89 H124 L120 104 H66 V35 Z"
-            fill={ORANGE}
-          />
-        </svg>
+        {framed}
       </span>
     )
   }
 
-  // Full wordmark with interlocking L + "oose" + E + "nds" (ViewBox 180x120)
-  const fullWidth = Math.round((height * 180) / 120)
+  const wordSize = Math.max(15, Math.round(height * 0.62))
+  const wordColor = resolvedSurface === 'light' ? '#0D1B2A' : '#FFFFFF'
   return (
     <span
-      ref={containerRef}
-      className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
-      style={{ padding: `${padPx}px` }}
+      className={`inline-flex shrink-0 select-none items-center ${className}`}
+      style={{ gap: Math.max(8, Math.round(height * 0.34)) }}
       role="img"
       aria-label={label}
     >
-      <svg
-        width={fullWidth}
-        height={height}
-        viewBox="0 0 180 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="block object-contain"
-        aria-hidden="true"
+      {framed}
+      <span
+        className="whitespace-nowrap"
+        style={{
+          color: wordColor,
+          fontFamily: WORDMARK_FONT,
+          fontSize: `${wordSize}px`,
+          fontWeight: 700,
+          letterSpacing: '-0.02em',
+          lineHeight: 1,
+        }}
       >
-        {/* L with upward-angled bridge */}
-        <path
-          d="M14 14 H30 V80 L88 67 C87 74 82 79 73 81 L14 95 V14 Z"
-          fill={primaryInk}
-        />
-        {/* "oose" nestled above L's angled base */}
-        <text
-          x="33"
-          y="69"
-          fill={ORANGE}
-          fontFamily="Inter, system-ui, -apple-system, sans-serif"
-          fontWeight="800"
-          fontSize="21"
-          letterSpacing="-0.5"
-          transform="rotate(-11 33 69)"
-        >
-          oose
-        </text>
-        {/* Interlocking E */}
-        <path
-          d="M84 32 L152 17 L147 34 L102 44 V55 L143 46 L138 62 L102 70 V90 H150 L146 106 H84 V32 Z"
-          fill={ORANGE}
-        />
-        {/* "nds" nestled above E's bottom bar */}
-        <text
-          x="105"
-          y="85"
-          fill={primaryInk}
-          fontFamily="Inter, system-ui, -apple-system, sans-serif"
-          fontWeight="800"
-          fontSize="21"
-          letterSpacing="-0.4"
-        >
-          nds
-        </text>
-      </svg>
+        Loose Ends
+      </span>
     </span>
   )
 }

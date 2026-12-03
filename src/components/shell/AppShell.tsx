@@ -176,13 +176,13 @@ export function AppShell({
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-68 shrink-0 flex-col justify-between exec-rail border-r border-slate-800"
+        className="hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between exec-rail border-r border-[var(--border-hairline)]"
       >
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0 flex-1">
-              <BrandLogo variant="auto" theme="dark" height={38} />
+              <BrandLogo variant="full" surface="dark" height={72} />
             </div>
             {role ? (
               <span className="shrink-0 rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
@@ -440,11 +440,11 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
         {/* Sticky Executive Top Header */}
-        <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 backdrop-blur-xs">
+        <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#0D1B2A]/95 backdrop-blur-xs">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2.5 min-w-[180px] flex-1">
               <span className="md:hidden shrink-0">
-                <BrandLogo variant="mark" theme="dark" height={30} />
+                <BrandLogo variant="lockup" surface="dark" height={24} />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
