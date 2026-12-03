@@ -308,9 +308,7 @@ export function LandingPage(): React.ReactElement {
             aria-label="Loose Ends OS Home"
           >
             <span className="inline-flex items-center gap-2">
-              <span className="inline-flex [&_svg]:brightness-0 [&_svg]:invert">
-                <BrandLogo variant="mark" theme="dark" height={28} />
-              </span>
+              <BrandLogo variant="mark" surface="orange" height={30} />
               <span className="whitespace-nowrap text-[15px] sm:text-[17px] font-bold tracking-tight text-white leading-none">
                 Loose Ends
               </span>
@@ -767,9 +765,7 @@ export function LandingPage(): React.ReactElement {
           <div className="grid grid-cols-2 gap-8 md:grid-cols-12">
             <div className="col-span-2 md:col-span-6">
               <span className="inline-flex items-center gap-2">
-                <span className="inline-flex [&_svg]:brightness-0 [&_svg]:invert">
-                  <BrandLogo variant="mark" theme="dark" height={28} />
-                </span>
+                <BrandLogo variant="mark" surface="orange" height={34} />
                 <span className="whitespace-nowrap text-[17px] font-bold tracking-tight text-white">Loose Ends</span>
               </span>
               <p className="mt-4 max-w-sm text-[15px] font-medium leading-relaxed text-[#0D1B2A]">

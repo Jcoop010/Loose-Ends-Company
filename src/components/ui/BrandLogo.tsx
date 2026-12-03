@@ -1,161 +1,154 @@
 import React from 'react'
 
-export type BrandLogoVariant = 'auto' | 'light' | 'dark' | 'mark' | 'lockup'
+/**
+ * Official Loose Ends logo.
+ *
+ * The artwork is the striped, interlocking "LE" logotype supplied by the brand owner,
+ * vectorised from the master file with no redraw, so the stripe rhythm, proportions and
+ * colours are exactly as designed (white "oose", orange "nds", navy ground).
+ *
+ * Files live in /public/brand:
+ *   logo-full*.svg  complete logotype (with the "oose" / "nds" lettering)
+ *   logo-mark*.svg  the same stripes without lettering, for slim bars and icons
+ *   *-light.svg     white ink recoloured to app navy, for light surfaces
+ *   *-navy.svg      pre-composited on the brand navy ground
+ *
+ * Surfaces:
+ *   'dark'   (default) navy or other dark ground: official white + orange artwork, transparent.
+ *   'light'  white or light ground: white ink swapped for navy so it never disappears.
+ *   'orange' the #F2541B brand bars: artwork sits on the navy brand chip so the orange stripes
+ *            and white ink keep their exact colours and full contrast.
+ *
+ * Legibility rule: the lettering inside the full logotype is about 10% of its height, so it
+ * is only used from ~64px tall upward. Below that use `mark` or `lockup`.
+ */
+export type BrandLogoVariant = 'full' | 'mark' | 'lockup' | 'auto' | 'light' | 'dark'
+export type BrandLogoSurface = 'dark' | 'light' | 'orange'
 
 export interface BrandLogoProps {
   /**
-   * 'lockup' (and 'auto') render the LE mark plus a readable "Loose Ends" wordmark.
-   * 'mark' is the monogram only, for favicons and other tiny slots.
-   * 'light' / 'dark' render the interlocking full logotype for large brand surfaces.
+   * 'full'   complete logotype with lettering (use at 64px tall or more).
+   * 'mark'   striped LE mark, no lettering (slim bars, icons).
+   * 'lockup' mark plus a "Loose Ends" wordmark, for slim bars that need the name.
+   * 'auto' | 'light' | 'dark' are legacy aliases kept for older call sites (lockup / full / full).
    */
   variant?: BrandLogoVariant
-  /** Background surface context: 'light' uses #0D1B2A navy ink, 'dark' uses #FFFFFF white ink */
+  /** Surface the logo sits on. Defaults to 'dark'. */
+  surface?: BrandLogoSurface
+  /** Legacy: theme="dark" means a dark surface, theme="light" a light surface. Overridden by `surface`. */
   theme?: 'light' | 'dark'
-  /** Height of the mark / logotype in pixels (width scales proportionally) */
+  /** Height of the artwork in pixels; width follows the logo's native aspect ratio. */
   height?: number
   /** Accessible label */
   label?: string
   className?: string
 }
 
-const ORANGE = '#F2541B'
-const NAVY = '#0D1B2A'
-const WHITE = '#FFFFFF'
+/** Native aspect ratio (width / height) of the official artwork, tight crop. */
+export const BRAND_LOGO_ASPECT = 416 / 340
+const BRAND_NAVY = '#101B2D'
+const WORDMARK_FONT =
+  "'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 
-function MarkSvg({
+function assetFor(kind: 'full' | 'mark', surface: BrandLogoSurface): string {
+  const suffix = surface === 'light' ? '-light' : ''
+  return `/brand/logo-${kind}${suffix}.svg`
+}
+
+function Art({
+  kind,
+  surface,
   height,
-  primaryInk,
 }: {
+  kind: 'full' | 'mark'
+  surface: BrandLogoSurface
   height: number
-  primaryInk: string
 }): React.ReactElement {
-  const markWidth = Math.round((height * 140) / 120)
   return (
-    <svg
-      width={markWidth}
+    <img
+      src={assetFor(kind, surface)}
+      width={Math.round(height * BRAND_LOGO_ASPECT)}
       height={height}
-      viewBox="0 0 140 120"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="block object-contain"
+      alt=""
       aria-hidden="true"
-    >
-      <path
-        d="M14 14 H30 V80 L76 69 C75 76 70 81 62 83 L14 94 V14 Z"
-        fill={primaryInk}
-      />
-      <path
-        d="M66 35 L126 22 L121 38 L82 46 V57 L118 49 L114 65 L82 72 V89 H124 L120 104 H66 V35 Z"
-        fill={ORANGE}
-      />
-    </svg>
+      draggable={false}
+      decoding="async"
+      className="block shrink-0 select-none"
+      style={{ width: Math.round(height * BRAND_LOGO_ASPECT), height }}
+    />
   )
 }
 
-/**
- * Reusable Loose Ends brand logo.
- * Never adds borders, outline boxes, or drop shadows. Clear space is applied as padding.
- */
+/** Reusable Loose Ends brand logo. No borders, outlines or shadows are ever drawn around the art. */
 export function BrandLogo({
   variant = 'lockup',
-  theme = 'light',
+  surface,
+  theme,
   height = 36,
   label = 'Loose Ends',
   className = '',
 }: BrandLogoProps): React.ReactElement {
-  const primaryInk = theme === 'dark' ? WHITE : NAVY
-  const padPx = Math.max(4, Math.round(height * 0.14))
+  const resolvedSurface: BrandLogoSurface = surface ?? (theme === 'light' ? 'light' : 'dark')
+  const kind: 'full' | 'mark' =
+    variant === 'full' || variant === 'light' || variant === 'dark' ? 'full' : 'mark'
+  const withWordmark = variant === 'lockup' || variant === 'auto'
 
-  if (variant === 'mark') {
+  // Orange bars: the art always sits on the navy brand chip.
+  const onChip = resolvedSurface === 'orange'
+  const artSurface: BrandLogoSurface = onChip ? 'dark' : resolvedSurface
+  const chipPad = Math.max(4, Math.round(height * 0.16))
+
+  const art = <Art kind={kind} surface={artSurface} height={height} />
+  const framed = onChip ? (
+    <span
+      className="inline-flex shrink-0 items-center justify-center"
+      style={{
+        backgroundColor: BRAND_NAVY,
+        padding: `${chipPad}px ${Math.round(chipPad * 1.15)}px`,
+        borderRadius: Math.max(8, Math.round(height * 0.34)),
+      }}
+    >
+      {art}
+    </span>
+  ) : (
+    art
+  )
+
+  if (!withWordmark) {
     return (
       <span
-        className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
-        style={{ padding: `${padPx}px` }}
+        className={`inline-flex shrink-0 select-none items-center ${className}`}
         role="img"
         aria-label={label}
       >
-        <MarkSvg height={height} primaryInk={primaryInk} />
+        {framed}
       </span>
     )
   }
 
-  if (variant === 'lockup' || variant === 'auto') {
-    const wordSize = Math.max(15, Math.round(height * 0.44))
-    return (
-      <span
-        className={`inline-flex items-center shrink-0 select-none ${className}`}
-        style={{ padding: `${padPx}px`, gap: Math.max(8, Math.round(height * 0.28)) }}
-        role="img"
-        aria-label={label}
-      >
-        <MarkSvg height={height} primaryInk={primaryInk} />
-        <span
-          className="whitespace-nowrap"
-          style={{
-            color: primaryInk,
-            fontFamily:
-              "'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-            fontSize: `${wordSize}px`,
-            fontWeight: 600,
-            letterSpacing: '-0.03em',
-            lineHeight: 1,
-          }}
-        >
-          Loose Ends
-        </span>
-      </span>
-    )
-  }
-
-  const fullWidth = Math.round((height * 180) / 120)
+  const wordSize = Math.max(15, Math.round(height * 0.62))
+  const wordColor = resolvedSurface === 'light' ? '#0D1B2A' : '#FFFFFF'
   return (
     <span
-      className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}
-      style={{ padding: `${padPx}px` }}
+      className={`inline-flex shrink-0 select-none items-center ${className}`}
+      style={{ gap: Math.max(8, Math.round(height * 0.34)) }}
       role="img"
       aria-label={label}
     >
-      <svg
-        width={fullWidth}
-        height={height}
-        viewBox="0 0 180 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="block object-contain"
-        aria-hidden="true"
+      {framed}
+      <span
+        className="whitespace-nowrap"
+        style={{
+          color: wordColor,
+          fontFamily: WORDMARK_FONT,
+          fontSize: `${wordSize}px`,
+          fontWeight: 700,
+          letterSpacing: '-0.02em',
+          lineHeight: 1,
+        }}
       >
-        <path
-          d="M14 14 H30 V80 L88 67 C87 74 82 79 73 81 L14 95 V14 Z"
-          fill={primaryInk}
-        />
-        <text
-          x="33"
-          y="69"
-          fill={ORANGE}
-          fontFamily="Inter Variable, Inter, system-ui, -apple-system, sans-serif"
-          fontWeight="800"
-          fontSize="21"
-          letterSpacing="-0.5"
-          transform="rotate(-11 33 69)"
-        >
-          oose
-        </text>
-        <path
-          d="M84 32 L152 17 L147 34 L102 44 V55 L143 46 L138 62 L102 70 V90 H150 L146 106 H84 V32 Z"
-          fill={ORANGE}
-        />
-        <text
-          x="105"
-          y="85"
-          fill={primaryInk}
-          fontFamily="Inter Variable, Inter, system-ui, -apple-system, sans-serif"
-          fontWeight="800"
-          fontSize="21"
-          letterSpacing="-0.4"
-        >
-          nds
-        </text>
-      </svg>
+        Loose Ends
+      </span>
     </span>
   )
 }
