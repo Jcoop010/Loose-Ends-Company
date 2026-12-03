@@ -33,6 +33,7 @@ import { AutonomousSandboxPanel } from './AutonomousSandboxPanel'
 import { WalkthroughBanner } from './WalkthroughBanner'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { SnapRouteDrawer } from '../snap-route/SnapRouteDrawer'
+import { OperationsOsWorkbench } from '../workspaces/operations-os/OperationsOsWorkbench'
 
 const DEMO_TABS: Array<{
   section: DashboardSection
@@ -1571,6 +1572,8 @@ export function DemoWorkspacePage(): React.ReactElement {
               </ul>
             </div>
           </div>
+        ) : section === 'operate' ? (
+          <OperationsOsWorkbench workspaceId={null} />
         ) : section === 'quotes' ||
           section === 'invoices' ||
           section === 'autonomy' ||

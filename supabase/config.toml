@@ -3,3 +3,9 @@
 
 [functions.universal-intake]
 verify_jwt = false
+
+[functions.ingest-records]
+verify_jwt = false
+
+[functions.ingest-webhook]
+verify_jwt = false

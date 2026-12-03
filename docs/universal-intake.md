@@ -49,7 +49,7 @@ Unknown keys, including `custom_field_*`, are kept on the intake event and on th
 | Hint | Canonical module |
 | --- | --- |
 | `invoice_ar`, `invoice`, `ar_invoice` | Invoices & AR |
-| `customer`, `client`, `contact` | Customers |
+| `customer`, `client`, `contact`, `company_account`, `account`, `organization` | Customers |
 | `vendor`, `supplier` | Vendors |
 | `bill_ap`, `vendor_bill`, `ap_bill` | Vendor bills & AP |
 | `quote`, `estimate`, `sales_order` | Quotes |
@@ -57,7 +57,7 @@ Unknown keys, including `custom_field_*`, are kept on the intake event and on th
 | `purchase_order`, `po` | Purchase orders |
 | `payment`, `bank_transaction` | Bank transactions |
 | `journal_entry`, `ledger_entry` | Ledger |
-| `job`, `work_order` | Jobs |
+| `job`, `work_order`, `job_work_order` | Jobs |
 | `workflow` | Workflows |
 | `sop` | Living SOPs |
 | `contract`, `vault_item` | Compliance vault |
