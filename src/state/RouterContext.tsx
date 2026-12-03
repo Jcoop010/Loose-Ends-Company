@@ -13,6 +13,7 @@ export type DashboardSection =
   | 'sops'
   | 'shadow'
   | 'migrate'
+  | 'operate'
   | 'autopilot'
   | 'capture'
 
@@ -31,6 +32,7 @@ export const DASHBOARD_ROUTES: Record<DashboardSection, string> = {
   sops: '/dashboard/sops',
   shadow: '/dashboard/shadow',
   migrate: '/dashboard/migrate',
+  operate: '/dashboard/operate',
   autopilot: '/dashboard/autopilot',
   capture: '/capture',
 }
@@ -119,7 +121,9 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
             ? 'migrate'
             : rawSub === 'shadow-mode'
               ? 'shadow'
-              : rawSub
+              : rawSub === 'operations' || rawSub === 'intake'
+                ? 'operate'
+                : rawSub
     const section = isDashboardSection(sub) ? sub : 'command'
     return {
       pathname: cleanPath,
@@ -153,6 +157,7 @@ function isDashboardSection(candidate: string): candidate is DashboardSection {
     candidate === 'sops' ||
     candidate === 'shadow' ||
     candidate === 'migrate' ||
+    candidate === 'operate' ||
     candidate === 'autopilot' ||
     candidate === 'capture'
   )

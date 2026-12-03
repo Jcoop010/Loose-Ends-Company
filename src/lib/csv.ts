@@ -19,7 +19,7 @@ export interface ParsedInventoryCsvRow {
  * RFC-4180 compliant CSV parser supporting UTF-8 BOM stripping, quoted fields,
  * escaped double quotes (`""`), embedded newlines, and fail-closed unclosed-quote detection.
  */
-export function parseCsvMatrix(rawInput: string): string[][] {
+export function parseCsvMatrix(rawInput: string, delimiter = ','): string[][] {
   const text = String(rawInput ?? '').replace(/^\uFEFF/, '')
   if (!text.trim()) {
     return []
@@ -54,7 +54,7 @@ export function parseCsvMatrix(rawInput: string): string[][] {
       continue
     }
 
-    if (ch === ',') {
+    if (ch === delimiter) {
       currentRow.push(fieldStartedQuoted ? currentField : currentField.trim())
       currentField = ''
       fieldStartedQuoted = false
