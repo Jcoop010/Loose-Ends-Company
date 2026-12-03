@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React from 'react'
 import {
   ArrowRight,
   Boxes,
@@ -6,17 +6,14 @@ import {
   Check,
   FileSpreadsheet,
   LayoutDashboard,
-  Lock,
-  Pause,
   Play,
   ShieldCheck,
-  Volume2,
-  VolumeX,
   X,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { Badge } from '../../components/ui/MetricCard'
+import { HeroLaunchPhonePlayer } from './HeroLaunchPhonePlayer'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 
 const HERO_HEADLINE = 'One system for every part of running your business.'
@@ -94,32 +91,6 @@ const COMPARISON_ROWS = [
 
 export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
-  const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [isMuted, setIsMuted] = useState(true)
-
-  const togglePlay = () => {
-    const el = videoRef.current
-    if (!el) return
-    if (el.paused) {
-      void el.play()
-      setIsPlaying(true)
-    } else {
-      el.pause()
-      setIsPlaying(false)
-    }
-  }
-
-  const toggleMute = () => {
-    const el = videoRef.current
-    if (!el) return
-    el.muted = !el.muted
-    setIsMuted(el.muted)
-    if (el.paused && !el.muted) {
-      void el.play()
-      setIsPlaying(true)
-    }
-  }
 
   return (
     <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900">
@@ -212,29 +183,34 @@ export function LandingPage(): React.ReactElement {
                   <strong className="text-white font-semibold tabular-nums">$199/mo, unlimited seats</strong>.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a
-                    href="#audit"
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
-                  >
-                    Start Free Shadow Audit
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/demo')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#F2541B]/50 bg-[rgba(242,84,27,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#F2541B] hover:bg-[rgba(242,84,27,0.26)] touch-target transition"
-                  >
-                    <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    Try Live Demo
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/calculator')}
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-[#0D1B2A] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#F2541B] hover:bg-slate-800 touch-target transition"
-                  >
-                    Leak Calculator
-                  </button>
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href="#audit"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
+                    >
+                      Start Free Shadow Audit
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/demo')}
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#EA580C]/50 bg-[rgba(234,88,12,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#EA580C] hover:bg-[rgba(234,88,12,0.26)] touch-target transition"
+                    >
+                      <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      Try Live Demo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/calculator')}
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-[#0D1B2A] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#EA580C] hover:bg-slate-800 touch-target transition"
+                    >
+                      Leak Calculator
+                    </button>
+                  </div>
+                  <p className="text-xs font-medium text-slate-400">
+                    Read-only Shadow Mode · Live books untouched · $500+ in 48 hrs or $0
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
@@ -274,82 +250,9 @@ export function LandingPage(): React.ReactElement {
                 </div>
               </div>
 
-              {/* Mobile-First 9:16 Launch Film Player with Synchronized Captions */}
+              {/* Mobile-First 9:16 Launch Film Player in Brushed-Titanium Phone Bezel */}
               <div className="lg:col-span-5 flex flex-col items-center">
-                <div className="w-full max-w-[330px] rounded-[28px] border-2 border-slate-700/90 bg-[#070D17] p-2 shadow-2xl">
-                  <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[#070D17]">
-                    <video
-                      ref={videoRef}
-                      src="/videos/loose-ends-os-launch-vertical-final.mp4"
-                      poster="/videos/loose-ends-os-launch-vertical-poster.jpg"
-                      playsInline
-                      muted={isMuted}
-                      preload="metadata"
-                      controls
-                      onPlay={() => setIsPlaying(true)}
-                      onPause={() => setIsPlaying(false)}
-                      onEnded={() => setIsPlaying(false)}
-                      className="h-full w-full object-cover"
-                    >
-                      <track
-                        kind="captions"
-                        src="/videos/loose-ends-os-launch-vertical-final.vtt"
-                        srcLang="en"
-                        label="English"
-                        default
-                      />
-                    </video>
-
-                    <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-slate-700 bg-[#070D17]/85 px-2.5 py-1 font-mono text-[10px] font-bold text-slate-200">
-                        57s LAUNCH FILM · CC
-                      </span>
-                      <button
-                        type="button"
-                        onClick={toggleMute}
-                        className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-[#F2541B]/70 bg-[#070D17]/90 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#F2541B] transition"
-                        aria-label={isMuted ? 'Unmute launch video' : 'Mute launch video'}
-                      >
-                        {isMuted ? (
-                          <>
-                            <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Unmute</span>
-                          </>
-                        ) : (
-                          <>
-                            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Sound On</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-
-                    {!isPlaying ? (
-                      <button
-                        type="button"
-                        onClick={togglePlay}
-                        aria-label="Play Loose Ends OS launch video"
-                        className="absolute inset-0 m-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#F2541B] text-white shadow-xl hover:bg-[#D9430E] transition"
-                      >
-                        <Play className="ml-0.5 h-7 w-7" aria-hidden="true" />
-                      </button>
-                    ) : null}
-                  </div>
-                  <div className="flex items-center justify-between px-3 py-2 text-[11px] text-slate-300">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-[#FF9F7A]"
-                    >
-                      {isPlaying ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
-                      {isPlaying ? 'Pause' : 'Watch 57s Walkthrough'}
-                    </button>
-                    <span className="inline-flex items-center gap-1 text-slate-400">
-                      <Lock className="h-3 w-3 text-[#FF7849]" aria-hidden="true" />
-                      Real UI · CC Enabled
-                    </span>
-                  </div>
-                </div>
+                <HeroLaunchPhonePlayer />
               </div>
             </div>
           </div>
