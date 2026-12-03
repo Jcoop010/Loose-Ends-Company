@@ -4,6 +4,7 @@ import {
   Boxes,
   Building2,
   CalendarClock,
+  FolderSync,
   FileSignature,
   FileText,
   LayoutDashboard,
@@ -83,6 +84,7 @@ const ALL_SECTION_TITLES: Readonly<Record<DashboardSection, string>> = {
   vault: 'Compliance Vault',
   sops: 'Living SOPs',
   shadow: 'Shadow Mode',
+  migrate: 'Import & Migration',
   autopilot: 'Billing, Policies & MCP',
   capture: 'Snap & Route Capture',
 }
@@ -367,6 +369,24 @@ export function AppShell({
                 aria-hidden="true"
               />
               <span className="truncate">Shadow Mode</span>
+            </button>
+
+            {/* Universal Full-System Migration Center */}
+            <button
+              type="button"
+              aria-current={section === 'migrate' ? 'page' : undefined}
+              onClick={() => navigateSection('migrate')}
+              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                section === 'migrate'
+                  ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
+                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+              }`}
+            >
+              <FolderSync
+                className={`h-4 w-4 shrink-0 ${section === 'migrate' ? 'text-[#FF7849]' : ''}`}
+                aria-hidden="true"
+              />
+              <span className="truncate">Import &amp; Migration</span>
             </button>
 
             <div className="pt-2 mt-2 border-t border-slate-800/80 space-y-1">

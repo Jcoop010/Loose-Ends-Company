@@ -897,6 +897,18 @@ export async function reverseLedgerEntryInDb(params: {
     }
   }
 
+  if (
+    entry.action_type === 'universal_migration_commit' &&
+    typeof after.migration_batch_id === 'string' &&
+    after.migration_batch_id
+  ) {
+    const { error: migUndoErr } = await supabase.rpc('undo_migration_batch_atomic', {
+      p_workspace_id: workspaceId,
+      p_batch_id: after.migration_batch_id,
+    })
+    if (migUndoErr) throw migUndoErr
+  }
+
   return claimedLedger as AgentActionLedgerEntry
 }
 

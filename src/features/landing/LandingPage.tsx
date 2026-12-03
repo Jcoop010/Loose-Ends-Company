@@ -222,7 +222,8 @@ export function LandingPage(): React.ReactElement {
                       Start in Read-Only Shadow Mode
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Prove ROI on your CSV export while live books stay untouched.
+                      Prove ROI on your CSV export first—then transfer &amp; organize customers,
+                      finances, inventory, POs, workflows, and SOPs in one click.
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">

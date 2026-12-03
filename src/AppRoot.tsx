@@ -17,6 +17,7 @@ import { DispatchJobsPage } from './features/workspaces/dispatch-jobs/DispatchJo
 import { InventoryPosPage } from './features/workspaces/inventory-pos/InventoryPosPage'
 import { InvoicesArPage } from './features/workspaces/invoices-ar/InvoicesArPage'
 import { LivingSopsPage } from './features/workspaces/living-sops/LivingSopsPage'
+import { MigrationCenterPage } from './features/workspaces/migration-center/MigrationCenterPage'
 import { PipelineQuotesPage } from './features/workspaces/pipeline-quotes/PipelineQuotesPage'
 import { QuotesESignPage } from './features/workspaces/quotes-esign/QuotesESignPage'
 import { ShadowModePage } from './features/workspaces/shadow-mode/ShadowModePage'
@@ -49,6 +50,8 @@ function AuthenticatedWorkspaceSwitch(): React.ReactElement {
       return <LivingSopsPage />
     case 'shadow':
       return <ShadowModePage />
+    case 'migrate':
+      return <MigrationCenterPage />
     case 'autopilot':
       return <AutopilotBillingPage />
     case 'capture':
