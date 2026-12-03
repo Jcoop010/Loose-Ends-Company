@@ -45,6 +45,7 @@ export const SHADOW_CATEGORY_LABELS: Readonly<Record<ShadowFindingCategory, stri
   overdue_ar: 'Overdue Receivable',
   duplicate_vendor_charge: 'Duplicate Vendor Charge',
   recurring_creep: 'Recurring Price Creep',
+  staged_intake: 'Staged Intake Record',
 }
 
 export const SHADOW_SOURCE_LABELS: Readonly<Record<ShadowSourceSystem, string>> = {
@@ -52,6 +53,7 @@ export const SHADOW_SOURCE_LABELS: Readonly<Record<ShadowSourceSystem, string>> 
   zoho: 'Zoho Books',
   stripe: 'Stripe Export',
   generic: 'Generic Bank / CSV',
+  universal_intake: 'Universal Intake',
 }
 
 function normalizeHeader(header: string): string {
@@ -368,13 +370,14 @@ function makeEmptyBreakdown(): ShadowCategoryBreakdown {
     overdue_ar: 0,
     duplicate_vendor_charge: 0,
     recurring_creep: 0,
+    staged_intake: 0,
   }
 }
 
 export function recomputeShadowLeakTotalCents(findings: readonly ShadowFinding[]): number {
   let total = 0
   for (const item of findings) {
-    if (item.status === 'dismissed') continue
+    if (item.status === 'dismissed' || item.category === 'staged_intake') continue
     if (Number.isSafeInteger(item.amount_cents) && item.amount_cents > 0) {
       total += item.amount_cents
     }

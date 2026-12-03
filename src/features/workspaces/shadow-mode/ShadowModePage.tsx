@@ -26,7 +26,8 @@ import {
 } from '../../../lib/autonomousOs'
 import * as autonomousQueries from '../../../lib/autonomousOs/queries'
 import * as shadowQueries from '../../../lib/autonomousOs/shadowQueries'
-import { setPendingMigrationCsv } from '../../../lib/migration/handoffStore'
+import { fetchIntakeStagingFiles } from '../../../lib/intake/intakeQueries'
+import { setPendingMigrationCsv, setPendingMigrationFiles } from '../../../lib/migration/handoffStore'
 import { formatDateTime } from '../../../lib/format'
 import { useAppRouter } from '../../../state/RouterContext'
 import { useSession } from '../../../state/SessionContext'
@@ -47,6 +48,7 @@ const CATEGORY_FILTER_OPTIONS: ReadonlyArray<{
   { value: 'overdue_ar', label: 'Overdue AR' },
   { value: 'duplicate_vendor_charge', label: 'Duplicate Charges' },
   { value: 'recurring_creep', label: 'Price creep' },
+  { value: 'staged_intake', label: 'Staged intake' },
 ]
 
 function categoryBadgeTone(category: ShadowFindingCategory): 'brand' | 'rose' | 'amber' | 'neutral' {
@@ -69,6 +71,7 @@ export function ShadowModePage(): React.ReactElement {
   const [dragActive, setDragActive] = useState(false)
   const [busyFindingId, setBusyFindingId] = useState<string | null>(null)
   const [promoting, setPromoting] = useState(false)
+  const [transferring, setTransferring] = useState(false)
   const [undoing, setUndoing] = useState(false)
   const [lastCsvInput, setLastCsvInput] = useState<{ fileName: string; csvText: string } | null>(
     null,
@@ -141,6 +144,7 @@ export function ShadowModePage(): React.ReactElement {
       overdue_ar: 0,
       duplicate_vendor_charge: 0,
       recurring_creep: 0,
+      staged_intake: 0,
     }
     for (const item of openFindings) {
       totals[item.category] += item.amount_cents
@@ -293,10 +297,41 @@ export function ShadowModePage(): React.ReactElement {
     navigateSection('migrate')
   }
 
-  const handleTransferAllToLiveOs = () => {
-    if (!lastCsvInput) return
-    setPendingMigrationCsv(lastCsvInput)
-    navigateSection('migrate')
+  const handleTransferAllToLiveOs = async () => {
+    if (!workspaceId || transferring) return
+    const intakeSession = activeSession?.source_system === 'universal_intake'
+    if (!intakeSession && !lastCsvInput) return
+    setTransferring(true)
+    try {
+      if (intakeSession && activeSession) {
+        const files = await fetchIntakeStagingFiles({
+          workspaceId,
+          shadowSessionId: activeSession.id,
+        })
+        if (files.length === 0) {
+          toast.error(
+            'Nothing to stage',
+            'This intake scan has no records waiting in Migration Center.',
+          )
+          return
+        }
+        setPendingMigrationFiles(files)
+      } else if (lastCsvInput) {
+        setPendingMigrationCsv(lastCsvInput)
+      }
+      navigateSection('migrate')
+      toast.success(
+        'Staged in Migration Center',
+        'Live books are unchanged until you commit the batch there. That commit stays reversible with 1-Click Undo.',
+      )
+    } catch (err) {
+      toast.error(
+        'Could not stage transfer',
+        err instanceof Error ? err.message : 'Open Migration Center to review the records.',
+      )
+    } finally {
+      setTransferring(false)
+    }
   }
 
   if (!workspaceId) return <div />
@@ -468,7 +503,7 @@ export function ShadowModePage(): React.ReactElement {
             <MetricCard
               label="Total recoverable"
               value={formatCents(totalRecoverableCents)}
-              subtitle={`${openFindings.length} active leak(s) · ${activeSession.row_count} rows scanned`}
+              subtitle={`${openFindings.filter(item => item.category !== 'staged_intake').length} active leak(s) · ${activeSession.row_count} rows scanned`}
               badge={{
                 text: SHADOW_SOURCE_LABELS[activeSession.source_system],
                 tone: 'brand',
@@ -552,14 +587,15 @@ export function ShadowModePage(): React.ReactElement {
                     : 'Promote to workspace'}
               </button>
 
-              {lastCsvInput ? (
+              {lastCsvInput || activeSession.source_system === 'universal_intake' ? (
                 <button
                   type="button"
-                  onClick={handleTransferAllToLiveOs}
+                  disabled={transferring}
+                  onClick={() => void handleTransferAllToLiveOs()}
                   className="exec-btn-primary !text-xs touch-target"
                 >
                   <FolderSync className="h-4 w-4" aria-hidden="true" />
-                  Transfer All Records to Live OS
+                  {transferring ? 'Staging…' : 'Transfer All Records to Live OS'}
                 </button>
               ) : null}
 

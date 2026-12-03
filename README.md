@@ -18,7 +18,7 @@
   - Binary PDF text-stream parser (`documentParser.ts`) with `5 MB` cap, `FlateDecode` decompression (`DecompressionStream`), SHA-256 `content_hash` deduplication, and explicit `0%` confidence flagging for scanned image-only PDFs (no fabricated `$0.00` totals).
 - **Supabase SQL & Edge Functions (`supabase/`):**
   - Migrations (`supabase/migrations/`) covering Release 1–5 schemas, Growth Engine v1, and Mission 09 transactional RPCs (`post_inbound_bill_capture_atomic`, `reconcile_bank_feed_atomic`, `apply_job_change_order_atomic`, `reverse_agent_action_atomic`, `claim_workforce_task_atomic`), workspace-owner RLS, and refund tracking.
-  - Edge Functions (`supabase/functions/`): `create-subscription-checkout`, `create-billing-portal`, `stripe-webhook`, `customer-bulk-import`, `grok-bot-router`, `loose-ends-mcp`, `recovery-delivery-preflight`, `workflow-runner`, and `inbound-bill-webhook`.
+  - Edge Functions (`supabase/functions/`): `create-subscription-checkout`, `create-billing-portal`, `stripe-webhook`, `customer-bulk-import`, `grok-bot-router`, `loose-ends-mcp`, `recovery-delivery-preflight`, `workflow-runner`, `inbound-bill-webhook`, and `universal-intake` (shadow-only CRM/ERP intake; see `docs/universal-intake.md`).
 - **CLI & Local AI Worker Tooling (`scripts/`):**
   - Outbound lead discovery (`scoutProspects.ts`, `scoutRegionalLeads.ts`), local Ollama / xAI outreach draft generator (`generateOutreachDrafts.ts`), human-approved dispatcher with multi-inbox rotation and CAN-SPAM / consent checks (`sendApprovedDrafts.ts`), and local receipt OCR auditing (`parseReceiptLocal.ts`).
 
