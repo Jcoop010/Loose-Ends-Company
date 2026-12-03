@@ -24,6 +24,26 @@ async function verifyStripeSignature(rawBody: string, header: string, secret: st
   });
 }
 
+function metadataWorkspaceId(metadata: unknown): string | null {
+  if (!metadata || typeof metadata !== "object") return null;
+  const value = (metadata as { workspace_id?: unknown }).workspace_id;
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+// Stripe API 2026-08 (dahlia) moved billing period timestamps onto each subscription item.
+function subscriptionPeriodValue(subscription: any, field: "current_period_start" | "current_period_end"): unknown {
+  const items = subscription?.items?.data;
+  if (Array.isArray(items)) {
+    for (const item of items) {
+      const value = item?.[field];
+      if (value !== undefined && value !== null) return value;
+    }
+  }
+  return subscription?.[field];
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "POST required" }, 405);
   const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
@@ -105,7 +125,13 @@ Deno.serve(async (req: Request) => {
         checkout.client_reference_id && obj.metadata.workspace_id !== checkout.client_reference_id) {
       throw new Error("Stripe checkout workspace references disagree");
     }
-    let workspaceId = obj.metadata?.workspace_id || checkout?.client_reference_id || null;
+    let workspaceId = metadataWorkspaceId(obj.metadata) ||
+      (typeof checkout?.client_reference_id === "string" && checkout.client_reference_id.trim()
+        ? checkout.client_reference_id.trim()
+        : null) ||
+      metadataWorkspaceId(invoice?.parent?.subscription_details?.metadata) ||
+      metadataWorkspaceId(subscription?.metadata) ||
+      null;
     if (relevant && !workspaceId && customerId) {
       const { data: row, error: mappingError } = await admin.from("workspace_subscriptions").select("workspace_id")
         .eq("provider_customer_id", customerId).maybeSingle();
@@ -118,6 +144,22 @@ Deno.serve(async (req: Request) => {
       if (mappingError) throw mappingError;
       workspaceId = row?.workspace_id || null;
     }
+    if (relevant && !workspaceId && subscriptionId) {
+      const response = await fetch("https://api.stripe.com/v1/subscriptions/" + encodeURIComponent(subscriptionId), {
+        headers: { Authorization: "Bearer " + stripeSecret },
+        signal: AbortSignal.timeout(12000),
+      });
+      const body = await response.json().catch(() => null);
+      if (response.ok) workspaceId = metadataWorkspaceId(body?.metadata);
+    }
+    if (relevant && !workspaceId && typeof customerId === "string" && /^cus_[a-zA-Z0-9]+$/.test(customerId)) {
+      const response = await fetch("https://api.stripe.com/v1/customers/" + encodeURIComponent(customerId), {
+        headers: { Authorization: "Bearer " + stripeSecret },
+        signal: AbortSignal.timeout(12000),
+      });
+      const body = await response.json().catch(() => null);
+      if (response.ok) workspaceId = metadataWorkspaceId(body?.metadata);
+    }
     // A valid Stripe signature does not authorize changing another workspace's billing row.
     // Reject conflicts between event metadata and established provider identifiers.
     if (relevant && workspaceId && (customerId || subscriptionId)) {
@@ -128,6 +170,14 @@ Deno.serve(async (req: Request) => {
         if (mappingError) throw mappingError;
         if (mapped && mapped.workspace_id !== workspaceId) throw new Error("Stripe provider identifier belongs to a different workspace");
       }
+    }
+    if (relevant && !workspaceId && (eventType === "invoice.paid" || eventType === "invoice.payment_succeeded")) {
+      console.error("Skipping Stripe invoice before a workspace mapping exists", event.id, eventType);
+      const { data: skipped, error: skipError } = await admin.rpc("finish_stripe_webhook_event", {
+        p_event_id: event.id, p_token: claimToken, p_error: null,
+      });
+      if (skipError || skipped !== true) throw new Error("Stripe webhook processing lease expired before completion");
+      return json({ received: true, skipped: true });
     }
     if (relevant && !workspaceId) throw new Error("Could not map Stripe event to a workspace");
     if (workspaceId && relevant) {
@@ -162,8 +212,8 @@ Deno.serve(async (req: Request) => {
             value > 8640000000) throw new Error("Invalid Stripe subscription period timestamp");
         return new Date(value * 1000).toISOString();
       };
-      const periodStart = periodDate(liveSubscription?.current_period_start);
-      const periodEnd = periodDate(liveSubscription?.current_period_end);
+      const periodStart = periodDate(subscriptionPeriodValue(liveSubscription, "current_period_start"));
+      const periodEnd = periodDate(subscriptionPeriodValue(liveSubscription, "current_period_end"));
       const cancellationValue = liveSubscription?.cancel_at_period_end;
       if (cancellationValue !== undefined && cancellationValue !== null && typeof cancellationValue !== "boolean") {
         throw new Error("Invalid Stripe cancellation flag");

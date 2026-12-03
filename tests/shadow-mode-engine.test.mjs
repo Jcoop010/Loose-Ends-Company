@@ -136,6 +136,11 @@ assert.equal(
 
 // 6. Routing & LandingPage positioning copy assertions
 assert.equal(parseAppLocation('/dashboard/shadow').section, 'shadow')
+assert.equal(parseAppLocation('/dashboard/shadow-mode').section, 'shadow')
+const shadowPageSrc = readSrc('src/features/workspaces/shadow-mode/ShadowModePage.tsx')
+assert.match(shadowPageSrc, /setPendingMigrationCsv\(lastCsvInput\)/)
+assert.match(shadowPageSrc, /navigateSection\('migrate'\)/)
+assert.doesNotMatch(shadowPageSrc, /commitMigrationBundleInDb|Full transfer complete/)
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
   "const HERO_HEADLINE = 'One system for every part of running your business.'",
@@ -239,6 +244,40 @@ try {
     root.unmount()
   })
   w.close()
+}
+
+// 8. /dashboard/shadow-mode replaces the URL with /dashboard/shadow instead of Command Center
+{
+  const redirectDom = new JSDOM('<!doctype html><body><div id="root"></div></body>', {
+    url: 'https://www.looseendsos.app/dashboard/shadow-mode?tab=review',
+  })
+  const rw = installDomGlobals(redirectDom)
+  rw.scrollTo = () => {}
+  const { RouterProvider, useAppRouter } = loadSrcModule('src/state/RouterContext.tsx', {
+    globals: { window: rw, document: rw.document, history: rw.history },
+    cache: new Map(),
+  })
+  function RouteProbe() {
+    const route = useAppRouter()
+    return React.createElement('div', {
+      id: 'route-probe',
+      'data-section': route.section,
+      'data-path': route.pathname,
+    })
+  }
+  const routeRoot = createRoot(rw.document.getElementById('root'))
+  await act(async () => {
+    routeRoot.render(React.createElement(RouterProvider, null, React.createElement(RouteProbe)))
+  })
+  const probe = rw.document.getElementById('route-probe')
+  assert.equal(probe.getAttribute('data-section'), 'shadow')
+  assert.equal(probe.getAttribute('data-path'), '/dashboard/shadow')
+  assert.equal(rw.location.pathname, '/dashboard/shadow')
+  assert.equal(rw.location.search, '?tab=review')
+  await act(async () => {
+    routeRoot.unmount()
+  })
+  rw.close()
 }
 
 console.log('Shadow Mode engine, QuickBooks/Zoho/Stripe parsers, Landing positioning & /demo tests passed')
