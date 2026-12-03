@@ -316,7 +316,8 @@ test('schema, function, and UI keep intake shadow-only and hashed', () => {
   const shadowPage = readSrc('src/features/workspaces/shadow-mode/ShadowModePage.tsx')
   assert.equal(shadowPage.includes('commitMigrationBundleInDb'), false)
   assert.match(shadowPage, /setPendingMigrationFiles/)
-  assert.match(shadowPage, /Transfer to Live OS/)
+  assert.match(shadowPage, /Transfer All Records to Live OS/)
+  assert.match(shadowPage, /setPendingMigrationCsv\(lastCsvInput\)/)
 
   const panel = readSrc('src/features/workspaces/autopilot-billing/UniversalIntakePanel.tsx')
   assert.equal(/Profit Pulse/.test(panel), false)
