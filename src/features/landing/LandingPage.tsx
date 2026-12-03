@@ -128,7 +128,7 @@ export function LandingPage(): React.ReactElement {
       </a>
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-[#FFFFFF]/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0D1B2A]/95 backdrop-blur-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 sm:gap-4 px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
@@ -137,31 +137,31 @@ export function LandingPage(): React.ReactElement {
             aria-label="Loose Ends OS Home"
           >
             <span className="hidden sm:inline-flex">
-              <BrandLogo variant="light" theme="light" height={42} />
+              <BrandLogo variant="lockup" surface="dark" height={38} />
             </span>
             <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" theme="light" height={34} />
+              <BrandLogo variant="mark" surface="dark" height={32} />
             </span>
           </button>
 
-          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-600">
-            <a href="#architecture" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+          <nav aria-label="Public navigation" className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-200">
+            <a href="#architecture" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
               Modular OS
             </a>
-            <a href="#comparison" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#comparison" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
               Stack Comparison
             </a>
-            <a href="#pricing" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#pricing" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
               $199/mo Flat Pricing
             </a>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
-              className="whitespace-nowrap hover:text-[#D9430E] transition-colors"
+              className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"
             >
               Leak Calculator
             </button>
-            <a href="#audit" className="whitespace-nowrap hover:text-[#D9430E] transition-colors">
+            <a href="#audit" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
               Free Leak Audit
             </a>
           </nav>
