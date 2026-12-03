@@ -1253,8 +1253,8 @@ export function createInitialDemoState(anchorMs: number = Date.now()): DemoSandb
       customer_id: null,
       title: 'Ops Readiness Scorecard: Charleston Dental Associates (Grade A · 95/100)',
       summary:
-        'Regional WV/OH/PA Scout audited website & booking flow: high patient volume, manual recall/treatment quote follow-up bottleneck detected. Ready for $249 Document Operations Pilot.',
-      amount_cents: 24900,
+        'Regional WV/OH/PA Scout audited website & booking flow: high patient volume, manual recall/treatment quote follow-up bottleneck detected. Ready for $199/mo Document Operations Pilot.',
+      amount_cents: 19900,
       payload: { grade: 'A', score_0_100: 95, location: 'Charleston, WV' },
       confidence_score: 0.95,
       status: 'pending_approval',

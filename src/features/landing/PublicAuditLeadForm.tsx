@@ -1,15 +1,17 @@
 import React, { useState } from 'react'
-import { CheckCircle2, ClipboardCheck } from 'lucide-react'
+import { CheckCircle2, ClipboardCheck, FileSpreadsheet, Send, ShieldCheck } from 'lucide-react'
+import { analyzeShadowCsv, SHADOW_SOURCE_LABELS } from '../../lib/autonomousOs/shadowEngine'
+import { formatCents } from '../../lib/format'
 import { submitPublicLead } from '../../lib/queries'
 
 const BUSINESS_TYPES = [
-  'Field services',
-  'Agency or consulting',
-  'E-commerce and retail',
-  'Wholesale and distribution',
-  'Medical or dental clinic',
-  'SaaS or B2B',
-  'Other',
+  'Service & Field Operations',
+  'Agency / Consulting',
+  'E-Commerce & Retail',
+  'Wholesale & Distribution',
+  'Medical / Dental / Clinic',
+  'SaaS / B2B Operations',
+  'Other Business',
 ]
 
 export function PublicAuditLeadForm(): React.ReactElement {
@@ -19,9 +21,34 @@ export function PublicAuditLeadForm(): React.ReactElement {
   const [email, setEmail] = useState('')
   const [businessType, setBusinessType] = useState(BUSINESS_TYPES[0])
   const [biggestProblem, setBiggestProblem] = useState('')
+  const [csvPreview, setCsvPreview] = useState<{
+    fileName: string
+    sourceLabel: string
+    findingCount: number
+    totalLeakCents: number
+  } | null>(null)
+  const [csvError, setCsvError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
+
+  const handleCsvUpload = async (file: File | null | undefined) => {
+    setCsvError(null)
+    if (!file) return
+    try {
+      const text = await file.text()
+      const res = analyzeShadowCsv(text, { fileName: file.name })
+      setCsvPreview({
+        fileName: file.name,
+        sourceLabel: SHADOW_SOURCE_LABELS[res.source_system] ?? 'CSV Export',
+        findingCount: res.findings.length,
+        totalLeakCents: res.total_leak_cents,
+      })
+    } catch (err) {
+      setCsvPreview(null)
+      setCsvError(err instanceof Error ? err.message : 'Could not parse CSV export.')
+    }
+  }
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -30,7 +57,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
     const trimmedEmail = email.trim()
     const trimmedPhone = phone.trim()
     if (!name.trim() || !business.trim() || !trimmedPhone || !trimmedEmail) {
-      setError('Please add your name, company, phone, and work email.')
+      setError('Please enter your name, company name, phone number, and work email.')
       return
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
@@ -38,26 +65,34 @@ export function PublicAuditLeadForm(): React.ReactElement {
       return
     }
     if (trimmedPhone.replace(/\D/g, '').length < 7) {
-      setError('Enter a valid phone number.')
+      setError('Enter a valid phone number so we can share your audit summary.')
       return
     }
 
     setSubmitting(true)
     try {
+      const problemNotes = [
+        biggestProblem.trim(),
+        csvPreview
+          ? `[Read-Only Shadow CSV: ${csvPreview.sourceLabel} · ${csvPreview.findingCount} findings · ${formatCents(csvPreview.totalLeakCents)} flagged]`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' ')
       await submitPublicLead({
         name,
         business,
         phone: trimmedPhone,
         email: trimmedEmail,
         business_type: businessType,
-        biggest_problem: biggestProblem,
+        biggest_problem: problemNotes,
       })
       setSubmitted(true)
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "We couldn't send your request. Please try again.",
+          : 'Your audit request could not be submitted right now. Please try again.',
       )
     } finally {
       setSubmitting(false)
@@ -69,19 +104,20 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div
         role="status"
         aria-live="polite"
-        className="le-card p-6 sm:p-8 border-[rgba(52,211,153,0.35)]"
+        className="exec-surface p-6 sm:p-8 border-emerald-300 bg-emerald-50/40"
       >
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
             <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-white">
-              Thanks, we&apos;ve got it.
+            <h3 className="text-lg font-bold text-slate-900">
+              Audit Request Received for {business.trim()}
             </h3>
-            <p className="mt-1.5 text-sm text-[#C9D4E0] leading-relaxed">
-              We&apos;ll contact you at <strong>{email.trim().toLowerCase()}</strong> to schedule the
-              48-hour pilot for {business.trim()}.
+            <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
+              We recorded your request for <strong>{email.trim().toLowerCase()}</strong>. Our
+              onboarding team will prepare a 10-minute walkthrough showing how your quotes, parts,
+              completed jobs, and unpaid invoices reconcile in one workspace.
             </p>
             <button
               type="button"
@@ -93,9 +129,9 @@ export function PublicAuditLeadForm(): React.ReactElement {
                 setEmail('')
                 setBiggestProblem('')
               }}
-              className="mt-4 le-btn-ghost !min-h-[44px] !text-sm touch-target"
+              className="mt-4 exec-btn-secondary !text-xs touch-target"
             >
-              Send another request
+              Submit Another Request
             </button>
           </div>
         </div>
@@ -104,18 +140,17 @@ export function PublicAuditLeadForm(): React.ReactElement {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="le-card p-6 sm:p-8 space-y-5">
+    <form onSubmit={handleSubmit} noValidate className="exec-surface p-6 sm:p-8 space-y-4">
       <div className="flex items-center gap-2.5">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
           <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <h3 className="text-base sm:text-lg font-semibold text-white">
-            Start your 48-hour pilot ($249)
+          <h3 className="text-base sm:text-lg font-bold text-slate-900">
+            Free 48-Hour Zero-Migration Shadow Audit
           </h3>
-          <p className="mt-1 text-sm leading-relaxed text-[#A8B6C5]">
-            Find $500+ in hidden leaks in 48 hours, or pay $0. Tell us about your business and
-            we&apos;ll be in touch to schedule it. No payment is taken on this form.
+          <p className="text-xs text-slate-600">
+            Drop a read-only CSV (optional) or book your audit—$500+ in leaks found or $0. No payment is taken on this form.
           </p>
         </div>
       </div>
@@ -132,14 +167,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-name" className="exec-label">
-            Name
+            Your Name
           </label>
           <input
             id="lead-name"
             type="text"
             required
             autoComplete="name"
-            placeholder="Your full name"
+            placeholder="Elena Vance"
             value={name}
             onChange={e => setName(e.target.value)}
             className="exec-input"
@@ -147,14 +182,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <label htmlFor="lead-business" className="exec-label">
-            Company
+            Company Name
           </label>
           <input
             id="lead-business"
             type="text"
             required
             autoComplete="organization"
-            placeholder="Company name"
+            placeholder="Ridgeway HVAC & Mechanical"
             value={business}
             onChange={e => setBusiness(e.target.value)}
             className="exec-input"
@@ -165,14 +200,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="lead-email" className="exec-label">
-            Work email
+            Work Email
           </label>
           <input
             id="lead-email"
             type="email"
             required
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder="elena@ridgewayhvac.com"
             value={email}
             onChange={e => setEmail(e.target.value)}
             className="exec-input"
@@ -180,14 +215,14 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <label htmlFor="lead-phone" className="exec-label">
-            Phone
+            Direct Phone
           </label>
           <input
             id="lead-phone"
             type="tel"
             required
             autoComplete="tel"
-            placeholder="Best number to reach you"
+            placeholder="(555) 214-8801"
             value={phone}
             onChange={e => setPhone(e.target.value)}
             className="exec-input"
@@ -197,7 +232,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-trade" className="exec-label">
-          Industry
+          Primary Trade / Industry
         </label>
         <select
           id="lead-trade"
@@ -215,24 +250,58 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-problem" className="exec-label">
-          Where does money slip through the cracks today? (optional)
+          Where do jobs or invoices slip through the cracks today? (Optional)
         </label>
         <textarea
           id="lead-problem"
           rows={3}
-          placeholder="For example: jobs get finished before they're billed, or big quotes sit unanswered."
+          placeholder="e.g., Techs finish emergency calls before parts & labor get billed, or $4k+ replacement quotes sit unapproved."
           value={biggestProblem}
           onChange={e => setBiggestProblem(e.target.value)}
           className="exec-input"
         />
       </div>
 
+      <div>
+        <label htmlFor="lead-shadow-csv" className="exec-label flex items-center gap-1.5">
+          <FileSpreadsheet className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
+          Optional Read-Only CSV Drop (QuickBooks, Zoho, or Stripe)
+        </label>
+        <input
+          id="lead-shadow-csv"
+          type="file"
+          accept=".csv,text/csv"
+          onChange={e => void handleCsvUpload(e.target.files?.[0])}
+          className="block w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#0D1B2A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:border-[#F2541B]"
+        />
+        {csvError ? (
+          <p className="mt-1.5 text-xs font-medium text-rose-700">{csvError}</p>
+        ) : null}
+        {csvPreview ? (
+          <div className="mt-2 rounded-xl border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-950">
+            <div className="flex items-center justify-between gap-2 font-bold">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                {csvPreview.sourceLabel} · Read-Only Preview
+              </span>
+              <span className="tabular-nums text-emerald-800">
+                {formatCents(csvPreview.totalLeakCents)} flagged
+              </span>
+            </div>
+            <p className="mt-0.5 text-[11px] text-emerald-800">
+              {csvPreview.findingCount} findings detected in {csvPreview.fileName}. Live books remain untouched.
+            </p>
+          </div>
+        ) : null}
+      </div>
+
       <button
         type="submit"
         disabled={submitting}
-        className="le-btn-light w-full touch-target"
+        className="exec-btn-primary w-full touch-target"
       >
-        {submitting ? 'Sending…' : 'Request my $249 pilot'}
+        <Send className="h-4 w-4" aria-hidden="true" />
+        {submitting ? 'Submitting Shadow Audit…' : 'Start Free Shadow Audit'}
       </button>
     </form>
   )

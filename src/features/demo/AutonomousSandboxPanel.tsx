@@ -166,7 +166,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
             <Badge tone="brand">Air-Gapped Live Preview</Badge>
           </div>
           <p className="mt-0.5 text-xs text-slate-600">
-            Click <strong>Simulate Client E-Sign</strong> on a quote, watch the invoice generate under your Autonomy Dial, then test <strong>1-Click Undo / Reverse</strong> in the Agent Ledger.
+            Click <strong>Sign &amp; Approve</strong> on a quote, watch the invoice generate under your Autonomy Dial, then test <strong>1-Click Undo / Reverse</strong> in the Agent Ledger.
           </p>
         </div>
 
@@ -190,7 +190,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700">
                 <FileSignature className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
-                Client Quotes &amp; E-Sign Simulation
+                Client Quotes &amp; E-Sign
               </span>
               <input
                 aria-label="Simulated client signer name"
@@ -259,7 +259,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                       className="exec-btn-primary !px-3 !py-1.5 !text-xs touch-target"
                     >
                       <FileSignature className="h-3.5 w-3.5" aria-hidden="true" />
-                      Simulate Client E-Sign
+                      Sign &amp; Approve
                     </button>
                   )}
                 </li>

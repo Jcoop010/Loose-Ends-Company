@@ -6,6 +6,7 @@ import { ToastProvider } from './components/ui/Toast'
 import { DemoWorkspacePage } from './features/demo/DemoWorkspacePage'
 import { CalculatorPage } from './features/calculator/CalculatorPage'
 import { LandingPage } from './features/landing/LandingPage'
+import { LegalDocumentPage } from './features/legal/LegalPages'
 import { ClientPortalPage } from './features/portal/ClientPortalPage'
 import { AutopilotBillingPage } from './features/workspaces/autopilot-billing/AutopilotBillingPage'
 import { AutonomyLedgerPage } from './features/workspaces/autonomy-ledger/AutonomyLedgerPage'
@@ -19,6 +20,7 @@ import { LivingSopsPage } from './features/workspaces/living-sops/LivingSopsPage
 import { PipelineQuotesPage } from './features/workspaces/pipeline-quotes/PipelineQuotesPage'
 import { QuotesESignPage } from './features/workspaces/quotes-esign/QuotesESignPage'
 import { ShadowModePage } from './features/workspaces/shadow-mode/ShadowModePage'
+import { SnapRoutePage } from './features/snap-route/SnapRoutePage'
 import { DemoStoreProvider } from './state/DemoStoreContext'
 import { RouterProvider, useAppRouter } from './state/RouterContext'
 import { SessionProvider } from './state/SessionContext'
@@ -49,6 +51,8 @@ function AuthenticatedWorkspaceSwitch(): React.ReactElement {
       return <ShadowModePage />
     case 'autopilot':
       return <AutopilotBillingPage />
+    case 'capture':
+      return <SnapRoutePage />
     case 'command':
     default:
       return <CommandCenterPage />
@@ -60,6 +64,10 @@ function RoutedApplication(): React.ReactElement {
 
   if (topRoute === 'landing') {
     return <LandingPage />
+  }
+
+  if (topRoute === 'terms' || topRoute === 'privacy' || topRoute === 'security') {
+    return <LegalDocumentPage page={topRoute} />
   }
 
   if (topRoute === 'calculator') {

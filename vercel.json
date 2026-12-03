@@ -41,6 +41,26 @@
     {
       "source": "/portal/:token*",
       "destination": "/index.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/security",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/capture",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/capture/:path*",
+      "destination": "/index.html"
     }
   ],
   "headers": [

@@ -13,8 +13,9 @@ export type DashboardSection =
   | 'sops'
   | 'shadow'
   | 'autopilot'
+  | 'capture'
 
-export type AppTopRoute = 'landing' | 'calculator' | 'demo' | 'dashboard' | 'portal'
+export type AppTopRoute = 'landing' | 'calculator' | 'demo' | 'dashboard' | 'portal' | 'terms' | 'privacy' | 'security'
 
 export const DASHBOARD_ROUTES: Record<DashboardSection, string> = {
   command: '/dashboard',
@@ -29,6 +30,7 @@ export const DASHBOARD_ROUTES: Record<DashboardSection, string> = {
   sops: '/dashboard/sops',
   shadow: '/dashboard/shadow',
   autopilot: '/dashboard/autopilot',
+  capture: '/capture',
 }
 
 export interface ParsedRoute {
@@ -83,6 +85,27 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
     }
   }
 
+  if (cleanPath === '/terms' || cleanPath === '/privacy' || cleanPath === '/security') {
+    const legalRoute = cleanPath.slice(1) as 'terms' | 'privacy' | 'security'
+    return {
+      pathname: cleanPath,
+      search,
+      topRoute: legalRoute,
+      section: 'command',
+      portalToken: null,
+    }
+  }
+
+  if (cleanPath === '/capture' || cleanPath.startsWith('/capture/')) {
+    return {
+      pathname: cleanPath,
+      search,
+      topRoute: 'dashboard',
+      section: 'capture',
+      portalToken: null,
+    }
+  }
+
   if (cleanPath === '/dashboard' || cleanPath.startsWith('/dashboard/')) {
     const rawSub = cleanPath.slice('/dashboard'.length).replace(/^\/+/, '').split('/')[0] ?? ''
     const sub =
@@ -123,7 +146,8 @@ function isDashboardSection(candidate: string): candidate is DashboardSection {
     candidate === 'vault' ||
     candidate === 'sops' ||
     candidate === 'shadow' ||
-    candidate === 'autopilot'
+    candidate === 'autopilot' ||
+    candidate === 'capture'
   )
 }
 

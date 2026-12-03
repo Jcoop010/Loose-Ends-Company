@@ -12,6 +12,7 @@ import {
   Plus,
   Radar,
   ReceiptText,
+  ScanLine,
   Settings2,
   ShieldCheck,
   SlidersHorizontal,
@@ -83,6 +84,7 @@ const ALL_SECTION_TITLES: Readonly<Record<DashboardSection, string>> = {
   sops: 'Living SOPs',
   shadow: 'Shadow Mode',
   autopilot: 'Billing, Policies & MCP',
+  capture: 'Snap & Route Capture',
 }
 
 export function AppShell({
@@ -503,6 +505,14 @@ export function AppShell({
               <GlobalSearch workspaceId={workspace?.id} />
               <button
                 type="button"
+                onClick={() => navigate('/capture')}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-3 py-1.5 text-xs font-bold text-white touch-target transition"
+              >
+                <ScanLine className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="hidden sm:inline">Snap &amp; Route</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => void handleSignOut()}
                 aria-label="Sign out"
                 className="md:hidden touch-target inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 p-2.5 text-slate-200 hover:bg-slate-800"
@@ -594,6 +604,17 @@ export function AppShell({
           {children}
         </main>
       </div>
+
+      {/* Mobile Floating Snap & Route Action Button */}
+      <button
+        type="button"
+        onClick={() => navigate('/capture')}
+        aria-label="Open Snap & Route Capture"
+        className="fixed bottom-20 right-4 z-40 md:hidden inline-flex items-center gap-2 rounded-full bg-[#F2541B] hover:bg-[#D9430E] px-4 py-3 text-xs font-extrabold text-white shadow-xl touch-target"
+      >
+        <ScanLine className="h-4 w-4" aria-hidden="true" />
+        <span>Snap &amp; Route</span>
+      </button>
 
       {/* Mobile 5-Tab Bottom Navigation Bar (44x44px minimum tap targets) */}
       <nav

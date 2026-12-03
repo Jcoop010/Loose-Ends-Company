@@ -6,3 +6,6 @@ supabase/.temp/
 .env.*
 !.env.example
 *.local
+.video-build/
+video/
+debug.log

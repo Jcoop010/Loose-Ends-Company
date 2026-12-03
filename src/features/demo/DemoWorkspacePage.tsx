@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   Plus,
   Printer,
+  ScanLine,
   Search,
   ShieldCheck,
 } from 'lucide-react'
@@ -31,6 +32,7 @@ import { RoiAuditCalculatorModal } from './RoiAuditCalculatorModal'
 import { AutonomousSandboxPanel } from './AutonomousSandboxPanel'
 import { WalkthroughBanner } from './WalkthroughBanner'
 import { usePageMeta } from '../../lib/usePageMeta'
+import { SnapRouteDrawer } from '../snap-route/SnapRouteDrawer'
 
 const DEMO_TABS: Array<{
   section: DashboardSection
@@ -96,6 +98,7 @@ export function DemoWorkspacePage(): React.ReactElement {
   const toast = useToast()
 
   const [roiOpen, setRoiOpen] = useState(false)
+  const [snapOpen, setSnapOpen] = useState(false)
   const [commandOpen, setCommandOpen] = useState(false)
   const [commandQuery, setCommandQuery] = useState('')
 
@@ -185,8 +188,16 @@ export function DemoWorkspacePage(): React.ReactElement {
             </div>
           </div>
 
-          {/* Utility Actions: Leak calculator + Cmd+K Command Bar */}
+          {/* Utility Actions: Snap & Route + Leak Calculator + Cmd+K Command Bar */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSnapOpen(true)}
+              className="touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-2.5 sm:px-3 py-1.5 text-xs font-bold text-white transition"
+            >
+              <ScanLine className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">Snap &amp; Route</span>
+            </button>
             <button
               type="button"
               onClick={() => navigate('/calculator')}
@@ -1599,6 +1610,58 @@ export function DemoWorkspacePage(): React.ReactElement {
           })}
         </div>
       </nav>
+
+      <button
+        type="button"
+        onClick={() => setSnapOpen(true)}
+        aria-label="Open Snap & Route Capture"
+        className="fixed bottom-20 right-4 z-40 lg:hidden inline-flex items-center gap-2 rounded-full bg-[#F2541B] hover:bg-[#D9430E] px-4 py-3 text-xs font-extrabold text-white shadow-xl touch-target"
+      >
+        <ScanLine className="h-4 w-4" aria-hidden="true" />
+        <span>Snap &amp; Route</span>
+      </button>
+
+      <SnapRouteDrawer
+        open={snapOpen}
+        onClose={() => setSnapOpen(false)}
+        modeContext="demo"
+        workspaceId={demo.state.workspace.id}
+        inventoryItems={demo.state.inventoryItems.map(it => ({
+          id: it.id,
+          workspace_id: it.workspace_id,
+          sku: it.sku,
+          name: it.name,
+          category: it.category ?? 'General',
+          location: it.location ?? null,
+          bin_code: it.location ?? 'MAIN',
+          on_hand_qty: it.quantity,
+          reserved_qty: it.reserved,
+          reorder_point_qty: it.reorder_threshold,
+          reorder_qty: it.reorder_quantity,
+          unit_cost_cents: Math.round(it.purchase_cost * 100),
+          unit_price_cents: Math.round(it.selling_price * 100),
+          preferred_vendor: it.supplier ?? null,
+          lead_time_days: 3,
+          archived: it.archived,
+          created_at: it.created_at,
+          updated_at: it.updated_at,
+        }))}
+        purchaseOrders={demo.state.purchaseOrders.map(po => ({
+          id: po.id,
+          workspace_id: po.workspace_id,
+          po_number: po.id.toUpperCase(),
+          vendor_name: po.supplier ?? 'Midwest Supply Wholesale',
+          status: (po.status === 'received' ? 'received' : po.status === 'approved' ? 'sent' : 'draft') as 'draft' | 'pending_approval' | 'sent' | 'partially_received' | 'received' | 'closed',
+          total_cents: Math.round(po.quantity * po.unit_cost * 100),
+          expected_date: po.created_at.slice(0, 10),
+          notes: po.receipt_reference,
+          created_at: po.created_at,
+          updated_at: po.created_at,
+        }))}
+        purchaseOrderItems={[]}
+        vendorBills={demo.state.osVendorBills}
+        autonomyConfig={demo.state.osAutonomyConfig}
+      />
 
       <RoiAuditCalculatorModal open={roiOpen} onClose={() => setRoiOpen(false)} />
       <CommandBarModal

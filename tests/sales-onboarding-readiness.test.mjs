@@ -12,7 +12,7 @@ assert.match(verifiedCard, /tracked separately from self-reported paid/)
 assert.match(edgeFn, /create-subscription-checkout/)
 assert.match(edgeFn, /checkout\.stripe\.com/)
 assert.match(html, /src="\/src\/main\.tsx"/)
-assert.match(leadForm, /Start your 48-hour pilot \(\$249\)/)
+assert.match(leadForm, /Free 48-Hour Zero-Migration Shadow Audit/)
 assert.match(leadForm, /No payment is taken on this form/)
 
 console.log('Sellable onboarding guidance and checkout path validated')
