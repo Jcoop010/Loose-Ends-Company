@@ -35,6 +35,6 @@ supabase functions deploy ingest-webhook --project-ref uehfvpnnoitgybsmdgef
 
 ## Environment
 
-No new secret is required. Edge functions use `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, which the Edge runtime already provides. The Vercel `/api/v1` routes need those same two variables in the Vercel project. Do not put the service role key in the web app.
+No new secret is required. Edge functions use `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, which the Edge runtime already provides. The Vercel `/api/v1` routes only forward the caller’s request to those functions and do not use the service role key.
 
 Magic-link payment acknowledgement marks an invoice paid. It does not create a Stripe charge.

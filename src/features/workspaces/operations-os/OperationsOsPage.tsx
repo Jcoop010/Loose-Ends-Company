@@ -4,5 +4,5 @@ import { useSession } from '../../../state/SessionContext'
 
 export function OperationsOsPage(): ReactElement {
   const { workspace } = useSession()
-  return <OperationsOsWorkbench workspaceId={workspace?.id ?? null} />
+  return <OperationsOsWorkbench workspaceId={workspace?.id ?? null} variant="workspace" />
 }
