@@ -108,7 +108,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
         <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[30px] bg-[#070D17]">
           <video
             ref={videoRef}
-            src="/video/loose-ends-os-launch-vertical-final.mp4?v=octopus"
+            src="/video/loose-ends-os-launch-vertical-final.mp4?v=nerve-center"
             poster="/video/launch-poster.jpg"
             autoPlay={!prefersReducedMotion}
             muted={isMuted}
