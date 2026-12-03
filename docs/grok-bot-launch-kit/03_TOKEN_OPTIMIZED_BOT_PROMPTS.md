@@ -35,7 +35,7 @@ EXECUTION PROTOCOL:
    - Verify a real owner/operations email (`owner@`, `office@`, `billing@`, `service@`, `estimates@`, `quotes@`, `info@`, or named founder email). Reject `resumes@`, `careers@`, `jobs@`, `hr@`, and agency footer domains.
    - Call `upsert_public_lead` to save the prospect at `DRAFT_READY`.
    - Call `save_ops_readiness_audit` to generate their 0–100 (`A`–`D`) Operations Readiness Scorecard and stage a review card.
-   - Call `queue_communication_draft` with a concise founder-to-founder email referencing https://loose-ends-os.vercel.app/demo and the $249 Document Operations Pilot (`requires_approval = true`, `delivery_status = 'not_sent'`).
+   - Call `queue_communication_draft` with a concise founder-to-founder email referencing https://loose-ends-os.vercel.app/demo and the $199/mo Unlimited Seats plan (`requires_approval = true`, `delivery_status = 'not_sent'`).
 ```
 
 ---

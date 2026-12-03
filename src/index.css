@@ -644,6 +644,12 @@
   }
 }
 
+/* Launch-film captions sit above the unmute pill and the end-card CTA. */
+.launch-film-video::cue {
+  background-color: rgba(7, 13, 23, 0.78);
+  color: #fefefe;
+}
+
 /* Anchor targets land just below the 68px sticky header */
 [id] {
   scroll-margin-top: 68px;

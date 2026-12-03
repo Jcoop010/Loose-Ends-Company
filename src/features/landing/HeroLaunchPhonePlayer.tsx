@@ -11,8 +11,11 @@ function formatClock(seconds: number): string {
 
 export function HeroLaunchPhonePlayer(): React.ReactElement {
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-  const [isPlaying, setIsPlaying] = useState(true)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+  const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
   const [isLooping, setIsLooping] = useState(true)
   const [hasEnded, setHasEnded] = useState(false)
@@ -36,6 +39,12 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
     mq.addEventListener?.('change', applyPreference)
     return () => mq.removeEventListener?.('change', applyPreference)
   }, [])
+
+  useEffect(() => {
+    const track = videoRef.current?.textTracks?.[0]
+    if (!track) return
+    track.mode = hasEnded ? 'hidden' : 'showing'
+  }, [hasEnded])
 
   const handleWatchWithSound = () => {
     const el = videoRef.current
@@ -96,7 +105,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
   const progressPct = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px] justify-center">
+    <div className="relative mx-auto flex w-full max-w-[320px] lg:max-w-[360px] justify-center">
       {/* Subtle warm ambient glow behind the brushed-titanium bezel */}
       <div
         aria-hidden="true"
@@ -108,8 +117,8 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
         <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[30px] bg-[#070D17]">
           <video
             ref={videoRef}
-            src="/video/loose-ends-os-launch-vertical-final.mp4?v=intelligence-hub"
-            poster="/video/launch-poster.jpg"
+            src="/video/loose-ends-os-launch-vertical-final.mp4?v=launch-74"
+            poster="/video/launch-poster.jpg?v=launch-74"
             autoPlay={!prefersReducedMotion}
             muted={isMuted}
             loop={isLooping}
@@ -138,7 +147,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
               setIsPlaying(false)
               if (!isLooping) setHasEnded(true)
             }}
-            className="h-full w-full cursor-pointer object-cover"
+            className="launch-film-video h-full w-full cursor-pointer object-cover"
           >
             <track
               kind="captions"
@@ -161,7 +170,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
             </button>
           ) : null}
 
-          {/* Floating "Watch with sound (0:57)" pill near bottom-center above caption cue area */}
+          {/* Floating dark-glass pill sits above the caption line */}
           {isMuted && !hasEnded ? (
             <div className="pointer-events-none absolute inset-x-0 bottom-20 flex justify-center px-4">
               <button
@@ -170,7 +179,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
                 className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-slate-500/60 bg-slate-950/75 px-4 py-2.5 text-xs font-bold text-white shadow-xl backdrop-blur-md hover:border-[#EA580C] hover:bg-slate-900/90 transition touch-target"
               >
                 <Volume2 className="h-4 w-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
-                <span>Watch with sound (0:57)</span>
+                <span>Watch with sound (1:14)</span>
               </button>
             </div>
           ) : null}

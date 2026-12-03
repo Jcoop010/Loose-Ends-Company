@@ -47,6 +47,6 @@ Install these 5 free utility bots from ReadMultiplex (`https://readmultiplex.com
 - [ ] **3. Librarian Bot**
   - *Purpose*: Indexes your read-only Notion SOP pages (`02_NOTION_READ_ONLY_SOPS.md`) and `bot_manuals` so specialist bots retrieve exact policy sections without re-reading long threads.
 - [ ] **4. Zoom Meeting Companion**
-  - *Purpose*: Captures live notes during 5-minute prospect sandbox walkthroughs (`https://loose-ends-os.vercel.app/demo`) and stages follow-up `$249 Document Operations Pilot` proposals via `stage_ops_action`.
+  - *Purpose*: Captures live notes during 5-minute prospect sandbox walkthroughs (`https://loose-ends-os.vercel.app/demo`) and stages follow-up `$199/mo Unlimited Seats` proposals via `stage_ops_action`.
 - [ ] **5. Memory Transfer Bot**
   - *Purpose*: Compacts weekly `bot_runs` and approved `staged_ops_actions` into a single rolling state checkpoint when rotating threads.
