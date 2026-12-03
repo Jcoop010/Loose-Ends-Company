@@ -13,10 +13,12 @@ assert.ok(
   'Old /revenue-checkup.html links redirect to /',
 )
 
-// One offer: every primary CTA leads to the $249 pilot request.
-assert.match(landingPage, /Start my \$249 pilot/)
-assert.match(landingPage, /href="#pilot"/)
-assert.match(landingPage, /Find \$500\+ in hidden leaks in 48 hours, or pay \$0\./)
+// The live homepage sells the $199/mo workspace. The free shadow audit is the lead form.
+// The retired "$249 pilot" / "#pilot" CTA is not on this page.
+assert.match(landingPage, /Start Workspace \(\$199\/mo\)/)
+assert.match(landingPage, /href="#audit"/)
+assert.match(landingPage, /\$500\+ in hidden leaks in 48 hours—or pay nothing\./)
+assert.doesNotMatch(landingPage, /Start my \$249 pilot|href="#pilot"/)
 assert.doesNotMatch(landingPage, /Free 10-Minute|Request a Demo \/ Leak ROI|Loose Ends Co\./)
 assert.match(landingPage, /\$199/)
 assert.match(landingPage, /navigate\('\/demo'\)/)
