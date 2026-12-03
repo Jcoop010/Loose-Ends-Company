@@ -161,7 +161,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
             </button>
           ) : null}
 
-          {/* Floating "Watch with sound (1:14)" pill near bottom-center above caption cue area */}
+          {/* Floating "Watch with sound (0:57)" pill near bottom-center above caption cue area */}
           {isMuted && !hasEnded ? (
             <div className="pointer-events-none absolute inset-x-0 bottom-20 flex justify-center px-4">
               <button
@@ -170,7 +170,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
                 className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-slate-500/60 bg-slate-950/75 px-4 py-2.5 text-xs font-bold text-white shadow-xl backdrop-blur-md hover:border-[#EA580C] hover:bg-slate-900/90 transition touch-target"
               >
                 <Volume2 className="h-4 w-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
-                <span>Watch with sound (1:14)</span>
+                <span>Watch with sound (0:57)</span>
               </button>
             </div>
           ) : null}
