@@ -61,6 +61,7 @@ const testFiles = [
   'tests/mission12-inventory-reconciliation.test.mjs',
   'tests/mission13-snap-and-route.test.mjs',
   'tests/mission14-universal-migration.test.mjs',
+  'tests/universal-intake.test.mjs',
 ]
 
 execFileSync(process.execPath, [path.join(repoRoot, 'scripts', 'precompile-test-src.mjs')], {

@@ -21,7 +21,7 @@ import {
   type MigrationFileInput,
   type MigrationSourceSystem,
 } from '../../../lib/migration'
-import { consumePendingMigrationCsv } from '../../../lib/migration/handoffStore'
+import { consumePendingMigrationCsv, consumePendingMigrationFiles } from '../../../lib/migration/handoffStore'
 import {
   commitMigrationBundleInDb,
   fetchMigrationBatches,
@@ -48,6 +48,7 @@ const SOURCE_OPTIONS: ReadonlyArray<{ value: MigrationSourceSystem | 'auto'; lab
   { value: 'servicetitan', label: 'ServiceTitan' },
   { value: 'stripe', label: 'Stripe' },
   { value: 'spreadsheet', label: 'Spreadsheets / Custom' },
+  { value: 'shadow_promotion', label: 'Shadow Mode / Universal Intake' },
 ]
 
 const ENTITY_KIND_OPTIONS: ReadonlyArray<{ value: MigrationEntityKind; label: string }> = [
@@ -107,8 +108,14 @@ export function MigrationCenterPage(): React.ReactElement {
     void loadHistory()
   }, [loadHistory])
 
-  // Pick up any Shadow Mode CSV handoff from in-memory store
+  // Pick up a Shadow Mode or Universal Intake handoff from the in-memory store.
   useEffect(() => {
+    const pendingFiles = consumePendingMigrationFiles()
+    if (pendingFiles && pendingFiles.length > 0) {
+      setStagedFiles(pendingFiles)
+      setSourceSelection('shadow_promotion')
+      return
+    }
     const pending = consumePendingMigrationCsv()
     if (pending && pending.csvText && pending.fileName) {
       setStagedFiles([
@@ -119,6 +126,7 @@ export function MigrationCenterPage(): React.ReactElement {
           override_kind: 'mixed_transactions',
         },
       ])
+      setSourceSelection('shadow_promotion')
     }
   }, [])
 

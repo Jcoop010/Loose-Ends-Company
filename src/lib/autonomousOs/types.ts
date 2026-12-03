@@ -779,7 +779,7 @@ export interface CommandRouteResult {
 
 // Release 4: Shadow Mode (Zero-Migration Onboarding & Deterministic Leak Engine)
 
-export type ShadowSourceSystem = 'quickbooks' | 'zoho' | 'stripe' | 'generic'
+export type ShadowSourceSystem = 'quickbooks' | 'zoho' | 'stripe' | 'generic' | 'universal_intake'
 
 export type ShadowSessionStatus = 'analyzing' | 'ready' | 'promoted' | 'archived'
 
@@ -788,6 +788,7 @@ export type ShadowFindingCategory =
   | 'overdue_ar'
   | 'duplicate_vendor_charge'
   | 'recurring_creep'
+  | 'staged_intake'
 
 export type ShadowFindingStatus = 'open' | 'dismissed' | 'promoted'
 
