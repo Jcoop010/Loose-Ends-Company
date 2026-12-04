@@ -15,7 +15,7 @@ import { Badge } from '../../components/ui/MetricCard'
 import { HeroLaunchPhonePlayer } from './HeroLaunchPhonePlayer'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 
-const HERO_HEADLINE = 'One system for every part of running your business.'
+const HERO_HEADLINE = 'Prove It on Your Own QuickBooks Data Before You Change a Thing.'
 
 const FIVE_PILLARS = [
   {
@@ -23,42 +23,42 @@ const FIVE_PILLARS = [
     title: 'Command Center',
     icon: LayoutDashboard,
     summary:
-      'Evidence-backed leak scanner across overdue invoices, unbilled delivered work, stalled quotes, and open commitments—paired with strict separation between Stripe-verified settlements and owner-reported payments.',
+      'A plain-English readout of overdue invoices, unbilled completed jobs, stalled quotes, and open commitments—so you can see what to collect first.',
   },
   {
     step: '02',
     title: 'CRM & Pipeline',
     icon: FileSpreadsheet,
     summary:
-      'Customer 360 timelines, qualified lead discovery, revision-tracked quotes, and follow-up drafts gated by explicit channel consent.',
+      'Customer history, qualified leads, quote revisions, and follow-up drafts that wait for your approval and respect customer consent.',
   },
   {
     step: '03',
     title: 'Quotes & E-Sign Portal',
     icon: ShieldCheck,
     summary:
-      'Itemized quotes with unique /portal/[token] links where clients e-sign online and trigger automatic invoice conversion under your Autonomy Dial.',
+      'Itemized quotes with a simple customer link where clients e-sign on their phone. The moment they sign, the invoice is staged in your billing queue.',
   },
   {
     step: '04',
     title: 'Invoices & AR Ledger',
     icon: CalendarClock,
     summary:
-      'Real-time billed, collected, and overdue AR metrics paired with 1-click collection nudges and exact penny-accurate accounting.',
+      'See billed, collected, and overdue money in one place, with 1-tap collection reminders that only go out when you approve them.',
   },
   {
     step: '05',
     title: 'Agent Ledger & Autonomy',
     icon: Boxes,
     summary:
-      'Dial every workflow between Manual, 1-Tap Approve, and Full Auto with dollar caps, modular feature toggles, and 1-Click Undo/Reverse.',
+      'Nothing goes to a customer without your say-so. Drafts wait for 1-tap approval by default, with 1-Click Undo and a full audit log.',
   },
 ]
 
 const COMPARISON_ROWS = [
   {
-    capability: 'CRM, Quotes, E-Sign, Invoices & Agents in One Database',
-    looseEnds: 'Included in single Postgres ledger',
+    capability: 'Quotes, E-Sign, Invoices & Follow-Up in One Place',
+    looseEnds: 'Included for one flat monthly price',
     fragmented: '3–4 disconnected apps + Zapier sync lag',
     enterprise: 'Requires 6–12 month custom implementation',
   },
@@ -69,14 +69,14 @@ const COMPARISON_ROWS = [
     enterprise: '$195–$350+ per seat/month',
   },
   {
-    capability: 'Autonomous Audit Trail & Reversible Actions',
-    looseEnds: 'Manual / 1-Tap / Full Auto dial + 1-Click Undo',
+    capability: 'Customer Messages & Money Actions',
+    looseEnds: 'Nothing goes to a customer without your say-so + 1-Click Undo',
     fragmented: 'Silent background automations with no rollback',
     enterprise: 'Opaque enterprise workflow add-on',
   },
   {
-    capability: 'Outbound Follow-Up Safety & TCPA/Email Consent',
-    looseEnds: 'Mandatory consent ledger check + owner approval',
+    capability: 'Follow-Up Safety & Customer Consent',
+    looseEnds: 'Consent checked and owner approval required before messages go out',
     fragmented: 'Auto-blasts risk messaging opted-out customers',
     enterprise: 'Separate marketing add-on fee',
   },
@@ -132,7 +132,7 @@ export function LandingPage(): React.ReactElement {
               Leak Calculator
             </button>
             <a href="#audit" className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors">
-              Free Leak Audit
+              Free 48-Hour Leak Audit
             </a>
           </nav>
 
@@ -151,7 +151,7 @@ export function LandingPage(): React.ReactElement {
               className="exec-btn-primary whitespace-nowrap !gap-1.5 !px-2.5 sm:!px-3.5 !py-2 !text-xs sm:!text-sm touch-target"
             >
               <Play className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" aria-hidden="true" />
-              <span>Try Live Demo</span>
+              <span>Click Through Interactive Demo</span>
             </button>
           </div>
         </div>
@@ -172,22 +172,15 @@ export function LandingPage(): React.ReactElement {
                   </span>
                 </div>
                 <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
-                  <span>Operations, closed cleanly. · Zero-Migration Shadow Mode</span>
+                  <span>Read-Only QuickBooks Leak Audit · No Migration Required</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
                   {HERO_HEADLINE}
                 </h1>
 
-                <p className="text-lg sm:text-xl font-semibold text-[#FF9F7A]">
-                  Tie up your loose ends.
-                </p>
-
-                <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
-                  No migration required. Start read-only: Shadow Mode finds the leaks across
-                  unbilled quotes, overdue AR, duplicate vendor charges, and creeping subscriptions
-                  with Proof you can check—and undo any action in one click, all for{' '}
-                  <strong className="text-white font-semibold tabular-nums">$199/mo, unlimited seats</strong>.
+                                <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
+                  Keep QuickBooks for your CPA. Loose Ends runs a read-only check on your QuickBooks export and catches unbilled completed jobs, stalled signed quotes, and overdue invoices in 48 hours—then helps you lock down quotes, e-signatures, and collections for <strong className="text-white font-semibold tabular-nums">$199/mo flat</strong> with unlimited seats.
                 </p>
 
                 <div className="space-y-3 pt-1">
@@ -196,7 +189,7 @@ export function LandingPage(): React.ReactElement {
                       href="#audit"
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-5 py-3 text-sm sm:text-base font-semibold text-white touch-target transition"
                     >
-                      Start Free Shadow Audit
+                      Get My Free 48-Hour Leak Audit
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </a>
                     <button
@@ -205,32 +198,27 @@ export function LandingPage(): React.ReactElement {
                       className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#EA580C]/50 bg-[rgba(234,88,12,0.16)] px-5 py-3 text-sm sm:text-base font-semibold text-[#FF9F7A] hover:border-[#EA580C] hover:bg-[rgba(234,88,12,0.26)] touch-target transition"
                     >
                       <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      Try Live Demo
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigate('/calculator')}
-                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-600 bg-[#0D1B2A] px-5 py-3 text-sm sm:text-base font-semibold text-white hover:border-[#EA580C] hover:bg-slate-800 touch-target transition"
-                    >
-                      Leak Calculator
+                      Click Through Interactive Demo
                     </button>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-400">
-                    Read-only Shadow Mode · Live books untouched · $500+ in 48 hrs or $0
+                    Read-only audit · Live QuickBooks untouched · $500+ in real, collectable leaks found in 48 hours or $0
                   </p>
+                  <div className="rounded-xl border border-slate-700/80 bg-[#0B1220]/80 px-3.5 py-3 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                    <span className="font-semibold text-white">Confidential &amp; Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. We never email or text your customers without your explicit 1-tap approval.
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800/90">
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#FF7849]">
-                      1. Zero Migration Risk
+                      1. Keep QuickBooks for Your CPA
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
-                      Start in Read-Only Shadow Mode
+                      Read-only audit first
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Prove ROI on your CSV export first—then transfer & organize customers,
-                      finances, inventory, POs, workflows, and SOPs in one click.
+                      Prove value on a read-only QuickBooks export first. Your live QuickBooks stays untouched, and you can keep using it for your CPA.
                     </p>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
@@ -246,13 +234,13 @@ export function LandingPage(): React.ReactElement {
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-[#0e1726]/90 p-3.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                      3. Zero Black-Box Mistakes
+                      3. Nothing Goes Out Without You
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white">
-                      Deterministic cent math + 1-Click Undo
+                      Nothing Goes to a Customer Without Your Say-So
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Every catch carries penny-accurate proof and instant reversal.
+                      Drafts wait for your 1-tap approval by default, with 1-Click Undo and a full audit log underneath.
                     </p>
                   </div>
                 </div>
@@ -269,13 +257,12 @@ export function LandingPage(): React.ReactElement {
         {/* 5 Unified Workspaces */}
         <section id="architecture" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="max-w-2xl">
-            <Badge tone="brand">5 Focused Workspaces · Zero Clutter</Badge>
+            <Badge tone="brand">Built for Field Service & Trades</Badge>
             <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              One operational database instead of five disconnected tabs
+              One place for the work your shop actually runs on
             </h2>
             <p className="mt-2 text-sm sm:text-base text-slate-600">
-              When a job finishes in the field, your schedule, parts inventory, invoice, and
-              customer history update together—zero double-entry, zero math errors.
+              When a customer signs a quote or change order on their phone, the invoice is staged in your billing queue and the customer record stays up to date—no Friday-night paperwork catch-up.
             </p>
           </div>
 
@@ -307,7 +294,7 @@ export function LandingPage(): React.ReactElement {
                 <span className="inline-flex items-center gap-1 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-2.5 py-0.5 text-xs font-semibold text-[#FF9F7A]">
                   Interactive Preview
                 </span>
-                <h3 className="mt-3 text-base font-bold">Test-drive the Autonomous OS sandbox now</h3>
+                <h3 className="mt-3 text-base font-bold">Click through the interactive demo now</h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   No signup required. The live demo loads with realistic sample data so you can
                   explore every workspace before connecting your own books.
@@ -368,8 +355,8 @@ export function LandingPage(): React.ReactElement {
               $199/mo flat. Unlimited seats. No surprises.
             </h2>
             <p className="mt-2 text-slate-600">
-              One price for the whole team. Start with a free read-only Shadow Audit that finds
-              $500+ in hidden leaks in 48 hours—or you pay nothing.
+              One price for the whole team. Start with a free read-only QuickBooks leak audit that finds
+              $500+ in real, collectable leaks in 48 hours—or you pay nothing.
             </p>
           </div>
 
@@ -377,19 +364,19 @@ export function LandingPage(): React.ReactElement {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
               <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">After proof</p>
               <p className="mt-2 text-4xl font-extrabold text-slate-950 tabular-nums">$199<span className="text-lg font-semibold text-slate-500">/mo</span></p>
-              <p className="mt-1 text-sm text-slate-500">Unlimited seats · 7 core modules</p>
+              <p className="mt-1 text-sm text-slate-500">Unlimited seats · built for field service & trades</p>
               <ul className="mt-6 space-y-3 text-sm text-slate-700">
-                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> One shared live ledger</li>
-                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Snap packing slips & verify every cent</li>
-                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Signed quotes → invoices in one click</li>
-                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Bounded autonomy with 1-Click Undo</li>
-                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Read-only Shadow Audit first</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Unlimited seats for your whole shop ($0/tech, $0/office admin)</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Track checks, cash, ACH, and card payments in one AR ledger — never forced into 3% card fees on big jobs</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Works alongside QuickBooks — export clean CSVs or cancel in 1 click ($0 setup, month-to-month)</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Nothing goes to a customer without your say-so (1-tap approval + 1-Click Undo)</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Free 48-hour read-only QuickBooks leak audit first</li>
               </ul>
               <a
                 href="#audit"
                 className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition"
               >
-                Start Free Shadow Audit
+                Get My Free 48-Hour Leak Audit
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -398,12 +385,12 @@ export function LandingPage(): React.ReactElement {
               <p className="text-sm font-semibold text-[#FF9F7A] uppercase tracking-wider">Guarantee</p>
               <p className="mt-2 text-3xl font-extrabold leading-tight">$500+ in 48 hours — or $0.</p>
               <p className="mt-3 text-sm text-slate-300 leading-relaxed">
-                We run a read-only audit on your QuickBooks or Stripe CSV. If we don’t surface at least
-                $500 in recoverable revenue or leaks within 48 hours, you pay nothing and keep the findings.
+                We run a read-only audit on your QuickBooks (or Stripe) CSV. If we don't surface at least
+                $500 in real, collectable leaks within 48 hours, you pay nothing and keep the findings.
               </p>
               <div className="mt-6 rounded-xl bg-white/5 p-4 text-sm">
                 <p className="font-semibold">No credit card required to start.</p>
-                <p className="mt-1 text-slate-400">Live books stay untouched until you choose to move everything in.</p>
+                <p className="mt-1 text-slate-400">Live QuickBooks stays untouched. You keep QuickBooks for your CPA.</p>
               </div>
             </div>
           </div>

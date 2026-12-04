@@ -143,15 +143,16 @@ assert.match(shadowPageSrc, /navigateSection\('migrate'\)/)
 assert.doesNotMatch(shadowPageSrc, /commitMigrationBundleInDb|Full transfer complete/)
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
-  "const HERO_HEADLINE = 'One system for every part of running your business.'",
+  "const HERO_HEADLINE = 'Prove It on Your Own QuickBooks Data Before You Change a Thing.'",
   '{HERO_HEADLINE}',
-  'Read-only Shadow Mode',
-  'Shadow Mode finds the leaks',
-  'No migration',
-  'Start read-only',
-  '$199/mo, unlimited seats',
-  'Proof you can check',
-  'undo any action in one click',
+  'Read-Only QuickBooks Leak Audit',
+  'No Migration Required',
+  'Keep QuickBooks for your CPA',
+  'Get My Free 48-Hour Leak Audit',
+  'Click Through Interactive Demo',
+  '$199/mo flat',
+  'Nothing goes to a customer without your say-so',
+  '1-Click Undo',
 ]) {
   assert.ok(landingSrc.includes(phrase), `LandingPage.tsx missing required positioning copy: ${phrase}`)
 }
