@@ -17,7 +17,7 @@ Loose Ends is an autonomous business operations OS and revenue/outreach workflow
 - secret-scan: `node scripts/scan-dist-secrets.mjs`
 
 ## PR Gate (OpenCode, Pattern 03)
-`npm run typecheck` + `npm test` + `npm run build` + `node scripts/scan-dist-secrets.mjs` — all 0 errors / 0 secret matches before any merge consideration. Build + secret-scan documented in `.agents/hooks/no_done_while_red.py`.
+`npm run typecheck` + `npm test` + `npm run build` + `node scripts/scan-dist-secrets.mjs` — all 0 errors / 0 secret matches before any merge consideration. Build + secret-scan documented in `.agents/hooks/no_done_while_red.mjs`.
 
 ## Ownership & Boundaries
 - `src/` and `supabase/`: feature/schema work only when explicitly requested; never put hardcoded sandbox/mock data into authenticated views (keep demo data isolated to `/demo`).

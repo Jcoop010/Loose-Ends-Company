@@ -22,6 +22,10 @@ import type {
   MigrationWorkflowInput,
 } from './types'
 
+export const MIGRATION_MAX_FILES = 100
+export const MIGRATION_MAX_ROWS = 50_000
+export const MIGRATION_BUDGET_MS = 30_000
+
 function normalizeHeader(header: string): string {
   return header
     .trim()
@@ -87,6 +91,9 @@ function parseTabularObjects(content: string, isTsv: boolean): {
   const headers = matrix[0].map(normalizeHeader)
   const rows: Array<Record<string, string>> = []
   for (let r = 1; r < matrix.length; r += 1) {
+    if (rows.length >= MIGRATION_MAX_ROWS) {
+      throw new Error(`budget_exceeded: row count exceeds MAX_ROWS (${MIGRATION_MAX_ROWS})`)
+    }
     const cells = matrix[r]
     const obj: Record<string, string> = {}
     let hasValue = false
@@ -460,8 +467,17 @@ export function analyzeMigrationFiles(
   const errors: string[] = []
   const warnings: string[] = []
   const detectedSources = new Set<MigrationSourceSystem>()
+  const startTime = Date.now()
+  let filesProcessed = 0
 
   for (const file of files) {
+    if (filesProcessed >= MIGRATION_MAX_FILES) {
+      throw new Error(`budget_exceeded: file count exceeds MAX_FILES (${MIGRATION_MAX_FILES})`)
+    }
+    if (Date.now() - startTime > MIGRATION_BUDGET_MS) {
+      throw new Error(`budget_exceeded: migration deadline exceeded (${MIGRATION_BUDGET_MS}ms)`)
+    }
+    filesProcessed += 1
     const classified = classifyMigrationFile(file)
     manifest.push(classified.classification)
     warnings.push(...classified.classification.warnings)

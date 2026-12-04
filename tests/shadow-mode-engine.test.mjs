@@ -241,4 +241,49 @@ try {
   w.close()
 }
 
+// Pattern 01/02: fail-closed budget + malformed-row halts
+const { SHADOW_MAX_ROWS } = loadSrcModule('src/lib/autonomousOs/shadowEngine.ts')
+
+// Budget: MAX_ROWS exceeded halts fail-closed
+const budgetHeader =
+  'Transaction Type,Num,Date,Due Date,Name,Memo/Description,Status,Amount,Open Balance\n'
+const budgetRows = []
+for (let k = 0; k < SHADOW_MAX_ROWS + 1; k += 1) {
+  budgetRows.push(`Expense,CHG-${String(k).padStart(5, '0')},2026-11-01,,Vendor ${k},Paid,"$1.00","$0.00"`)
+}
+assert.throws(
+  () =>
+    analyzeShadowCsv([budgetHeader, ...budgetRows].join('\n'), {
+      workspaceId: 'ws-budget',
+      sessionId: 'sess-budget',
+      fileName: 'budget.csv',
+      asOfDate: '2026-11-22',
+    }),
+  /budget_exceeded/,
+)
+
+// Malformed non-empty money and date cells surface structured row-level errors
+const badCsv = [
+  'Transaction Type,Num,Date,Due Date,Name,Memo/Description,Status,Amount,Open Balance',
+  'Expense,CHG-001,2026-11-01,,Vendor A,memo,Paid,"N/A-bad","$0.00"',
+  'Expense,CHG-002,99/99/9999,,Vendor B,memo,Paid,"$5.00","$0.00"',
+  'Expense,CHG-003,2026-11-03,,Vendor C,memo,Paid,"$7.00","$0.00"',
+].join('\n')
+let malformedErr = null
+try {
+  analyzeShadowCsv(badCsv, {
+    workspaceId: 'ws-bad',
+    sessionId: 'sess-bad',
+    fileName: 'bad.csv',
+    asOfDate: '2026-11-22',
+  })
+} catch (err) {
+  malformedErr = err
+}
+assert.ok(malformedErr, 'expected malformed_row error to be thrown')
+assert.equal(malformedErr.code, 'malformed_row')
+assert.ok(Array.isArray(malformedErr.validationErrors))
+assert.ok(malformedErr.validationErrors.some((e) => e.column === 'amount' && e.rawValue === 'N/A-bad'))
+assert.ok(malformedErr.validationErrors.some((e) => e.column === 'date' && e.rawValue === '99/99/9999'))
+
 console.log('Shadow Mode engine, QuickBooks/Zoho/Stripe parsers, Landing positioning & /demo tests passed')

@@ -175,4 +175,74 @@ assert.doesNotMatch(
   'Draft approval must never trigger direct external message delivery',
 )
 
+// Pattern 10: Atomic approval compare-and-set guard
+const ledgerEntry = {
+  id: 'ledger-cas-1',
+  workspace_id: wsId,
+  agent_name: 'test-agent',
+  module: 'billing',
+  action_type: 'mark_invoice_paid',
+  autonomy_mode: 'manual',
+  summary: 'Record payment',
+  impact_cents: 1000,
+  before_state: null,
+  after_state: null,
+  status: 'pending_approval',
+  reversed_at: null,
+  created_at: '2026-01-01T00:00:00Z',
+}
+const autonomyConfig = { autonomy_rules: {}, auto_limit_cents: 10_000 }
+
+let ledgerUpdateCalls = 0
+const casMockSupabase = {
+  isSupabaseConfigured: true,
+  assertSupabaseConfigured() {},
+  supabase: {
+    from(table) {
+      if (table !== 'agent_action_ledger') {
+        throw new Error(`Unexpected table ${table}`)
+      }
+      const chain = {
+        update() { return chain },
+        eq() { return chain },
+        select() { return chain },
+        async single() {
+          ledgerUpdateCalls += 1
+          if (ledgerUpdateCalls === 1) {
+            return { data: { ...ledgerEntry, status: 'executed' }, error: null }
+          }
+          return { data: null, error: null }
+        },
+      }
+      return chain
+    },
+  },
+}
+
+const { approvePendingLedgerEntryInDb } = loadSrcModule('src/lib/autonomousOs/queries.ts', {
+  moduleOverrides: { 'src/lib/supabase.ts': casMockSupabase },
+})
+
+// 1. First approval succeeds: CAS .eq('status', 'pending_approval') matches the pending row.
+const approved = await approvePendingLedgerEntryInDb({
+  workspaceId: wsId,
+  entry: { ...ledgerEntry, status: 'pending_approval' },
+  config: autonomyConfig,
+})
+assert.equal(approved.status, 'executed')
+assert.equal(ledgerUpdateCalls, 1)
+
+// 2. Duplicate/concurrent approval: entry still reads pending_approval but DB row already
+//    executed → CAS matches 0 rows → conflict error, no double-execute.
+await assert.rejects(
+  () =>
+    approvePendingLedgerEntryInDb({
+      workspaceId: wsId,
+      entry: { ...ledgerEntry, status: 'pending_approval' },
+      config: autonomyConfig,
+    }),
+  /already processed or no longer pending/,
+)
+assert.equal(ledgerUpdateCalls, 2)
+
 console.log('Autopilot consent and approval safeguards verified')
