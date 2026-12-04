@@ -2576,7 +2576,7 @@ Deno.serve(async (req: Request) => {
           title: `Ops Readiness Scorecard: ${businessName} (Grade ${grade} · ${score0100}/100)`,
           summary:
             findings.slice(0, 3).join(" · ") || "Operations readiness audit completed.",
-          amount_cents: 24900,
+          amount_cents: 19900,
           confidence_score: 0.95,
           payload: {
             audit_id: (auditRow as { id: string }).id,

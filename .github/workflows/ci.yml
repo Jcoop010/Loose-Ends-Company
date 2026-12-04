@@ -29,6 +29,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check API route imports
+        run: node scripts/check-api-imports.mjs
+
       - name: Typecheck
         run: npm run typecheck
 

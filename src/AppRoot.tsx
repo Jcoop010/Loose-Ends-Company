@@ -8,6 +8,7 @@ import { CalculatorPage } from './features/calculator/CalculatorPage'
 import { LandingPage } from './features/landing/LandingPage'
 import { LegalDocumentPage } from './features/legal/LegalPages'
 import { ClientPortalPage } from './features/portal/ClientPortalPage'
+import { MagicLinkPortal } from './features/portal/MagicLinkPortal'
 import { AutopilotBillingPage } from './features/workspaces/autopilot-billing/AutopilotBillingPage'
 import { AutonomyLedgerPage } from './features/workspaces/autonomy-ledger/AutonomyLedgerPage'
 import { BookkeepingApPage } from './features/workspaces/bookkeeping-ap/BookkeepingApPage'
@@ -18,6 +19,7 @@ import { InventoryPosPage } from './features/workspaces/inventory-pos/InventoryP
 import { InvoicesArPage } from './features/workspaces/invoices-ar/InvoicesArPage'
 import { LivingSopsPage } from './features/workspaces/living-sops/LivingSopsPage'
 import { MigrationCenterPage } from './features/workspaces/migration-center/MigrationCenterPage'
+import { OperationsOsPage } from './features/workspaces/operations-os/OperationsOsPage'
 import { PipelineQuotesPage } from './features/workspaces/pipeline-quotes/PipelineQuotesPage'
 import { QuotesESignPage } from './features/workspaces/quotes-esign/QuotesESignPage'
 import { ShadowModePage } from './features/workspaces/shadow-mode/ShadowModePage'
@@ -52,6 +54,8 @@ function AuthenticatedWorkspaceSwitch(): React.ReactElement {
       return <ShadowModePage />
     case 'migrate':
       return <MigrationCenterPage />
+    case 'operate':
+      return <OperationsOsPage />
     case 'autopilot':
       return <AutopilotBillingPage />
     case 'capture':
@@ -78,6 +82,7 @@ function RoutedApplication(): React.ReactElement {
   }
 
   if (topRoute === 'portal' && portalToken) {
+    if (portalToken.startsWith('mel_')) return <MagicLinkPortal token={portalToken} />
     return <ClientPortalPage token={portalToken} />
   }
 

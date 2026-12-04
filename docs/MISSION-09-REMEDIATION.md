@@ -73,7 +73,7 @@
 
 ### F-08 (P1): Cross-Tenant FK Triggers, Grok Router Access & Observe Enforcement
 - **Grok Bot Router (`supabase/functions/grok-bot-router/index.ts`):**
-  - Replaced wildcard `*` CORS with origin allowlist (`looseendsos.app`, `www.looseendsos.app`, `loose-ends-os.vercel.app`), required `owner`/`admin` role, enforced 64 KB text & 5 MB base64 caps, eliminated `"Uploaded Receipt Image $249.00"` fabrication fallback (returns `502`), clamped `amount_cents >= 0`, and enforced `botMode === 'observe'` skip on `staged_ledger_entries`.
+  - Replaced wildcard `*` CORS with origin allowlist (`looseendsos.app`, `www.looseendsos.app`, `loose-ends-os.vercel.app`), required `owner`/`admin` role, enforced 64 KB text & 5 MB base64 caps, eliminated the fabricated receipt-total fallback (returns `502`), clamped `amount_cents >= 0`, and enforced `botMode === 'observe'` skip on `staged_ledger_entries`.
 - **Cross-Workspace Uniqueness (`20261125000000`):** Scoped `ops_drafts_lead_step_unique_idx` by `(workspace_id, lead_id, sequence_step)` and enforced entity-workspace FK triggers.
 
 ### F-09 (P2): Multi-Role Autonomous Workforce Ledger & Control Engine

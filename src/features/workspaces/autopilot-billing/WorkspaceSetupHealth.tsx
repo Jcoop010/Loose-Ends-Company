@@ -18,6 +18,7 @@ import {
 import type { Workspace, WorkspaceSettings } from '../../../types/domain'
 import { Badge, Skeleton } from '../../../components/ui/MetricCard'
 import { useToast } from '../../../components/ui/Toast'
+import { UniversalIntakePanel } from './UniversalIntakePanel'
 
 const TIMEZONES = [
   'America/New_York',
@@ -152,6 +153,11 @@ export function WorkspaceSetupHealth({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <UniversalIntakePanel
+        workspaceId={workspace.id}
+        isAdminOrOwner={isAdminOrOwner}
+        timezone={timezone}
+      />
       {/* Left: Workspace Settings & QuickBooks Integration */}
       <div className="space-y-6 lg:col-span-5">
         <form onSubmit={handleSaveWorkspaceSetup} className="exec-surface p-5 sm:p-6 space-y-4">

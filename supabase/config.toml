@@ -1,0 +1,11 @@
+# Per-function JWT settings. Universal Intake authenticates with workspace
+# intake keys (Authorization: Bearer lei_...), not a Supabase user JWT.
+
+[functions.universal-intake]
+verify_jwt = false
+
+[functions.ingest-records]
+verify_jwt = false
+
+[functions.ingest-webhook]
+verify_jwt = false
