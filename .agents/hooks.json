@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "hooks": {
+    "stop": {
+      "command": "python .agents/hooks/no_done_while_red.py",
+      "timeout_ms": 300000,
+      "description": "Windows-safe Stop hook: typecheck + test fast path; build + secret-scan in PR Gate"
+    }
+  },
+  "pr_gate": {
+    "commands": [
+      "npm run typecheck",
+      "npm test",
+      "npm run build",
+      "node scripts/scan-dist-secrets.mjs"
+    ],
+    "requirement": "all 0 errors / 0 secret matches before merge consideration"
+  }
+}
