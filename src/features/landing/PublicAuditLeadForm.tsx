@@ -5,12 +5,12 @@ import { formatCents } from '../../lib/format'
 import { submitPublicLead } from '../../lib/queries'
 
 const BUSINESS_TYPES = [
-  'Service & Field Operations',
-  'Agency / Consulting',
-  'E-Commerce & Retail',
+  'Plumbing, HVAC, Electrical & Field Service',
+  'Contracting & Trades',
+  'Facilities / Property Maintenance',
   'Wholesale & Distribution',
   'Medical / Dental / Clinic',
-  'SaaS / B2B Operations',
+  'Agency / Consulting',
   'Other Business',
 ]
 
@@ -115,9 +115,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
               Audit Request Received for {business.trim()}
             </h3>
             <p className="mt-1.5 text-sm text-slate-700 leading-relaxed">
-              We recorded your request for <strong>{email.trim().toLowerCase()}</strong>. Our
-              onboarding team will prepare a 10-minute walkthrough showing how your quotes, parts,
-              completed jobs, and unpaid invoices reconcile in one workspace.
+              We recorded your request for <strong>{email.trim().toLowerCase()}</strong>. We’ll review your read-only export and show where unbilled completed jobs, stalled signed quotes, and overdue invoices may be leaking cash—before you change anything in QuickBooks.
             </p>
             <button
               type="button"
@@ -147,12 +145,16 @@ export function PublicAuditLeadForm(): React.ReactElement {
         </div>
         <div>
           <h3 className="text-base sm:text-lg font-bold text-slate-900">
-            Free 48-Hour Zero-Migration Shadow Audit
+            Free 48-Hour Read-Only QuickBooks Leak Audit
           </h3>
           <p className="text-xs text-slate-600">
-            Drop a read-only CSV (optional) or book your audit—$500+ in leaks found or $0. No payment is taken on this form.
+            Drop a read-only CSV (optional) or book your audit—$500+ in real, collectable leaks found or $0. Live QuickBooks is never touched. No payment is taken on this form.
           </p>
         </div>
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[11px] text-slate-700 leading-relaxed">
+        <span className="font-semibold text-slate-900">Confidential & Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. We never email or text your customers without your explicit 1-tap approval.
       </div>
 
       {error ? (
@@ -301,7 +303,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
         className="exec-btn-primary w-full touch-target"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        {submitting ? 'Submitting Shadow Audit…' : 'Start Free Shadow Audit'}
+        {submitting ? 'Submitting audit request…' : 'Get My Free 48-Hour Leak Audit'}
       </button>
     </form>
   )
