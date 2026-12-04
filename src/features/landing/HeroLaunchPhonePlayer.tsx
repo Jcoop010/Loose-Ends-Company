@@ -18,6 +18,7 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
   const [hasEnded, setHasEnded] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
+  const [videoError, setVideoError] = useState<string | null>(null)
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
@@ -36,6 +37,15 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
     mq.addEventListener?.('change', applyPreference)
     return () => mq.removeEventListener?.('change', applyPreference)
   }, [])
+
+  // Reliable autoplay: Chrome/Safari/Edge require muted + explicit .play() on mount
+  useEffect(() => {
+    if (prefersReducedMotion) return
+    const el = videoRef.current
+    if (!el) return
+    el.muted = true
+    void el.play().catch(() => {})
+  }, [prefersReducedMotion])
 
   const handleWatchWithSound = () => {
     const el = videoRef.current
@@ -108,18 +118,26 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
         <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[30px] bg-[#070D17]">
           <video
             ref={videoRef}
-            src="/video/loose-ends-os-launch-vertical-final.mp4"
             poster="/video/launch-poster.jpg"
             autoPlay={!prefersReducedMotion}
             muted={isMuted}
             loop={isLooping}
             playsInline
-            preload="metadata"
+            preload="auto"
             onClick={() => {
               if (isMuted && !hasEnded) {
                 handleWatchWithSound()
               } else {
                 handleTogglePlay()
+              }
+            }}
+            onCanPlay={() => {
+              if (!prefersReducedMotion && isMuted) {
+                const el = videoRef.current
+                if (el) {
+                  el.muted = true
+                  void el.play().catch(() => {})
+                }
               }
             }}
             onLoadedMetadata={e => {
@@ -138,8 +156,16 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
               setIsPlaying(false)
               if (!isLooping) setHasEnded(true)
             }}
+            onError={e => {
+              const code = e.currentTarget.error?.code
+              setVideoError(code ? `Video load error (code ${code})` : 'Video failed to load')
+            }}
             className="h-full w-full cursor-pointer object-cover"
           >
+            <source
+              src="/video/loose-ends-os-launch-vertical-final.mp4"
+              type="video/mp4"
+            />
             <track
               kind="captions"
               src="/launch-captions.vtt"
@@ -148,6 +174,29 @@ export function HeroLaunchPhonePlayer(): React.ReactElement {
               default
             />
           </video>
+
+          {/* Video load-error fallback (dark-navy, never fail silently) */}
+          {videoError ? (
+            <div
+              className="absolute inset-0 flex flex-col items-center justify-center bg-[#0F172A] text-slate-300 p-6 text-center backdrop-blur-md"
+            >
+              <p className="text-sm font-medium mb-2">{videoError}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setVideoError(null)
+                  const el = videoRef.current
+                  if (el) {
+                    el.load()
+                    void el.play().catch(() => {})
+                  }
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-[#EA580C] px-4 py-2 text-xs font-bold text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition"
+              >
+                Retry
+              </button>
+            </div>
+          ) : null}
 
           {/* Reduced-motion clean Play button over poster */}
           {prefersReducedMotion && !isPlaying && !hasEnded ? (
