@@ -30,6 +30,7 @@ import type { DashboardSection } from '../../state/RouterContext'
 import type { Customer, InventoryItem } from '../../types/domain'
 import { Dialog } from '../ui/Dialog'
 import { Badge } from '../ui/MetricCard'
+import { buildIntentPreview } from '../../lib/command/intentPreview'
 
 const WORKSPACE_QUICK_JUMPS: Array<{
   section: DashboardSection
@@ -138,6 +139,7 @@ const SAMPLE_COMMANDS: ReadonlyArray<string> = [
   'Automate: freeze vendor bills >5% price spike',
   'simulate hiring 2 staff at $5000/mo',
   'undo last action',
+  'draft invoice for Harbor RTU $1,850',
 ]
 
 export function CommandBarModal({
@@ -194,6 +196,10 @@ export function CommandBarModal({
   const routed = useMemo(
     () => routeNaturalCommand(query, snapshot),
     [query, snapshot],
+  )
+  const intentPreview = useMemo(
+    () => buildIntentPreview(query, { invoices: snapshot.invoices }),
+    [query, snapshot.invoices],
   )
 
   const whatIfResult = useMemo(() => {
@@ -328,6 +334,26 @@ export function CommandBarModal({
                 </button>
               ))}
             </div>
+
+            {intentPreview ? (
+              <div className="rounded-2xl border border-[#FF5A1F]/40 bg-[#FFF6F2] p-3">
+                <p className="text-sm font-semibold text-slate-950">{intentPreview.title}</p>
+                <p className="mt-1 text-xs text-slate-300">{intentPreview.summary}</p>
+                <p className="mt-2 font-mono text-xs text-[#FF5A1F]">
+                  {intentPreview.cent_deltas.map(delta => `${delta.label}: ${formatCents(delta.delta_cents)}`).join(' · ') || 'No cent movement yet'}
+                </p>
+                <button
+                  type="button"
+                  className="mt-3 rounded-xl bg-[#FF5A1F] px-3 py-1.5 text-xs font-semibold text-white"
+                  onClick={() => {
+                    onClose()
+                    onNavigateRoute(`/dashboard/operate?intent=${encodeURIComponent(intentPreview.command)}`)
+                  }}
+                >
+                  Open preview before execute
+                </button>
+              </div>
+            ) : null}
 
             {searchError ? (
               <div

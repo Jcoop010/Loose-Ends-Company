@@ -508,11 +508,27 @@ export async function approvePendingLedgerEntryInDb(params: {
   workspaceId: string
   entry: AgentActionLedgerEntry
   config: WorkspaceAutonomyConfig
+  expectedAction?: string
+  expectedTarget?: string
 }): Promise<AgentActionLedgerEntry> {
   assertSupabaseConfigured()
-  const { workspaceId, entry, config } = params
+  const { workspaceId, entry, config, expectedAction, expectedTarget } = params
   if (entry.status !== 'pending_approval') {
     throw new Error('Only pending actions can be approved.')
+  }
+
+  // Optional exact action/target verification before any state transition.
+  if (expectedAction !== undefined && entry.action_type !== expectedAction) {
+    throw new Error('Approval action mismatch: expected action does not match ledger entry.')
+  }
+  if (expectedTarget !== undefined) {
+    const stateValues = Object.values(entry.after_state ?? entry.before_state ?? {})
+    const targetMatch = stateValues.some(
+      (v) => v === expectedTarget || String(v) === expectedTarget,
+    )
+    if (!targetMatch) {
+      throw new Error('Approval target mismatch: expected target does not match ledger entry state.')
+    }
   }
 
   const after = entry.after_state ?? {}
@@ -570,11 +586,12 @@ export async function approvePendingLedgerEntryInDb(params: {
       })
       .eq('workspace_id', workspaceId)
       .eq('id', entry.id)
+      .eq('status', 'pending_approval')
       .select('*')
       .single()
 
     if (updErr || !updated) {
-      throw updErr ?? new Error('Unable to mark ledger entry executed.')
+      throw new Error('Approval already processed or no longer pending: no rows matched pending_approval.')
     }
     return updated as AgentActionLedgerEntry
   }
@@ -584,11 +601,12 @@ export async function approvePendingLedgerEntryInDb(params: {
     .update({ status: 'executed' })
     .eq('workspace_id', workspaceId)
     .eq('id', entry.id)
+    .eq('status', 'pending_approval')
     .select('*')
     .single()
 
   if (updErr || !updated) {
-    throw updErr ?? new Error('Unable to approve ledger entry.')
+    throw new Error('Approval already processed or no longer pending: no rows matched pending_approval.')
   }
   return updated as AgentActionLedgerEntry
 }

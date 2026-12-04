@@ -6,3 +6,4 @@
 - **3-tier Undo Gates:** One-Click Undo (auto on green) → Cleanup Undo (green + `@verifier` ACCEPT) → No Undo (owner sign-off only: migrations, `loose-ends-mcp`, Stripe/billing, `.env*`, pushes to `main`, deploys, outbound client emails, `agent_action_ledger` mutations).
 - **Integer-cent money:** All money calculations use `BIGINT` / integer cents.
 - **Human-in-the-loop:** prepare reviewable draft (`draft_id` + exact action + target) → validate → pause & store checkpoint → execute ONCE only when approval matches exact `draft_id`/action; reject stale or duplicate approvals.
+- **Zero-migration hardening:** ledger approvals require `.eq('status','pending_approval')` CAS guard; shadow/migration loops enforce fail-closed `MAX_ROWS`/`MAX_FILES`/deadline budgets and halt on malformed non-empty money/date cells instead of coercing to `0`/`null`.

@@ -7,6 +7,8 @@ const {
   buildMigrationBundleFromShadowCsv,
   classifyMigrationFile,
   loadSampleFullBusinessMigrationPack,
+  MIGRATION_MAX_FILES,
+  MIGRATION_MAX_ROWS,
 } = loadSrcModule('src/lib/migration/migrationEngine.ts')
 
 const { loadSampleQuickBooksExport } = loadSrcModule('src/lib/autonomousOs/shadowEngine.ts')
@@ -96,4 +98,32 @@ test('Mission 14 SQL Migration & Action Ledger Undo Contracts', () => {
   const queriesSrc = readSrc('src/lib/autonomousOs/queries.ts')
   assert.match(queriesSrc, /entry\.action_type === 'universal_migration_commit'/)
   assert.match(queriesSrc, /undo_migration_batch_atomic/)
+})
+
+test('Pattern 01: migration budget — MAX_FILES exceeded halts fail-closed', () => {
+  const manyFiles = []
+  for (let k = 0; k < MIGRATION_MAX_FILES + 1; k += 1) {
+    manyFiles.push({
+      id: `f-${k}`,
+      file_name: `f${k}.csv`,
+      content: 'name,email\nAcme,ap@acme.example\n',
+      override_kind: 'customers',
+    })
+  }
+  assert.throws(() => analyzeMigrationFiles(manyFiles), /budget_exceeded.*MAX_FILES/)
+})
+
+test('Pattern 01: migration budget — MAX_ROWS exceeded halts fail-closed', () => {
+  const header = 'name,email\n'
+  const rows = []
+  for (let k = 0; k < MIGRATION_MAX_ROWS + 1; k += 1) {
+    rows.push(`Name${k},email${k}@example.com`)
+  }
+  const bigFile = [{
+    id: 'big-1',
+    file_name: 'big.csv',
+    content: [header, ...rows].join('\n'),
+    override_kind: 'customers',
+  }]
+  assert.throws(() => analyzeMigrationFiles(bigFile), /budget_exceeded.*MAX_ROWS/)
 })

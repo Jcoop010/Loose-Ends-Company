@@ -85,6 +85,7 @@ const ALL_SECTION_TITLES: Readonly<Record<DashboardSection, string>> = {
   sops: 'Living SOPs',
   shadow: 'Shadow Mode',
   migrate: 'Import & Migration',
+  operate: 'Operations OS',
   autopilot: 'Billing, Policies & MCP',
   capture: 'Snap & Route Capture',
 }
@@ -184,12 +185,10 @@ export function AppShell({
       >
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0 flex-1">
-              <BrandLogo variant="full" surface="dark" height={72} />
-            </div>
+          <div className="space-y-2">
+            <BrandLogo variant="lockup" surface="dark" height={64} />
             {role ? (
-              <span className="shrink-0 rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
+              <span className="inline-flex rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
                 {role}
               </span>
             ) : null}
@@ -388,6 +387,22 @@ export function AppShell({
               />
               <span className="truncate">Import &amp; Migration</span>
             </button>
+            <button
+              type="button"
+              aria-current={section === 'operate' ? 'page' : undefined}
+              onClick={() => navigateSection('operate')}
+              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                section === 'operate'
+                  ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
+                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+              }`}
+            >
+              <Radar
+                className={`h-4 w-4 shrink-0 ${section === 'operate' ? 'text-[#FF7849]' : ''}`}
+                aria-hidden="true"
+              />
+              <span className="truncate">Operations OS</span>
+            </button>
 
             <div className="pt-2 mt-2 border-t border-slate-800/80 space-y-1">
               {modules.projects ? (
@@ -466,7 +481,7 @@ export function AppShell({
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2.5 min-w-[180px] flex-1">
               <span className="md:hidden shrink-0">
-                <BrandLogo variant="lockup" surface="dark" height={24} />
+                <BrandLogo variant="mark" surface="dark" height={40} />
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">

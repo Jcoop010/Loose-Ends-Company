@@ -1,5 +1,5 @@
-import { parseCsvMatrix } from '../csv'
-import { parseFlexibleDateToIso, parseMoneyToCents } from '../autonomousOs/shadowEngine'
+import { parseCsvMatrix } from '../csv.ts'
+import { parseFlexibleDateToIso, parseMoneyToCents } from '../autonomousOs/shadowEngine.ts'
 import type {
   MigrationBankTxInput,
   MigrationCustomerInput,
@@ -21,6 +21,10 @@ import type {
   MigrationVendorInput,
   MigrationWorkflowInput,
 } from './types'
+
+export const MIGRATION_MAX_FILES = 100
+export const MIGRATION_MAX_ROWS = 50_000
+export const MIGRATION_BUDGET_MS = 30_000
 
 function normalizeHeader(header: string): string {
   return header
@@ -87,6 +91,9 @@ function parseTabularObjects(content: string, isTsv: boolean): {
   const headers = matrix[0].map(normalizeHeader)
   const rows: Array<Record<string, string>> = []
   for (let r = 1; r < matrix.length; r += 1) {
+    if (rows.length >= MIGRATION_MAX_ROWS) {
+      throw new Error(`budget_exceeded: row count exceeds MAX_ROWS (${MIGRATION_MAX_ROWS})`)
+    }
     const cells = matrix[r]
     const obj: Record<string, string> = {}
     let hasValue = false
@@ -460,8 +467,17 @@ export function analyzeMigrationFiles(
   const errors: string[] = []
   const warnings: string[] = []
   const detectedSources = new Set<MigrationSourceSystem>()
+  const startTime = Date.now()
+  let filesProcessed = 0
 
   for (const file of files) {
+    if (filesProcessed >= MIGRATION_MAX_FILES) {
+      throw new Error(`budget_exceeded: file count exceeds MAX_FILES (${MIGRATION_MAX_FILES})`)
+    }
+    if (Date.now() - startTime > MIGRATION_BUDGET_MS) {
+      throw new Error(`budget_exceeded: migration deadline exceeded (${MIGRATION_BUDGET_MS}ms)`)
+    }
+    filesProcessed += 1
     const classified = classifyMigrationFile(file)
     manifest.push(classified.classification)
     warnings.push(...classified.classification.warnings)
@@ -494,7 +510,7 @@ export function analyzeMigrationFiles(
           external_id: pickField(row, ['external_id', 'id', 'customer_id']) || null,
           first_name: split.first_name,
           last_name: split.last_name,
-          email: pickField(row, ['email', 'customer_email', 'primary_email']) || null,
+          email: pickField(row, ['email', 'customer_email', 'client_email', 'primary_email']) || null,
           phone: pickField(row, ['phone', 'mobile', 'telephone']) || null,
           notes: pickField(row, ['notes', 'memo', 'billing_address']) || null,
         })
@@ -579,7 +595,7 @@ export function analyzeMigrationFiles(
             quote_number: quoteNum,
             title: pickField(row, ['title', 'subject', 'memo']) || `Quote ${quoteNum}`,
             customer_name: customerName,
-            customer_email: pickField(row, ['customer_email', 'email']) || null,
+            customer_email: pickField(row, ['customer_email', 'client_email', 'email']) || null,
             subtotal_cents: lineCents,
             tax_bps: 0,
             tax_cents: Math.max(0, taxCents),
@@ -687,13 +703,26 @@ export function analyzeMigrationFiles(
     } else if (kind === 'invoices') {
       const grouped = new Map<string, MigrationInvoiceInput>()
       for (const row of rows) {
-        const invNum = pickField(row, ['invoice_number', 'num', 'reference']) || `INV-${grouped.size + 1}`
+        const invNum = pickField(row, ['invoice_number', 'num', 'reference', 'external_id']) || `INV-${grouped.size + 1}`
         const customerName = pickField(row, ['customer_name', 'customer', 'client_name', 'name']) || 'Customer'
         const qty = parsePositiveInt(pickField(row, ['quantity', 'qty']), 1)
-        const unitCents = pickField(row, ['unit_price_cents'])
-          ? parseNonNegInt(pickField(row, ['unit_price_cents']), 0)
-          : parseMoneyToCents(pickField(row, ['unit_price', 'rate', 'amount', 'total']))
-        const lineCents = qty * unitCents
+        const taxCents = Math.max(
+          0,
+          parseMoneyToCents(pickField(row, ['tax', 'tax_amount', 'tax_cents'])),
+        )
+        const explicitUnitCents = pickField(row, ['unit_price_cents'])
+        const explicitUnit = pickField(row, ['unit_price', 'rate', 'amount'])
+        const grandRaw = pickField(row, ['invoice_total', 'grand_total'])
+        const usingGrandTotal = !explicitUnitCents && !explicitUnit && grandRaw !== ''
+        const unitCents = explicitUnitCents
+          ? parseNonNegInt(explicitUnitCents, 0)
+          : explicitUnit
+            ? parseMoneyToCents(explicitUnit)
+            : usingGrandTotal
+              ? Math.max(0, parseMoneyToCents(grandRaw) - taxCents)
+              : parseMoneyToCents(pickField(row, ['total']))
+        const pricedQty = usingGrandTotal ? 1 : qty
+        const lineCents = pricedQty * unitCents
         const rawStatus = pickField(row, ['status']).toLowerCase()
         const status: MigrationInvoiceInput['status'] =
           rawStatus === 'paid'
@@ -710,7 +739,7 @@ export function analyzeMigrationFiles(
         if (existing) {
           existing.items.push({
             description: pickField(row, ['item_description', 'description', 'memo']) || 'Line Item',
-            quantity: qty,
+            quantity: pricedQty,
             unit_price_cents: unitCents,
             line_total_cents: lineCents,
           })
@@ -718,7 +747,6 @@ export function analyzeMigrationFiles(
           existing.total_cents = existing.subtotal_cents + existing.tax_cents
           if (status === 'paid') existing.amount_paid_cents = existing.total_cents
         } else {
-          const taxCents = Math.max(0, parseMoneyToCents(pickField(row, ['tax', 'tax_cents'])))
           const totalCents = lineCents + taxCents
           const paidRaw = pickField(row, ['amount_paid', 'amount_paid_cents'])
           const amountPaidCents =
@@ -731,18 +759,18 @@ export function analyzeMigrationFiles(
             invoice_number: invNum,
             title: pickField(row, ['title', 'memo', 'description']) || `Invoice ${invNum}`,
             customer_name: customerName,
-            customer_email: pickField(row, ['customer_email', 'email']) || null,
+            customer_email: pickField(row, ['customer_email', 'client_email', 'email']) || null,
             subtotal_cents: lineCents,
             tax_bps: 0,
             tax_cents: taxCents,
             total_cents: totalCents,
             amount_paid_cents: amountPaidCents,
-            due_date: parseFlexibleDateToIso(pickField(row, ['due_date', 'date'])) ?? '2026-12-31',
+            due_date: parseFlexibleDateToIso(pickField(row, ['due_date', 'issued_at', 'invoice_date', 'date'])) ?? '2026-12-31',
             status,
             items: [
               {
                 description: pickField(row, ['item_description', 'description', 'memo']) || 'Invoice Item',
-                quantity: qty,
+                quantity: pricedQty,
                 unit_price_cents: unitCents,
                 line_total_cents: lineCents,
               },
@@ -774,7 +802,7 @@ export function analyzeMigrationFiles(
           subtotal_cents: subtotalCents || totalCents,
           tax_cents: taxCents,
           total_cents: totalCents,
-          due_date: parseFlexibleDateToIso(pickField(row, ['due_date', 'date'])) ?? '2026-12-31',
+          due_date: parseFlexibleDateToIso(pickField(row, ['due_date', 'issued_at', 'invoice_date', 'date'])) ?? '2026-12-31',
           match_status: matchStatus,
           discrepancy_summary: null,
           items_json: [],
@@ -886,7 +914,7 @@ export function analyzeMigrationFiles(
             quote_number: ref,
             title: memo,
             customer_name: counterparty,
-            customer_email: pickField(row, ['customer_email', 'email']) || null,
+            customer_email: pickField(row, ['customer_email', 'client_email', 'email']) || null,
             subtotal_cents: amountCents,
             tax_bps: 0,
             tax_cents: 0,
@@ -926,7 +954,7 @@ export function analyzeMigrationFiles(
             invoice_number: ref,
             title: memo,
             customer_name: counterparty,
-            customer_email: pickField(row, ['customer_email', 'email']) || null,
+            customer_email: pickField(row, ['customer_email', 'client_email', 'email']) || null,
             subtotal_cents: amountCents,
             tax_bps: 0,
             tax_cents: 0,

@@ -1,4 +1,4 @@
-import { parseCsvMatrix } from '../csv'
+import { parseCsvMatrix } from '../csv.ts'
 import type {
   AgentActionLedgerEntry,
   SampleQuickBooksExport,
@@ -40,11 +40,22 @@ interface ShadowNormalizedRow {
   readonly open_balance_cents: number | null
 }
 
+export interface ShadowValidationError {
+  rowNumber: number
+  column: string
+  rawValue: string
+  reason: string
+}
+
+export const SHADOW_MAX_ROWS = 50_000
+export const SHADOW_BUDGET_MS = 30_000
+
 export const SHADOW_CATEGORY_LABELS: Readonly<Record<ShadowFindingCategory, string>> = {
   unbilled_quote: 'Unbilled Accepted Quote',
   overdue_ar: 'Overdue Receivable',
   duplicate_vendor_charge: 'Duplicate Vendor Charge',
   recurring_creep: 'Recurring Price Creep',
+  staged_intake: 'Staged Intake Record',
 }
 
 export const SHADOW_SOURCE_LABELS: Readonly<Record<ShadowSourceSystem, string>> = {
@@ -52,6 +63,7 @@ export const SHADOW_SOURCE_LABELS: Readonly<Record<ShadowSourceSystem, string>> 
   zoho: 'Zoho Books',
   stripe: 'Stripe Export',
   generic: 'Generic Bank / CSV',
+  universal_intake: 'Universal Intake',
 }
 
 function normalizeHeader(header: string): string {
@@ -368,18 +380,39 @@ function makeEmptyBreakdown(): ShadowCategoryBreakdown {
     overdue_ar: 0,
     duplicate_vendor_charge: 0,
     recurring_creep: 0,
+    staged_intake: 0,
   }
 }
 
 export function recomputeShadowLeakTotalCents(findings: readonly ShadowFinding[]): number {
   let total = 0
   for (const item of findings) {
-    if (item.status === 'dismissed') continue
+    if (item.status === 'dismissed' || item.category === 'staged_intake') continue
     if (Number.isSafeInteger(item.amount_cents) && item.amount_cents > 0) {
       total += item.amount_cents
     }
   }
   return total
+}
+
+export function isValidMoneyCell(raw: string): boolean {
+  const input = raw.trim()
+  if (!input || input === '-' || input === '--' || input.toLowerCase() === 'n/a') return true
+  const working = input.replace(/[$€£¥,\s]/g, '')
+  if (!working) return true
+  let s = working
+  if (s.startsWith('(') && s.endsWith(')')) s = s.slice(1, -1)
+  if (s.startsWith('-')) s = s.slice(1)
+  else if (s.startsWith('+')) s = s.slice(1)
+  if (!s) return false
+  const dotIdx = s.indexOf('.')
+  const whole = dotIdx === -1 ? s : s.slice(0, dotIdx)
+  const frac = dotIdx === -1 ? '' : s.slice(dotIdx + 1)
+  if (frac.includes('.')) return false
+  if (!whole && !frac) return false
+  if (whole && !/^\d+$/.test(whole)) return false
+  if (frac && !/^\d+$/.test(frac)) return false
+  return true
 }
 
 function formatExactDollars(cents: number): string {
@@ -467,21 +500,65 @@ export function analyzeShadowCsv(
       ? options.asOfDate
       : new Date().toISOString().slice(0, 10)
 
+  const startTime = Date.now()
+  const validationErrors: ShadowValidationError[] = []
+
   const normalizedRows: ShadowNormalizedRow[] = []
 
   for (let i = 1; i < matrix.length; i += 1) {
+    // Fail-closed budget enforcement: never loop unbounded.
+    if (i > SHADOW_MAX_ROWS) {
+      throw new Error(`budget_exceeded: row count exceeds MAX_ROWS (${SHADOW_MAX_ROWS})`)
+    }
+    if (Date.now() - startTime > SHADOW_BUDGET_MS) {
+      throw new Error(`budget_exceeded: analysis deadline exceeded (${SHADOW_BUDGET_MS}ms)`)
+    }
     const rawRow = matrix[i]
     const counterparty =
       readCell(rawRow, colIdx.counterparty) || readCell(rawRow, colIdx.memo) || 'Unknown Counterparty'
     const txType = readCell(rawRow, colIdx.txType)
     const reference = readCell(rawRow, colIdx.reference)
     const memo = readCell(rawRow, colIdx.memo)
-    const date = parseFlexibleDateToIso(readCell(rawRow, colIdx.date))
-    const dueDate = parseFlexibleDateToIso(readCell(rawRow, colIdx.dueDate))
+    const dateRaw = readCell(rawRow, colIdx.date)
+    const dueDateRaw = readCell(rawRow, colIdx.dueDate)
+    const date = parseFlexibleDateToIso(dateRaw)
+    const dueDate = parseFlexibleDateToIso(dueDateRaw)
     const status = readCell(rawRow, colIdx.status)
     const amountRaw = readCell(rawRow, colIdx.amount)
     const openBalanceRaw = readCell(rawRow, colIdx.openBalance)
 
+    if (dateRaw !== '' && date === null) {
+      validationErrors.push({
+        rowNumber: i + 1,
+        column: 'date',
+        rawValue: dateRaw,
+        reason: 'malformed date value',
+      })
+    }
+    if (dueDateRaw !== '' && dueDate === null) {
+      validationErrors.push({
+        rowNumber: i + 1,
+        column: 'due_date',
+        rawValue: dueDateRaw,
+        reason: 'malformed date value',
+      })
+    }
+    if (amountRaw !== '' && !isValidMoneyCell(amountRaw)) {
+      validationErrors.push({
+        rowNumber: i + 1,
+        column: 'amount',
+        rawValue: amountRaw,
+        reason: 'malformed money value',
+      })
+    }
+    if (openBalanceRaw !== '' && !isValidMoneyCell(openBalanceRaw)) {
+      validationErrors.push({
+        rowNumber: i + 1,
+        column: 'open_balance',
+        rawValue: openBalanceRaw,
+        reason: 'malformed money value',
+      })
+    }
     const amountCents = amountRaw ? parseMoneyToCents(amountRaw) : 0
     const openBalanceCents =
       colIdx.openBalance !== -1 && openBalanceRaw !== ''
@@ -504,6 +581,18 @@ export function analyzeShadowCsv(
       abs_amount_cents: Math.abs(amountCents),
       open_balance_cents: openBalanceCents,
     })
+  }
+
+  // Halt fail-closed on any collected malformed-row validation errors.
+  if (validationErrors.length > 0) {
+    const err: Error & {
+      code: string
+      validationErrors: ShadowValidationError[]
+    } = Object.assign(
+      new Error(`malformed_row: ${validationErrors.length} row(s) failed validation`),
+      { code: 'malformed_row', validationErrors },
+    )
+    throw err
   }
 
   const findings: ShadowFinding[] = []

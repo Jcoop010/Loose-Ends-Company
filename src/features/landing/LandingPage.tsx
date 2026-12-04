@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   Play,
   ShieldCheck,
-  X,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
@@ -108,10 +107,10 @@ export function LandingPage(): React.ReactElement {
             aria-label="Loose Ends OS Home"
           >
             <span className="hidden sm:inline-flex">
-              <BrandLogo variant="lockup" surface="dark" height={38} />
+              <BrandLogo variant="lockup" surface="dark" height={64} />
             </span>
             <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" surface="dark" height={32} />
+              <BrandLogo variant="mark" surface="dark" height={44} />
             </span>
           </button>
 
@@ -164,6 +163,14 @@ export function LandingPage(): React.ReactElement {
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <span className="sm:hidden">
+                    <BrandLogo variant="full" surface="dark" height={168} />
+                  </span>
+                  <span className="hidden sm:inline-flex">
+                    <BrandLogo variant="full" surface="dark" height={200} />
+                  </span>
+                </div>
                 <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#F2541B]/45 bg-[rgba(242,84,27,0.14)] px-3.5 py-1 text-xs font-semibold text-[#FF9F7A]">
                   <span>Operations, closed cleanly. · Zero-Migration Shadow Mode</span>
                 </div>
@@ -173,7 +180,7 @@ export function LandingPage(): React.ReactElement {
                 </h1>
 
                 <p className="text-lg sm:text-xl font-semibold text-[#FF9F7A]">
-                  Tie up every loose end — a finished job updates stock, the invoice, and your books in one ledger.
+                  Tie up your loose ends.
                 </p>
 
                 <p className="max-w-2xl text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -208,7 +215,7 @@ export function LandingPage(): React.ReactElement {
                       Leak Calculator
                     </button>
                   </div>
-                  <p className="text-xs font-medium text-slate-400">
+                  <p className="text-xs sm:text-sm text-slate-400">
                     Read-only Shadow Mode · Live books untouched · $500+ in 48 hrs or $0
                   </p>
                 </div>
@@ -222,7 +229,7 @@ export function LandingPage(): React.ReactElement {
                       Start in Read-Only Shadow Mode
                     </p>
                     <p className="mt-0.5 text-xs text-slate-400">
-                      Prove ROI on your CSV export first—then transfer &amp; organize customers,
+                      Prove ROI on your CSV export first—then transfer & organize customers,
                       finances, inventory, POs, workflows, and SOPs in one click.
                     </p>
                   </div>
@@ -302,94 +309,49 @@ export function LandingPage(): React.ReactElement {
                 </span>
                 <h3 className="mt-3 text-base font-bold">Test-drive the Autonomous OS sandbox now</h3>
                 <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Simulate a client e-signature in <code>/portal</code>, watch the agent
-                  auto-generate the invoice, test the Autonomy Dial, and try 1-Click Undo live in
-                  your browser.
+                  No signup required. The live demo loads with realistic sample data so you can
+                  explore every workspace before connecting your own books.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('/demo')}
-                className="mt-5 exec-btn-primary w-full touch-target"
+                className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition"
               >
-                <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Explore /demo Sandbox
+                Open Live Demo
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
         </section>
 
-        {/* Factual Stack Comparison Grid */}
-        <section id="comparison" className="border-y border-slate-200 bg-white py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        {/* Stack Comparison */}
+        <section id="comparison" className="bg-slate-50 border-y border-slate-200">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="max-w-2xl">
-              <Badge tone="neutral">Factual Architecture Comparison</Badge>
+              <Badge tone="neutral">Why teams switch</Badge>
               <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-                Built for growing agencies, e-commerce, wholesale, clinics &amp; service teams
+                One ledger beats five apps and a year of enterprise setup
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600">
-                Stop paying per-seat SaaS taxes or duct-taping spreadsheets between your CRM,
-                quoting tool, invoicing, and accounting.
-              </p>
             </div>
 
-            {/* Mobile Stacked Cards (prevents cramped horizontal clipping at 375px) */}
-            <div className="mt-6 space-y-3 md:hidden">
-              {COMPARISON_ROWS.map(row => (
-                <div
-                  key={row.capability}
-                  className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 text-xs"
-                >
-                  <p className="font-bold text-slate-900">{row.capability}</p>
-                  <div className="rounded-lg border border-[#fed7aa] bg-[#FFF3EE] px-3 py-2 text-[#B8360A] font-semibold">
-                    <span className="inline-flex items-start gap-1.5">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-                      <span>Loose Ends ($199/mo): {row.looseEnds}</span>
-                    </span>
-                  </div>
-                  <p className="text-slate-600 flex items-start gap-1.5">
-                    <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-                    <span>Fragmented Stack: {row.fragmented}</span>
-                  </p>
-                  <p className="text-slate-600">Legacy Enterprise: {row.enterprise}</p>
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop Table */}
-            <div className="mt-8 hidden md:block overflow-x-auto rounded-2xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <div className="mt-8 overflow-x-auto">
+              <table className="w-full min-w-[640px] text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50">
-                    <th className="py-3.5 px-4 font-semibold text-slate-700">Operational Requirement</th>
-                    <th className="py-3.5 px-4 font-bold text-[#B8360A] bg-[#FFF3EE]">
-                      Loose Ends OS ($199/mo flat)
-                    </th>
-                    <th className="py-3.5 px-4 font-semibold text-slate-600">
-                      Fragmented CRM + Quoting + Invoicing
-                    </th>
-                    <th className="py-3.5 px-4 font-semibold text-slate-600">
-                      Legacy Per-Seat Enterprise Suites
-                    </th>
+                  <tr className="border-b border-slate-200 text-left">
+                    <th className="py-3 pr-4 font-semibold text-slate-900">Capability</th>
+                    <th className="py-3 px-3 font-semibold text-slate-900">Loose Ends OS</th>
+                    <th className="py-3 px-3 font-semibold text-slate-500">Fragmented Stack</th>
+                    <th className="py-3 pl-3 font-semibold text-slate-500">Enterprise Suite</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody>
                   {COMPARISON_ROWS.map(row => (
-                    <tr key={row.capability}>
-                      <td className="py-3.5 px-4 font-medium text-slate-900">{row.capability}</td>
-                      <td className="py-3.5 px-4 bg-[#FFF3EE]/60 font-semibold text-[#B8360A]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                          {row.looseEnds}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-slate-600">
-                        <span className="inline-flex items-center gap-1.5">
-                          <X className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                          {row.fragmented}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-slate-600">{row.enterprise}</td>
+                    <tr key={row.capability} className="border-b border-slate-100">
+                      <td className="py-3 pr-4 font-medium text-slate-800">{row.capability}</td>
+                      <td className="py-3 px-3 text-emerald-700 font-medium">{row.looseEnds}</td>
+                      <td className="py-3 px-3 text-slate-500">{row.fragmented}</td>
+                      <td className="py-3 pl-3 text-slate-500">{row.enterprise}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -398,160 +360,74 @@ export function LandingPage(): React.ReactElement {
           </div>
         </section>
 
-        {/* Transparent Pricing + Public Audit Form */}
+        {/* Pricing */}
         <section id="pricing" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-            {/* Flat $199/mo Plan */}
-            <div className="lg:col-span-6 flex">
-              <div className="exec-surface flex flex-col justify-between w-full p-6 sm:p-8 border-slate-300">
-                <div>
-                  <Badge tone="brand">Transparent Workspace Pricing</Badge>
-                  <h2 className="mt-3 text-2xl font-bold text-slate-950">
-                    One flat plan. Every module included.
-                  </h2>
-                  <div className="mt-4 flex items-baseline gap-2">
-                    <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 tabular-nums">
-                      $199
-                    </span>
-                    <span className="text-sm font-medium text-slate-600">/ month per workspace</span>
-                  </div>
-                  <p className="mt-2 text-xs text-slate-500">
-                    Month-to-month subscription via Stripe · $0 setup · Cancel anytime in Billing Portal.
-                  </p>
+          <div className="max-w-xl">
+            <Badge tone="brand">Simple pricing</Badge>
+            <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+              $199/mo flat. Unlimited seats. No surprises.
+            </h2>
+            <p className="mt-2 text-slate-600">
+              One price for the whole team. Start with a free read-only Shadow Audit that finds
+              $500+ in hidden leaks in 48 hours—or you pay nothing.
+            </p>
+          </div>
 
-                  <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-slate-700">
-                    {[
-                      'Unlimited seats across your entire team ($0/seat)',
-                      'All core workspaces: Command Center, CRM & Pipeline, Quotes & E-Sign, Invoices & AR, Agent Ledger & Autonomy',
-                      'Branded Client Portal e-sign + instant payment handoff',
-                      'Manual, 1-Tap Approve & Full Auto dial with 1-Click Undo',
-                      'Consent-Gated Outbound Drafts + Full Audit Trail',
-                      'QuickBooks & Zoho CSV Shadow Audit + Stripe Collections Ledger',
-                    ].map(feature => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-7 flex flex-col gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => navigate('/dashboard')}
-                    className="exec-btn-primary w-full touch-target"
-                  >
-                    Start Workspace ($199/mo)
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/demo')}
-                    className="exec-btn-secondary w-full touch-target"
-                  >
-                    <Play className="h-4 w-4 shrink-0 text-[#F2541B]" aria-hidden="true" />
-                    Try Interactive Sandbox First
-                  </button>
-                </div>
-              </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+              <p className="text-sm font-semibold text-slate-500 uppercase tracking-wider">After proof</p>
+              <p className="mt-2 text-4xl font-extrabold text-slate-950 tabular-nums">$199<span className="text-lg font-semibold text-slate-500">/mo</span></p>
+              <p className="mt-1 text-sm text-slate-500">Unlimited seats · 7 core modules</p>
+              <ul className="mt-6 space-y-3 text-sm text-slate-700">
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> One shared live ledger</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Snap packing slips & verify every cent</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Signed quotes → invoices in one click</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Bounded autonomy with 1-Click Undo</li>
+                <li className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> Read-only Shadow Audit first</li>
+              </ul>
+              <a
+                href="#audit"
+                className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-5 py-3 text-sm font-semibold text-white transition"
+              >
+                Start Free Shadow Audit
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
 
-            {/* Free 48-Hour Shadow Audit Lead Form */}
-            <div id="audit" className="lg:col-span-6 flex flex-col">
-              <PublicAuditLeadForm />
-            </div>
-
-            {/* Full-Width Free 48-Hour Shadow Audit Guarantee Banner */}
-            <div className="lg:col-span-12">
-              <div className="rounded-2xl border-2 border-[#F2541B] bg-[#0D1B2A] p-6 sm:p-7 text-white shadow-lg">
-                <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-8 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.14)] px-3 py-1 text-xs font-semibold text-[#FF9F7A]">
-                        Zero-Migration 48-Hour Shadow Audit
-                      </span>
-                      <div className="flex items-baseline gap-1">
-                        <span className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">
-                          $0
-                        </span>
-                        <span className="text-xs font-medium text-slate-300">upfront · $199/mo unlimited seats after proof</span>
-                      </div>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white">
-                      $500+ in hidden leaks in 48 hours—or pay nothing.
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Drop read-only QuickBooks, Zoho, or Stripe CSV exports into Shadow Mode—live books stay
-                      100% untouched—to expose completed jobs left unbilled, duplicate vendor charges, and recurring price creep.
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-4 space-y-3">
-                    <div className="rounded-xl border border-[#FF7849]/50 bg-[rgba(242, 84, 27,0.18)] px-4 py-3 text-xs sm:text-sm font-semibold text-white leading-snug">
-                      <span className="flex items-start gap-2.5">
-                        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7849]" aria-hidden="true" />
-                        <span>
-                          48-Hour Guarantee: If we don&apos;t uncover at least $500 in recoverable
-                          revenue or wasted spend, you pay $0.
-                        </span>
-                      </span>
-                    </div>
-                    <a href="#audit" className="exec-btn-primary w-full touch-target">
-                      Start Free Shadow Audit
-                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
+            <div className="rounded-2xl border border-slate-800 bg-[#0D1B2A] p-6 sm:p-8 text-white">
+              <p className="text-sm font-semibold text-[#FF9F7A] uppercase tracking-wider">Guarantee</p>
+              <p className="mt-2 text-3xl font-extrabold leading-tight">$500+ in 48 hours — or $0.</p>
+              <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+                We run a read-only audit on your QuickBooks or Stripe CSV. If we don’t surface at least
+                $500 in recoverable revenue or leaks within 48 hours, you pay nothing and keep the findings.
+              </p>
+              <div className="mt-6 rounded-xl bg-white/5 p-4 text-sm">
+                <p className="font-semibold">No credit card required to start.</p>
+                <p className="mt-1 text-slate-400">Live books stay untouched until you choose to move everything in.</p>
               </div>
             </div>
           </div>
         </section>
+
+        {/* Audit form */}
+        <section id="audit" className="bg-slate-50 border-t border-slate-200">
+          <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+            <PublicAuditLeadForm />
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-[#E2E8F0] bg-[#FFFFFF] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-slate-600">
-          <div className="flex items-center gap-3">
-            <BrandLogo variant="light" theme="light" height={32} />
-            <p>© {new Date().getFullYear()} Loose Ends OS. Operations, closed cleanly.</p>
+      <footer className="border-t border-slate-800 bg-[#0D1B2A] text-slate-400">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+            <BrandLogo variant="lockup" surface="dark" height={48} />
+            <p className="text-sm text-center sm:text-left">
+              Tie up your loose ends. · $199/mo · Unlimited Seats
+            </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-            <button
-              type="button"
-              onClick={() => navigate('/terms')}
-              className="font-medium text-slate-600 hover:text-[#F2541B]"
-            >
-              Terms of Service
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/privacy')}
-              className="font-medium text-slate-600 hover:text-[#F2541B]"
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/security')}
-              className="font-medium text-slate-600 hover:text-[#F2541B]"
-            >
-              Shadow Mode Security
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/demo')}
-              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
-            >
-              Interactive Sandbox (/demo)
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/dashboard')}
-              className="font-semibold text-[#0D1B2A] hover:text-[#F2541B]"
-            >
-              Workspace Sign In
-            </button>
-          </div>
+          <p className="mt-6 text-center text-xs text-slate-500">
+            © {new Date().getFullYear()} Loose Ends OS. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>

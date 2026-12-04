@@ -136,11 +136,16 @@ assert.equal(
 
 // 6. Routing & LandingPage positioning copy assertions
 assert.equal(parseAppLocation('/dashboard/shadow').section, 'shadow')
+assert.equal(parseAppLocation('/dashboard/shadow-mode').section, 'shadow')
+const shadowPageSrc = readSrc('src/features/workspaces/shadow-mode/ShadowModePage.tsx')
+assert.match(shadowPageSrc, /setPendingMigrationCsv\(lastCsvInput\)/)
+assert.match(shadowPageSrc, /navigateSection\('migrate'\)/)
+assert.doesNotMatch(shadowPageSrc, /commitMigrationBundleInDb|Full transfer complete/)
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
   "const HERO_HEADLINE = 'One system for every part of running your business.'",
   '{HERO_HEADLINE}',
-  'a finished job updates stock, the invoice, and',
+  'Read-only Shadow Mode',
   'Shadow Mode finds the leaks',
   'No migration',
   'Start read-only',
@@ -239,6 +244,85 @@ try {
     root.unmount()
   })
   w.close()
+}
+
+// Pattern 01/02: fail-closed budget + malformed-row halts
+const { SHADOW_MAX_ROWS } = loadSrcModule('src/lib/autonomousOs/shadowEngine.ts')
+
+// Budget: MAX_ROWS exceeded halts fail-closed
+const budgetHeader =
+  'Transaction Type,Num,Date,Due Date,Name,Memo/Description,Status,Amount,Open Balance\n'
+const budgetRows = []
+for (let k = 0; k < SHADOW_MAX_ROWS + 1; k += 1) {
+  budgetRows.push(`Expense,CHG-${String(k).padStart(5, '0')},2026-11-01,,Vendor ${k},Paid,"$1.00","$0.00"`)
+}
+assert.throws(
+  () =>
+    analyzeShadowCsv([budgetHeader, ...budgetRows].join('\n'), {
+      workspaceId: 'ws-budget',
+      sessionId: 'sess-budget',
+      fileName: 'budget.csv',
+      asOfDate: '2026-11-22',
+    }),
+  /budget_exceeded/,
+)
+
+// Malformed non-empty money and date cells surface structured row-level errors
+const badCsv = [
+  'Transaction Type,Num,Date,Due Date,Name,Memo/Description,Status,Amount,Open Balance',
+  'Expense,CHG-001,2026-11-01,,Vendor A,memo,Paid,"N/A-bad","$0.00"',
+  'Expense,CHG-002,99/99/9999,,Vendor B,memo,Paid,"$5.00","$0.00"',
+  'Expense,CHG-003,2026-11-03,,Vendor C,memo,Paid,"$7.00","$0.00"',
+].join('\n')
+let malformedErr = null
+try {
+  analyzeShadowCsv(badCsv, {
+    workspaceId: 'ws-bad',
+    sessionId: 'sess-bad',
+    fileName: 'bad.csv',
+    asOfDate: '2026-11-22',
+  })
+} catch (err) {
+  malformedErr = err
+}
+assert.ok(malformedErr, 'expected malformed_row error to be thrown')
+assert.equal(malformedErr.code, 'malformed_row')
+assert.ok(Array.isArray(malformedErr.validationErrors))
+assert.ok(malformedErr.validationErrors.some((e) => e.column === 'amount' && e.rawValue === 'N/A-bad'))
+assert.ok(malformedErr.validationErrors.some((e) => e.column === 'date' && e.rawValue === '99/99/9999'))
+
+// 8. /dashboard/shadow-mode replaces the URL with /dashboard/shadow instead of Command Center
+{
+  const redirectDom = new JSDOM('<!doctype html><body><div id="root"></div></body>', {
+    url: 'https://www.looseendsos.app/dashboard/shadow-mode?tab=review',
+  })
+  const rw = installDomGlobals(redirectDom)
+  rw.scrollTo = () => {}
+  const { RouterProvider, useAppRouter } = loadSrcModule('src/state/RouterContext.tsx', {
+    globals: { window: rw, document: rw.document, history: rw.history },
+    cache: new Map(),
+  })
+  function RouteProbe() {
+    const route = useAppRouter()
+    return React.createElement('div', {
+      id: 'route-probe',
+      'data-section': route.section,
+      'data-path': route.pathname,
+    })
+  }
+  const routeRoot = createRoot(rw.document.getElementById('root'))
+  await act(async () => {
+    routeRoot.render(React.createElement(RouterProvider, null, React.createElement(RouteProbe)))
+  })
+  const probe = rw.document.getElementById('route-probe')
+  assert.equal(probe.getAttribute('data-section'), 'shadow')
+  assert.equal(probe.getAttribute('data-path'), '/dashboard/shadow')
+  assert.equal(rw.location.pathname, '/dashboard/shadow')
+  assert.equal(rw.location.search, '?tab=review')
+  await act(async () => {
+    routeRoot.unmount()
+  })
+  rw.close()
 }
 
 console.log('Shadow Mode engine, QuickBooks/Zoho/Stripe parsers, Landing positioning & /demo tests passed')

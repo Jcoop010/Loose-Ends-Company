@@ -13,6 +13,7 @@ export type DashboardSection =
   | 'sops'
   | 'shadow'
   | 'migrate'
+  | 'operate'
   | 'autopilot'
   | 'capture'
 
@@ -31,6 +32,7 @@ export const DASHBOARD_ROUTES: Record<DashboardSection, string> = {
   sops: '/dashboard/sops',
   shadow: '/dashboard/shadow',
   migrate: '/dashboard/migrate',
+  operate: '/dashboard/operate',
   autopilot: '/dashboard/autopilot',
   capture: '/capture',
 }
@@ -117,7 +119,11 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
           ? 'dispatch'
           : rawSub === 'migration' || rawSub === 'import'
             ? 'migrate'
-            : rawSub
+            : rawSub === 'shadow-mode'
+              ? 'shadow'
+              : rawSub === 'operations' || rawSub === 'intake'
+                ? 'operate'
+                : rawSub
     const section = isDashboardSection(sub) ? sub : 'command'
     return {
       pathname: cleanPath,
@@ -151,6 +157,7 @@ function isDashboardSection(candidate: string): candidate is DashboardSection {
     candidate === 'sops' ||
     candidate === 'shadow' ||
     candidate === 'migrate' ||
+    candidate === 'operate' ||
     candidate === 'autopilot' ||
     candidate === 'capture'
   )
@@ -261,6 +268,13 @@ export function RouterProvider({
     },
     [loc.pathname, loc.search],
   )
+
+  useEffect(() => {
+    const clean = normalizePathname(loc.pathname)
+    if (clean === '/dashboard/shadow-mode' || clean.startsWith('/dashboard/shadow-mode/')) {
+      navigate('/dashboard/shadow', { replace: true, preserveSearch: true })
+    }
+  }, [loc.pathname, loc.search, navigate])
 
   const parsed = useMemo(() => parseAppLocation(loc.pathname, loc.search), [loc.pathname, loc.search])
   const searchParams = useMemo(() => new URLSearchParams(loc.search), [loc.search])

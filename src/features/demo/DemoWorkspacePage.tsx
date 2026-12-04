@@ -33,6 +33,7 @@ import { AutonomousSandboxPanel } from './AutonomousSandboxPanel'
 import { WalkthroughBanner } from './WalkthroughBanner'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { SnapRouteDrawer } from '../snap-route/SnapRouteDrawer'
+import { OperationsOsWorkbench } from '../workspaces/operations-os/OperationsOsWorkbench'
 
 const DEMO_TABS: Array<{
   section: DashboardSection
@@ -170,8 +171,11 @@ export function DemoWorkspacePage(): React.ReactElement {
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Overview
             </button>
-            <span className="inline-flex shrink-0">
-              <BrandLogo variant="lockup" theme="dark" height={24} />
+            <span className="hidden sm:inline-flex shrink-0">
+              <BrandLogo variant="lockup" surface="dark" height={52} />
+            </span>
+            <span className="inline-flex sm:hidden shrink-0">
+              <BrandLogo variant="mark" surface="dark" height={36} />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
@@ -1568,6 +1572,8 @@ export function DemoWorkspacePage(): React.ReactElement {
               </ul>
             </div>
           </div>
+        ) : section === 'operate' ? (
+          <OperationsOsWorkbench workspaceId={null} variant="demo" />
         ) : section === 'quotes' ||
           section === 'invoices' ||
           section === 'autonomy' ||

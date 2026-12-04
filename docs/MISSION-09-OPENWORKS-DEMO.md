@@ -23,7 +23,7 @@
 - **Synthetic Sample Fixtures (`SAMPLE_INBOUND_BILL_CLEAN_TEXT`, `SAMPLE_INBOUND_BILL_SPIKE_TEXT`):**
   1. **Clean Bill Scenario (Apex Industrial Supply — `PO-2026-1104`, `$640.00`):** PO qty (`4`) == Goods Receipt qty (`4`) == Bill qty (`4`) & unit cost `$160.00`. Clears `3way_matched` with `$0.00` variance -> 1-click Post to GL -> **1-Click Undo** cleanly restores pre-post state (no invoice voiding, no COGS double-counting).
   2. **Vendor Fraud Hike Scenario (Titan Valve Corp — `+33%` unit price jump from `$42.00` to `$56.00`):** Automatically freezes as `fraud_frozen`, opens a `Vendor Fraud Alert` citing historical PO unit cost (`4200c`), and locks GL posting until an owner explicitly reviews & approves override.
-  3. **Scanned Image PDF Safety Check:** Uploading an image-only PDF flags `0% confidence` (`pdf_scanned_needs_ocr`) and requires manual text/field entry + checkbox **Human Verified** before GL posting—zero `$0.00` or `$249.00` fabricated totals.
+  3. **Scanned Image PDF Safety Check:** Uploading an image-only PDF flags `0% confidence` (`pdf_scanned_needs_ocr`) and requires manual text/field entry + checkbox **Human Verified** before GL posting—zero fabricated totals.
 
 ### Demo 3 — Multi-Role Workforce Policies, Bank Feed Reconciliation & CPA Tax Packet
 - **Routes:** `/demo` -> **Workforce / Bank Feed / CPA Audit Packet**; codebase verification `src/lib/workforce/workforceOrchestrator.ts`

@@ -1,58 +1,74 @@
-import React from 'react'
+﻿import React from 'react'
 
 /**
- * Official Loose Ends logo.
+ * Official Loose Ends octopus logo.
  *
- * The artwork is the striped, interlocking "LE" logotype supplied by the brand owner,
- * vectorised from the master file with no redraw, so the stripe rhythm, proportions and
- * colours are exactly as designed (white "oose", orange "nds", navy ground).
- *
- * Files live in /public/brand:
- *   logo-full*.svg  complete logotype (with the "oose" / "nds" lettering)
- *   logo-mark*.svg  the same stripes without lettering, for slim bars and icons
- *   *-light.svg     white ink recoloured to app navy, for light surfaces
- *   *-navy.svg      pre-composited on the brand navy ground
+ * The artwork is the owner's traced vector master. It is never redrawn, recolored,
+ * stretched, or cropped. Files in /public/brand keep the supplied canvas:
+ *   loose-ends-octopus-lockup*       octopus with the LOOSE ENDS wordmark below (square)
+ *   loose-ends-octopus-horizontal*    mark on the left, wordmark on the right (3:1)
+ *   loose-ends-octopus-mark*          octopus only (square; the animal itself is ~1.25:1)
+ *   *-transparent.svg                 white wordmark and white highlights, no plate
+ *   *-on-white.svg                    navy wordmark and peach highlights, white plate
  *
  * Surfaces:
- *   'dark'   (default) navy or other dark ground: official white + orange artwork, transparent.
- *   'light'  white or light ground: white ink swapped for navy so it never disappears.
- *   'orange' the #F2541B brand bars: artwork sits on the navy brand chip so the orange stripes
- *            and white ink keep their exact colours and full contrast.
- *
- * Legibility rule: the lettering inside the full logotype is about 10% of its height, so it
- * is only used from ~64px tall upward. Below that use `mark` or `lockup`.
+ *   'dark'   navy or other dark ground: transparent artwork (white ink).
+ *   'light'  white or light ground: the on-white master.
+ *   'orange' brand-orange bars: the dark artwork sits on a navy chip so the
+ *            orange octopus stays legible. The chip is #101B2D, the navy the
+ *            eye cutouts were drawn against.
  */
 export type BrandLogoVariant = 'full' | 'mark' | 'lockup' | 'auto' | 'light' | 'dark'
 export type BrandLogoSurface = 'dark' | 'light' | 'orange'
 
 export interface BrandLogoProps {
   /**
-   * 'full'   complete logotype with lettering (use at 64px tall or more).
-   * 'mark'   striped LE mark, no lettering (slim bars, icons).
-   * 'lockup' mark plus a "Loose Ends" wordmark, for slim bars that need the name.
-   * 'auto' | 'light' | 'dark' are legacy aliases kept for older call sites (lockup / full / full).
+   * 'full'   stacked lockup (octopus over the wordmark). Sign-in and hero.
+   * 'mark'   octopus only. Small spots and a collapsed rail.
+   * 'lockup' horizontal lockup. Slim headers and bars.
+   * 'auto' | 'light' | 'dark' are legacy aliases (horizontal / stacked / stacked).
    */
   variant?: BrandLogoVariant
   /** Surface the logo sits on. Defaults to 'dark'. */
   surface?: BrandLogoSurface
-  /** Legacy: theme="dark" means a dark surface, theme="light" a light surface. Overridden by `surface`. */
+  /** Legacy: theme="dark" is a dark surface, theme="light" a light one. Overridden by `surface`. */
   theme?: 'light' | 'dark'
-  /** Height of the artwork in pixels; width follows the logo's native aspect ratio. */
+  /** Height of the artwork file in pixels. Width follows that file's native aspect. */
   height?: number
   /** Accessible label */
   label?: string
   className?: string
 }
 
-/** Native aspect ratio (width / height) of the official artwork, tight crop. */
-export const BRAND_LOGO_ASPECT = 416 / 340
-const BRAND_NAVY = '#101B2D'
-const WORDMARK_FONT =
-  "'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+type ArtworkKind = 'full' | 'mark' | 'horizontal'
 
-function assetFor(kind: 'full' | 'mark', surface: BrandLogoSurface): string {
-  const suffix = surface === 'light' ? '-light' : ''
-  return `/brand/logo-${kind}${suffix}.svg`
+/** Native file aspect (width / height). The canvases include the master's padding. */
+export const BRAND_LOGO_ASPECTS: Record<ArtworkKind, number> = {
+  full: 2048 / 2048,
+  mark: 2048 / 2048,
+  horizontal: 3600 / 1200,
+}
+
+/** Square mark/lockup file ratio. Horizontal bars use BRAND_LOGO_ASPECTS.horizontal. */
+export const BRAND_LOGO_ASPECT = BRAND_LOGO_ASPECTS.mark
+
+const BRAND_NAVY = '#101B2D'
+
+const FILES: Record<ArtworkKind, string> = {
+  full: 'loose-ends-octopus-lockup',
+  mark: 'loose-ends-octopus-mark',
+  horizontal: 'loose-ends-octopus-horizontal',
+}
+
+function kindFor(variant: BrandLogoVariant): ArtworkKind {
+  if (variant === 'mark') return 'mark'
+  if (variant === 'lockup' || variant === 'auto') return 'horizontal'
+  return 'full'
+}
+
+function assetFor(kind: ArtworkKind, surface: 'dark' | 'light'): string {
+  const suffix = surface === 'light' ? '-on-white' : '-transparent'
+  return `/brand/${FILES[kind]}${suffix}.svg`
 }
 
 function Art({
@@ -60,26 +76,27 @@ function Art({
   surface,
   height,
 }: {
-  kind: 'full' | 'mark'
-  surface: BrandLogoSurface
+  kind: ArtworkKind
+  surface: 'dark' | 'light'
   height: number
 }): React.ReactElement {
+  const width = Math.round(height * BRAND_LOGO_ASPECTS[kind])
   return (
     <img
       src={assetFor(kind, surface)}
-      width={Math.round(height * BRAND_LOGO_ASPECT)}
+      width={width}
       height={height}
       alt=""
       aria-hidden="true"
       draggable={false}
       decoding="async"
       className="block shrink-0 select-none"
-      style={{ width: Math.round(height * BRAND_LOGO_ASPECT), height }}
+      style={{ width, height, maxWidth: 'none', objectFit: 'contain' }}
     />
   )
 }
 
-/** Reusable Loose Ends brand logo. No borders, outlines or shadows are ever drawn around the art. */
+/** Reusable Loose Ends brand logo. The artwork is never outlined or shadowed. */
 export function BrandLogo({
   variant = 'lockup',
   surface,
@@ -89,23 +106,23 @@ export function BrandLogo({
   className = '',
 }: BrandLogoProps): React.ReactElement {
   const resolvedSurface: BrandLogoSurface = surface ?? (theme === 'light' ? 'light' : 'dark')
-  const kind: 'full' | 'mark' =
-    variant === 'full' || variant === 'light' || variant === 'dark' ? 'full' : 'mark'
-  const withWordmark = variant === 'lockup' || variant === 'auto'
-
-  // Orange bars: the art always sits on the navy brand chip.
+  const kind = kindFor(variant)
   const onChip = resolvedSurface === 'orange'
-  const artSurface: BrandLogoSurface = onChip ? 'dark' : resolvedSurface
-  const chipPad = Math.max(4, Math.round(height * 0.16))
+  const artSurface: 'dark' | 'light' = onChip || resolvedSurface === 'dark' ? 'dark' : 'light'
+  const chipPadY = Math.max(6, Math.round(height * 0.16))
+  const chipPadX = Math.max(8, Math.round(height * (kind === 'horizontal' ? 0.22 : 0.16)))
 
-  const art = <Art kind={kind} surface={artSurface} height={height} />
+  // Keep main's octopus mark; render "Loose Ends" wordmark next to it in burnt orange on dark surfaces.
+  const showWordmark = kind !== 'mark'
+  const markHeight = showWordmark ? height : height
+  const art = <Art kind="mark" surface={artSurface} height={markHeight} />
   const framed = onChip ? (
     <span
       className="inline-flex shrink-0 items-center justify-center"
       style={{
         backgroundColor: BRAND_NAVY,
-        padding: `${chipPad}px ${Math.round(chipPad * 1.15)}px`,
-        borderRadius: Math.max(8, Math.round(height * 0.34)),
+        padding: `${chipPadY}px ${chipPadX}px`,
+        borderRadius: Math.max(10, Math.round(height * 0.28)),
       }}
     >
       {art}
@@ -114,7 +131,7 @@ export function BrandLogo({
     art
   )
 
-  if (!withWordmark) {
+  if (!showWordmark) {
     return (
       <span
         className={`inline-flex shrink-0 select-none items-center ${className}`}
@@ -127,25 +144,23 @@ export function BrandLogo({
   }
 
   const wordSize = Math.max(15, Math.round(height * 0.62))
-  const wordColor =
-    resolvedSurface === 'light' ? '#0D1B2A' : '#EA580C'
+  const wordColor = resolvedSurface === 'light' ? '#0D1B2A' : '#EA580C'
+
   return (
     <span
-      className={`inline-flex shrink-0 select-none items-center ${className}`}
-      style={{ gap: Math.max(8, Math.round(height * 0.34)) }}
+      className={`inline-flex shrink-0 select-none items-center gap-2.5 ${className}`}
       role="img"
       aria-label={label}
     >
       {framed}
       <span
-        className="whitespace-nowrap"
         style={{
           color: wordColor,
-          fontFamily: WORDMARK_FONT,
           fontSize: `${wordSize}px`,
-          fontWeight: 700,
-          letterSpacing: '-0.02em',
           lineHeight: 1,
+          fontWeight: 700,
+          letterSpacing: '-0.01em',
+          whiteSpace: 'nowrap',
         }}
       >
         Loose Ends
