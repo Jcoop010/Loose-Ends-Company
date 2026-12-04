@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   Play,
   ShieldCheck,
-  X,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
@@ -370,7 +369,7 @@ export function LandingPage(): React.ReactElement {
             </h2>
             <p className="mt-2 text-slate-600">
               One price for the whole team. Start with a free read-only Shadow Audit that finds
-              $500+ in recoverable leaks in 48 hours—or you pay nothing.
+              $500+ in hidden leaks in 48 hours—or you pay nothing.
             </p>
           </div>
 

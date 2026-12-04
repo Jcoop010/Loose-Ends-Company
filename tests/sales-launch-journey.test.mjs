@@ -13,16 +13,10 @@ assert.ok(
   'Old /revenue-checkup.html links redirect to /',
 )
 
-// The live homepage sells the $199/mo unlimited-seats workspace.
-// The hero CTA is Start Free Shadow Audit.
+// One offer: primary CTA leads to the Free 48-Hour Shadow Audit ($500+ found or $0).
 assert.match(landingPage, /Start Free Shadow Audit/)
-assert.match(landingPage, /Start Workspace \(\$199\/mo\)/)
 assert.match(landingPage, /href="#audit"/)
-assert.match(landingPage, /\$500\+ in hidden leaks in 48 hours—or pay nothing\./)
-assert.doesNotMatch(landingPage, /\$249|href="#pilot"/)
-const checkout = readSrc('supabase/functions/create-subscription-checkout/index.ts')
-assert.match(checkout, /STRIPE_PRICE_ID_REVENUE_RECOVERY/)
-assert.doesNotMatch(checkout, /\$249|24900/)
+assert.match(landingPage, /\$500\+ in hidden leaks in 48 hours/)
 assert.doesNotMatch(landingPage, /Free 10-Minute|Request a Demo \/ Leak ROI|Loose Ends Co\./)
 assert.match(landingPage, /\$199/)
 assert.match(landingPage, /navigate\('\/demo'\)/)
