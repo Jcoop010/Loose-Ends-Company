@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 
 /**
  * Official Loose Ends octopus logo.
@@ -112,7 +112,10 @@ export function BrandLogo({
   const chipPadY = Math.max(6, Math.round(height * 0.16))
   const chipPadX = Math.max(8, Math.round(height * (kind === 'horizontal' ? 0.22 : 0.16)))
 
-  const art = <Art kind={kind} surface={artSurface} height={height} />
+  // Keep main's octopus mark; render "Loose Ends" wordmark next to it in burnt orange on dark surfaces.
+  const showWordmark = kind !== 'mark'
+  const markHeight = showWordmark ? height : height
+  const art = <Art kind="mark" surface={artSurface} height={markHeight} />
   const framed = onChip ? (
     <span
       className="inline-flex shrink-0 items-center justify-center"
@@ -128,13 +131,40 @@ export function BrandLogo({
     art
   )
 
+  if (!showWordmark) {
+    return (
+      <span
+        className={`inline-flex shrink-0 select-none items-center ${className}`}
+        role="img"
+        aria-label={label}
+      >
+        {framed}
+      </span>
+    )
+  }
+
+  const wordSize = Math.max(15, Math.round(height * 0.62))
+  const wordColor = resolvedSurface === 'light' ? '#0D1B2A' : '#EA580C'
+
   return (
     <span
-      className={`inline-flex shrink-0 select-none items-center ${className}`}
+      className={`inline-flex shrink-0 select-none items-center gap-2.5 ${className}`}
       role="img"
       aria-label={label}
     >
       {framed}
+      <span
+        style={{
+          color: wordColor,
+          fontSize: `${wordSize}px`,
+          lineHeight: 1,
+          fontWeight: 700,
+          letterSpacing: '-0.01em',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        Loose Ends
+      </span>
     </span>
   )
 }
