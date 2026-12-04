@@ -127,7 +127,8 @@ export function BrandLogo({
   }
 
   const wordSize = Math.max(15, Math.round(height * 0.62))
-  const wordColor = resolvedSurface === 'light' ? '#0D1B2A' : '#FFFFFF'
+  const wordColor =
+    resolvedSurface === 'light' ? '#0D1B2A' : '#EA580C'
   return (
     <span
       className={`inline-flex shrink-0 select-none items-center ${className}`}
