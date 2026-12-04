@@ -23,4 +23,4 @@
 - test: not measured
 - build: not measured
 - secret-scan: not measured
-- `.agents/hooks/no_done_while_red.py` dry-run: not measured
+- `.agents/hooks/no_done_while_red.mjs` dry-run: not measured
