@@ -44,6 +44,76 @@ function subscriptionPeriodValue(subscription: any, field: "current_period_start
   return subscription?.[field];
 }
 
+type DbPlanKey = "starter" | "growth" | "scale" | "revenue_recovery";
+type LooseEndsTierKey =
+  | "single_shop_monthly"
+  | "founding_10_annual"
+  | "bookkeeping_partner_monthly"
+  | "deep_recovery_sprint"
+  | "starter"
+  | "growth"
+  | "scale";
+
+interface ResolvedBillingTier {
+  tier: LooseEndsTierKey;
+  dbPlanKey: DbPlanKey;
+}
+
+function resolveLooseEndsTier(options: {
+  priceId?: unknown;
+  metadataPlanKey?: unknown;
+  metadataTier?: unknown;
+  amountTotal?: unknown;
+  mode?: unknown;
+}): ResolvedBillingTier {
+  const envSingleShop = Deno.env.get("STRIPE_PRICE_ID_SINGLE_SHOP_MONTHLY")?.trim();
+  const envRevenueRecovery = Deno.env.get("STRIPE_PRICE_ID_REVENUE_RECOVERY")?.trim() || "price_1URCPvIS04s94hSMFJ9azsC8";
+  const envFoundingAnnual = Deno.env.get("STRIPE_PRICE_ID_FOUNDING_10_ANNUAL")?.trim();
+  const envBookkeepingPartner = Deno.env.get("STRIPE_PRICE_ID_BOOKKEEPING_PARTNER")?.trim();
+  const envDeepSprint = Deno.env.get("STRIPE_PRICE_ID_DEEP_RECOVERY_SPRINT")?.trim();
+
+  const priceId = typeof options.priceId === "string" ? options.priceId.trim() : "";
+  if (priceId) {
+    if (envFoundingAnnual && priceId === envFoundingAnnual) {
+      return { tier: "founding_10_annual", dbPlanKey: "scale" };
+    }
+    if (envBookkeepingPartner && priceId === envBookkeepingPartner) {
+      return { tier: "bookkeeping_partner_monthly", dbPlanKey: "growth" };
+    }
+    if (envDeepSprint && priceId === envDeepSprint) {
+      return { tier: "deep_recovery_sprint", dbPlanKey: "revenue_recovery" };
+    }
+    if ((envSingleShop && priceId === envSingleShop) || priceId === envRevenueRecovery) {
+      return { tier: "single_shop_monthly", dbPlanKey: "revenue_recovery" };
+    }
+  }
+
+  const rawKey =
+    (typeof options.metadataTier === "string" && options.metadataTier.trim()) ||
+    (typeof options.metadataPlanKey === "string" && options.metadataPlanKey.trim()) ||
+    "";
+  const normalized = rawKey.toLowerCase();
+  if (normalized === "founding_10_annual" || normalized === "scale") {
+    return { tier: normalized === "scale" ? "scale" : "founding_10_annual", dbPlanKey: "scale" };
+  }
+  if (normalized === "bookkeeping_partner_monthly" || normalized === "growth") {
+    return { tier: normalized === "growth" ? "growth" : "bookkeeping_partner_monthly", dbPlanKey: "growth" };
+  }
+  if (normalized === "deep_recovery_sprint") {
+    return { tier: "deep_recovery_sprint", dbPlanKey: "revenue_recovery" };
+  }
+  if (normalized === "starter") {
+    return { tier: "starter", dbPlanKey: "starter" };
+  }
+  if (normalized === "single_shop_monthly" || normalized === "revenue_recovery") {
+    return { tier: "single_shop_monthly", dbPlanKey: "revenue_recovery" };
+  }
+  if (options.mode === "payment" && options.amountTotal === 150000) {
+    return { tier: "deep_recovery_sprint", dbPlanKey: "revenue_recovery" };
+  }
+  return { tier: "single_shop_monthly", dbPlanKey: "revenue_recovery" };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "POST required" }, 405);
   const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
@@ -89,6 +159,16 @@ Deno.serve(async (req: Request) => {
   if (claim === "busy") return json({ error: "Webhook event is being processed." }, 503);
   if (claim !== "claimed") return json({ error: "Unexpected webhook claim state." }, 500);
 
+  const completeAndSkip = async (reason: string, extra: Record<string, unknown> = {}) => {
+    const { data: skipped, error: skipError } = await admin.rpc("finish_stripe_webhook_event", {
+      p_event_id: event.id, p_token: claimToken, p_error: null,
+    });
+    if (skipError || skipped !== true) {
+      throw new Error("Stripe webhook processing lease expired before completion");
+    }
+    return json({ received: true, skipped: true, reason, ...extra }, 200);
+  };
+
   try {
     const obj = event.data?.object || {};
     const eventType = String(event.type || "");
@@ -110,7 +190,10 @@ Deno.serve(async (req: Request) => {
       throw new Error("Stripe subscription event is missing its subscription identifier");
     }
     // Never create or overwrite a paid entitlement from a checkout missing a subscription.
-    if (checkout?.mode === "subscription" && !subscriptionId) throw new Error("Subscription checkout is missing its subscription identifier");
+    if (checkout?.mode === "subscription" && !subscriptionId) {
+      console.warn("Skipping subscription checkout missing subscription identifier", event.id);
+      return await completeAndSkip("missing_subscription_id");
+    }
     const isRefundEvent = eventType === "charge.refunded" || eventType === "charge.refund.updated";
     const subscriptionInvoice = Boolean(invoice && subscriptionId);
     const relevant = (eventType === "checkout.session.completed" && obj.mode === "subscription") ||
@@ -171,15 +254,10 @@ Deno.serve(async (req: Request) => {
         if (mapped && mapped.workspace_id !== workspaceId) throw new Error("Stripe provider identifier belongs to a different workspace");
       }
     }
-    if (relevant && !workspaceId && (eventType === "invoice.paid" || eventType === "invoice.payment_succeeded")) {
-      console.error("Skipping Stripe invoice before a workspace mapping exists", event.id, eventType);
-      const { data: skipped, error: skipError } = await admin.rpc("finish_stripe_webhook_event", {
-        p_event_id: event.id, p_token: claimToken, p_error: null,
-      });
-      if (skipError || skipped !== true) throw new Error("Stripe webhook processing lease expired before completion");
-      return json({ received: true, skipped: true });
+    if (relevant && !workspaceId) {
+      console.error("Skipping Stripe event before a workspace mapping exists", event.id, eventType);
+      return await completeAndSkip("unmapped_workspace");
     }
-    if (relevant && !workspaceId) throw new Error("Could not map Stripe event to a workspace");
     if (workspaceId && relevant) {
       // Reconcile against Stripe's current state: webhook snapshots can arrive out of order.
       let liveSubscription: any = null;
@@ -188,12 +266,15 @@ Deno.serve(async (req: Request) => {
           headers: { Authorization: "Bearer " + stripeSecret },
           signal: AbortSignal.timeout(12000),
         });
-        const body = await response.json();
+        const body = await response.json().catch(() => null);
         if (!response.ok) {
           // Stripe may no longer return a deleted subscription. A signed deletion
           // event is only allowed to move entitlement state to canceled, never active.
           if (response.status === 404 && eventType === "customer.subscription.deleted") {
             liveSubscription = { ...subscription, status: "canceled" };
+          } else if (response.status === 404 && (invoice || checkout)) {
+            console.warn("Skipping late invoice/checkout event for deleted Stripe subscription", event.id, eventType, subscriptionId);
+            return await completeAndSkip("subscription_deleted_404");
           } else {
             throw new Error(body?.error?.message || "Could not retrieve subscription from Stripe");
           }
@@ -261,10 +342,14 @@ Deno.serve(async (req: Request) => {
       }
       const providerSubscriptionId = liveSubscription.id;
       const providerCustomerId = liveCustomerId;
-      const planKey = liveSubscription?.metadata?.plan_key || obj.metadata?.plan_key || checkout?.metadata?.plan_key || "revenue_recovery";
-      if (typeof planKey !== "string" || !["starter", "growth", "scale", "revenue_recovery"].includes(planKey)) {
-        throw new Error("Invalid resolved Stripe subscription plan key");
-      }
+      const livePriceId = liveSubscription?.items?.data?.[0]?.price?.id;
+      const resolvedTier = resolveLooseEndsTier({
+        priceId: livePriceId,
+        metadataPlanKey: liveSubscription?.metadata?.plan_key || obj.metadata?.plan_key || checkout?.metadata?.plan_key,
+        metadataTier: liveSubscription?.metadata?.tier || obj.metadata?.tier || checkout?.metadata?.tier,
+        mode: "subscription",
+      });
+      const planKey = resolvedTier.dbPlanKey;
       // The live Stripe lookup is authoritative. A delayed deletion webhook must
       // not cancel a subscription that Stripe currently reports as active.
       // The 404 fallback above already sets canceled when the subscription is gone.
@@ -280,8 +365,13 @@ Deno.serve(async (req: Request) => {
         p_period_end: periodEnd, p_cancel_at_period_end: cancelAtPeriodEnd,
         p_event_created: event.created,
       });
-      if (upsertError || applied !== true) throw new Error("Stripe processing lease expired before entitlement update");
-      return json({ received: true });
+      if (upsertError) {
+        throw new Error("Stripe entitlement update failed: " + upsertError.message);
+      }
+      if (applied !== true) {
+        throw new Error("Stripe processing lease expired before entitlement update");
+      }
+      return json({ received: true, tier: resolvedTier.tier });
     }
     if (isRefundEvent) {
       let refundWorkspaceId: string | null =
@@ -417,11 +507,22 @@ Deno.serve(async (req: Request) => {
       });
       if (invoicePayErr) throw invoicePayErr;
     }
+    let resolvedPaymentTier: LooseEndsTierKey | undefined;
+    if (!relevant && !isRefundEvent && !isInvoicePaymentEvent && checkout?.mode === "payment" && checkout.payment_status === "paid") {
+      const paymentPriceId = checkout?.line_items?.data?.[0]?.price?.id ?? obj.metadata?.price_id;
+      resolvedPaymentTier = resolveLooseEndsTier({
+        priceId: paymentPriceId,
+        metadataPlanKey: obj.metadata?.plan_key,
+        metadataTier: obj.metadata?.tier,
+        amountTotal: obj.amount_total,
+        mode: "payment",
+      }).tier;
+    }
     const { data: completed, error: completionError } = await admin.rpc("finish_stripe_webhook_event", {
       p_event_id: event.id, p_token: claimToken, p_error: null,
     });
     if (completionError || completed !== true) throw new Error("Stripe webhook processing lease expired before completion");
-    return json({ received: true });
+    return json({ received: true, ...(resolvedPaymentTier ? { tier: resolvedPaymentTier } : {}) });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Processing failed";
     console.error("Stripe webhook processing failed", event.id, message);
