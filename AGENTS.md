@@ -34,3 +34,11 @@ Loose Ends is an autonomous business operations OS and revenue/outreach workflow
 - Push to `origin/main`, deploy edge functions/apps, send external messages, or trigger paid/quota-heavy runs unless explicitly instructed.
 - Invent metrics, convert draft/unpaid items or raw leads into revenue/orders, or claim "looks good" without checking actual files/outputs.
 - Edit outside owned paths without calling out the exact files and reason.
+
+## Operating System & Stack Rules
+- **Prod Stack:** Vercel Pro (`looseendsos.app`), Supabase (Postgres/RLS/Edge Functions + MCP gateway), Stripe (`$199/mo` Unlimited Seats), Resend, ImprovMX (`justin@looseendsos.app`).
+- **Agent Relay:** Antigravity primary (`impeccable`, `ui-ux-pro-max`); OpenCode + Copilot Student fallback (Context7 MCP, Playwright MCP, `no_done_while_red.mjs`); Ollama offline-only (keep stopped on 7.7 GB RAM).
+- **Cloud-First:** Prefer GitHub Codespaces for heavy builds/tests when local RAM is tight.
+- **Demos:** Never ask the founder to manually screen-record; use headed Playwright `recordVideo` scripts.
+- **Anti-Bloat:** Never suggest or add duplicate infrastructure (Heroku, DigitalOcean, MongoDB, Datadog, Azure, Camber, Emergent, LocalStack, Notion) unless explicitly requested.
+- **Next Prod Hook:** Wire Sentry MCP (`https://mcp.sentry.dev/mcp`) into OpenCode once Sentry is claimed.
