@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { CheckCircle2, ClipboardCheck, FileSpreadsheet, Send, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, ChevronDown, ClipboardCheck, Download, FileSpreadsheet, Send, ShieldCheck } from 'lucide-react'
 import { analyzeShadowCsv, SHADOW_SOURCE_LABELS } from '../../lib/autonomousOs/shadowEngine'
 import { formatCents } from '../../lib/format'
 import { submitPublicLead } from '../../lib/queries'
@@ -13,6 +13,13 @@ const BUSINESS_TYPES = [
   'Agency / Consulting',
   'Other Business',
 ]
+
+const SAMPLE_THREE_COL_CSV = [
+  'Transaction Type,Status,Amount',
+  'Estimate,Accepted,2450.00',
+  'Invoice,Overdue,1890.00',
+  'Estimate,Approved,3120.00',
+].join('\n')
 
 export function PublicAuditLeadForm(): React.ReactElement {
   const [name, setName] = useState('')
@@ -28,6 +35,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
     totalLeakCents: number
   } | null>(null)
   const [csvError, setCsvError] = useState<string | null>(null)
+  const [showExportGuide, setShowExportGuide] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
@@ -48,6 +56,18 @@ export function PublicAuditLeadForm(): React.ReactElement {
       setCsvPreview(null)
       setCsvError(err instanceof Error ? err.message : 'Could not parse CSV export.')
     }
+  }
+
+  const handleDownloadSampleCsv = () => {
+    const blob = new Blob([SAMPLE_THREE_COL_CSV], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'loose-ends-sample-3col-audit.csv'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
   }
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -265,10 +285,56 @@ export function PublicAuditLeadForm(): React.ReactElement {
       </div>
 
       <div>
-        <label htmlFor="lead-shadow-csv" className="exec-label flex items-center gap-1.5">
-          <FileSpreadsheet className="h-3.5 w-3.5 text-[#F2541B]" aria-hidden="true" />
-          Optional Read-Only CSV Drop (QuickBooks, Zoho, or Stripe)
-        </label>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <label htmlFor="lead-shadow-csv" className="exec-label !mb-0 flex items-center gap-1.5">
+            <FileSpreadsheet className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+            Optional Read-Only CSV Drop (QuickBooks, Zoho, or Stripe)
+          </label>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-expanded={showExportGuide}
+              aria-controls="qb-export-guide"
+              onClick={() => setShowExportGuide(prev => !prev)}
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:border-[#EA580C]/60 hover:text-[#EA580C] transition"
+            >
+              <span>How to export from QuickBooks in 3 clicks (anonymized)</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${showExportGuide ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadSampleCsv}
+              className="inline-flex items-center gap-1 rounded-lg border border-[#EA580C]/40 bg-[#FFF3EE] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition"
+            >
+              <Download className="h-3 w-3" aria-hidden="true" />
+              <span>Download Sample 3-Column CSV Template</span>
+            </button>
+          </div>
+        </div>
+        {showExportGuide ? (
+          <div
+            id="qb-export-guide"
+            className="mb-2.5 rounded-xl border border-slate-800 bg-[#0F172A] px-3.5 py-3 text-xs text-slate-200 space-y-1.5"
+          >
+            <p className="font-semibold text-white">
+              3-Click QuickBooks Export (No OAuth · Anonymized)
+            </p>
+            <ol className="list-decimal list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed">
+              <li>
+                Open <strong className="text-white">Reports → Transaction List by Date</strong> (or <strong className="text-white">Invoices &amp; Estimates</strong>) in QuickBooks.
+              </li>
+              <li>
+                Click <strong className="text-white">Customize</strong>, uncheck <strong className="text-white">Customer / Name</strong> to strip client names, and keep <strong className="text-white">Transaction Type, Status, and Amount</strong>.
+              </li>
+              <li>
+                Click <strong className="text-white">Export → Export to CSV</strong> and drop the file below.
+              </li>
+            </ol>
+          </div>
+        ) : null}
         <input
           id="lead-shadow-csv"
           type="file"
