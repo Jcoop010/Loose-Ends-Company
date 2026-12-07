@@ -165,7 +165,7 @@ export function LandingPage(): React.ReactElement {
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex justify-center lg:justify-start">
                   <span className="sm:hidden">
-                    <BrandLogo variant="full" surface="dark" height={96} />
+                    <BrandLogo variant="full" surface="dark" height={64} />
                   </span>
                   <span className="hidden sm:inline-flex">
                     <BrandLogo variant="full" surface="dark" height={120} />
@@ -392,6 +392,63 @@ export function LandingPage(): React.ReactElement {
                 <p className="font-semibold">No credit card required to start.</p>
                 <p className="mt-1 text-slate-400">Live QuickBooks stays untouched. You keep QuickBooks for your CPA.</p>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm font-semibold text-slate-900">
+                Direct Stripe Checkout Options
+              </p>
+              <p className="text-xs text-slate-500">
+                Lock in annual pricing, onboard a bookkeeping firm, or book a hands-on sprint.
+              </p>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <a
+                href="https://buy.stripe.com/fZu6oI19agDs6yMc807Zu07"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left transition hover:border-[#EA580C]/60 hover:shadow-xs touch-target"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 group-hover:text-[#EA580C] transition-colors">
+                    Founding 10 Annual Pass
+                  </p>
+                  <p className="text-xs text-slate-500 tabular-nums">$999/yr · unlimited seats</p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#EA580C] transition-colors" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://buy.stripe.com/fZubJ24lmbj86yMdc47Zu08"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left transition hover:border-[#EA580C]/60 hover:shadow-xs touch-target"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 group-hover:text-[#EA580C] transition-colors">
+                    Bookkeeping Firm Partner
+                  </p>
+                  <p className="text-xs text-slate-500 tabular-nums">$499/mo · up to 15 clients</p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#EA580C] transition-colors" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://buy.stripe.com/dRm00k7xy1IybT6eg87Zu06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-left transition hover:border-[#EA580C]/60 hover:shadow-xs touch-target"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 group-hover:text-[#EA580C] transition-colors">
+                    48-Hr Deep Recovery Sprint
+                  </p>
+                  <p className="text-xs text-slate-500 tabular-nums">$1,500 one-time · hands-on</p>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#EA580C] transition-colors" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
