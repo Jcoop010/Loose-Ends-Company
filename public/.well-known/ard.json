@@ -1,0 +1,15 @@
+{
+  "name": "Loose Ends OS MCP",
+  "id": "loose-ends-mcp",
+  "website": "https://looseendsos.app",
+  "description": "Read-only QuickBooks, Jobber, and Gusto revenue-leak auditing MCP for trades contractors and bookkeepers. Catches unbilled jobs, missed change orders, and payroll/labor leaks with zero write permissions.",
+  "transport": "streamable-http",
+  "endpoint": "https://uehfvpnnoitgybsmdgef.supabase.co/functions/v1/loose-ends-mcp",
+  "auth": {
+    "type": "bearer",
+    "description": "Scoped revocable Bearer token (issued via https://looseendsos.app).",
+    "token_issuer": "https://looseendsos.app"
+  },
+  "permissions": "read-only",
+  "contact": "justin@looseendsos.app"
+}
