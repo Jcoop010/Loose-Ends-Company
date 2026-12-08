@@ -2,9 +2,11 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 import { AppRoot } from './AppRoot'
+import { initPostHog } from './lib/posthog'
 import { initSentryTelemetry } from './lib/sentry'
 
 initSentryTelemetry()
+initPostHog()
 
 const rootElement = document.getElementById('root')
 if (!rootElement) {
