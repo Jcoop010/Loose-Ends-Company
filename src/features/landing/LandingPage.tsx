@@ -12,6 +12,7 @@ import {
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { Badge } from '../../components/ui/MetricCard'
+import { FaqSection } from './FaqSection'
 import { HeroLaunchPhonePlayer } from './HeroLaunchPhonePlayer'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 
@@ -466,6 +467,8 @@ export function LandingPage(): React.ReactElement {
             </div>
           </div>
         </section>
+
+        <FaqSection />
 
         {/* Audit form */}
         <section id="audit" className="bg-slate-50 border-t border-slate-200">

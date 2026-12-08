@@ -5,13 +5,19 @@ import { webcrypto } from 'node:crypto'
 import { installDomGlobals, loadSrcModule, readSrc } from './helpers/load-src-module.mjs'
 import { JSDOM } from 'jsdom'
 
-// 1. Clean production HTML shell loads /src/main.tsx with zero inline scripts or legacy v3.1/CDN scripts
+// 1. Clean production HTML shell loads /src/main.tsx with zero inline JavaScript or legacy v3.1/CDN scripts.
+// Non-executable JSON-LD structured data is allowed and must stay valid JSON.
 const html = readSrc('index.html')
 const parsedHtml = new JSDOM(html)
 const scripts = [...parsedHtml.window.document.scripts]
-assert.equal(scripts.length, 1, 'index.html loads exactly one module entry script')
-assert.equal(scripts[0].getAttribute('type'), 'module')
-assert.equal(scripts[0].getAttribute('src'), '/src/main.tsx')
+const structuredDataScripts = scripts.filter(script => script.getAttribute('type') === 'application/ld+json')
+const executableScripts = scripts.filter(script => script.getAttribute('type') !== 'application/ld+json')
+assert.equal(executableScripts.length, 1, 'index.html loads exactly one module entry script')
+assert.equal(executableScripts[0].getAttribute('type'), 'module')
+assert.equal(executableScripts[0].getAttribute('src'), '/src/main.tsx')
+for (const script of structuredDataScripts) {
+  assert.doesNotThrow(() => JSON.parse(script.textContent), 'JSON-LD must be valid JSON')
+}
 parsedHtml.window.close()
 
 // 2. Hostile XSS payload rendered through FinanceAgingPanel produces zero injected tags or event attributes
