@@ -64,6 +64,7 @@ const testFiles = [
   'tests/universal-intake.test.mjs',
   'tests/ops-intake-and-exceptions.test.mjs',
   'tests/ingest-proxy-and-cockpit.test.mjs',
+  'tests/instant-local-csv-checker.test.mjs',
 ]
 
 execFileSync(process.execPath, [path.join(repoRoot, 'scripts', 'precompile-test-src.mjs')], {

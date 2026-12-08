@@ -5,6 +5,7 @@ import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ToastProvider } from './components/ui/Toast'
 import { DemoWorkspacePage } from './features/demo/DemoWorkspacePage'
 import { CalculatorPage } from './features/calculator/CalculatorPage'
+import { InstantLeakCheckPage } from './features/check/InstantLeakCheckPage'
 import { LandingPage } from './features/landing/LandingPage'
 import { LegalDocumentPage } from './features/legal/LegalPages'
 import { ClientPortalPage } from './features/portal/ClientPortalPage'
@@ -75,6 +76,10 @@ function RoutedApplication(): React.ReactElement {
 
   if (topRoute === 'terms' || topRoute === 'privacy' || topRoute === 'security') {
     return <LegalDocumentPage page={topRoute} />
+  }
+
+  if (topRoute === 'check') {
+    return <InstantLeakCheckPage />
   }
 
   if (topRoute === 'calculator') {
