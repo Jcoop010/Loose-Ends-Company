@@ -126,6 +126,13 @@ export function LandingPage(): React.ReactElement {
             </a>
             <button
               type="button"
+              onClick={() => navigate('/check')}
+              className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"
+            >
+              Instant Checker
+            </button>
+            <button
+              type="button"
               onClick={() => navigate('/calculator')}
               className="whitespace-nowrap hover:text-[#FF9F7A] transition-colors"
             >
@@ -202,7 +209,14 @@ export function LandingPage(): React.ReactElement {
                     </button>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-400">
-                    Read-only audit · Live QuickBooks untouched · $500+ in real, collectable leaks found in 48 hours or $0
+                    Read-only audit · Live QuickBooks untouched · $500+ in real, collectable leaks found in 48 hours or $0 ·{' '}
+                    <button
+                      type="button"
+                      onClick={() => navigate('/check')}
+                      className="font-semibold text-[#FF9F7A] underline underline-offset-2 hover:text-white transition-colors cursor-pointer"
+                    >
+                      Try Instant Browser-Local Checker
+                    </button>
                   </p>
                   <div className="rounded-xl border border-slate-700/80 bg-[#0B1220]/80 px-3.5 py-3 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
                     <span className="font-semibold text-white">Confidential &amp; Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. We never email or text your customers without your explicit 1-tap approval.

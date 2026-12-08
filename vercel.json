@@ -31,6 +31,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/check",
+      "destination": "/index.html"
+    },
+    {
       "source": "/calculator",
       "destination": "/index.html"
     },

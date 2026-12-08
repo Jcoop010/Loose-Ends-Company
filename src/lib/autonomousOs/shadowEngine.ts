@@ -485,7 +485,8 @@ export function analyzeShadowCsv(
   const normalizedHeaders = rawHeaders.map(normalizeHeader)
   const colIdx = resolveColumnIndices(normalizedHeaders)
 
-  if (colIdx.counterparty === -1 || (colIdx.amount === -1 && colIdx.openBalance === -1)) {
+  const hasMoneyCol = colIdx.amount !== -1 || colIdx.openBalance !== -1
+  if ((colIdx.counterparty === -1 && colIdx.txType === -1) || !hasMoneyCol) {
     throw new Error(
       'Unable to map required counterparty/name and amount columns from CSV header.',
     )
@@ -515,7 +516,9 @@ export function analyzeShadowCsv(
     }
     const rawRow = matrix[i]
     const counterparty =
-      readCell(rawRow, colIdx.counterparty) || readCell(rawRow, colIdx.memo) || 'Unknown Counterparty'
+      readCell(rawRow, colIdx.counterparty) ||
+      readCell(rawRow, colIdx.memo) ||
+      (colIdx.counterparty === -1 ? `Anonymized Record #${i}` : 'Unknown Counterparty')
     const txType = readCell(rawRow, colIdx.txType)
     const reference = readCell(rawRow, colIdx.reference)
     const memo = readCell(rawRow, colIdx.memo)
