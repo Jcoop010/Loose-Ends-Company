@@ -4,8 +4,10 @@ import { loadSrcModule, readSrc } from './helpers/load-src-module.mjs'
 const { parseAppLocation } = loadSrcModule('src/state/RouterContext.tsx')
 const {
   SAMPLE_CONTRACTOR_THREE_COL_CSV,
+  MAX_CHECK_CSV_BYTES,
   partitionLeakFindings,
   runLocalLeakCheck,
+  validateCsvFile,
 } = loadSrcModule('src/features/check/InstantLeakCheckPage.tsx')
 
 // 1. Route parsing
@@ -34,7 +36,27 @@ const emptyPartition = partitionLeakFindings([])
 assert.equal(emptyPartition.topLeak, null)
 assert.equal(emptyPartition.lockedLeaks.length, 0)
 
-// 5. Client-only & checkout path invariants on InstantLeakCheckPage
+// 5. Drag/drop CSV guard: extension/MIME and 25 MB byte cap
+assert.equal(validateCsvFile({ name: 'jobs.csv', size: 1024, type: 'text/csv' }), null)
+assert.equal(validateCsvFile({ name: 'jobs.csv', size: 1024, type: '' }), null)
+assert.match(
+  validateCsvFile({ name: 'notes.txt', size: 1024, type: 'text/plain' }),
+  /\.csv/,
+)
+assert.match(
+  validateCsvFile({ name: 'fake.csv', size: 1024, type: 'application/pdf' }),
+  /\.csv/,
+)
+assert.match(
+  validateCsvFile({ name: 'huge.csv', size: MAX_CHECK_CSV_BYTES + 1, type: 'text/csv' }),
+  /25 MB/,
+)
+assert.match(
+  validateCsvFile({ name: 'empty.csv', size: 0, type: 'text/csv' }),
+  /empty/,
+)
+
+// 6. Client-only & checkout path invariants on InstantLeakCheckPage
 const pageSrc = readSrc('src/features/check/InstantLeakCheckPage.tsx')
 assert.equal(/\bfetch\s*\(/.test(pageSrc), false, 'InstantLeakCheckPage must not call fetch()')
 assert.equal(/supabase/i.test(pageSrc), false, 'InstantLeakCheckPage must not import or call Supabase')
@@ -42,6 +64,8 @@ assert.ok(pageSrc.includes('100% Browser-Local · Zero Server Uploads · Anonymi
 assert.ok(pageSrc.includes('https://buy.stripe.com/fZu6oI19agDs6yMc807Zu07'))
 assert.ok(pageSrc.includes('https://buy.stripe.com/fZubJ24lmbj86yMdc47Zu08'))
 assert.ok(pageSrc.includes('https://buy.stripe.com/dRm00k7xy1IybT6eg87Zu06'))
-assert.ok(pageSrc.includes('/dashboard/autopilot'))
+assert.ok(pageSrc.includes('href="/#pricing"'), 'the $199 CTA must not send logged-out visitors to a sign-in wall')
+assert.equal(pageSrc.includes("navigate('/dashboard/autopilot')"), false)
+assert.ok(pageSrc.includes('hidden sm:inline'), 'mobile header labels must collapse to icon-only buttons')
 
 console.log('Instant /check browser-local CSV parser, sample mode, and leak gating tests passed')

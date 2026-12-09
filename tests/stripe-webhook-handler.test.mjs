@@ -13,7 +13,9 @@ provider={...provider,id:'sub_Wrong'};assert.equal((await send()).status,500);as
 provider={...provider,id:'sub_Fixture',metadata:{workspace_id:'22222222-2222-4222-8222-222222222222'}};assert.equal((await send()).status,500);
 provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'}};
 assert.equal((await send({...base,type:'invoice.payment_failed',data:{object:{subscription:'sub_Fixture',customer:'cus_Fixture',metadata:{workspace_id:ws}}}})).status,200);assert.equal(calls.at(-1).args.p_status,'active','delayed invoice failure uses current provider state');
-fetchStatus=404;provider={error:{message:'Not found'}};assert.equal((await send({...base,type:'customer.subscription.deleted'})).status,200);assert.equal(calls.at(-1).args.p_status,'canceled');
+fetchStatus=404;provider={error:{message:'Not found'}};
+const deleted404=await send({...base,type:'customer.subscription.deleted',data:{object:{...base.data.object,metadata:{workspace_id:ws,plan_key:'revenue_recovery'},items:{data:[{price:{id:'price_SingleShop199'}}]}}}});
+assert.equal(deleted404.status,200);assert.equal(calls.at(-1).args.p_status,'canceled');
 fetchStatus=200;provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false,items:{data:[{current_period_start:1700000000,current_period_end:1702592000}]},current_period_start:1600000000,current_period_end:1600003600};
 assert.equal((await send({...base,id:'evt_PeriodItems'})).status,200);
 assert.equal(calls.at(-1).args.p_period_start,'2023-11-14T22:13:20.000Z');
@@ -25,7 +27,7 @@ assert.equal(calls.at(-1).args.p_period_end,'2023-12-14T22:13:20.000Z');
 provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false,items:{data:[{current_period_start:1700000000,current_period_end:1702592000}]}};
 const paid=await send({...base,id:'evt_InvoicePaid',type:'invoice.paid',data:{object:{id:'in_Paid',customer:'cus_Fixture',parent:{subscription_details:{subscription:'sub_Fixture',metadata:{workspace_id:ws}}}}}});
 assert.equal(paid.status,200);assert.equal(calls.at(-1).name,'apply_stripe_subscription_event');assert.equal(calls.at(-1).args.p_workspace_id,ws);assert.equal(calls.at(-1).args.p_period_end,'2023-12-14T22:13:20.000Z');
-provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{},cancel_at_period_end:false};customerBody={id:'cus_Fixture',metadata:{workspace_id:ws}};
+provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{},items:{data:[{price:{id:'price_SingleShop199'},current_period_start:1700000000,current_period_end:1702592000}]},cancel_at_period_end:false};customerBody={id:'cus_Fixture',metadata:{workspace_id:ws}};
 const succeeded=await send({...base,id:'evt_InvoiceCustomer',type:'invoice.payment_succeeded',data:{object:{id:'in_Customer',customer:'cus_Fixture',parent:{subscription_details:{subscription:'sub_Fixture'}}}}});
 assert.equal(succeeded.status,200);assert.equal(calls.at(-1).name,'apply_stripe_subscription_event');assert.equal(calls.at(-1).args.p_workspace_id,ws);
 provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{},cancel_at_period_end:false};customerBody={id:'cus_Fixture',metadata:{}};
@@ -60,4 +62,10 @@ const sprintRes=await send({...base,id:'evt_Sprint1500',type:'checkout.session.c
 assert.equal(sprintRes.status,200);
 assert.equal((await sprintRes.json()).tier,'deep_recovery_sprint');
 
-console.log('Stripe handler regressions passed: real HMAC verification, expired/mode rejection, duplicate/busy claims, provider identity, stale invoice and deletion reconciliation, item period dates, early invoice skip, 200-OK unhandled/404/unmapped guards, and 4 pricing tiers. Adapters mocked; no provider charge.');
+provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws},items:{data:[{price:{id:'price_Unknown'},current_period_start:1700000000,current_period_end:1702592000}]},cancel_at_period_end:false};
+const unknownPrice=await send({...base,id:'evt_UnknownPrice',type:'checkout.session.completed',data:{object:{id:'cs_Unknown',mode:'subscription',subscription:'sub_Fixture',customer:'cus_Fixture',client_reference_id:ws,metadata:{}}}});
+assert.equal(unknownPrice.status,500);
+assert.equal(calls.at(-1).name,'finish_stripe_webhook_event');
+assert.match(calls.at(-1).args.p_error,/Unmapped Stripe price/);
+
+console.log('Stripe handler regressions passed: real HMAC verification, expired/mode rejection, duplicate/busy claims, provider identity, stale invoice and deletion reconciliation, item period dates, early invoice skip, 200-OK unhandled/404/unmapped guards, 4 pricing tiers, and unknown-price fail-closed behavior. Adapters mocked; no provider charge.');

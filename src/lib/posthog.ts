@@ -5,8 +5,18 @@
  * or financial amounts ever leave the browser.
  */
 
-export const POSTHOG_PROJECT_API_KEY = 'phc_pRht5Fg9pyf3ham5CHp3umeyygoPwmSCJnodKRDid7gn'
-export const POSTHOG_API_HOST = 'https://us.i.posthog.com'
+type ViteEnv = Record<string, string | undefined>
+
+const viteEnv: ViteEnv = import.meta.env as unknown as ViteEnv
+
+// Analytics is opt-in. A missing or invalid project key must not make every
+// public page emit failed PostHog requests into the console.
+export const POSTHOG_PROJECT_API_KEY = (viteEnv.VITE_POSTHOG_KEY ?? '').trim()
+export const POSTHOG_API_HOST =
+  (viteEnv.VITE_POSTHOG_HOST ?? '').trim() || 'https://us.i.posthog.com'
+export const POSTHOG_ENABLED =
+  (viteEnv.VITE_POSTHOG_ENABLED ?? '').trim().toLowerCase() === 'true' &&
+  POSTHOG_PROJECT_API_KEY.length > 0
 
 export type CheckFunnelEventName =
   | 'sample_csv_clicked'
@@ -47,7 +57,7 @@ function flushQueuedEvents(): void {
 }
 
 export function initPostHog(): void {
-  if (initStarted || typeof window === 'undefined') return
+  if (!POSTHOG_ENABLED || initStarted || typeof window === 'undefined') return
   initStarted = true
   void import('posthog-js')
     .then(({ default: posthog }) => {

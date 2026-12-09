@@ -111,7 +111,9 @@ function resolveLooseEndsTier(options: {
   if (options.mode === "payment" && options.amountTotal === 150000) {
     return { tier: "deep_recovery_sprint", dbPlanKey: "revenue_recovery" };
   }
-  return { tier: "single_shop_monthly", dbPlanKey: "revenue_recovery" };
+  throw new Error(
+    `Unmapped Stripe price${priceId ? ` (${priceId})` : ""} with no recognized plan metadata; refusing to default to single_shop_monthly.`,
+  );
 }
 
 Deno.serve(async (req: Request) => {

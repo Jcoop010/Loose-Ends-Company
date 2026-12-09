@@ -30,7 +30,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'How do bookkeeping firms use Loose Ends OS?',
     answer:
-      "$499/mo covers up to 15 clients, or take a 30% recurring revenue share. Bookkeeping firms use Loose Ends OS to turn each client's anonymized CSV into a ranked review queue - unbilled quotes, overdue receivables, labor leaks - without autonomous ledger writes. Nothing posts without human approval, so your team reviews exceptions instead of re-keying transactions.",
+      "$499/mo covers up to 15 clients, or take a 20% recurring revenue share. Bookkeeping firms use Loose Ends OS to turn each client's anonymized CSV into a ranked review queue - unbilled quotes, overdue receivables, labor leaks - without autonomous ledger writes. Nothing posts without human approval, so your team reviews exceptions instead of re-keying transactions.",
   },
 ]
 

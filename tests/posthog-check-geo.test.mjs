@@ -5,7 +5,8 @@ import { loadSrcModule, readSrc, repoRoot } from './helpers/load-src-module.mjs'
 
 // 1. PostHog client config, privacy allowlist, and non-browser no-op
 const posthog = loadSrcModule('src/lib/posthog.ts')
-assert.equal(posthog.POSTHOG_PROJECT_API_KEY, 'phc_pRht5Fg9pyf3ham5CHp3umeyygoPwmSCJnodKRDid7gn')
+assert.equal(posthog.POSTHOG_ENABLED, false, 'PostHog must stay disabled without an explicit opt-in')
+assert.equal(posthog.POSTHOG_PROJECT_API_KEY, '')
 assert.equal(posthog.POSTHOG_API_HOST, 'https://us.i.posthog.com')
 
 const sanitized = posthog.sanitizeFunnelProperties({
@@ -28,6 +29,8 @@ const posthogSrc = readSrc('src/lib/posthog.ts')
 assert.ok(posthogSrc.includes("person_profiles: 'identified_only'"))
 assert.ok(posthogSrc.includes('maskAllInputs: true'))
 assert.ok(posthogSrc.includes('autocapture: false'))
+assert.ok(posthogSrc.includes('VITE_POSTHOG_ENABLED'))
+assert.ok(posthogSrc.includes('if (!POSTHOG_ENABLED'))
 
 const mainSrc = readSrc('src/main.tsx')
 assert.ok(mainSrc.includes('initPostHog()'), 'client entry must initialize PostHog')
@@ -72,7 +75,7 @@ assert.ok(FAQ_ITEMS[1].answer.includes('Transaction Type, Status, Amount'))
 assert.ok(FAQ_ITEMS[2].answer.includes('$2,000'))
 assert.ok(FAQ_ITEMS[2].answer.includes('February 1, 2027'))
 assert.ok(FAQ_ITEMS[3].answer.includes('15 clients'))
-assert.ok(FAQ_ITEMS[3].answer.includes('30%'))
+assert.ok(FAQ_ITEMS[3].answer.includes('20%'))
 
 // 4. index.html JSON-LD stays parseable and in sync with the visible FAQ
 const indexHtml = fs.readFileSync(path.join(repoRoot, 'index.html'), 'utf8')

@@ -23,6 +23,42 @@ import { formatCents } from '../../lib/format'
 import { captureCheckFunnelEvent } from '../../lib/posthog'
 import { useAppRouter } from '../../state/RouterContext'
 
+export const MAX_CHECK_CSV_BYTES = 25 * 1024 * 1024
+
+const CSV_MIME_TYPES = new Set([
+  '',
+  'text/csv',
+  'application/csv',
+  'application/vnd.ms-excel',
+  'text/plain',
+  'application/octet-stream',
+])
+
+export interface CsvFileLike {
+  name: string
+  size: number
+  type: string
+}
+
+/**
+ * Client-side guard for both the file picker and drag/drop. Returns an
+ * owner-facing error string, or null when the file is acceptable.
+ */
+export function validateCsvFile(file: CsvFileLike): string | null {
+  const name = (file.name ?? '').trim()
+  const mime = (file.type ?? '').trim().toLowerCase()
+  if (!/\.csv$/i.test(name) || !CSV_MIME_TYPES.has(mime)) {
+    return 'Please choose a .csv file (text/csv).'
+  }
+  if (!Number.isFinite(file.size) || file.size <= 0) {
+    return 'That CSV is empty or its size could not be read. Please choose another file.'
+  }
+  if (file.size > MAX_CHECK_CSV_BYTES) {
+    return `That CSV is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The limit is 25 MB.`
+  }
+  return null
+}
+
 export const SAMPLE_CONTRACTOR_THREE_COL_CSV = [
   'Transaction Type,Status,Amount',
   'Estimate,Accepted,4850.00',
@@ -107,8 +143,20 @@ export function InstantLeakCheckPage(): React.ReactElement {
 
   const handleFile = async (file: File | null | undefined) => {
     if (!file) return
-    const text = await file.text()
-    handleAnalyzeText(text, file.name)
+    setError(null)
+    const fileError = validateCsvFile(file)
+    if (fileError) {
+      setResult(null)
+      setError(fileError)
+      return
+    }
+    try {
+      const text = await file.text()
+      handleAnalyzeText(text, file.name)
+    } catch {
+      setResult(null)
+      setError('Could not read that CSV file. Please choose another file.')
+    }
   }
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -154,18 +202,20 @@ export function InstantLeakCheckPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => navigate('/')}
+              aria-label="Home"
               className="exec-btn-secondary whitespace-nowrap !px-3 !py-2 !text-xs sm:!text-sm touch-target"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Home</span>
+              <span className="hidden sm:inline">Home</span>
             </button>
             <button
               type="button"
               onClick={() => navigate('/demo')}
+              aria-label="Interactive Demo"
               className="exec-btn-primary whitespace-nowrap !px-3 !py-2 !text-xs sm:!text-sm touch-target"
             >
               <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Interactive Demo</span>
+              <span className="hidden sm:inline">Interactive Demo</span>
             </button>
           </div>
         </div>
@@ -422,19 +472,18 @@ export function InstantLeakCheckPage(): React.ReactElement {
                   </div>
 
                   <div className="grid gap-3 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => navigate('/dashboard/autopilot')}
+                    <a
+                      href="/#pricing"
                       className="flex items-center justify-between gap-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-4 py-3.5 text-left text-white transition touch-target cursor-pointer"
                     >
                       <div>
                         <p className="text-sm font-bold">Single Shop Core</p>
                         <p className="text-xs text-orange-100 tabular-nums">
-                          $199/mo · Unlimited Seats · Live Checkout
+                          $199/mo · Unlimited Seats · See plan options
                         </p>
                       </div>
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </button>
+                    </a>
 
                     {CHECKOUT_PATHS.map(plan => (
                       <a
