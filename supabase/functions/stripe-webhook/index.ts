@@ -50,6 +50,7 @@ type LooseEndsTierKey =
   | "founding_10_annual"
   | "bookkeeping_partner_monthly"
   | "deep_recovery_sprint"
+  | "pilot_249"
   | "starter"
   | "growth"
   | "scale";
@@ -71,6 +72,7 @@ function resolveLooseEndsTier(options: {
   const envFoundingAnnual = Deno.env.get("STRIPE_PRICE_ID_FOUNDING_10_ANNUAL")?.trim();
   const envBookkeepingPartner = Deno.env.get("STRIPE_PRICE_ID_BOOKKEEPING_PARTNER")?.trim();
   const envDeepSprint = Deno.env.get("STRIPE_PRICE_ID_DEEP_RECOVERY_SPRINT")?.trim();
+  const envPilot249 = Deno.env.get("STRIPE_PRICE_ID_PILOT_249")?.trim() || "price_1UknbqIS04s94hSMQqDrPO4q";
 
   const priceId = typeof options.priceId === "string" ? options.priceId.trim() : "";
   if (priceId) {
@@ -82,6 +84,9 @@ function resolveLooseEndsTier(options: {
     }
     if (envDeepSprint && priceId === envDeepSprint) {
       return { tier: "deep_recovery_sprint", dbPlanKey: "revenue_recovery" };
+    }
+    if (priceId === envPilot249) {
+      return { tier: "pilot_249", dbPlanKey: "revenue_recovery" };
     }
     if ((envSingleShop && priceId === envSingleShop) || priceId === envRevenueRecovery) {
       return { tier: "single_shop_monthly", dbPlanKey: "revenue_recovery" };

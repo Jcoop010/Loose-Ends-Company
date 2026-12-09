@@ -3,7 +3,7 @@ import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{
 const source=readFileSync(new URL('../supabase/functions/stripe-webhook/index.ts',import.meta.url),'utf8'),compiled=ts.transpileModule(source.replace(/^import .*;?$/gm,''),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None}}).outputText;
 const secret='fixture-signing-secret',ws='11111111-1111-4111-8111-111111111111';let handler,claim='claimed',provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws,plan_key:'revenue_recovery'},cancel_at_period_end:false},customerBody={id:'cus_Fixture',metadata:{}},fetchStatus=200;const calls=[];
 const db={rpc:async(name,args)=>{calls.push({name,args});return{data:name==='claim_stripe_webhook_event'?claim:true}},from(){return{select(){return this},eq(){return this},maybeSingle:async()=>({data:null})}}};
-const envOverrides={STRIPE_WEBHOOK_SECRET:secret,STRIPE_SECRET_KEY:'sk_test_fixture',SUPABASE_URL:'https://example.invalid',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',STRIPE_PRICE_ID_SINGLE_SHOP_MONTHLY:'price_SingleShop199',STRIPE_PRICE_ID_FOUNDING_10_ANNUAL:'price_Founding999',STRIPE_PRICE_ID_BOOKKEEPING_PARTNER:'price_Partner499',STRIPE_PRICE_ID_DEEP_RECOVERY_SPRINT:'price_Sprint1500'};
+const envOverrides={STRIPE_WEBHOOK_SECRET:secret,STRIPE_SECRET_KEY:'sk_test_fixture',SUPABASE_URL:'https://example.invalid',SUPABASE_SERVICE_ROLE_KEY:'fixture-service',STRIPE_PRICE_ID_SINGLE_SHOP_MONTHLY:'price_SingleShop199',STRIPE_PRICE_ID_FOUNDING_10_ANNUAL:'price_Founding999',STRIPE_PRICE_ID_BOOKKEEPING_PARTNER:'price_Partner499',STRIPE_PRICE_ID_DEEP_RECOVERY_SPRINT:'price_Sprint1500',STRIPE_PRICE_ID_PILOT_249:'price_1UknbqIS04s94hSMQqDrPO4q'};
 runInNewContext(compiled,{Deno:{env:{get:k=>envOverrides[k]},serve:fn=>handler=fn},createClient:()=>db,Response,Request,TextEncoder,AbortSignal,crypto:webcrypto,console:{error(){},warn(){}},fetch:async url=>{const href=String(url);if(href.includes('/customers/'))return new Response(JSON.stringify(customerBody),{status:200});return new Response(JSON.stringify(provider),{status:fetchStatus})}});
 const base={id:'evt_Fixture',type:'customer.subscription.updated',created:123,livemode:false,data:{object:{id:'sub_Fixture',customer:'cus_Fixture',metadata:{workspace_id:ws}}}};
 async function send(event=base,opts={}){const body=JSON.stringify(event),t=Math.floor(Date.now()/1000)+(opts.offset||0),signature=opts.bad?'invalid':createHmac('sha256',secret).update(t+'.'+body).digest('hex');return handler(new Request('https://example.invalid',{method:'POST',headers:{'Stripe-Signature':'t='+t+',v1='+signature},body}));}
@@ -62,10 +62,14 @@ const sprintRes=await send({...base,id:'evt_Sprint1500',type:'checkout.session.c
 assert.equal(sprintRes.status,200);
 assert.equal((await sprintRes.json()).tier,'deep_recovery_sprint');
 
+const pilotRes=await send({...base,id:'evt_Pilot249',type:'checkout.session.completed',data:{object:{id:'cs_Pilot',mode:'payment',payment_status:'paid',amount_total:24900,line_items:{data:[{price:{id:'price_1UknbqIS04s94hSMQqDrPO4q'}}]},metadata:{}}}});
+assert.equal(pilotRes.status,200);
+assert.equal((await pilotRes.json()).tier,'pilot_249');
+
 provider={id:'sub_Fixture',customer:'cus_Fixture',status:'active',metadata:{workspace_id:ws},items:{data:[{price:{id:'price_Unknown'},current_period_start:1700000000,current_period_end:1702592000}]},cancel_at_period_end:false};
 const unknownPrice=await send({...base,id:'evt_UnknownPrice',type:'checkout.session.completed',data:{object:{id:'cs_Unknown',mode:'subscription',subscription:'sub_Fixture',customer:'cus_Fixture',client_reference_id:ws,metadata:{}}}});
 assert.equal(unknownPrice.status,500);
 assert.equal(calls.at(-1).name,'finish_stripe_webhook_event');
 assert.match(calls.at(-1).args.p_error,/Unmapped Stripe price/);
 
-console.log('Stripe handler regressions passed: real HMAC verification, expired/mode rejection, duplicate/busy claims, provider identity, stale invoice and deletion reconciliation, item period dates, early invoice skip, 200-OK unhandled/404/unmapped guards, 4 pricing tiers, and unknown-price fail-closed behavior. Adapters mocked; no provider charge.');
+console.log('Stripe handler regressions passed: real HMAC verification, expired/mode rejection, duplicate/busy claims, provider identity, stale invoice and deletion reconciliation, item period dates, early invoice skip, 200-OK unhandled/404/unmapped guards, 5 pricing tiers including the $249 pilot, and unknown-price fail-closed behavior. Adapters mocked; no provider charge.');
