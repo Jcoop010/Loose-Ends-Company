@@ -227,7 +227,7 @@ export const MULTI_DOMAIN_WARMUP_CHECKLIST: readonly DomainWarmupStep[] = [
   },
   {
     id: 'reply_forwarding_warmup',
-    title: 'Configure Reply-To (`jhcoop010@gmail.com`) + 14-day cap ramp (5 -> 15 -> 20/day)',
+    title: 'Configure Reply-To (`justin@looseendsos.app`) + 14-day cap ramp (5 -> 15 -> 20/day)',
     detail: 'Add each inbox via "Add Sender Inbox" in warming mode; ramp across 3 inboxes to hit 60–100/day safely.',
   },
 ]
