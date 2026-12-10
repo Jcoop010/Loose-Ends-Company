@@ -143,14 +143,14 @@ assert.match(shadowPageSrc, /navigateSection\('migrate'\)/)
 assert.doesNotMatch(shadowPageSrc, /commitMigrationBundleInDb|Full transfer complete/)
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
 for (const phrase of [
-  "const HERO_HEADLINE = 'Prove It on Your Own QuickBooks Data Before You Change a Thing.'",
+  "const HERO_HEADLINE = 'Prove it before you switch.'",
   '{HERO_HEADLINE}',
-  'Read-Only QuickBooks Leak Audit',
-  'No Migration Required',
-  'Keep QuickBooks for your CPA',
+  'Read-only revenue leak audit',
+  'No migration',
+  'Keep QuickBooks',
   'Get My Free 48-Hour Leak Audit',
-  'Click Through Interactive Demo',
-  '$199/mo flat',
+  'Run Free Check',
+  '$199',
   'Nothing goes to a customer without your say-so',
   '1-Click Undo',
 ]) {

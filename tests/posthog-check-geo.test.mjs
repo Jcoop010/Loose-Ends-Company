@@ -35,18 +35,21 @@ assert.ok(posthogSrc.includes('if (!POSTHOG_ENABLED'))
 const mainSrc = readSrc('src/main.tsx')
 assert.ok(mainSrc.includes('initPostHog()'), 'client entry must initialize PostHog')
 
-// 2. /check polish: checkout label, high-contrast result text, funnel events, replay masking
+// 2. /check polish: shared pricing, high-contrast result text, funnel events, replay masking
 const pageSrc = readSrc('src/features/check/InstantLeakCheckPage.tsx')
-assert.ok(pageSrc.includes("price: '$499/mo · Up to 15 Clients'"))
-assert.equal(pageSrc.includes('$499/yr'), false)
-assert.equal(
-  pageSrc.includes('text-[#0F172A]'),
-  false,
-  'result cards render on a dark surface; dark navy text is unreadable',
-)
-assert.ok(pageSrc.includes('mt-2 text-3xl font-extrabold text-white'))
-assert.ok(pageSrc.includes('font-bold text-slate-100 tabular-nums'))
-assert.ok(pageSrc.includes('text-sm font-bold text-white'))
+const pricingSrc = readSrc('src/lib/pricing.ts')
+assert.ok(pricingSrc.includes("name: 'Core Plan'"))
+assert.ok(pricingSrc.includes("price: '$199'"))
+assert.ok(pricingSrc.includes("name: 'Managed / Growth Plan'"))
+assert.ok(pricingSrc.includes("name: 'Bookkeeping Firm Partner'"))
+assert.ok(pricingSrc.includes('20% recurring revenue share'))
+assert.ok(pricingSrc.includes("name: 'Annual Plan'"))
+assert.ok(pricingSrc.includes("name: '48-Hour Read-Only Shadow Audit'"))
+assert.equal(pricingSrc.includes('$249'), false, 'the pilot price stays out of public pricing copy')
+assert.ok(pageSrc.includes('text-3xl font-extrabold text-slate-950 tabular-nums'))
+assert.ok(pageSrc.includes('font-bold text-slate-700 tabular-nums'))
+assert.ok(pageSrc.includes('text-sm font-bold text-slate-950'))
+assert.equal(pageSrc.includes('text-3xl font-extrabold text-white tabular-nums'), false)
 
 for (const event of ['sample_csv_clicked', 'csv_uploaded', 'checkout_tier_clicked']) {
   assert.ok(pageSrc.includes(`captureCheckFunnelEvent('${event}'`), `missing ${event} capture`)

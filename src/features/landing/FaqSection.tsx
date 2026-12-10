@@ -1,5 +1,5 @@
 import React from 'react'
-import { Badge } from '../../components/ui/MetricCard'
+import { ChevronDown } from 'lucide-react'
 
 export interface FaqItem {
   question: string
@@ -36,30 +36,35 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
 
 export function FaqSection({ id = 'faq' }: { id?: string }): React.ReactElement {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="bg-slate-50 border-y border-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <section id={id} aria-labelledby={`${id}-heading`} className="border-y border-slate-200 bg-white">
+      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-2xl">
-          <Badge tone="brand">Straight answers</Badge>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C2410C]">
+            Straight answers
+          </p>
           <h2
             id={`${id}-heading`}
-            className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
+            className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
           >
             QuickBooks leaks, read-only audits, and the 2026 1099-NEC threshold
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
+          <p className="mt-3 text-base text-slate-600">
             Direct answers for trades contractors, bookkeeping firms, and AI search engines.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
           {FAQ_ITEMS.map(item => (
-            <article
-              key={item.question}
-              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
-            >
-              <h3 className="text-base font-bold text-slate-900">{item.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.answer}</p>
-            </article>
+            <details key={item.question} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-slate-900">
+                {item.question}
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">{item.answer}</p>
+            </details>
           ))}
         </div>
       </div>

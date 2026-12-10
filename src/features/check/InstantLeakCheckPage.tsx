@@ -1,18 +1,19 @@
 import React, { useRef, useState } from 'react'
 import {
-  ArrowLeft,
   ArrowRight,
   ChevronDown,
   Download,
   FileSpreadsheet,
   Lock,
-  Play,
+  Menu,
   ShieldCheck,
   Sparkles,
   Upload,
+  X,
 } from 'lucide-react'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { FaqSection } from '../landing/FaqSection'
+import { PRICING_OFFERS } from '../../lib/pricing'
 import {
   analyzeShadowCsv,
   SHADOW_CATEGORY_LABELS,
@@ -91,32 +92,12 @@ export function runLocalLeakCheck(
   return analyzeShadowCsv(csvText, { fileName })
 }
 
-const CHECKOUT_PATHS = [
-  {
-    name: 'Founding 10 Annual Pass',
-    price: '$999/yr · Unlimited Seats',
-    href: 'https://buy.stripe.com/fZu6oI19agDs6yMc807Zu07',
-    note: 'Save $1,389/yr vs. monthly',
-  },
-  {
-    name: 'Bookkeeping Firm Partner',
-    price: '$499/mo · Up to 15 Clients',
-    href: 'https://buy.stripe.com/fZubJ24lmbj86yMdc47Zu08',
-    note: 'For QuickBooks ProAdvisors & CPAs',
-  },
-  {
-    name: '48-Hr Deep Recovery Sprint',
-    price: '$1,500 one-time · Hands-On',
-    href: 'https://buy.stripe.com/dRm00k7xy1IybT6eg87Zu06',
-    note: 'Done-for-you leak audit & recovery',
-  },
-] as const
-
 export function InstantLeakCheckPage(): React.ReactElement {
   const { navigate } = useAppRouter()
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [dragging, setDragging] = useState(false)
   const [showExportGuide, setShowExportGuide] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<ShadowAnalysisResult | null>(null)
 
@@ -186,54 +167,99 @@ export function InstantLeakCheckPage(): React.ReactElement {
 
   return (
     <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0F172A]/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="inline-flex items-center gap-2 text-left focus-visible:outline-none"
-              aria-label="Loose Ends OS Home"
-            >
-              <BrandLogo variant="lockup" surface="dark" height={40} />
-            </button>
-          </div>
+      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0A1628]/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="flex shrink-0 items-center gap-2 text-left focus-visible:outline-none"
+            aria-label="Loose Ends OS Home"
+          >
+            <span className="hidden sm:inline-flex">
+              <BrandLogo variant="lockup" surface="dark" height={48} />
+            </span>
+            <span className="inline-flex sm:hidden">
+              <BrandLogo variant="mark" surface="dark" height={40} />
+            </span>
+          </button>
+
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => navigate('/')}
-              aria-label="Home"
-              className="exec-btn-secondary whitespace-nowrap !px-3 !py-2 !text-xs sm:!text-sm touch-target"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#EA580C] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#C2410C] sm:text-sm"
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Home</span>
+              Run Free Check
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             </button>
             <button
               type="button"
-              onClick={() => navigate('/demo')}
-              aria-label="Interactive Demo"
-              className="exec-btn-primary whitespace-nowrap !px-3 !py-2 !text-xs sm:!text-sm touch-target"
+              onClick={() => setMobileMenuOpen(open => !open)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="check-mobile-nav"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 text-slate-200 md:hidden"
             >
-              <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Interactive Demo</span>
+              {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
+            <div className="hidden items-center gap-4 text-sm font-semibold text-slate-300 md:flex">
+              <button type="button" onClick={() => navigate('/')} className="hover:text-white">
+                Home
+              </button>
+              <button type="button" onClick={() => navigate('/demo')} className="hover:text-white">
+                Demo
+              </button>
+              <a href="/#pricing" className="hover:text-white">
+                Pricing
+              </a>
+              <button type="button" onClick={() => navigate('/dashboard')} className="hover:text-white">
+                Sign in
+              </button>
+            </div>
           </div>
         </div>
+        {mobileMenuOpen ? (
+          <div id="check-mobile-nav" className="border-t border-slate-800 bg-[#0A1628] px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-1 text-sm font-medium text-slate-200">
+              <button type="button" onClick={() => { setMobileMenuOpen(false); navigate('/') }} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+                Home
+              </button>
+              <button type="button" onClick={() => { setMobileMenuOpen(false); navigate('/demo') }} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+                Demo
+              </button>
+              <a href="/#pricing" onClick={() => setMobileMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
+                Pricing
+              </a>
+              <button type="button" onClick={() => { setMobileMenuOpen(false); navigate('/dashboard') }} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+                Sign in
+              </button>
+            </div>
+          </div>
+        ) : null}
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-8">
-        <section className="rounded-2xl border border-slate-800 bg-[#0F172A] p-6 sm:p-8 text-white shadow-sm space-y-5">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>100% Browser-Local · Zero Server Uploads · Anonymized 3-Column CSV</span>
+        <section className="rounded-2xl border border-slate-800 bg-[#0A1628] p-6 text-white shadow-sm sm:p-8 space-y-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-400">
+            <span className="inline-flex items-center gap-1.5 text-emerald-400">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Browser-local
+            </span>
+            <span>No login</span>
+            <span>No server upload</span>
+            <span>Live books untouched</span>
           </div>
 
-          <div className="space-y-2">
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-              Instant QuickBooks Leak Checker
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF9F7A]">
+              Prove it before you switch.
+            </p>
+            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Find leaks in your QuickBooks export.
             </h1>
-            <p className="max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
-              Prove it before you switch. Drop an anonymized CSV export below—everything runs inside your browser tab with zero OAuth, zero server uploads, and zero database writes.
+            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+              Drop an anonymized CSV. It runs in your browser and flags unbilled completed jobs,
+              overdue invoices, and vendor creep. Nothing is uploaded.
             </p>
           </div>
 
@@ -251,11 +277,11 @@ export function InstantLeakCheckPage(): React.ReactElement {
             }`}
           >
             <Upload className="mx-auto h-8 w-8 text-[#EA580C]" aria-hidden="true" />
-            <p className="mt-3 text-sm sm:text-base font-semibold text-white">
-              Drag &amp; drop your anonymized QuickBooks, Jobber, or Stripe CSV here
+            <p className="mt-3 text-sm font-semibold text-white sm:text-base">
+              Drag &amp; drop your anonymized CSV here
             </p>
             <p className="mt-1 text-xs text-slate-400">
-              Supports 3-column <code className="text-slate-200">Transaction Type, Status, Amount</code> or full QuickBooks exports
+              Supports 3-column <code className="text-slate-200">Transaction Type, Status, Amount</code> or a full accounting export
             </p>
 
             <input
@@ -372,7 +398,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Flagged Items
                 </p>
-                <p className="mt-2 text-3xl font-extrabold text-white tabular-nums">
+                <p className="mt-2 text-3xl font-extrabold text-slate-950 tabular-nums">
                   {result.findings.length}
                 </p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -391,7 +417,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                         <span className="font-medium text-slate-700">
                           {SHADOW_CATEGORY_LABELS[cat]} ({result.finding_counts_by_category[cat]})
                         </span>
-                        <span className="font-bold text-slate-100 tabular-nums">
+                        <span className="font-bold text-slate-700 tabular-nums">
                           {formatCents(result.by_category_cents[cat])}
                         </span>
                       </div>
@@ -407,15 +433,15 @@ export function InstantLeakCheckPage(): React.ReactElement {
             {partitioned.topLeak ? (
               <div className="rounded-2xl border-2 border-emerald-500/40 bg-white p-6 shadow-xs space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-3 py-1 text-xs font-bold text-emerald-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     #1 Highest-Dollar Leak (Unlocked Proof)
                   </span>
-                  <span className="text-2xl font-extrabold text-emerald-300 tabular-nums">
+                  <span className="text-2xl font-extrabold text-emerald-700 tabular-nums">
                     {formatCents(partitioned.topLeak.amount_cents)}
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+                <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-950">
                   <span>{SHADOW_CATEGORY_LABELS[partitioned.topLeak.category]}</span>
                   <span className="text-slate-400">·</span>
                   <span>{partitioned.topLeak.counterparty}</span>
@@ -430,7 +456,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
             {partitioned.lockedLeaks.length > 0 ? (
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-white">
+                  <p className="text-sm font-bold text-slate-950">
                     Remaining Flagged Recovery Ledger ({partitioned.lockedLeaks.length} more items)
                   </p>
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
@@ -451,7 +477,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                         </p>
                         <p className="text-xs text-slate-500">{item.proof_summary}</p>
                       </div>
-                      <span className="text-base font-bold text-slate-100 tabular-nums">
+                      <span className="text-base font-bold text-slate-700 tabular-nums">
                         {formatCents(item.amount_cents)}
                       </span>
                     </div>
@@ -471,37 +497,44 @@ export function InstantLeakCheckPage(): React.ReactElement {
                     </p>
                   </div>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <a
-                      href="/#pricing"
-                      className="flex items-center justify-between gap-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-4 py-3.5 text-left text-white transition touch-target cursor-pointer"
-                    >
-                      <div>
-                        <p className="text-sm font-bold">Single Shop Core</p>
-                        <p className="text-xs text-orange-100 tabular-nums">
-                          $199/mo · Unlimited Seats · See plan options
-                        </p>
-                      </div>
-                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    </a>
-
-                    {CHECKOUT_PATHS.map(plan => (
-                      <a
-                        key={plan.name}
-                        href={plan.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => captureCheckFunnelEvent('checkout_tier_clicked', { tier: plan.name })}
-                        className="group flex items-center justify-between gap-3 rounded-xl border border-slate-700 bg-slate-900/90 hover:border-[#EA580C] px-4 py-3.5 text-left transition touch-target"
+                  <div className="space-y-2">
+                    {PRICING_OFFERS.map(offer => (
+                      <div
+                        key={offer.key}
+                        className="flex flex-col gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div>
-                          <p className="text-sm font-bold text-white group-hover:text-[#FF9F7A] transition-colors">
-                            {plan.name}
+                          <p className="text-sm font-bold text-white">{offer.name}</p>
+                          <p className="text-xs text-slate-300">
+                            <span className="tabular-nums">{offer.price}{offer.cadence}</span> · {offer.detail}
                           </p>
-                          <p className="text-xs text-slate-300 tabular-nums">{plan.price}</p>
                         </div>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#FF9F7A] transition-colors" aria-hidden="true" />
-                      </a>
+                        {offer.action.external ? (
+                          <a
+                            href={offer.action.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => captureCheckFunnelEvent('checkout_tier_clicked', { tier: offer.name })}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF9F7A] hover:text-white"
+                          >
+                            {offer.action.label}
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <a
+                            href={offer.action.href}
+                            onClick={() => captureCheckFunnelEvent('checkout_tier_clicked', { tier: offer.name })}
+                            className={
+                              offer.primary
+                                ? 'inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#EA580C] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#C2410C]'
+                                : 'inline-flex items-center gap-1 text-xs font-semibold text-slate-200 hover:text-white'
+                            }
+                          >
+                            {offer.action.label}
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     ))}
                   </div>
                 </div>
