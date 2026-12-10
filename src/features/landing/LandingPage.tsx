@@ -14,7 +14,6 @@ import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { PRICING_OFFERS } from '../../lib/pricing'
 import { FaqSection } from './FaqSection'
-import { HeroLaunchPhonePlayer } from './HeroLaunchPhonePlayer'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 
 const HERO_HEADLINE = 'Prove it before you switch.'
@@ -71,6 +70,14 @@ const WHY_ITEMS = [
     body: 'Drafts wait for you. Customer messages, money actions, and follow-ups do not leave the building without your say-so.',
   },
 ]
+
+// Matches SAMPLE_CONTRACTOR_THREE_COL_CSV in InstantLeakCheckPage.tsx.
+// Keep these rows in sync with the /check sample dataset.
+const SAMPLE_AUDIT_ROWS = [
+  { rank: 2, category: 'Unbilled Accepted Quote', amount: '$3,120' },
+  { rank: 3, category: 'Overdue Receivable', amount: '$2,450' },
+  { rank: 4, category: 'Unbilled Accepted Quote', amount: '$1,890' },
+] as const
 
 export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
@@ -214,7 +221,77 @@ export function LandingPage(): React.ReactElement {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <HeroLaunchPhonePlayer />
+              <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-700/80 bg-[#0F172A] p-5 shadow-2xl sm:p-6">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      Sample Leak Report
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-white">Read-Only CSV Check</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-300">
+                    <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                    READ-ONLY · ZERO MIGRATION
+                  </span>
+                </div>
+
+                <div className="mt-6 border-y border-slate-800 py-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                    Flagged in sample
+                  </p>
+                  <p className="mt-2 text-4xl font-extrabold tracking-tight text-[#EA580C] tabular-nums">
+                    $12,310
+                  </p>
+                  <p className="mt-1 text-sm text-slate-300">across 4 sample leaks</p>
+                </div>
+
+                <div className="mt-5 rounded-xl border border-[#EA580C]/40 bg-[#EA580C]/10 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF9F7A]">
+                        #1 Top flagged item
+                      </p>
+                      <p className="mt-1 text-sm font-bold text-white">Unbilled Accepted Quote</p>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                        Anonymized Record #1 · 0 matching invoice rows
+                      </p>
+                    </div>
+                    <p className="shrink-0 text-xl font-extrabold text-[#EA580C] tabular-nums">$4,850</p>
+                  </div>
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  {SAMPLE_AUDIT_ROWS.map(row => (
+                    <div
+                      key={row.rank}
+                      className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2.5"
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="font-mono text-[10px] font-bold text-slate-500 tabular-nums">
+                          #{row.rank}
+                        </span>
+                        <span className="min-w-0 text-xs font-medium text-slate-300">
+                          {row.category}
+                        </span>
+                      </div>
+                      <span className="shrink-0 text-xs font-bold text-slate-200 tabular-nums">
+                        {row.amount}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-col gap-2 border-t border-slate-800 pt-4 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+                  <span>Browser-local · Your live books stay untouched</span>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/check')}
+                    className="text-left font-semibold text-[#FF9F7A] hover:text-white sm:text-right"
+                  >
+                    Open the free check →
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
