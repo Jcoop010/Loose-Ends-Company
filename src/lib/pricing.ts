@@ -68,7 +68,7 @@ export const PRICING_OFFERS: readonly PricingOffer[] = [
     name: '48-Hour Read-Only Shadow Audit',
     price: '$1,500',
     cadence: ' one-time',
-    detail: 'Read-only proof · Deep Recovery Sprint checkout',
+    detail: 'Read-only proof before switching',
     bestFor: 'Owners who want the leaks checked first',
     action: { label: 'Book the audit', href: STRIPE_CHECKOUT_LINKS.shadowAudit, external: true },
   },

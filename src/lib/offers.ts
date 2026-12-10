@@ -1,7 +1,7 @@
 /**
  * Single public offer: $199/mo with unlimited seats.
- * The primary CTA is Start Free Shadow Audit, which scrolls to #audit.
- * Checkout uses the Stripe price in STRIPE_PRICE_ID_REVENUE_RECOVERY.
+ * The free wedge is the browser-local CSV check at /check.
+ * The paid audit form lives at #audit; checkout uses STRIPE_PRICE_ID_REVENUE_RECOVERY.
  */
 export const PLAN_PRICE = '$199'
 export const PLAN_LABEL = '$199/mo · unlimited seats'

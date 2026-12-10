@@ -78,7 +78,7 @@ export function LegalDocumentPage({ page }: { page: LegalPageKind }): React.Reac
             <section className="space-y-2">
               <h2 className="text-base font-bold text-slate-900">2. 48-Hour Shadow Audit Guarantee</h2>
               <p>
-                Read-only Shadow Mode audits are free upfront. Under our 48-hour pilot guarantee, if our diagnostic
+                The browser-local CSV check is free. Under our 48-hour audit guarantee, if our read-only diagnostic
                 across your exported QuickBooks, Zoho, or Stripe records does not uncover at least $500 in recoverable
                 revenue or wasted spend, you owe $0.
               </p>

@@ -483,7 +483,7 @@ async function sendApprovedDrafts(): Promise<void> {
   const replyTo =
     rawReplyTo && !isPlaceholderValue(rawReplyTo)
       ? rawReplyTo
-      : 'jhcoop010@gmail.com';
+      : 'justin@looseendsos.app';
   const publicAppUrl =
     (process.env.PUBLIC_APP_URL ?? '').trim() || 'https://www.looseendsos.app';
 
