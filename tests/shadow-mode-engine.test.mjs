@@ -142,6 +142,7 @@ assert.match(shadowPageSrc, /setPendingMigrationCsv\(lastCsvInput\)/)
 assert.match(shadowPageSrc, /navigateSection\('migrate'\)/)
 assert.doesNotMatch(shadowPageSrc, /commitMigrationBundleInDb|Full transfer complete/)
 const landingSrc = readSrc('src/features/landing/LandingPage.tsx')
+const pricingSrc = readSrc('src/lib/pricing.ts')
 for (const phrase of [
   "const HERO_HEADLINE = 'Prove it before you switch.'",
   '{HERO_HEADLINE}',
@@ -149,13 +150,13 @@ for (const phrase of [
   'No migration',
   'Keep QuickBooks',
   'Get My Free 48-Hour Leak Audit',
-  'Run Free Check',
-  '$199',
+  'Run Free CSV Check',
   'Nothing goes to a customer without your say-so',
   '1-Click Undo',
 ]) {
   assert.ok(landingSrc.includes(phrase), `LandingPage.tsx missing required positioning copy: ${phrase}`)
 }
+assert.ok(pricingSrc.includes('$199'), 'pricing.ts missing the Core Plan price')
 
 // 7. Air-gapped /demo AutonomousSandboxPanel interactive Shadow Mode smoke test (Try -> Dismiss -> Promote -> Undo)
 const dom = new JSDOM('<!doctype html><body><div id="root"></div></body>', {

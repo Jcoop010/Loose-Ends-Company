@@ -4,6 +4,7 @@ import { readSrc } from './helpers/load-src-module.mjs'
 
 const vercelConfig = JSON.parse(readSrc('vercel.json'))
 const landingPage = readSrc('src/features/landing/LandingPage.tsx')
+const pricing = readSrc('src/lib/pricing.ts')
 const edgeFunctions = readSrc('src/lib/edgeFunctions.ts')
 
 // Brief 002: /revenue-checkup.html is retired and must redirect to the homepage.
@@ -17,8 +18,9 @@ assert.ok(
 assert.match(landingPage, /Get My Free 48-Hour Leak Audit/)
 assert.match(landingPage, /href="#audit"/)
 assert.match(landingPage, /\$500\+ in real, collectable leaks in 48 hours/)
-assert.doesNotMatch(landingPage, /Free 10-Minute|Request a Demo \/ Leak ROI|Loose Ends Co\./)
-assert.match(landingPage, /\$199/)
+assert.doesNotMatch(landingPage, /Free 10-Minute|Request a Demo \/ Leak ROI/)
+assert.match(landingPage, /Built by Loose Ends Co\. · Parkersburg, WV/)
+assert.match(pricing, /\$199/)
 assert.match(landingPage, /navigate\('\/demo'\)/)
 assert.match(landingPage, /navigate\('\/dashboard'\)/)
 assert.match(edgeFunctions, /create-subscription-checkout/)

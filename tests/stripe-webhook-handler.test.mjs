@@ -48,6 +48,7 @@ assert.equal(lateInvoice404.status,200);assert.equal((await lateInvoice404.json(
 fetchStatus=200;
 for (const [priceId,expectedTier,expectedDbKey] of [
   ['price_SingleShop199','single_shop_monthly','revenue_recovery'],
+  ['price_1URCPvIS04s94hSMFJ9azsC8','single_shop_monthly','revenue_recovery'],
   ['price_Founding999','founding_10_annual','scale'],
   ['price_Partner499','bookkeeping_partner_monthly','growth'],
 ]){

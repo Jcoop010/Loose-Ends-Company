@@ -5,6 +5,7 @@ const { parseAppLocation } = loadSrcModule('src/state/RouterContext.tsx')
 const {
   SAMPLE_CONTRACTOR_THREE_COL_CSV,
   MAX_CHECK_CSV_BYTES,
+  cleanProofSummary,
   partitionLeakFindings,
   runLocalLeakCheck,
   validateCsvFile,
@@ -35,6 +36,21 @@ assert.deepEqual(
 const emptyPartition = partitionLeakFindings([])
 assert.equal(emptyPartition.topLeak, null)
 assert.equal(emptyPartition.lockedLeaks.length, 0)
+
+// 3b. Raw integer-cent internals never reach contractor-facing proof copy
+assert.equal(
+  cleanProofSummary(
+    'Accepted quote Row-2 for Anonymized Record #1 ($4,850.00 / 485,000 cents) has 0 matching invoice rows.',
+  ),
+  'Accepted quote Row-2 for Anonymized Record #1 ($4,850.00) has 0 matching invoice rows.',
+)
+assert.equal(
+  cleanProofSummary(
+    'Invoice Row-4 for Anonymized Record #3 (1d past due since unspecified due date) leaves $2,450.00 (245,000 cents) uncollected.',
+  ),
+  'Invoice Row-4 for Anonymized Record #3 (1d past due since unspecified due date) leaves $2,450.00 uncollected.',
+)
+assert.equal(cleanProofSummary('No cents here, just $1,890.00.'), 'No cents here, just $1,890.00.')
 
 // 5. Drag/drop CSV guard: extension/MIME and 25 MB byte cap
 assert.equal(validateCsvFile({ name: 'jobs.csv', size: 1024, type: 'text/csv' }), null)
@@ -68,7 +84,7 @@ assert.ok(pricingSrc.includes('https://buy.stripe.com/fZubJ24lmbj86yMdc47Zu08'))
 assert.ok(pricingSrc.includes('https://buy.stripe.com/dRm00k7xy1IybT6eg87Zu06'))
 assert.ok(pricingSrc.includes("href: '/#audit'"), 'the $199 CTA must not send logged-out visitors to a sign-in wall')
 assert.equal(pageSrc.includes("navigate('/dashboard/autopilot')"), false)
-assert.ok(pageSrc.includes('Run Free Check'))
+assert.ok(pageSrc.includes('Back to Overview'))
 assert.ok(pageSrc.includes('aria-controls="check-mobile-nav"'))
 
 console.log('Instant /check browser-local CSV parser, sample mode, and leak gating tests passed')

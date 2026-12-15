@@ -17,6 +17,43 @@
   src: url(/fonts/inter-latin-opsz-normal.woff2) format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+/* Self-hosted front-door faces: Clash Display (display) + Satoshi (body). */
+@font-face {
+  font-family: 'Clash Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/fonts/clash-display-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Clash Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/clash-display-700.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/satoshi-400.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/fonts/satoshi-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/satoshi-700.woff2) format('woff2');
+}
+
 @config "../tailwind.config.js";
 @source "./**/*.{ts,tsx}";
 
@@ -653,4 +690,279 @@
 /* Anchor targets land just below the 68px sticky header */
 [id] {
   scroll-margin-top: 68px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Front door (/ and /check shell) - drafting-sheet system
+ * Editorial paper surfaces, navy title blocks, 1px architectural rules.
+ * Scoped to fd-* classes so dashboard surfaces keep their existing theme.
+ * ------------------------------------------------------------------------- */
+:root {
+  /* Operations Control Room: one dark system for the whole public front door. */
+  --fd-navy: #070D19;
+  --fd-navy-deep: #0A1220;
+  --fd-ink: #F8FAFC;
+  --fd-ink-body: #CBD5E1;
+  --fd-ink-muted: #94A3B8;
+  --fd-paper: #070D19;
+  --fd-paper-raised: #111C2E;
+  --fd-paper-strong: #0A1220;
+  --fd-orange: #EA580C;
+  --fd-orange-deep: #FB923C;
+  --fd-emerald: #10B981;
+  --fd-cyan: #38BDF8;
+  --fd-line-paper: rgba(148, 163, 184, 0.16);
+  --fd-line-paper-strong: rgba(148, 163, 184, 0.32);
+  --fd-line-dark: rgba(148, 163, 184, 0.16);
+  --fd-display: 'Clash Display', 'Inter Variable', sans-serif;
+  --fd-body: 'Satoshi', 'Inter Variable', sans-serif;
+  --fd-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+@layer components {
+  .fd-root {
+    font-family: var(--fd-body);
+    background-color: var(--fd-paper);
+    color: var(--fd-ink);
+    font-feature-settings: 'ss01' on;
+  }
+
+  .fd-display {
+    font-family: var(--fd-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .fd-mono {
+    font-family: var(--fd-mono);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .fd-eyebrow {
+    font-family: var(--fd-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .fd-plate {
+    position: relative;
+    border: 1px solid var(--fd-line-paper);
+    background-color: var(--fd-paper-raised);
+  }
+
+  .fd-plate-dark {
+    position: relative;
+    border: 1px solid var(--fd-line-dark);
+    background-color: var(--fd-navy);
+    color: #F8FAFC;
+  }
+
+  .fd-rule {
+    border-color: var(--fd-line-paper);
+  }
+
+  .fd-rule-dark {
+    border-color: var(--fd-line-dark);
+  }
+
+  .fd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-family: var(--fd-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .fd-btn-primary {
+    background-color: var(--fd-orange);
+    border-color: var(--fd-orange);
+    color: #101623;
+  }
+
+  .fd-btn-primary:hover {
+    background-color: #F97316;
+    border-color: #F97316;
+  }
+
+  .fd-btn-navy {
+    background-color: #F8FAFC;
+    border-color: #F8FAFC;
+    color: #070D19;
+  }
+
+  .fd-btn-navy:hover {
+    background-color: #E2E8F0;
+    border-color: #E2E8F0;
+  }
+
+  .fd-btn-ghost-dark {
+    background-color: transparent;
+    border-color: var(--fd-line-dark);
+    color: #F8FAFC;
+  }
+
+  .fd-btn-ghost-dark:hover {
+    border-color: rgba(226, 232, 240, 0.42);
+    background-color: rgba(226, 232, 240, 0.06);
+  }
+
+  .fd-btn-ghost-paper {
+    background-color: transparent;
+    border-color: var(--fd-line-paper-strong);
+    color: #E2E8F0;
+  }
+
+  .fd-btn-ghost-paper:hover {
+    border-color: #F8FAFC;
+    background-color: rgba(248, 250, 252, 0.06);
+  }
+
+  .fd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--fd-line-paper);
+    border-radius: 999px;
+    padding: 0.25rem 0.625rem;
+    font-family: var(--fd-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .fd-pill-dark {
+    border-color: var(--fd-line-dark);
+    color: #CBD5E1;
+  }
+
+  .fd-card-hover {
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .fd-card-hover:hover {
+    border-color: rgba(234, 88, 12, 0.5);
+    box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.16), 0 24px 48px -32px rgba(234, 88, 12, 0.4);
+  }
+
+  /* Blueprint field for the control-room hero and section grounds. */
+  .fd-grid-field {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Range controls for the Trade Margin-Leak Simulator. */
+  .fd-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 24px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .fd-range::-webkit-slider-runnable-track {
+    height: 3px;
+    background: rgba(148, 163, 184, 0.28);
+  }
+
+  .fd-range::-moz-range-track {
+    height: 3px;
+    background: rgba(148, 163, 184, 0.28);
+  }
+
+  .fd-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -6.5px;
+    height: 16px;
+    width: 16px;
+    border: 1px solid #070D19;
+    background: #EA580C;
+    box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.5);
+  }
+
+  .fd-range::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border: 1px solid #070D19;
+    border-radius: 0;
+    background: #EA580C;
+  }
+
+  .fd-range:focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 4px;
+  }
+
+  .fd-sim-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fd-sim-pulse {
+    animation: fd-pulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes fd-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+
+  /* Public front door only: bring the shared primary button onto the
+     control-room accent and keep its label at WCAG AA. Dashboard untouched. */
+  .fd-root .exec-btn-primary {
+    background-color: var(--fd-orange);
+    border-color: var(--fd-orange);
+    color: #101623;
+  }
+
+  .fd-root .exec-btn-primary:hover:not(:disabled) {
+    background-color: #F97316;
+    border-color: #F97316;
+  }
+
+  .fd-pill-orange {
+    border-color: rgba(234, 88, 12, 0.45);
+    background-color: rgba(234, 88, 12, 0.12);
+    color: #FFB089;
+  }
+
+  .fd-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  /* 3-4% surface grain for large flat control-room fields */
+  .fd-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' fill='%23FFFFFF' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  .fd-grain-dark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' fill='%23FFFFFF' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .fd-cols-rule {
+    background-image: linear-gradient(to right, var(--fd-line-paper) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
 }

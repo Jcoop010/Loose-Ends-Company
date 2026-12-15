@@ -38,17 +38,20 @@ assert.ok(mainSrc.includes('initPostHog()'), 'client entry must initialize PostH
 // 2. /check polish: shared pricing, high-contrast result text, funnel events, replay masking
 const pageSrc = readSrc('src/features/check/InstantLeakCheckPage.tsx')
 const pricingSrc = readSrc('src/lib/pricing.ts')
-assert.ok(pricingSrc.includes("name: 'Core Plan'"))
+// Public price sheet: free check, $249 pilot, $199/mo, $999/yr, $499/mo partner, $1,500 sprint.
+assert.ok(pricingSrc.includes("name: 'Free 60-Sec Browser-Local Check'"))
+assert.ok(pricingSrc.includes("name: 'Done-For-You 48-Hr Pilot'"))
+assert.ok(pricingSrc.includes("price: '$249'"))
+assert.ok(pricingSrc.includes("name: 'Single-Shop Unlimited Seats'"))
 assert.ok(pricingSrc.includes("price: '$199'"))
-assert.ok(pricingSrc.includes("name: 'Managed / Growth Plan'"))
-assert.ok(pricingSrc.includes("name: 'Bookkeeping Firm Partner'"))
-assert.ok(pricingSrc.includes('20% recurring revenue share'))
-assert.ok(pricingSrc.includes("name: 'Annual Plan'"))
-assert.ok(pricingSrc.includes("name: '48-Hour Read-Only Shadow Audit'"))
-assert.equal(pricingSrc.includes('$249'), false, 'the pilot price stays out of public pricing copy')
-assert.ok(pageSrc.includes('text-3xl font-extrabold text-slate-950 tabular-nums'))
-assert.ok(pageSrc.includes('font-bold text-slate-700 tabular-nums'))
-assert.ok(pageSrc.includes('text-sm font-bold text-slate-950'))
+assert.ok(pricingSrc.includes("name: 'Founding 10 Annual Pass'"))
+assert.ok(pricingSrc.includes("name: 'Bookkeeping Firm Partner License'"))
+assert.ok(pricingSrc.includes('20% recurring rev-share'))
+assert.ok(pricingSrc.includes("name: '48-Hr Deep Recovery Sprint'"))
+// Result figures stay high-contrast on the paper worksheet and use mono tabular numerals.
+assert.ok(pageSrc.includes('text-[#FB923C]'))
+assert.ok(pageSrc.includes('text-[#34D399]'))
+assert.ok(pageSrc.includes('fd-mono'))
 assert.equal(pageSrc.includes('text-3xl font-extrabold text-white tabular-nums'), false)
 
 for (const event of ['sample_csv_clicked', 'csv_uploaded', 'checkout_tier_clicked']) {
