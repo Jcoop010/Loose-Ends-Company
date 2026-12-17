@@ -1,16 +1,5 @@
-import React, { useState } from 'react'
-import {
-  ArrowRight,
-  Boxes,
-  CalendarClock,
-  Camera,
-  FileSpreadsheet,
-  LayoutDashboard,
-  Menu,
-  Play,
-  ShieldCheck,
-  X,
-} from 'lucide-react'
+import React, { useRef, useState } from 'react'
+import { ArrowRight, Camera, Menu, Play, ShieldCheck, X } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { SiteFooter } from '../../components/layout/SiteFooter'
@@ -19,54 +8,10 @@ import { HeroCommandCenter } from './HeroCommandCenter'
 import { LeakPaybackEstimator } from './LeakPaybackEstimator'
 import { PricingSection } from './PricingSection'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
+import { ExecutiveLightBento, SpotlightDarkBand } from './LivingBento'
 import { Eyebrow, GrainOverlay, StudioGlow, TacticalPanel } from '../../components/ui/tactical'
 
 const HERO_HEADLINE = 'Audit unbilled revenue before changing a single workflow.'
-
-const FIVE_PILLARS = [
-  {
-    step: '01',
-    title: 'Command Center',
-    icon: LayoutDashboard,
-    summary:
-      'See overdue invoices, unbilled completed jobs, stalled quotes, and open commitments in one plain-English view.',
-  },
-  {
-    step: '02',
-    title: 'CRM & Pipeline',
-    icon: FileSpreadsheet,
-    summary:
-      'Keep customer history, qualified leads, quote revisions, and follow-up drafts in one place.',
-  },
-  {
-    step: '03',
-    title: 'Quotes & E-Sign',
-    icon: ShieldCheck,
-    summary:
-      'Send an itemized quote link. When the customer signs on their phone, the invoice is staged for your review.',
-  },
-  {
-    step: '04',
-    title: 'Invoices & AR',
-    icon: CalendarClock,
-    summary:
-      'See billed, collected, and overdue money together, with collection reminders that wait for your approval.',
-  },
-  {
-    step: '05',
-    title: 'Agent Ledger',
-    icon: Boxes,
-    summary:
-      'Every automated action is logged, reversible with 1-Click Undo, and held until you approve it. Nothing goes to a customer without explicit owner approval.',
-  },
-  {
-    step: '06',
-    title: 'Field Co-Pilot',
-    icon: Camera,
-    summary:
-      'Walk the jobsite with camera + voice. Estimate lines, field notes, and change orders are staged for approval, never auto-sent.',
-  },
-] as const
 
 const WHY_ITEMS = [
   {
@@ -115,9 +60,41 @@ export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const closeMenu = () => setMobileMenuOpen(false)
-  const go = (path: string) => {
+
+  // Plain left-clicks become SPA navigation; modified clicks keep the native
+  // href so Cmd/Ctrl-click, middle-click, and Copy Link still work.
+  const handleLink = (event: React.MouseEvent<HTMLAnchorElement>, href: string): void => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+    event.preventDefault()
     closeMenu()
-    navigate(path)
+    navigate(href)
+  }
+
+  // Cursor telemetry writes CSS variables directly (no React re-render).
+  // Touch/pen pointers and reduced-motion users never get the reveal.
+  const heroRef = useRef<HTMLElement | null>(null)
+  const handleHeroPointer = (event: React.PointerEvent<HTMLElement>): void => {
+    if (event.pointerType !== 'mouse') return
+    const node = heroRef.current
+    if (!node) return
+    const rect = node.getBoundingClientRect()
+    node.style.setProperty('--hero-x', `${event.clientX - rect.left}px`)
+    node.style.setProperty('--hero-y', `${event.clientY - rect.top}px`)
+  }
+  const handleSpecularMove = (event: React.PointerEvent<HTMLElement>): void => {
+    if (event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--spec-x', `${event.clientX - rect.left}px`)
+    event.currentTarget.style.setProperty('--spec-y', `${event.clientY - rect.top}px`)
   }
 
   return (
@@ -129,9 +106,9 @@ export function LandingPage(): React.ReactElement {
 
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090E1A]/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <button
-            type="button"
-            onClick={() => go('/')}
+          <a
+            href="/"
+            onClick={event => handleLink(event, '/')}
             className="flex shrink-0 items-center gap-2 text-left focus-visible:outline-none"
             aria-label="Loose Ends OS Home"
           >
@@ -141,7 +118,7 @@ export function LandingPage(): React.ReactElement {
             <span className="inline-flex sm:hidden">
               <BrandLogo variant="mark" surface="dark" height={38} />
             </span>
-          </button>
+          </a>
 
           <nav
             aria-label="Public navigation"
@@ -153,23 +130,23 @@ export function LandingPage(): React.ReactElement {
             <a href="#pricing" className="transition-colors hover:text-white">
               Pricing
             </a>
-            <button type="button" onClick={() => navigate('/demo')} className="transition-colors hover:text-white">
+            <a href="/demo" onClick={event => handleLink(event, '/demo')} className="transition-colors hover:text-white">
               Demo
-            </button>
-            <button type="button" onClick={() => navigate('/check')} className="transition-colors hover:text-white">
+            </a>
+            <a href="/check" onClick={event => handleLink(event, '/check')} className="transition-colors hover:text-white">
               Free check
-            </button>
+            </a>
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('/check')}
+            <a
+              href="/check"
+              onClick={event => handleLink(event, '/check')}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-2 text-xs font-bold text-[#0B1220] transition hover:bg-[#FB923C] sm:text-sm"
             >
               Run Free Check
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </button>
+            </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(open => !open)}
@@ -180,13 +157,13 @@ export function LandingPage(): React.ReactElement {
             >
               {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
-            <button
-              type="button"
-              onClick={() => navigate('/dashboard')}
+            <a
+              href="/dashboard"
+              onClick={event => handleLink(event, '/dashboard')}
               className="hidden text-[13px] font-semibold text-slate-300 transition hover:text-white md:inline-flex"
             >
               Sign in
-            </button>
+            </a>
           </div>
         </div>
 
@@ -199,29 +176,43 @@ export function LandingPage(): React.ReactElement {
               <a href="#pricing" onClick={closeMenu} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Pricing
               </a>
-              <button type="button" onClick={() => go('/demo')} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              <a href="/demo" onClick={event => handleLink(event, '/demo')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Demo
-              </button>
-              <button type="button" onClick={() => go('/check')} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              </a>
+              <a href="/check" onClick={event => handleLink(event, '/check')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Free check
-              </button>
-              <button type="button" onClick={() => go('/calculator')} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              </a>
+              <a href="/calculator" onClick={event => handleLink(event, '/calculator')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Leak calculator
-              </button>
-              <button type="button" onClick={() => go('/field-copilot')} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              </a>
+              <a href="/field-copilot" onClick={event => handleLink(event, '/field-copilot')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Field Co-Pilot
-              </button>
-              <button type="button" onClick={() => go('/dashboard')} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              </a>
+              <a href="/dashboard" onClick={event => handleLink(event, '/dashboard')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Sign in
-              </button>
+              </a>
             </div>
           </div>
         ) : null}
       </header>
 
       <main id="landing-main" className="relative z-10">
-        <section className="relative overflow-hidden border-b border-white/10">
+        <section
+          ref={heroRef}
+          onPointerMove={handleHeroPointer}
+          className="relative overflow-hidden border-b border-white/10"
+        >
           <StudioGlow />
+          <div aria-hidden="true" className="hero-telemetry">
+            <span className="hero-telemetry-grid" />
+            <div className="hero-telemetry-labels">
+              <span className="absolute left-[5%] top-[16%]">QB → LEDGER · SYNC OK</span>
+              <span className="absolute right-[7%] top-[28%]">INV-3188 · $2,450.00</span>
+              <span className="absolute left-[9%] top-[48%]">AR AGING · 22D</span>
+              <span className="absolute right-[12%] top-[62%]">STRIPE · VERIFIED</span>
+              <span className="absolute left-[16%] top-[78%]">MCP · 17 TOOLS</span>
+            </div>
+          </div>
           <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
             <div className="lg:col-span-7">
               <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Read-only revenue leak audit</Eyebrow>
@@ -236,7 +227,8 @@ export function LandingPage(): React.ReactElement {
                 <button
                   type="button"
                   onClick={() => navigate('/check')}
-                  className="exec-btn-primary !text-sm"
+                  onPointerMove={handleSpecularMove}
+                  className="specular-cta exec-btn-primary !text-sm"
                 >
                   Run Free Check
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -277,8 +269,11 @@ export function LandingPage(): React.ReactElement {
               </dl>
             </div>
 
-            <div className="lg:col-span-5">
-              <HeroCommandCenter />
+            <div className="relative lg:col-span-5">
+              <div aria-hidden="true" className="hero-volumetric-beam" />
+              <div className="relative z-10">
+                <HeroCommandCenter />
+              </div>
             </div>
           </div>
         </section>
@@ -299,7 +294,7 @@ export function LandingPage(): React.ReactElement {
             <SectionHeading
               eyebrow="WHAT IT DOES"
               title="One place for the handoff between the field and the books."
-              body="When a job is finished or a quote is signed, Loose Ends stages the next step and waits for your approval."
+              body="When a job is finished or a quote is signed, Loose Ends stages the next step and waits for your approval. Nothing goes to a customer without explicit owner approval."
             />
             <div className="flex flex-wrap gap-2">
               <button
@@ -320,26 +315,11 @@ export function LandingPage(): React.ReactElement {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {FIVE_PILLARS.map(pillar => {
-              const Icon = pillar.icon
-              return (
-                <TacticalPanel key={pillar.step} className="p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#F97316]/25 bg-[#F97316]/10 text-[#FF9F7A]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-[10px] font-bold text-slate-600 tabular-nums">
-                      {pillar.step}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-sm font-bold text-white">{pillar.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{pillar.summary}</p>
-                </TacticalPanel>
-              )
-            })}
-          </div>
         </section>
+
+        <ExecutiveLightBento />
+
+        <SpotlightDarkBand />
 
         <section id="comparison" className="border-y border-white/10 bg-[#0B1220]/60">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">

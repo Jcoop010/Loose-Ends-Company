@@ -871,3 +871,223 @@
 [id] {
   scroll-margin-top: 68px;
 }
+
+/* ---------------------------------------------------------------------------
+ * Landing choreography: volumetric hero beam, cursor telemetry reveal,
+ * specular CTA rim light, and living bento micro-demos.
+ * Motion is compositor-only (transform / opacity) and reduced-motion safe.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .hero-volumetric-beam {
+    position: absolute;
+    inset: -14% -8% -6%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-volumetric-beam::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -18%;
+    bottom: -12%;
+    width: min(72%, 420px);
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background:
+      radial-gradient(45% 55% at 28% 58%, rgba(56, 139, 189, 0.22), transparent 72%),
+      radial-gradient(52% 62% at 72% 44%, rgba(249, 115, 22, 0.3), transparent 74%),
+      linear-gradient(
+        180deg,
+        rgba(249, 115, 22, 0) 0%,
+        rgba(249, 115, 22, 0.3) 26%,
+        rgba(251, 146, 60, 0.2) 52%,
+        rgba(56, 139, 189, 0.16) 76%,
+        rgba(15, 23, 42, 0) 100%
+      );
+    filter: blur(26px);
+    opacity: 0.9;
+  }
+
+  .hero-volumetric-beam::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: -4%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 184, 137, 0.5) 30%,
+      rgba(147, 197, 253, 0.25) 70%,
+      transparent
+    );
+    filter: blur(1px);
+    opacity: 0.75;
+  }
+
+  .hero-telemetry {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .hero-telemetry-grid,
+  .hero-telemetry-labels {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: radial-gradient(
+      280px circle at var(--hero-x, 72%) var(--hero-y, 38%),
+      #000 0%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      280px circle at var(--hero-x, 72%) var(--hero-y, 38%),
+      #000 0%,
+      transparent 72%
+    );
+  }
+
+  .hero-telemetry-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    background-size: 100% 46px, 72px 100%;
+  }
+
+  .hero-telemetry-labels {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(148, 163, 184, 0.55);
+  }
+
+  .specular-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 0 0 1px rgba(249, 115, 22, 0.2),
+      0 16px 44px -20px rgba(249, 115, 22, 0.7);
+  }
+
+  .specular-cta::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      150px circle at var(--spec-x, 50%) var(--spec-y, 50%),
+      rgba(255, 214, 170, 0.6),
+      rgba(249, 115, 22, 0.18) 46%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .specular-cta:hover::before,
+  .specular-cta:focus-visible::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-telemetry {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-telemetry {
+    opacity: 0.4;
+    transition: none;
+  }
+
+  .hero-telemetry-grid,
+  .hero-telemetry-labels {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .specular-cta::before {
+    display: none;
+  }
+
+  .bento-live {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes bento-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
+  }
+}
+
+@keyframes bento-wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bento-sync-right {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+}
+
+@keyframes bento-sync-left {
+  0% {
+    transform: translateX(340%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+}
