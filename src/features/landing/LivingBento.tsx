@@ -25,8 +25,10 @@ import {
  * focus-within, and disabled under `prefers-reduced-motion`.
  */
 
+// `bg-white` is globally remapped to the dark card surface, so the light band
+// opts back into true white with the important modifier.
 const LIGHT_CARD =
-  'group relative flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-[0_28px_60px_-34px_rgba(15,23,42,0.45)] focus-within:-translate-y-1 focus-within:shadow-[0_28px_60px_-34px_rgba(15,23,42,0.45)] motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0'
+  'group relative flex flex-col overflow-hidden rounded-2xl !bg-white border border-slate-200/90 shadow-sm p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-[0_28px_60px_-34px_rgba(15,23,42,0.45)] focus-within:-translate-y-1 focus-within:shadow-[0_28px_60px_-34px_rgba(15,23,42,0.45)] motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0'
 
 const DARK_CARD =
   'group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0C1524]/90 p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#F97316]/40 focus-within:-translate-y-1 focus-within:border-[#F97316]/40 motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0'
@@ -106,7 +108,7 @@ function LeakRadarCard(): React.ReactElement {
 function ErpSyncCard(): React.ReactElement {
   const systems = ['QuickBooks', 'Sage', 'SAP', 'Zoho']
   return (
-    <article className={LIGHT_CARD} aria-label="ERP and CRM sync micro-demo">
+    <article className={`${LIGHT_CARD} sm:col-span-2`} aria-label="ERP and CRM sync micro-demo">
       <span className={LIGHT_EYEBROW}>
         <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
         ERP / CRM Sync
@@ -119,7 +121,7 @@ function ErpSyncCard(): React.ReactElement {
           {systems.map(system => (
             <span
               key={system}
-              className="rounded-md border border-[#E2E8F0] bg-white px-1.5 py-1 font-mono text-xs font-bold text-[#334155]"
+              className="rounded-md border border-[#E2E8F0] !bg-white px-1.5 py-1 font-mono text-xs font-bold text-[#334155]"
             >
               {system}
             </span>
@@ -178,7 +180,7 @@ export function ExecutiveLightBento(): React.ReactElement {
         className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgba(15,23,42,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.05)_1px,transparent_1px)] [background-size:56px_56px]"
       />
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <LeakRadarCard />
           <ErpSyncCard />
           <ModuleCard

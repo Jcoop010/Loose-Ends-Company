@@ -296,7 +296,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
               aria-expanded={showExportGuide}
               aria-controls="qb-export-guide"
               onClick={() => setShowExportGuide(prev => !prev)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:border-[#EA580C]/60 hover:text-[#9A3412] transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-semibold text-slate-100 hover:border-[#EA580C]/70 hover:text-white transition"
             >
               <span>How to export from QuickBooks in 3 clicks (anonymized)</span>
               <ChevronDown
