@@ -109,8 +109,12 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
     }
   }
 
-  if (cleanPath === '/terms' || cleanPath === '/privacy' || cleanPath === '/security') {
-    const legalRoute = cleanPath.slice(1) as 'terms' | 'privacy' | 'security'
+  // Legal trust routes also own their sub-paths (/terms/..., /privacy/..., /security/...)
+  // so deep links keep highlighting the matching nav item instead of falling back to /.
+  const legalRoute = (['terms', 'privacy', 'security'] as const).find(
+    kind => cleanPath === `/${kind}` || cleanPath.startsWith(`/${kind}/`),
+  )
+  if (legalRoute) {
     return {
       pathname: cleanPath,
       search,

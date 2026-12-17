@@ -224,7 +224,13 @@ export function FieldCopilot(): React.ReactElement {
 
   const addStagedItems = useCallback((items: StagedFieldItem[]) => {
     if (items.length === 0) return
-    setStaged(previous => [...items, ...previous])
+    // Functional update + id dedupe: queued tool calls append in arrival order
+    // even when several callbacks land in the same tick (no lost or doubled cards).
+    setStaged(previous => {
+      const known = new Set(previous.map(item => item.id))
+      const fresh = items.filter(item => !known.has(item.id))
+      return fresh.length === 0 ? previous : [...previous, ...fresh]
+    })
   }, [])
 
   const stopSession = useCallback(() => {
@@ -444,7 +450,7 @@ export function FieldCopilot(): React.ReactElement {
   })()
 
   return (
-    <div className="min-h-screen bg-[var(--surface-canvas)] pb-20 text-white">
+    <div className="min-h-screen bg-[var(--surface-canvas)] pb-[calc(5rem+env(safe-area-inset-bottom))] text-white">
       <a href="#field-copilot-main" className="skip-link">
         Skip to Field Co-Pilot
       </a>
@@ -499,7 +505,7 @@ export function FieldCopilot(): React.ReactElement {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <section aria-label="Live camera and captions" className="space-y-3 lg:col-span-7">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-black sm:aspect-video">
+            <div className="relative aspect-[4/3] min-h-[260px] overflow-hidden rounded-2xl border border-white/10 bg-black sm:aspect-video sm:min-h-0">
               <video
                 ref={videoRef}
                 muted
@@ -565,13 +571,13 @@ export function FieldCopilot(): React.ReactElement {
                 ) : null}
               </div>
 
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/80 to-transparent px-3 pb-3 pt-10">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/80 to-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-10">
                 <div
                   ref={captionsRef}
                   role="log"
                   aria-live="polite"
                   aria-label="Rolling captions"
-                  className="max-h-28 space-y-1.5 overflow-y-auto pr-1 text-xs leading-snug sm:max-h-36 sm:text-sm"
+                  className="max-h-[min(7rem,30dvh)] space-y-1.5 overflow-y-auto overscroll-contain scroll-pb-1 pr-1 text-xs leading-snug sm:max-h-[min(9rem,30dvh)] sm:text-sm"
                 >
                   {captions.length === 0 && !interim ? (
                     <p className="text-slate-500">

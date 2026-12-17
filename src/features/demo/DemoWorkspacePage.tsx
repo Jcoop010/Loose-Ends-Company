@@ -14,6 +14,7 @@ import {
   ScanLine,
   Search,
   ShieldCheck,
+  Undo2,
 } from 'lucide-react'
 import {
   customerDisplayName,
@@ -22,7 +23,11 @@ import {
   formatDateTime,
 } from '../../lib/format'
 import { calculateJobBillableTotal } from '../../lib/leakScanner'
-import { useDemoStore } from '../../state/DemoStoreContext'
+import {
+  humanizeStatusLabel,
+  isUndoableAuditEvent,
+  useDemoStore,
+} from '../../state/DemoStoreContext'
 import { useAppRouter, type DashboardSection } from '../../state/RouterContext'
 import type { ConsentChannel, ConsentDecision } from '../../types/domain'
 import { BrandLogo } from '../../components/ui/BrandLogo'
@@ -52,13 +57,21 @@ const DEMO_TABS: Array<{
 function formatAuditActionLabel(action: string): string {
   const known: Record<string, string> = {
     opportunity_collected: 'Opportunity Recovered',
+    opportunity_collected_undone: 'Opportunity Collection Undone',
+    cash_application_approved: 'Cash Application Approved',
+    cash_application_rejected: 'Cash Application Rejected',
+    cash_application_approved_undone: 'Cash Application Approval Undone',
+    cash_application_rejected_undone: 'Cash Application Rejection Undone',
     recovery_draft_approved: 'Outreach Draft Approved',
+    recovery_draft_rejected: 'Outreach Draft Rejected',
+    recovery_draft_approved_undone: 'Outreach Approval Undone',
+    recovery_draft_rejected_undone: 'Outreach Rejection Undone',
     workflow_approved: 'Workflow Approval Executed',
     policy_updated: 'Autonomy Policy Updated',
     quote_signed: 'Quote E-Signed',
     invoice_paid: 'Invoice Paid',
   }
-  return known[action] ?? action.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+  return known[action] ?? humanizeStatusLabel(action)
 }
 
 function formatAuditMetadataSummary(meta: Record<string, unknown> | null | undefined): string {
@@ -68,11 +81,19 @@ function formatAuditMetadataSummary(meta: Record<string, unknown> | null | undef
     .map(([key, val]) => {
       const label = key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
       const value =
-        typeof val === 'string'
-          ? val.replace(/_/g, ' ')
-          : typeof val === 'number' || typeof val === 'boolean'
-            ? String(val)
-            : 'Updated'
+        key === 'amount' && typeof val === 'number'
+          ? formatCurrency(val)
+          : key === 'amount_cents' && typeof val === 'number'
+            ? formatCents(val)
+            : key === 'reverted_event_id' && typeof val === 'string'
+              ? `Ref ${val.split('-').pop()?.slice(-6) ?? val.slice(0, 8)}`
+              : key.endsWith('_at') && typeof val === 'string'
+                ? formatDateTime(val)
+                : typeof val === 'string'
+                  ? val.replace(/_/g, ' ')
+                  : typeof val === 'number' || typeof val === 'boolean'
+                    ? String(val)
+                    : 'Updated'
       return `${label}: ${value}`
     })
   return entries.length > 0 ? entries.join(' · ') : 'Recorded in workspace log'
@@ -562,7 +583,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                 : 'amber'
                           }
                         >
-                          {action.status}
+                          {humanizeStatusLabel(action.status)}
                         </Badge>
                         <span className="text-sm font-bold text-slate-950 tabular-nums">
                           {formatCents(action.amount_cents)}
@@ -713,7 +734,9 @@ export function DemoWorkspacePage(): React.ReactElement {
                             {customerNameById(opp.customer_id)} · {opp.reason}
                           </p>
                         </div>
-                        <Badge tone={isRecovered ? 'emerald' : 'amber'}>{opp.status}</Badge>
+                        <Badge tone={isRecovered ? 'emerald' : 'amber'}>
+                          {humanizeStatusLabel(opp.status)}
+                        </Badge>
                       </div>
                       <div className="flex items-center justify-between pt-1">
                         <span className="text-sm font-bold text-slate-950 tabular-nums">
@@ -776,7 +799,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                 latestConsent?.decision === 'granted' ? 'emerald' : 'rose'
                               }
                             >
-                              Consent: {latestConsent?.decision ?? 'missing'}
+                              Consent: {humanizeStatusLabel(latestConsent?.decision ?? 'missing')}
                             </Badge>
                             <Badge
                               tone={
@@ -787,7 +810,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                     : 'amber'
                               }
                             >
-                              {draft.status}
+                              {humanizeStatusLabel(draft.status)}
                             </Badge>
                           </div>
                         </div>
@@ -942,7 +965,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                   : 'brand'
                             }
                           >
-                            {unbilledCompleted ? 'Completed · Unbilled' : job.status}
+                            {unbilledCompleted ? 'Completed · Unbilled' : humanizeStatusLabel(job.status)}
                           </Badge>
                         </div>
                       </div>
@@ -1037,7 +1060,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                   >
                     {demo.state.jobs.map(j => (
                       <option key={j.id} value={j.id}>
-                        {j.title} ({j.status})
+                        {j.title} ({humanizeStatusLabel(j.status)})
                       </option>
                     ))}
                   </select>
@@ -1101,7 +1124,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       <li key={appt.id} className="p-3 space-y-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-slate-900">{appt.title}</span>
-                          <Badge tone="brand">{appt.status}</Badge>
+                          <Badge tone="brand">{humanizeStatusLabel(appt.status)}</Badge>
                         </div>
                         <p className="text-slate-600 tabular-nums">
                           {tech?.display_name ?? 'Unassigned'} · {formatDateTime(appt.starts_at)}
@@ -1208,7 +1231,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                 : 'amber'
                           }
                         >
-                          {po.status}
+                          {humanizeStatusLabel(po.status)}
                         </Badge>
                       </div>
 
@@ -1288,7 +1311,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                 ? 'Completed'
                                 : run.status === 'waiting_approval'
                                   ? 'Pending Approval'
-                                  : run.status.replace(/_/g, ' ')}
+                                  : humanizeStatusLabel(run.status)}
                             </Badge>
                           </div>
                           <p className="mt-1 text-xs text-slate-600">
@@ -1341,7 +1364,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       <Printer className="h-3.5 w-3.5 shrink-0 text-[#F2541B]" aria-hidden="true" />
                       Print Operations Binder
                     </button>
-                    <Badge tone="brand" className="whitespace-nowrap">
+                    <Badge tone="brand" className="!whitespace-normal max-w-full">
                       Approval-Gated Automation · 17 Audited Actions
                     </Badge>
                   </div>
@@ -1355,7 +1378,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                           <span className="text-xs sm:text-sm font-bold text-slate-900">
                             {action.title}
                           </span>
-                          <Badge tone="neutral">{action.workspace_domain}</Badge>
+                          <Badge tone="neutral">{humanizeStatusLabel(action.workspace_domain)}</Badge>
                           <Badge
                             tone={
                               action.action_type === 'vendor_bill_audit' ||
@@ -1364,7 +1387,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                 : 'neutral'
                             }
                           >
-                            {action.action_type}
+                            {humanizeStatusLabel(action.action_type)}
                           </Badge>
                           <Badge
                             tone={
@@ -1375,7 +1398,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                   : 'amber'
                             }
                           >
-                            {action.status}
+                            {humanizeStatusLabel(action.status)}
                           </Badge>
                         </div>
                         <span className="text-sm font-bold text-slate-950 tabular-nums">
@@ -1430,7 +1453,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                             instructionsMarkdown: manual.instructions_markdown,
                           })
                         }
-                        className="exec-input w-full sm:!w-auto !py-1.5 !px-2.5 !text-xs font-semibold"
+                        className="exec-input w-full min-w-0 max-w-full sm:!w-auto !py-1.5 !px-2.5 !text-xs font-semibold"
                       >
                         <option value="observe">Observe</option>
                         <option value="propose">Propose (Owner Gate)</option>
@@ -1491,7 +1514,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                           <Badge
                             tone={entry.entry_type === 'discrepancy_flag' ? 'rose' : 'neutral'}
                           >
-                            {entry.entry_type}
+                            {humanizeStatusLabel(entry.entry_type)}
                           </Badge>
                           <Badge
                             tone={
@@ -1502,7 +1525,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                                   : 'amber'
                             }
                           >
-                            {entry.status}
+                            {humanizeStatusLabel(entry.status)}
                           </Badge>
                         </div>
                         <span className="text-sm font-bold text-slate-950 tabular-nums">
@@ -1583,7 +1606,7 @@ export function DemoWorkspacePage(): React.ReactElement {
               </div>
               <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200 text-xs">
                 {demo.state.auditEvents.map(ev => (
-                  <li key={ev.id} className="p-3 space-y-1">
+                  <li key={ev.id} className="p-3 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-slate-900">
                         {formatAuditActionLabel(ev.action)}
@@ -1593,9 +1616,29 @@ export function DemoWorkspacePage(): React.ReactElement {
                       </span>
                     </div>
                     <p className="text-slate-600">
-                      {ev.entity_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())} ·{' '}
+                      {humanizeStatusLabel(ev.entity_type)} ·{' '}
                       {formatAuditMetadataSummary(ev.metadata as Record<string, unknown>)}
                     </p>
+                    {isUndoableAuditEvent(ev) ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const undone = demo.undoDemoAuditEvent(ev.id)
+                          if (undone) {
+                            toast.success(
+                              '1-Click Undo executed',
+                              'Prior state restored and the reversal is logged in the audit trail.',
+                            )
+                          } else {
+                            toast.info('Nothing to undo', 'This audit event was already reverted.')
+                          }
+                        }}
+                        className="exec-btn-secondary !px-2.5 !py-1 !text-[11px] touch-target"
+                      >
+                        <Undo2 className="h-3 w-3" aria-hidden="true" />
+                        Undo
+                      </button>
+                    ) : null}
                   </li>
                 ))}
               </ul>

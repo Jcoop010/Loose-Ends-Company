@@ -139,6 +139,47 @@ function isoOffsetFrom(anchorMs: number, deltaMs: number): string {
   return new Date(anchorMs + deltaMs).toISOString()
 }
 
+/** Audit actions that 1-Click Undo can reverse in the sandbox. */
+const UNDOABLE_AUDIT_ACTIONS = new Set([
+  'opportunity_collected',
+  'recovery_draft_approved',
+  'recovery_draft_rejected',
+  'cash_application_approved',
+  'cash_application_rejected',
+])
+
+/** True when an audit row still has a reversible before/after snapshot. */
+export function isUndoableAuditEvent(
+  event: Pick<AuditEvent, 'action' | 'metadata'>,
+): boolean {
+  if (!UNDOABLE_AUDIT_ACTIONS.has(event.action)) return false
+  return !event.metadata?.undone_at
+}
+
+/** Title-case a raw snake_case status/action token for display. */
+export function humanizeStatusLabel(raw: string | null | undefined): string {
+  if (!raw) return ''
+  const acronyms: Record<string, string> = {
+    sms: 'SMS',
+    po: 'PO',
+    csv: 'CSV',
+    mcp: 'MCP',
+    ai: 'AI',
+    id: 'ID',
+    ar: 'AR',
+    ap: 'AP',
+    sop: 'SOP',
+    kpi: 'KPI',
+    url: 'URL',
+  }
+  return raw
+    .replace(/[_-]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .map(word => acronyms[word.toLowerCase()] ?? word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ')
+}
+
 export interface DemoThreeWaySimulation {
   po_number: string
   vendor_name: string
@@ -2119,6 +2160,7 @@ export interface DemoStoreContextValue {
   }
   approveDemoLedgerAction: (entryId: string) => void
   undoDemoLedgerAction: (entryId: string) => void
+  undoDemoAuditEvent: (eventId: string) => boolean
   setDemoAutonomyRule: (actionKey: AutonomyActionKey, mode: AutonomyMode) => void
   setDemoAutoLimitCents: (cents: number) => void
   toggleDemoModule: (key: WorkspaceModuleKey) => void
@@ -2430,6 +2472,9 @@ export function DemoStoreProvider({
             }
           : o,
       )
+      const linkedInvoice = prev.documents.find(
+        d => d.opportunity_id === opportunityId && d.document_type === 'invoice',
+      )
       const nextDocs = prev.documents.map(d =>
         d.opportunity_id === opportunityId && d.document_type === 'invoice'
           ? { ...d, status: 'paid' as const, updated_at: nowIso }
@@ -2452,7 +2497,12 @@ export function DemoStoreProvider({
         entity_type: 'opportunity',
         entity_id: opportunityId,
         action: 'opportunity_collected',
-        metadata: { amount: cleanAmount },
+        metadata: {
+          amount: cleanAmount,
+          previous_status: target.status,
+          invoice_id: linkedInvoice?.id ?? null,
+          invoice_status: linkedInvoice?.status ?? null,
+        },
         created_at: nowIso,
       }
 
@@ -2465,6 +2515,144 @@ export function DemoStoreProvider({
       }
     })
   }, [])
+
+  /**
+   * 1-Click Undo for audit rows: restores the prior opportunity / invoice /
+   * draft state, drops the recovery event, and appends an undo audit entry.
+   */
+  const undoDemoAuditEvent = useCallback(
+    (eventId: string): boolean => {
+      const target = state.auditEvents.find(event => event.id === eventId)
+      if (!target || !isUndoableAuditEvent(target)) return false
+      const nowIso = new Date().toISOString()
+
+      setState(prev => {
+        const event = prev.auditEvents.find(item => item.id === eventId)
+        if (!event || !isUndoableAuditEvent(event)) return prev
+        const meta = event.metadata ?? {}
+        const amount = typeof meta.amount === 'number' ? meta.amount : null
+
+        const undoAudit: AuditEvent = {
+          id: crypto.randomUUID(),
+          workspace_id: DEMO_WORKSPACE_ID,
+          actor_user_id: DEMO_OWNER_ID,
+          entity_type: event.entity_type,
+          entity_id: event.entity_id,
+          action: `${event.action}_undone`,
+          metadata: {
+            reverted_event_id: event.id,
+            amount,
+          },
+          created_at: nowIso,
+        }
+
+        if (event.action === 'opportunity_collected' && event.entity_id) {
+          const opportunityId = event.entity_id
+          const opportunity = prev.opportunities.find(o => o.id === opportunityId)
+          if (!opportunity) return prev
+          const previousStatus =
+            typeof meta.previous_status === 'string'
+              ? (meta.previous_status as Opportunity['status'])
+              : 'open'
+          const invoiceId = typeof meta.invoice_id === 'string' ? meta.invoice_id : null
+          const invoiceStatus =
+            typeof meta.invoice_status === 'string'
+              ? (meta.invoice_status as DocumentRecord['status'])
+              : 'sent'
+
+          return {
+            ...prev,
+            opportunities: prev.opportunities.map(o =>
+              o.id === opportunityId
+                ? {
+                    ...o,
+                    status: previousStatus,
+                    recovered_amount: null,
+                    recovered_at: null,
+                    updated_at: nowIso,
+                  }
+                : o,
+            ),
+            documents: prev.documents.map(d =>
+              (invoiceId
+                ? d.id === invoiceId
+                : d.opportunity_id === opportunityId && d.document_type === 'invoice')
+                ? { ...d, status: invoiceStatus, updated_at: nowIso }
+                : d,
+            ),
+            recoveryEvents: prev.recoveryEvents.filter(
+              recovery =>
+                !(
+                  recovery.opportunity_id === opportunityId &&
+                  (amount === null || Math.round(recovery.amount * 100) === Math.round(amount * 100))
+                ),
+            ),
+            auditEvents: [
+              undoAudit,
+              ...prev.auditEvents.map(item =>
+                item.id === event.id
+                  ? { ...item, metadata: { ...item.metadata, undone_at: nowIso } }
+                  : item,
+              ),
+            ],
+          }
+        }
+
+        if (
+          event.action === 'recovery_draft_approved' ||
+          event.action === 'recovery_draft_rejected'
+        ) {
+          const draftId = event.entity_id
+          if (!draftId) return prev
+          return {
+            ...prev,
+            drafts: prev.drafts.map(draft =>
+              draft.id === draftId
+                ? { ...draft, status: 'draft', approved_by: null, approved_at: null }
+                : draft,
+            ),
+            auditEvents: [
+              undoAudit,
+              ...prev.auditEvents.map(item =>
+                item.id === event.id
+                  ? { ...item, metadata: { ...item.metadata, undone_at: nowIso } }
+                  : item,
+              ),
+            ],
+          }
+        }
+
+        if (
+          event.action === 'cash_application_approved' ||
+          event.action === 'cash_application_rejected'
+        ) {
+          const entryId = event.entity_id
+          if (!entryId) return prev
+          return {
+            ...prev,
+            stagedLedgerEntries: prev.stagedLedgerEntries.map(entry =>
+              entry.id === entryId
+                ? { ...entry, status: 'pending_approval', reviewed_by: null, reviewed_at: null }
+                : entry,
+            ),
+            auditEvents: [
+              undoAudit,
+              ...prev.auditEvents.map(item =>
+                item.id === event.id
+                  ? { ...item, metadata: { ...item.metadata, undone_at: nowIso } }
+                  : item,
+              ),
+            ],
+          }
+        }
+
+        return prev
+      })
+
+      return true
+    },
+    [state.auditEvents],
+  )
 
   const recordDemoConsent = useCallback(
     (params: {
@@ -2961,19 +3149,37 @@ export function DemoStoreProvider({
   const reviewDemoStagedEntry = useCallback(
     (entryId: string, decision: 'approved' | 'rejected') => {
       const nowIso = new Date().toISOString()
-      setState(prev => ({
-        ...prev,
-        stagedLedgerEntries: prev.stagedLedgerEntries.map(e =>
-          e.id === entryId
-            ? {
-                ...e,
-                status: decision,
-                reviewed_by: DEMO_OWNER_ID,
-                reviewed_at: nowIso,
-              }
-            : e,
-        ),
-      }))
+      setState(prev => {
+        const entry = prev.stagedLedgerEntries.find(e => e.id === entryId)
+        if (!entry) return prev
+        const audit: AuditEvent = {
+          id: crypto.randomUUID(),
+          workspace_id: DEMO_WORKSPACE_ID,
+          actor_user_id: DEMO_OWNER_ID,
+          entity_type: 'staged_ledger_entry',
+          entity_id: entryId,
+          action: decision === 'approved' ? 'cash_application_approved' : 'cash_application_rejected',
+          metadata: {
+            vendor_name: entry.vendor_name,
+            amount_cents: entry.amount_cents,
+          },
+          created_at: nowIso,
+        }
+        return {
+          ...prev,
+          stagedLedgerEntries: prev.stagedLedgerEntries.map(e =>
+            e.id === entryId
+              ? {
+                  ...e,
+                  status: decision,
+                  reviewed_by: DEMO_OWNER_ID,
+                  reviewed_at: nowIso,
+                }
+              : e,
+          ),
+          auditEvents: [audit, ...prev.auditEvents],
+        }
+      })
     },
     [],
   )
@@ -4728,6 +4934,7 @@ export function DemoStoreProvider({
       simulateClientESign,
       approveDemoLedgerAction,
       undoDemoLedgerAction,
+      undoDemoAuditEvent,
       setDemoAutonomyRule,
       setDemoAutoLimitCents,
       toggleDemoModule,
@@ -4794,6 +5001,7 @@ export function DemoStoreProvider({
       simulateClientESign,
       approveDemoLedgerAction,
       undoDemoLedgerAction,
+      undoDemoAuditEvent,
       setDemoAutonomyRule,
       setDemoAutoLimitCents,
       toggleDemoModule,

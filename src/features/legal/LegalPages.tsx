@@ -228,16 +228,36 @@ const NAV_ITEMS: Array<{ kind: LegalPageKind; label: string }> = [
 
 /** Trust routes: /terms, /privacy, and /security. */
 export function LegalDocumentPage({ page }: { page: LegalPageKind }): React.ReactElement {
-  const { navigate } = useAppRouter()
+  const { navigate, pathname } = useAppRouter()
   const doc = DOCUMENTS[page]
+
+  // Match the nav pill against the live path so /terms and /terms/... both
+  // highlight Terms instead of sticking on a stale route.
+  const isActive = (kind: LegalPageKind): boolean =>
+    pathname === `/${kind}` || pathname.startsWith(`/${kind}/`)
+
+  const handleLink = (event: React.MouseEvent<HTMLAnchorElement>, href: string): void => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+    event.preventDefault()
+    navigate(href)
+  }
 
   return (
     <div className="tac-canvas relative min-h-screen overflow-x-clip">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090E1A]/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6">
-          <button
-            type="button"
-            onClick={() => navigate('/')}
+          <a
+            href="/"
+            onClick={event => handleLink(event, '/')}
             className="flex items-center gap-2 focus-visible:outline-none"
             aria-label="Loose Ends OS Home"
           >
@@ -247,32 +267,32 @@ export function LegalDocumentPage({ page }: { page: LegalPageKind }): React.Reac
             <span className="inline-flex sm:hidden">
               <BrandLogo variant="mark" surface="dark" height={36} />
             </span>
-          </button>
+          </a>
 
           <nav aria-label="Trust navigation" className="flex flex-wrap items-center gap-1.5 sm:gap-3">
             {NAV_ITEMS.map(item => (
-              <button
+              <a
                 key={item.kind}
-                type="button"
-                onClick={() => navigate(`/${item.kind}`)}
-                aria-current={page === item.kind ? 'page' : undefined}
+                href={`/${item.kind}`}
+                onClick={event => handleLink(event, `/${item.kind}`)}
+                aria-current={isActive(item.kind) ? 'page' : undefined}
                 className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition sm:text-sm ${
-                  page === item.kind
+                  isActive(item.kind)
                     ? 'bg-[#F97316]/10 text-[#FFB089]'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
-            <button
-              type="button"
-              onClick={() => navigate('/')}
+            <a
+              href="/"
+              onClick={event => handleLink(event, '/')}
               className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-white/15 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white/30 hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Home
-            </button>
+            </a>
           </nav>
         </div>
       </header>

@@ -138,6 +138,21 @@ export function describeCsvError(error: unknown): string {
 
 export function InstantLeakCheckPage(): React.ReactElement {
   const { navigate } = useAppRouter()
+  const handleLink = (event: React.MouseEvent<HTMLAnchorElement>, href: string): void => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+    event.preventDefault()
+    setMobileMenuOpen(false)
+    navigate(href)
+  }
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [dragging, setDragging] = useState(false)
   const [showExportGuide, setShowExportGuide] = useState(false)
@@ -209,9 +224,9 @@ export function InstantLeakCheckPage(): React.ReactElement {
     <div className="tac-canvas relative min-h-screen overflow-x-clip">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090E1A]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <button
-            type="button"
-            onClick={() => navigate('/')}
+          <a
+            href="/"
+            onClick={event => handleLink(event, '/')}
             className="flex shrink-0 items-center gap-2 text-left focus-visible:outline-none"
             aria-label="Loose Ends OS Home"
           >
@@ -221,7 +236,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
             <span className="inline-flex sm:hidden">
               <BrandLogo variant="mark" surface="dark" height={40} />
             </span>
-          </button>
+          </a>
 
           <div className="flex items-center gap-2">
             <button
@@ -243,36 +258,36 @@ export function InstantLeakCheckPage(): React.ReactElement {
               {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
             <div className="hidden items-center gap-4 text-sm font-semibold text-slate-300 md:flex">
-              <button type="button" onClick={() => navigate('/')} className="hover:text-white">
+              <a href="/" onClick={event => handleLink(event, '/')} className="hover:text-white">
                 Home
-              </button>
-              <button type="button" onClick={() => navigate('/demo')} className="hover:text-white">
+              </a>
+              <a href="/demo" onClick={event => handleLink(event, '/demo')} className="hover:text-white">
                 Demo
-              </button>
+              </a>
               <a href="/#pricing" className="hover:text-white">
                 Pricing
               </a>
-              <button type="button" onClick={() => navigate('/dashboard')} className="hover:text-white">
+              <a href="/dashboard" onClick={event => handleLink(event, '/dashboard')} className="hover:text-white">
                 Sign in
-              </button>
+              </a>
             </div>
           </div>
         </div>
         {mobileMenuOpen ? (
           <div id="check-mobile-nav" className="border-t border-slate-800 bg-[#0A1628] px-4 py-4 md:hidden">
             <div className="flex flex-col gap-1 text-sm font-medium text-slate-200">
-              <button type="button" onClick={() => { setMobileMenuOpen(false); navigate('/') }} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              <a href="/" onClick={event => handleLink(event, '/')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Home
-              </button>
-              <button type="button" onClick={() => { setMobileMenuOpen(false); navigate('/demo') }} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              </a>
+              <a href="/demo" onClick={event => handleLink(event, '/demo')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Demo
-              </button>
+              </a>
               <a href="/#pricing" onClick={() => setMobileMenuOpen(false)} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Pricing
               </a>
-              <button type="button" onClick={() => { setMobileMenuOpen(false); navigate('/dashboard') }} className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5">
+              <a href="/dashboard" onClick={event => handleLink(event, '/dashboard')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Sign in
-              </button>
+              </a>
             </div>
           </div>
         ) : null}
@@ -549,7 +564,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                   </div>
 
                   <div className="space-y-2">
-                    {PUBLIC_PRICING_TIERS.map(offer => (
+                    {PUBLIC_PRICING_TIERS.filter(offer => offer.key !== 'check').map(offer => (
                       <div
                         key={offer.key}
                         className="flex flex-col gap-2 rounded-xl border border-white/10 bg-[#0B1220]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"

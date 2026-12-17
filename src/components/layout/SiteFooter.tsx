@@ -15,6 +15,37 @@ const TRUST_LINKS = [
   { label: 'Terms of service', path: '/terms' },
 ] as const
 
+/**
+ * Intercept plain left-clicks for SPA navigation while leaving modified clicks
+ * (Cmd/Ctrl/Shift/Alt), middle-clicks, and the native href (Copy Link, open in
+ * new tab) untouched.
+ */
+function handleLink(
+  event: React.MouseEvent<HTMLAnchorElement>,
+  href: string,
+  navigate: (to: string) => void,
+): void {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+  const url = new URL(href, window.location.origin)
+  if (url.origin !== window.location.origin) return
+  event.preventDefault()
+  navigate(`${url.pathname}${url.search}`)
+  if (url.hash) {
+    window.requestAnimationFrame(() => {
+      document.querySelector(url.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+}
+
 /** Global public footer: product, trust routes, and contact. */
 export function SiteFooter(): React.ReactElement {
   const { navigate } = useAppRouter()
@@ -44,17 +75,21 @@ export function SiteFooter(): React.ReactElement {
             <ul className="mt-2.5 space-y-1.5">
               {PRODUCT_LINKS.map(link => (
                 <li key={link.path}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(link.path)}
-                    className="text-left text-xs text-slate-400 transition hover:text-white"
+                  <a
+                    href={link.path}
+                    onClick={event => handleLink(event, link.path, navigate)}
+                    className="text-xs text-slate-400 transition hover:text-white"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
               <li>
-                <a href="/#pricing" className="text-xs text-slate-400 transition hover:text-white">
+                <a
+                  href="/#pricing"
+                  onClick={event => handleLink(event, '/#pricing', navigate)}
+                  className="text-xs text-slate-400 transition hover:text-white"
+                >
                   Pricing
                 </a>
               </li>
@@ -66,13 +101,13 @@ export function SiteFooter(): React.ReactElement {
             <ul className="mt-2.5 space-y-1.5">
               {TRUST_LINKS.map(link => (
                 <li key={link.path}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(link.path)}
-                    className="text-left text-xs text-slate-400 transition hover:text-white"
+                  <a
+                    href={link.path}
+                    onClick={event => handleLink(event, link.path, navigate)}
+                    className="text-xs text-slate-400 transition hover:text-white"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -95,14 +130,14 @@ export function SiteFooter(): React.ReactElement {
                 Parkersburg, WV
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => navigate('/dashboard')}
+                <a
+                  href="/dashboard"
+                  onClick={event => handleLink(event, '/dashboard', navigate)}
                   className="inline-flex items-center gap-1 font-semibold text-slate-300 transition hover:text-white"
                 >
                   Open the Command Center
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </button>
+                </a>
               </li>
             </ul>
           </div>

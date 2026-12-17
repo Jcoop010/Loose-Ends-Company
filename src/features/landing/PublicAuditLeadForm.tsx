@@ -296,7 +296,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
               aria-expanded={showExportGuide}
               aria-controls="qb-export-guide"
               onClick={() => setShowExportGuide(prev => !prev)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:border-[#EA580C]/60 hover:text-[#EA580C] transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:border-[#EA580C]/60 hover:text-[#9A3412] transition"
             >
               <span>How to export from QuickBooks in 3 clicks (anonymized)</span>
               <ChevronDown
@@ -307,7 +307,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
             <button
               type="button"
               onClick={handleDownloadSampleCsv}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#EA580C]/40 bg-[#FFF3EE] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#EA580C]/40 bg-[#FFF3EE] px-2.5 py-1 text-[11px] font-semibold text-[#FF9F7A] hover:border-[#FF9F7A]/70 hover:bg-[#EA580C]/25 hover:text-white transition"
             >
               <Download className="h-3 w-3" aria-hidden="true" />
               <span>Download Sample 3-Column CSV Template</span>

@@ -635,7 +635,7 @@ export function analyzeShadowCsv(
     if (hasMatchingInvoice) continue
 
     const refLabel = row.reference || `Row-${row.row_number}`
-    const proofSummary = `Accepted quote ${refLabel} for ${row.counterparty} ($${formatExactDollars(billableCents)} / ${billableCents.toLocaleString('en-US')} cents) has 0 matching invoice rows.`
+    const proofSummary = `Accepted quote ${refLabel} for ${row.counterparty} ($${formatExactDollars(billableCents)} · integer cents verified) has 0 matching invoice rows.`
 
     findings.push({
       id: `sf_quote_${row.row_number}`,
@@ -677,7 +677,7 @@ export function analyzeShadowCsv(
       row.due_date !== null && row.due_date < asOfDate ? diffUtcDays(asOfDate, row.due_date) : 1
     const refLabel = row.reference || `Row-${row.row_number}`
     const dueLabel = row.due_date ?? 'unspecified due date'
-    const proofSummary = `Invoice ${refLabel} for ${row.counterparty} (${daysOverdue}d past due since ${dueLabel}) leaves $${formatExactDollars(openCents)} (${openCents.toLocaleString('en-US')} cents) uncollected.`
+    const proofSummary = `Invoice ${refLabel} for ${row.counterparty} (${daysOverdue}d past due since ${dueLabel}) leaves $${formatExactDollars(openCents)} (integer cents verified) uncollected.`
 
     findings.push({
       id: `sf_ar_${row.row_number}`,
@@ -732,7 +732,7 @@ export function analyzeShadowCsv(
       duplicateRowNumbers.add(candidate.row_number)
       const dupRef = candidate.reference || `Row-${candidate.row_number}`
       const origRef = anchor.reference || `Row-${anchor.row_number}`
-      const dupProof = `Duplicate charge ${dupRef} (${candidate.date ?? 'same import'}) matches ${origRef} (${anchor.date ?? 'same import'}) for ${candidate.counterparty} within ${daysApart}d: +$${formatExactDollars(candidate.abs_amount_cents)} (${candidate.abs_amount_cents.toLocaleString('en-US')} cents).`
+      const dupProof = `Duplicate charge ${dupRef} (${candidate.date ?? 'same import'}) matches ${origRef} (${anchor.date ?? 'same import'}) for ${candidate.counterparty} within ${daysApart}d: +$${formatExactDollars(candidate.abs_amount_cents)} (integer cents verified).`
 
       findings.push({
         id: `sf_dup_${candidate.row_number}`,
@@ -793,7 +793,7 @@ export function analyzeShadowCsv(
 
     const annualizedImpactCents = monthlyDeltaCents * 12
     const pctIncreaseBps = Math.round((monthlyDeltaCents * 10000) / baselineCents)
-    const creepProof = `${latest.counterparty} rose from $${formatExactDollars(baselineCents)}/mo (${baselineCents.toLocaleString('en-US')}c) on ${prior.date} to $${formatExactDollars(latestCents)}/mo (${latestCents.toLocaleString('en-US')}c) on ${latest.date}: +$${formatExactDollars(monthlyDeltaCents)}/mo x 12 = $${formatExactDollars(annualizedImpactCents)}/yr (${annualizedImpactCents.toLocaleString('en-US')} cents).`
+    const creepProof = `${latest.counterparty} rose from $${formatExactDollars(baselineCents)}/mo on ${prior.date} to $${formatExactDollars(latestCents)}/mo on ${latest.date}: +$${formatExactDollars(monthlyDeltaCents)}/mo x 12 = $${formatExactDollars(annualizedImpactCents)}/yr (integer cents verified).`
 
     findings.push({
       id: `sf_creep_${latest.row_number}`,
