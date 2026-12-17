@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react'
-import { ArrowRight, Camera, Menu, Play, ShieldCheck, X } from 'lucide-react'
+import { ArrowRight, Menu, Play, ShieldCheck, X } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
 import { BrandLogo } from '../../components/ui/BrandLogo'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { FaqSection } from './FaqSection'
 import { HeroCommandCenter } from './HeroCommandCenter'
+import { HeroFilamentCanvas } from './HeroFilamentCanvas'
 import { LeakPaybackEstimator } from './LeakPaybackEstimator'
 import { PricingSection } from './PricingSection'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
@@ -12,6 +13,7 @@ import { ExecutiveLightBento, SpotlightDarkBand } from './LivingBento'
 import { Eyebrow, GrainOverlay, StudioGlow, TacticalPanel } from '../../components/ui/tactical'
 
 const HERO_HEADLINE = 'Audit unbilled revenue before changing a single workflow.'
+const CONVERGENCE_HEADLINE = 'Find the revenue your ERP missed.'
 
 const WHY_ITEMS = [
   {
@@ -200,9 +202,10 @@ export function LandingPage(): React.ReactElement {
         <section
           ref={heroRef}
           onPointerMove={handleHeroPointer}
-          className="relative overflow-hidden border-b border-white/10"
+          className="relative overflow-hidden border-b border-white/10 bg-[#060B14]"
         >
           <StudioGlow />
+          <HeroFilamentCanvas />
           <div aria-hidden="true" className="hero-telemetry">
             <span className="hero-telemetry-grid" />
             <div className="hero-telemetry-labels">
@@ -216,38 +219,30 @@ export function LandingPage(): React.ReactElement {
           <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
             <div className="lg:col-span-7">
               <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Read-only revenue leak audit</Eyebrow>
-              <h1 className="tac-display mt-4 max-w-3xl text-white">{HERO_HEADLINE}</h1>
+              <h1 className="tac-display mt-4 max-w-3xl text-white">{CONVERGENCE_HEADLINE}</h1>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-                Find unbilled completed jobs, missed change orders, overdue invoices, and vendor
-                creep across QuickBooks and your field-service export. No migration. No bank login.
-                Your live books stay untouched.
+                {HERO_HEADLINE} Find unbilled completed jobs, missed change orders, overdue
+                invoices, and vendor creep across QuickBooks and your field-service export. No
+                migration. No bank login. Your live books stay untouched.
               </p>
 
-              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:flex-wrap">
                 <button
                   type="button"
                   onClick={() => navigate('/check')}
                   onPointerMove={handleSpecularMove}
-                  className="specular-cta exec-btn-primary !text-sm"
+                  className="specular-cta exec-btn-primary !rounded-full !px-6 !text-sm"
                 >
-                  Run Free Check
+                  Run Free 60-Second Leak Check
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/demo')}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-white/30 hover:bg-white/[0.06]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-slate-300 underline underline-offset-4 transition hover:text-white"
                 >
-                  <Play className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   See the demo
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/field-copilot')}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#F97316]/30 bg-[#F97316]/[0.08] px-5 py-3 text-sm font-semibold text-[#FFB089] transition hover:bg-[#F97316]/15 hover:text-white"
-                >
-                  <Camera className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Open Field Co-Pilot
                 </button>
               </div>
 

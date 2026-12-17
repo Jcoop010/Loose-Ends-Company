@@ -82,10 +82,171 @@ const LEAK_ITEMS: readonly LeakItem[] = [
 const TOTAL_FLAGGED_CENTS = LEAK_ITEMS.reduce((sum, item) => sum + item.amountCents, 0)
 
 type LedgerState = 'pending' | 'approved' | 'undone'
+type RecoveryState = 'pending' | 'approved' | 'undone'
 
 const LEDGER_AMOUNT_CENTS = 245_000
 const LEDGER_DRAFT =
   'Hi Mercer Family Dental, invoice INV-3188 for $2,450.00 is 22 days past due. Reply here and I will resend the secure payment link.'
+
+const RAW_BACK_OFFICE = [
+  'from: dispatch@oakwooddental · re: rtu-2 cap thing · [IMG_4471.heic]',
+  'INV1884,paid?,1180.00,,Mercer (dup?)',
+  'Q204 harborview signed 4850 ! invoice??',
+] as const
+
+const RECOVERY_ROWS = [
+  { id: 'inv-3188', ref: 'INV-3188', party: 'Mercer Family Dental', amount: '$2,450.00' },
+  { id: 'dup-1884', ref: 'DUP-1884', party: 'Duplicate vendor charge', amount: '$1,180.00' },
+  { id: 'q-204', ref: 'Q-204', party: 'Harborview signed quote', amount: '$4,850.00' },
+] as const
+
+type RecoveryRow = (typeof RECOVERY_ROWS)[number]
+
+/**
+ * Tactile Before/After switch: raw contractor inbox + CSV noise snaps into
+ * auditable recovery lines with working inline Approve / 1-Click Undo.
+ */
+function ConvergenceDeck(): React.ReactElement {
+  const [mode, setMode] = useState<'before' | 'after'>('before')
+  const [states, setStates] = useState<Record<string, RecoveryState>>({})
+  const [trail, setTrail] = useState<string[]>([])
+
+  const apply = (row: RecoveryRow, next: RecoveryState, message: string): void => {
+    setStates(previous => ({ ...previous, [row.id]: next }))
+    setTrail(previous => [message, ...previous].slice(0, 2))
+  }
+
+  const stateFor = (id: string): RecoveryState => states[id] ?? 'pending'
+
+  return (
+    <div className="mb-3 rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-2.5">
+      <div
+        role="group"
+        aria-label="Back office convergence mode"
+        className="grid grid-cols-2 gap-1 rounded-lg bg-slate-900/80 p-1"
+      >
+        <button
+          type="button"
+          aria-pressed={mode === 'before'}
+          onClick={() => setMode('before')}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-bold transition active:scale-[0.98] ${
+            mode === 'before'
+              ? 'bg-slate-700 text-white shadow-sm'
+              : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${mode === 'before' ? 'bg-amber-400' : 'bg-slate-600'}`}
+          />
+          Before: Raw Back Office
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === 'after'}
+          onClick={() => setMode('after')}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-bold transition active:scale-[0.98] ${
+            mode === 'after'
+              ? 'bg-[#F97316] text-[#0B1220] shadow-sm'
+              : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${mode === 'after' ? 'bg-[#0B1220]' : 'bg-slate-600'}`}
+          />
+          After: Loose Ends OS Active
+        </button>
+      </div>
+
+      {mode === 'before' ? (
+        <ul className="mt-2 space-y-1 font-mono text-[10.5px] leading-snug">
+          {RAW_BACK_OFFICE.map(row => (
+            <li
+              key={row}
+              className="flex items-start gap-1.5 rounded-md border border-slate-700/50 bg-slate-900/50 px-2 py-1.5 text-slate-400"
+            >
+              <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-amber-400" aria-hidden="true" />
+              <span className="min-w-0 break-all">{row}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="mt-2 space-y-1.5">
+          {RECOVERY_ROWS.map(row => {
+            const state = stateFor(row.id)
+            return (
+              <li
+                key={row.id}
+                className="rounded-md border border-[#F97316]/25 bg-[#F97316]/[0.06] px-2 py-1.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+                  <span className="text-[11px] font-bold text-white">
+                    {row.ref} · {row.party}
+                  </span>
+                  <span className="text-[11px] font-bold text-[#FFB089] tabular-nums">
+                    {row.amount}
+                  </span>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  {state === 'pending' ? (
+                    <button
+                      type="button"
+                      onClick={() => apply(row, 'approved', `Approved ${row.ref} · ${row.amount} queued`)}
+                      className="inline-flex items-center gap-1 rounded border border-emerald-400/40 bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold text-emerald-200 transition hover:bg-emerald-400/25"
+                    >
+                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                      Approve
+                    </button>
+                  ) : null}
+                  {state === 'approved' ? (
+                    <button
+                      type="button"
+                      onClick={() => apply(row, 'undone', `1-Click Undo ${row.ref} · snapshot restored`)}
+                      className="inline-flex items-center gap-1 rounded border border-[#F97316]/45 bg-[#F97316]/15 px-2 py-0.5 text-[10px] font-bold text-[#FFB089] transition hover:bg-[#F97316]/25"
+                    >
+                      <Undo2 className="h-3 w-3" aria-hidden="true" />
+                      1-Click Undo
+                    </button>
+                  ) : null}
+                  {state === 'undone' ? (
+                    <button
+                      type="button"
+                      onClick={() => apply(row, 'pending', `Restored ${row.ref} to owner review`)}
+                      className="inline-flex items-center gap-1 rounded border border-slate-600 bg-slate-800/70 px-2 py-0.5 text-[10px] font-bold text-slate-200 transition hover:bg-slate-700"
+                    >
+                      <Undo2 className="h-3 w-3" aria-hidden="true" />
+                      Restore
+                    </button>
+                  ) : null}
+                  <span
+                    className={`tac-chip ${
+                      state === 'approved'
+                        ? 'tac-chip-emerald'
+                        : state === 'undone'
+                          ? ''
+                          : 'tac-chip-amber'
+                    }`}
+                  >
+                    {state === 'approved'
+                      ? 'Approved · logged'
+                      : state === 'undone'
+                        ? 'Reversed'
+                        : 'Needs owner'}
+                  </span>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+
+      <p className="mt-2 min-h-[14px] font-mono text-[10px] text-slate-500" aria-live="polite">
+        {trail[0] ?? 'Every line stays reversible until the owner clears it.'}
+      </p>
+    </div>
+  )
+}
 
 function LeakRadarPreview(): React.ReactElement {
   const [selectedId, setSelectedId] = useState<string>(LEAK_ITEMS[0].id)
@@ -356,6 +517,8 @@ export function HeroCommandCenter(): React.ReactElement {
           Sample data
         </span>
       </div>
+
+      <ConvergenceDeck />
 
       <div
         role="tablist"
