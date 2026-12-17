@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   Boxes,
   Calculator,
+  Camera,
   CalendarClock,
   CheckCircle2,
   FileSpreadsheet,
@@ -270,6 +271,34 @@ export function DemoWorkspacePage(): React.ReactElement {
            ================================================================ */}
         {section === 'command' ? (
           <div className="space-y-6">
+            <section
+              aria-label="Live Field Camera and Voice Co-Pilot demo"
+              className="flex flex-col gap-3 rounded-xl border border-[#FF7849]/30 bg-[#101f2f] p-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF7849]/30 bg-[#F2541B]/10 text-[#FF7849]">
+                  <Camera className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-white">
+                    Live Field Camera &amp; Voice Co-Pilot
+                  </h3>
+                  <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-slate-400">
+                    Try the field workflow with a real camera or the simulated walkthrough:
+                    rolling captions, staged estimate lines, 1-click undo, and a human approval
+                    gate before anything reaches a customer.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/field-copilot')}
+                className="exec-btn-primary touch-target shrink-0 !text-xs"
+              >
+                Open Field Co-Pilot
+              </button>
+            </section>
+
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               <MetricCard
                 label="Documented Leaks"

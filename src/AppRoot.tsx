@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { AppShell } from './components/shell/AppShell'
 import { AuthGate } from './components/shell/AuthGate'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
@@ -28,6 +28,14 @@ import { SnapRoutePage } from './features/snap-route/SnapRoutePage'
 import { DemoStoreProvider } from './state/DemoStoreContext'
 import { RouterProvider, useAppRouter } from './state/RouterContext'
 import { SessionProvider } from './state/SessionContext'
+
+// The Field Co-Pilot pulls in the Gemini Live SDK, so keep it out of the
+// initial bundle and load it only when /field-copilot is opened.
+const FieldCopilot = React.lazy(() =>
+  import('./features/field-copilot/FieldCopilot').then(module => ({
+    default: module.FieldCopilot,
+  })),
+)
 
 function AuthenticatedWorkspaceSwitch(): React.ReactElement {
   const { section } = useAppRouter()
@@ -84,6 +92,20 @@ function RoutedApplication(): React.ReactElement {
 
   if (topRoute === 'calculator') {
     return <CalculatorPage />
+  }
+
+  if (topRoute === 'field') {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-[var(--surface-canvas)] text-sm text-slate-400">
+            Loading Field Co-Pilot…
+          </div>
+        }
+      >
+        <FieldCopilot />
+      </Suspense>
+    )
   }
 
   if (topRoute === 'portal' && portalToken) {

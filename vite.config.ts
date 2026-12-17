@@ -1,8 +1,61 @@
-import { defineConfig } from 'vite'
+import type { ServerResponse } from 'node:http'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { mintLiveToken } from './api/_lib/liveToken.mjs'
+
+function sendJson(res: ServerResponse, status: number, body: unknown): void {
+  res.statusCode = status
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  res.setHeader('Cache-Control', 'no-store')
+  res.end(JSON.stringify(body))
+}
+
+/**
+ * Serves the Vercel serverless `api/live-token` function during `vite dev`, so
+ * the live field co-pilot can be exercised locally without `vercel dev`.
+ * GEMINI_API_KEY is read from `.env.local` on the server side only.
+ */
+function liveTokenDevApi(): Plugin {
+  return {
+    name: 'loose-ends-live-token-dev-api',
+    configureServer(server) {
+      server.middlewares.use('/api/live-token', (req, res) => {
+        void (async () => {
+          if (req.method !== 'POST') {
+            sendJson(res, 405, { error: 'Use POST to mint a live session token.' })
+            return
+          }
+
+          const env = loadEnv(server.config.mode, process.cwd(), '')
+          const apiKey = env.GEMINI_API_KEY || process.env.GEMINI_API_KEY
+          if (!apiKey) {
+            sendJson(res, 503, {
+              error:
+                'GEMINI_API_KEY is not configured in this environment. Run the simulated field walkthrough instead.',
+              demoFallback: true,
+            })
+            return
+          }
+
+          try {
+            const payload = await mintLiveToken(apiKey)
+            sendJson(res, 200, payload)
+          } catch (error) {
+            console.error('[live-token:dev] failed to mint ephemeral token:', error)
+            sendJson(res, 502, {
+              error:
+                'The live co-pilot could not start a session right now. Run the simulated field walkthrough instead.',
+              demoFallback: true,
+            })
+          }
+        })()
+      })
+    },
+  }
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), liveTokenDevApi()],
   build: {
     rollupOptions: {
       output: {

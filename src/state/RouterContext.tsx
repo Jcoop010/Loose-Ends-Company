@@ -17,7 +17,7 @@ export type DashboardSection =
   | 'autopilot'
   | 'capture'
 
-export type AppTopRoute = 'landing' | 'check' | 'calculator' | 'demo' | 'dashboard' | 'portal' | 'terms' | 'privacy' | 'security'
+export type AppTopRoute = 'landing' | 'check' | 'calculator' | 'field' | 'demo' | 'dashboard' | 'portal' | 'terms' | 'privacy' | 'security'
 
 export const DASHBOARD_ROUTES: Record<DashboardSection, string> = {
   command: '/dashboard',
@@ -82,6 +82,16 @@ export function parseAppLocation(pathname: string, search = ''): ParsedRoute {
       pathname: cleanPath,
       search,
       topRoute: 'calculator',
+      section: 'command',
+      portalToken: null,
+    }
+  }
+
+  if (cleanPath === '/field-copilot' || cleanPath.startsWith('/field-copilot/')) {
+    return {
+      pathname: cleanPath,
+      search,
+      topRoute: 'field',
       section: 'command',
       portalToken: null,
     }

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Boxes,
   CalendarClock,
+  Camera,
   ClipboardList,
   FileSpreadsheet,
   RefreshCw,
@@ -345,6 +346,36 @@ export function CommandCenterPage(): React.ReactElement {
           {refreshing ? 'Syncing Ledger…' : 'Refresh Ledger'}
         </button>
       </div>
+
+      {/* Field Co-Pilot entry point */}
+      <section
+        aria-label="Live Field Camera and Voice Co-Pilot"
+        className="flex flex-col gap-3 rounded-xl border border-[#FF7849]/25 bg-[linear-gradient(120deg,#101f2f,#152536)] p-4 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF7849]/30 bg-[#F2541B]/10 text-[#FF7849]">
+            <Camera className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="flex flex-wrap items-center gap-2 text-sm font-bold text-white">
+              Live Field Camera &amp; Voice Co-Pilot
+              <Badge tone="brand">Field-ready</Badge>
+            </h2>
+            <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-slate-400">
+              Walk the jobsite with camera + voice. Estimate lines, field notes, and change orders
+              are staged for your approval — never sent on their own.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate('/field-copilot')}
+          className="exec-btn-primary touch-target shrink-0 !text-xs"
+        >
+          Open Field Co-Pilot
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </section>
 
       {error ? (
         <div
