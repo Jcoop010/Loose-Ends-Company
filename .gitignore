@@ -9,3 +9,5 @@ supabase/.temp/
 .video-build/
 /video/
 debug.log
+.vercel
+.env*
