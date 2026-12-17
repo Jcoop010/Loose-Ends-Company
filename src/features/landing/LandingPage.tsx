@@ -21,7 +21,7 @@ import { PricingSection } from './PricingSection'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 import { Eyebrow, GrainOverlay, StudioGlow, TacticalPanel } from '../../components/ui/tactical'
 
-const HERO_HEADLINE = 'Prove it before you switch.'
+const HERO_HEADLINE = 'Audit unbilled revenue before changing a single workflow.'
 
 const FIVE_PILLARS = [
   {
@@ -57,7 +57,7 @@ const FIVE_PILLARS = [
     title: 'Agent Ledger',
     icon: Boxes,
     summary:
-      'Every automated action is logged, reversible with 1-Click Undo, and held until you approve it. Nothing goes to a customer without your say-so.',
+      'Every automated action is logged, reversible with 1-Click Undo, and held until you approve it. Nothing goes to a customer without explicit owner approval.',
   },
   {
     step: '06',
@@ -79,7 +79,7 @@ const WHY_ITEMS = [
   },
   {
     title: 'Approval before action',
-    body: 'Drafts wait for you. Customer messages, money actions, and follow-ups do not leave the building without your say-so.',
+    body: 'Drafts wait for you. Customer messages, money actions, and follow-ups do not leave the building without explicit owner approval.',
   },
 ] as const
 
@@ -395,7 +395,7 @@ export function LandingPage(): React.ReactElement {
                 href="#audit"
                 className="shrink-0 font-bold text-emerald-200 underline underline-offset-4 hover:text-white"
               >
-                Get My Free 48-Hour Leak Audit
+                Request a 48-Hour Read-Only Diagnostic
               </a>
             </div>
           </div>
@@ -410,7 +410,7 @@ export function LandingPage(): React.ReactElement {
               align="center"
               eyebrow="48-HOUR READ-ONLY AUDIT"
               title="Bring one export. Leave with the leaks."
-              body="Drop a CSV for a local preview, or send the form for a manual read-only review."
+              body="Attach an optional anonymized CSV (sent over encrypted HTTPS for manual review) — or use /check for 100% browser-local scanning."
             />
             <div className="mt-8">
               <PublicAuditLeadForm />

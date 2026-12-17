@@ -364,7 +364,7 @@ export function AuthGate({
               Operations, closed cleanly.
             </div>
             <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">
-              Tie up every loose end.
+              Loose Ends OS — Read-only revenue reconciliation & operations control
             </h1>
             <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
               Quotes, scheduling, inventory, invoices, and collections in one secure workspace.

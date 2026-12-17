@@ -14,7 +14,7 @@ assert.ok(
 )
 
 // One offer: primary CTA leads to the Free 48-Hour QuickBooks Leak Audit ($500+ found or $0).
-assert.match(landingPage, /Get My Free 48-Hour Leak Audit/)
+assert.match(landingPage, /Request a 48-Hour Read-Only Diagnostic/)
 assert.match(landingPage, /href="#audit"/)
 assert.match(landingPage, /\$500\+ in real, collectable leaks in 48 hours/)
 assert.doesNotMatch(landingPage, /Free 10-Minute|Request a Demo \/ Leak ROI|Loose Ends Co\./)

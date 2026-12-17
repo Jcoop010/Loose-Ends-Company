@@ -40,7 +40,7 @@ export function FaqSection({ id = 'faq' }: { id?: string }): React.ReactElement 
     <section id={id} aria-labelledby={`${id}-heading`} className="border-b border-white/10">
       <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Straight answers</Eyebrow>
+          <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Technical &amp; Operational FAQ</Eyebrow>
           <h2 id={`${id}-heading`} className="tac-display-sm mt-3 text-white">
             QuickBooks leaks, read-only audits, and the 2026 1099-NEC threshold
           </h2>

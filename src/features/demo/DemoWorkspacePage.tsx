@@ -1342,7 +1342,7 @@ export function DemoWorkspacePage(): React.ReactElement {
                       Print Operations Binder
                     </button>
                     <Badge tone="brand" className="whitespace-nowrap">
-                      grok-4.7 · 17 MCP Tools
+                      Approval-Gated Automation · 17 Audited Actions
                     </Badge>
                   </div>
                 </div>

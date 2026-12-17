@@ -421,7 +421,7 @@ export function FieldCopilot(): React.ReactElement {
   const placeholderCopy = (() => {
     if (mode === 'connecting') {
       return {
-        title: 'Opening field optic',
+        title: 'Opening Field Capture',
         body: 'Requesting camera and microphone, then minting a single-use live token.',
       }
     }
@@ -438,7 +438,7 @@ export function FieldCopilot(): React.ReactElement {
       }
     }
     return {
-      title: 'Field optic on standby',
+      title: 'Field Co-Pilot · Standby',
       body: 'Start a live camera + voice session, or run the simulated walkthrough to test the full approval loop.',
     }
   })()
@@ -545,7 +545,7 @@ export function FieldCopilot(): React.ReactElement {
                       ? facing === 'environment'
                         ? 'REAR CAM'
                         : 'FRONT CAM'
-                      : 'FIELD OPTIC'}
+                      : 'Field Capture'}
                   </span>
                   {mode === 'live' ? (
                     <span className="rounded border border-emerald-300/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-emerald-200">

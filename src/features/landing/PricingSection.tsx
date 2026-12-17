@@ -74,7 +74,7 @@ function PricingCard({ tier, index }: { tier: PublicPricingTier; index: number }
             </span>
           </p>
           <p className="mt-1 text-[10px] leading-relaxed text-slate-400">
-            Two months of the monthly plan back, locked for the year.
+            Founding 10 annual rate — $999/yr ($1,389 below standard monthly billing).
           </p>
         </div>
       ) : null}

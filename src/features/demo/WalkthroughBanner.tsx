@@ -15,7 +15,7 @@ const WALKTHROUGH_STEPS: WalkthroughStep[] = [
     section: 'command',
     title: 'Find the leaks',
     instruction:
-      'Review unpaid invoices, stalled quotes, and an unbilled cooler repair for Oak Street Bakery. Turn any of them into a follow-up task in one click.',
+      'Review unpaid invoices, stalled quotes, and an unbilled cooler repair for Grant Calloway. Turn any of them into a follow-up task in one click.',
   },
   {
     number: 2,

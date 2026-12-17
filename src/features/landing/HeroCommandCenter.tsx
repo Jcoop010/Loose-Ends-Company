@@ -83,9 +83,9 @@ const TOTAL_FLAGGED_CENTS = LEAK_ITEMS.reduce((sum, item) => sum + item.amountCe
 
 type LedgerState = 'pending' | 'approved' | 'undone'
 
-const LEDGER_AMOUNT_CENTS = 162_000
+const LEDGER_AMOUNT_CENTS = 245_000
 const LEDGER_DRAFT =
-  'Hi Mercer Family Dental, invoice INV-3188 for $1,620.00 is 22 days past due. Reply here and I will resend the secure payment link.'
+  'Hi Mercer Family Dental, invoice INV-3188 for $2,450.00 is 22 days past due. Reply here and I will resend the secure payment link.'
 
 function LeakRadarPreview(): React.ReactElement {
   const [selectedId, setSelectedId] = useState<string>(LEAK_ITEMS[0].id)

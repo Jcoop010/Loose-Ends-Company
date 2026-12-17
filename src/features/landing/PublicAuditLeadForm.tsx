@@ -174,7 +174,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[11px] text-slate-700 leading-relaxed">
-        <span className="font-semibold text-slate-900">Confidential &amp; Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. A CSV dropped here is submitted over encrypted HTTPS for manual audit review; /check stays entirely in your browser. We never email or text your customers without your explicit 1-tap approval.
+        <span className="font-semibold text-slate-900">Confidential & Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. A CSV dropped here is submitted over encrypted HTTPS for manual audit review; /check stays entirely in your browser. We never email or text your customers without your explicit 1-tap approval.
       </div>
 
       {error ? (
@@ -272,7 +272,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-problem" className="exec-label">
-          Where do jobs or invoices slip through the cracks today? (Optional)
+          Which billing or reconciliation gaps are highest priority? (Optional)
         </label>
         <textarea
           id="lead-problem"
@@ -369,7 +369,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
         className="exec-btn-primary w-full touch-target"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        {submitting ? 'Submitting audit request…' : 'Get My Free 48-Hour Leak Audit'}
+        {submitting ? 'Submitting audit request…' : 'Request a 48-Hour Read-Only Diagnostic'}
       </button>
     </form>
   )

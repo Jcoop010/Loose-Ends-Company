@@ -113,14 +113,14 @@ export function parseMoneyToCents(raw: string | number | null | undefined): numb
     return 0
   }
 
-  let working = input
+  // Strip currency symbols/separators first so "$ (250.00)" reads as a credit.
+  let working = input.replace(/[$€£¥,\s]/g, '')
   let sign = 1
   if (working.startsWith('(') && working.endsWith(')')) {
     sign = -1
     working = working.slice(1, -1).trim()
   }
 
-  working = working.replace(/[$€£¥,\s]/g, '')
   if (!working) return 0
 
   if (working.startsWith('-')) {
@@ -128,6 +128,11 @@ export function parseMoneyToCents(raw: string | number | null | undefined): numb
     working = working.slice(1)
   } else if (working.startsWith('+')) {
     working = working.slice(1)
+  }
+  // Accounting trailing-minus, e.g. "250.00-".
+  if (working.endsWith('-')) {
+    sign *= -1
+    working = working.slice(0, -1)
   }
 
   const dotIdx = working.indexOf('.')
