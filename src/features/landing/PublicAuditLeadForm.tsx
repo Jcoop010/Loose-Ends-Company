@@ -124,7 +124,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div
         role="status"
         aria-live="polite"
-        className="exec-surface p-6 sm:p-8 border-emerald-300 bg-emerald-50/40"
+        className="tac-panel border-emerald-400/30 p-6 sm:p-8"
       >
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
@@ -158,7 +158,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="exec-surface p-6 sm:p-8 space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="tac-panel space-y-4 p-6 sm:p-8">
       <div className="flex items-center gap-2.5">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
           <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
@@ -174,7 +174,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[11px] text-slate-700 leading-relaxed">
-        <span className="font-semibold text-slate-900">Confidential & Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. We never email or text your customers without your explicit 1-tap approval.
+        <span className="font-semibold text-slate-900">Confidential &amp; Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. A CSV dropped here is submitted over encrypted HTTPS for manual audit review; /check stays entirely in your browser. We never email or text your customers without your explicit 1-tap approval.
       </div>
 
       {error ? (

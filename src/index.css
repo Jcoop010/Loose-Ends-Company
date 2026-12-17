@@ -650,6 +650,223 @@
   color: #fefefe;
 }
 
+/* ---------------------------------------------------------------------------
+ * Tactical studio system
+ * Deep obsidian canvas, machined slate panels, signal orange, telemetry
+ * emerald/amber. Used by the homepage, /check, and the trust routes.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .tac-canvas {
+    background-color: #090E1A;
+    color: #E7EDF5;
+  }
+
+  .tac-panel {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background:
+      linear-gradient(180deg, rgba(21, 32, 50, 0.94) 0%, rgba(16, 24, 41, 0.98) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 24px 60px -38px rgba(0, 0, 0, 0.9);
+  }
+
+  .tac-panel-flat {
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(16, 24, 41, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .tac-spotlight {
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .tac-spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--tac-x, 50%) var(--tac-y, 0%),
+      rgba(249, 115, 22, 0.12),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .tac-spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .tac-spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tac-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #93A4B8;
+  }
+
+  .tac-eyebrow-lg {
+    font-size: 11px;
+  }
+
+  .tac-display {
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .tac-display-sm {
+    font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .tac-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+  }
+
+  .tac-blueprint-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .tac-hairline {
+    border-color: rgba(148, 163, 184, 0.16);
+  }
+
+  .tac-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.6);
+    padding: 0.2rem 0.55rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #C7D2E0;
+    white-space: nowrap;
+  }
+
+  .tac-chip-orange {
+    border-color: rgba(249, 115, 22, 0.4);
+    background: rgba(249, 115, 22, 0.12);
+    color: #FFB089;
+  }
+
+  .tac-chip-emerald {
+    border-color: rgba(16, 185, 129, 0.36);
+    background: rgba(16, 185, 129, 0.12);
+    color: #6EE7B7;
+  }
+
+  .tac-chip-amber {
+    border-color: rgba(245, 158, 11, 0.36);
+    background: rgba(245, 158, 11, 0.12);
+    color: #FCD34D;
+  }
+
+  .tac-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.35rem 0.5rem;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #93A4B8;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .tac-tab:hover {
+    color: #E7EDF5;
+    background: rgba(148, 163, 184, 0.08);
+  }
+
+  .tac-tab[aria-selected='true'] {
+    color: #FFB089;
+    background: rgba(249, 115, 22, 0.13);
+    border-color: rgba(249, 115, 22, 0.32);
+  }
+
+  .tac-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 26px;
+    background: transparent;
+    cursor: pointer;
+    accent-color: #F97316;
+  }
+
+  .tac-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F97316 var(--tac-fill, 50%), rgba(148, 163, 184, 0.22) var(--tac-fill, 50%));
+  }
+
+  .tac-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -7px;
+    height: 18px;
+    width: 18px;
+    border-radius: 999px;
+    border: 2px solid #FFB089;
+    background: #0B1220;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
+  }
+
+  .tac-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+  }
+
+  .tac-slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 999px;
+    background: #F97316;
+  }
+
+  .tac-slider::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    border: 2px solid #FFB089;
+    background: #0B1220;
+  }
+}
+
+
 /* Anchor targets land just below the 68px sticky header */
 [id] {
   scroll-margin-top: 68px;

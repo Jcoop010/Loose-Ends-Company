@@ -5,6 +5,7 @@ const { parseAppLocation } = loadSrcModule('src/state/RouterContext.tsx')
 const {
   SAMPLE_CONTRACTOR_THREE_COL_CSV,
   MAX_CHECK_CSV_BYTES,
+  describeCsvError,
   partitionLeakFindings,
   runLocalLeakCheck,
   validateCsvFile,
@@ -56,7 +57,57 @@ assert.match(
   /empty/,
 )
 
-// 6. Client-only & checkout path invariants on InstantLeakCheckPage
+// 6. Parser hardening: UTF-8 BOM, quoted commas, currency symbols,
+//    parenthesized negatives, blank rows, malformed headers and money cells.
+const bomCsv = [
+  '\uFEFFTransaction Type,Status,Amount',
+  'Estimate,Accepted,"$4,850.00"',
+  '',
+  '   ',
+  'Invoice,Overdue,($250.00)',
+  '',
+].join('\r\n')
+const bomResult = runLocalLeakCheck(bomCsv, 'bom-quoted.csv')
+assert.equal(bomResult.findings.length, 2)
+assert.equal(
+  bomResult.findings.find(finding => finding.category === 'unbilled_quote')?.amount_cents,
+  485_000,
+)
+assert.equal(
+  bomResult.findings.find(finding => finding.category === 'overdue_ar')?.amount_cents,
+  25_000,
+)
+assert.ok(bomResult.findings.every(finding => Number.isFinite(finding.amount_cents)))
+
+const { parseMoneyToCents } = loadSrcModule('src/lib/autonomousOs/shadowEngine.ts')
+assert.equal(parseMoneyToCents('$4,850.00'), 485_000)
+assert.equal(parseMoneyToCents('($250.00)'), -25_000)
+assert.equal(parseMoneyToCents('-89.99'), -8_999)
+assert.equal(parseMoneyToCents('1,200'), 120_000)
+assert.equal(parseMoneyToCents(''), 0)
+assert.equal(parseMoneyToCents('n/a'), 0)
+
+assert.throws(() => runLocalLeakCheck('Foo,Bar\n1,2', 'bad-header.csv'), /map required/i)
+assert.throws(
+  () => runLocalLeakCheck('Transaction Type,Amount\nInvoice,"unclosed\n', 'unclosed.csv'),
+  /unclosed/i,
+)
+assert.throws(() => runLocalLeakCheck('Transaction Type,Amount\n\n   \n', 'blank.csv'), /at least one transaction/i)
+assert.match(
+  describeCsvError(new Error('Malformed CSV: unclosed double-quoted field detected.')),
+  /closing quote/i,
+)
+try {
+  runLocalLeakCheck('Transaction Type,Amount\nInvoice,12.3.4', 'bad-money.csv')
+  assert.fail('expected malformed money to throw')
+} catch (error) {
+  const copy = describeCsvError(error)
+  assert.match(copy, /malformed values/i)
+  assert.match(copy, /amount/)
+  assert.equal(copy.includes('NaN'), false)
+}
+
+// 7. Client-only & checkout path invariants on InstantLeakCheckPage
 const pageSrc = readSrc('src/features/check/InstantLeakCheckPage.tsx')
 const pricingSrc = readSrc('src/lib/pricing.ts')
 assert.equal(/\bfetch\s*\(/.test(pageSrc), false, 'InstantLeakCheckPage must not call fetch()')

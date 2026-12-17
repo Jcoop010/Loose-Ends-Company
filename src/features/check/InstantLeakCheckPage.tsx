@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import {
+  AlertTriangle,
   ArrowRight,
   ChevronDown,
   Download,
@@ -12,14 +13,20 @@ import {
   X,
 } from 'lucide-react'
 import { BrandLogo } from '../../components/ui/BrandLogo'
+import { SiteFooter } from '../../components/layout/SiteFooter'
 import { FaqSection } from '../landing/FaqSection'
-import { PRICING_OFFERS } from '../../lib/pricing'
+import { PUBLIC_PRICING_TIERS } from '../../lib/pricing'
 import {
   analyzeShadowCsv,
   SHADOW_CATEGORY_LABELS,
   SHADOW_SOURCE_LABELS,
 } from '../../lib/autonomousOs/shadowEngine'
-import type { ShadowAnalysisResult, ShadowFinding, ShadowFindingCategory } from '../../lib/autonomousOs/types'
+import type {
+  ShadowAnalysisResult,
+  ShadowFinding,
+  ShadowFindingCategory,
+} from '../../lib/autonomousOs/types'
+import type { ShadowValidationError } from '../../lib/autonomousOs/shadowEngine'
 import { formatCents } from '../../lib/format'
 import { captureCheckFunnelEvent } from '../../lib/posthog'
 import { useAppRouter } from '../../state/RouterContext'
@@ -92,6 +99,43 @@ export function runLocalLeakCheck(
   return analyzeShadowCsv(csvText, { fileName })
 }
 
+interface CsvErrorLike extends Error {
+  code?: string
+  validationErrors?: ShadowValidationError[]
+}
+
+/**
+ * Turns parser exceptions into short, actionable owner-facing copy. Never
+ * includes the CSV contents, only the offending row/column shape.
+ */
+export function describeCsvError(error: unknown): string {
+  const err = error as CsvErrorLike | null
+  if (err && err.code === 'malformed_row') {
+    const issues = err.validationErrors ?? []
+    const first = issues
+      .slice(0, 3)
+      .map(issue => `row ${issue.rowNumber} ${issue.column}: ${issue.reason} ("${issue.rawValue}")`)
+    return `Some rows have malformed values (${issues.length} total). Fix ${first.join('; ')}${
+      issues.length > 3 ? '; …' : ''
+    } and re-upload. Nothing was uploaded.`
+  }
+
+  const message = error instanceof Error ? error.message : ''
+  if (/unclosed/i.test(message)) {
+    return 'One quoted field is missing its closing quote. Check that row and re-upload.'
+  }
+  if (/map required|header/i.test(message)) {
+    return 'Add a header row with Transaction Type and Amount (or Name and Amount). The 3-column template below is the fastest start.'
+  }
+  if (/at least one transaction/i.test(message)) {
+    return 'That CSV has a header but no transaction rows. Add at least one transaction and try again.'
+  }
+  return (
+    message ||
+    'Could not read that CSV. Include Transaction Type, Status, and Amount (or Name and Amount).'
+  )
+}
+
 export function InstantLeakCheckPage(): React.ReactElement {
   const { navigate } = useAppRouter()
   const fileInputRef = useRef<HTMLInputElement | null>(null)
@@ -114,11 +158,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
       captureCheckFunnelEvent('csv_uploaded', { source })
     } catch (err) {
       setResult(null)
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Could not read that CSV. Include Transaction Type, Status, and Amount (or Name and Amount).',
-      )
+      setError(describeCsvError(err))
     }
   }
 
@@ -166,8 +206,8 @@ export function InstantLeakCheckPage(): React.ReactElement {
     : []
 
   return (
-    <div className="min-h-screen bg-[var(--surface-canvas)] text-slate-900">
-      <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0A1628]/95 backdrop-blur">
+    <div className="tac-canvas relative min-h-screen overflow-x-clip">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090E1A]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <button
             type="button"
@@ -187,7 +227,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#EA580C] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#C2410C] sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-2 text-xs font-bold text-[#0B1220] transition hover:bg-[#FB923C] sm:text-sm"
             >
               Run Free Check
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -239,7 +279,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
       </header>
 
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-8">
-        <section className="rounded-2xl border border-slate-800 bg-[#0A1628] p-6 text-white shadow-sm sm:p-8 space-y-5">
+        <section className="tac-panel relative space-y-5 p-6 text-white sm:p-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-400">
             <span className="inline-flex items-center gap-1.5 text-emerald-400">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -251,7 +291,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
           </div>
 
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF9F7A]">
+            <p className="tac-eyebrow tac-eyebrow-lg text-[#FF9F7A]">
               Prove it before you switch.
             </p>
             <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -297,7 +337,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] px-4 py-2.5 text-sm font-semibold text-white transition touch-target cursor-pointer"
+                className="inline-flex cursor-pointer touch-target items-center justify-center gap-2 rounded-xl bg-[#F97316] px-4 py-2.5 text-sm font-bold text-[#0B1220] transition hover:bg-[#FB923C]"
               >
                 <FileSpreadsheet className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>Choose CSV File</span>
@@ -371,9 +411,20 @@ export function InstantLeakCheckPage(): React.ReactElement {
           {error ? (
             <div
               role="alert"
-              className="ph-mask rounded-xl border border-rose-400/50 bg-rose-950/60 px-4 py-3 text-xs sm:text-sm text-rose-200"
+              className="ph-mask flex items-start justify-between gap-3 rounded-xl border border-rose-400/40 bg-rose-950/40 px-3.5 py-3 text-xs text-rose-100 sm:text-sm"
             >
-              {error}
+              <span className="flex min-w-0 items-start gap-2">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+                <span className="min-w-0 leading-relaxed">{error}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setError(null)}
+                aria-label="Dismiss CSV error"
+                className="shrink-0 rounded-md border border-rose-300/30 p-1 text-rose-200 transition hover:bg-rose-400/15 hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </div>
           ) : null}
         </section>
@@ -382,7 +433,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
           <section aria-live="polite" className="ph-mask space-y-6">
             {/* Summary KPIs */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="tac-panel p-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Total Estimated Leaks Found
                 </p>
@@ -394,7 +445,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="tac-panel p-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Flagged Items
                 </p>
@@ -406,7 +457,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div className="tac-panel p-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Leak Category Breakdown
                 </p>
@@ -431,7 +482,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
 
             {/* #1 Highest-Dollar Leak Unlocked */}
             {partitioned.topLeak ? (
-              <div className="rounded-2xl border-2 border-emerald-500/40 bg-white p-6 shadow-xs space-y-3">
+              <div className="tac-panel space-y-3 border-emerald-400/30 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -454,7 +505,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
 
             {/* Locked Rows #2+ & Conversion Card */}
             {partitioned.lockedLeaks.length > 0 ? (
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5">
+              <div className="tac-panel relative space-y-5 overflow-hidden p-6">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-sm font-bold text-slate-950">
                     Remaining Flagged Recovery Ledger ({partitioned.lockedLeaks.length} more items)
@@ -469,7 +520,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                   {partitioned.lockedLeaks.map((item, idx) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
+                      className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-900/50 px-4 py-3"
                     >
                       <div>
                         <p className="text-sm font-semibold text-slate-900">
@@ -484,29 +535,33 @@ export function InstantLeakCheckPage(): React.ReactElement {
                   ))}
                 </div>
 
-                <div className="rounded-2xl border border-slate-800 bg-[#0F172A] p-6 text-white space-y-5">
+                <div className="tac-panel-flat space-y-5 p-6 text-white">
                   <div className="space-y-1.5">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#FF9F7A]">
                       Unlock All {result.findings.length} Flagged Leaks ({formatCents(result.total_leak_cents)})
                     </p>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                    <h2 className="text-xl font-extrabold text-white sm:text-2xl">
                       Promote findings to 1-tap customer approvals &amp; invoicing
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-300">
+                    <p className="text-xs text-slate-300 sm:text-sm">
                       Nothing goes to a customer without your 1-tap approval. Keep QuickBooks for your CPA.
                     </p>
                   </div>
 
                   <div className="space-y-2">
-                    {PRICING_OFFERS.map(offer => (
+                    {PUBLIC_PRICING_TIERS.map(offer => (
                       <div
                         key={offer.key}
-                        className="flex flex-col gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-2 rounded-xl border border-white/10 bg-[#0B1220]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                       >
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-sm font-bold text-white">{offer.name}</p>
-                          <p className="text-xs text-slate-300">
-                            <span className="tabular-nums">{offer.price}{offer.cadence}</span> · {offer.detail}
+                          <p className="text-xs leading-relaxed text-slate-400">
+                            <span className="tabular-nums text-slate-300">
+                              {offer.price}
+                              {offer.cadence}
+                            </span>{' '}
+                            · {offer.tagline}
                           </p>
                         </div>
                         {offer.action.external ? (
@@ -515,7 +570,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => captureCheckFunnelEvent('checkout_tier_clicked', { tier: offer.name })}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF9F7A] hover:text-white"
+                            className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#FF9F7A] hover:text-white"
                           >
                             {offer.action.label}
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -525,9 +580,9 @@ export function InstantLeakCheckPage(): React.ReactElement {
                             href={offer.action.href}
                             onClick={() => captureCheckFunnelEvent('checkout_tier_clicked', { tier: offer.name })}
                             className={
-                              offer.primary
-                                ? 'inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#EA580C] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#C2410C]'
-                                : 'inline-flex items-center gap-1 text-xs font-semibold text-slate-200 hover:text-white'
+                              offer.featured
+                                ? 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-2 text-xs font-bold text-[#0B1220] transition hover:bg-[#FB923C]'
+                                : 'inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-slate-200 hover:text-white'
                             }
                           >
                             {offer.action.label}
@@ -545,6 +600,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
 
         <FaqSection id="check-faq" />
       </main>
+      <SiteFooter />
     </div>
   )
 }

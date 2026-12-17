@@ -24,6 +24,10 @@ export interface PricingOffer {
 /**
  * Single source of truth for public pricing copy and checkout links.
  * Keep this aligned across the landing page and /check.
+ *
+ * This catalog is retained for the existing Stripe payment links and the
+ * pricing/checkout regression contracts. Public pages render
+ * PUBLIC_PRICING_TIERS below.
  */
 export const PRICING_OFFERS: readonly PricingOffer[] = [
   {
@@ -73,3 +77,89 @@ export const PRICING_OFFERS: readonly PricingOffer[] = [
     action: { label: 'Book the audit', href: STRIPE_CHECKOUT_LINKS.shadowAudit, external: true },
   },
 ]
+
+export interface FoundingAnnualOffer {
+  original: string
+  price: string
+  savings: string
+  href: string
+}
+
+export interface PublicPricingTier {
+  key: string
+  name: string
+  price: string
+  cadence: string
+  tagline: string
+  features: readonly string[]
+  action: PricingAction
+  secondaryAction?: PricingAction
+  featured?: boolean
+  foundingAnnual?: FoundingAnnualOffer
+}
+
+/**
+ * The three non-overlapping tiers rendered on public surfaces:
+ * free local check, flat Core Plan, and the managed / firm partner path.
+ */
+export const PUBLIC_PRICING_TIERS: readonly PublicPricingTier[] = [
+  {
+    key: 'check',
+    name: 'Free Self-Serve Check',
+    price: '$0',
+    cadence: ' forever',
+    tagline: '100% browser-local 3-column CSV scan',
+    features: [
+      'Zero login · zero server upload',
+      'Ranked leaks with category totals',
+      'Same engine used by the Core Plan audit',
+    ],
+    action: { label: 'Run Free Check', href: '/check' },
+  },
+  {
+    key: 'core',
+    name: 'Core Plan',
+    price: '$199',
+    cadence: '/mo',
+    tagline: 'Flat price · unlimited seats · every workspace',
+    features: [
+      'Command Center · CRM · Quotes & E-Sign · Invoices & AR',
+      'Agent Ledger with 1-Click Undo',
+      'Field Co-Pilot: live camera + voice staging',
+      'Human approval before every customer write',
+    ],
+    action: { label: 'Get My Free 48-Hour Leak Audit', href: '/#audit' },
+    secondaryAction: {
+      label: 'Founding 10 annual checkout',
+      href: STRIPE_CHECKOUT_LINKS.annual,
+      external: true,
+    },
+    featured: true,
+    foundingAnnual: {
+      original: '$2,388/yr',
+      price: '$999/yr',
+      savings: 'save 58%',
+      href: STRIPE_CHECKOUT_LINKS.annual,
+    },
+  },
+  {
+    key: 'partner',
+    name: 'Managed / Bookkeeping Partner',
+    price: '$499',
+    cadence: '/mo',
+    tagline: 'Managed review queue, or a firm partner seat',
+    features: [
+      'We work the review queue with your shop',
+      'OR up to 15 client workspaces',
+      '20% recurring rev-share for CPAs & bookkeepers',
+      'Same human-in-the-loop guardrails per client',
+    ],
+    action: { label: 'Talk to Justin', href: '/#audit' },
+    secondaryAction: {
+      label: 'Firm checkout',
+      href: STRIPE_CHECKOUT_LINKS.partner,
+      external: true,
+    },
+  },
+]
+

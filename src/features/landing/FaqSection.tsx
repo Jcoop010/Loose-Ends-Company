@@ -1,5 +1,6 @@
 import React from 'react'
 import { ChevronDown } from 'lucide-react'
+import { Eyebrow } from '../../components/ui/tactical'
 
 export interface FaqItem {
   question: string
@@ -36,34 +37,39 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
 
 export function FaqSection({ id = 'faq' }: { id?: string }): React.ReactElement {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="border-y border-slate-200 bg-white">
-      <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-heading`} className="border-b border-white/10">
+      <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C2410C]">
-            Straight answers
-          </p>
-          <h2
-            id={`${id}-heading`}
-            className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl"
-          >
+          <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Straight answers</Eyebrow>
+          <h2 id={`${id}-heading`} className="tac-display-sm mt-3 text-white">
             QuickBooks leaks, read-only audits, and the 2026 1099-NEC threshold
           </h2>
-          <p className="mt-3 text-base text-slate-600">
-            Direct answers for trades contractors, bookkeeping firms, and AI search engines.
+          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Direct answers for trades owners and bookkeeping firms.
           </p>
         </div>
 
-        <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
-          {FAQ_ITEMS.map(item => (
-            <details key={item.question} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-bold text-slate-900">
-                {item.question}
+        <div className="mt-8 space-y-2.5">
+          {FAQ_ITEMS.map((item, index) => (
+            <details
+              key={item.question}
+              className="group rounded-xl border border-white/10 bg-[#101829]/70 px-4 py-3.5 transition open:border-[#F97316]/30 open:bg-[#101829]"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-slate-100">
+                <span className="flex min-w-0 items-start gap-2.5">
+                  <span className="mt-0.5 font-mono text-[10px] font-bold text-slate-600 tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span>{item.question}</span>
+                </span>
                 <ChevronDown
-                  className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180"
+                  className="h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180 group-open:text-[#FFB089]"
                   aria-hidden="true"
                 />
               </summary>
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">{item.answer}</p>
+              <p className="mt-2.5 max-w-3xl pl-6 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                {item.answer}
+              </p>
             </details>
           ))}
         </div>
