@@ -1,17 +1,24 @@
 /**
- * The Gemini Live API is WebSocket-based in the official SDK (WebRTC is
- * offered through partner integrations). This client uses the official
- * full-duplex @google/genai Live transport and keeps media/transport isolated
- * so a different transport can be swapped in without touching the field UI.
+ * Field Co-Pilot live session over the Gemini Live Interactions API.
+ *
+ * Native WebRTC transport: the browser's own audio stack handles capture,
+ * jitter buffering, acoustic echo cancellation, and full-duplex barge-in.
+ * There is no manual PCM chunking or playback queue.
  */
-import { GoogleGenAI, type LiveServerMessage, type Session } from '@google/genai'
-import { buildFieldLiveConfig, createStagedItem, FIELD_LIVE_MODEL } from './fieldTools'
-import { MicCapture, PcmPlayer } from './pcmAudio'
+import {
+  GoogleGenAI,
+  InteractionWebRTCTransport,
+  type InteractionWebRTCConnection,
+  type ServerEvent,
+} from '@google/genai'
+import { createStagedItem, FIELD_LIVE_MODEL } from './fieldTools'
 import type { CaptionSpeaker, StagedFieldItem } from './types'
 
 const FRAME_INTERVAL_MS = 1000
 const FRAME_MAX_WIDTH = 768
 const FRAME_JPEG_QUALITY = 0.68
+
+const KNOWN_TOOLS = new Set(['stage_estimate_line_item', 'stage_field_note', 'flag_change_order'])
 
 export interface FieldSessionCallbacks {
   onCaption: (speaker: CaptionSpeaker, text: string) => void
@@ -36,14 +43,19 @@ export class FieldSessionError extends Error {
 }
 
 interface LiveTokenResponse {
-  token?: string
+  interactionId?: string
+  authToken?: string
   model?: string
   expiresAt?: string
   error?: string
   demoFallback?: boolean
 }
 
-async function fetchLiveToken(): Promise<{ token: string; model: string }> {
+async function fetchLiveToken(): Promise<{
+  interactionId: string
+  authToken: string
+  model: string
+}> {
   let response: Response
   try {
     response = await fetch('/api/live-token', {
@@ -64,14 +76,18 @@ async function fetchLiveToken(): Promise<{ token: string; model: string }> {
     // Non-JSON upstream response; handled below.
   }
 
-  if (!response.ok || !body.token) {
+  if (!response.ok || !body.interactionId || !body.authToken) {
     throw new FieldSessionError(
       'unavailable',
       body.error ??
         'The live co-pilot is not configured in this environment. Run the simulated field walkthrough instead.',
     )
   }
-  return { token: body.token, model: body.model ?? FIELD_LIVE_MODEL }
+  return {
+    interactionId: body.interactionId,
+    authToken: body.authToken,
+    model: body.model ?? FIELD_LIVE_MODEL,
+  }
 }
 
 function mediaErrorMessage(error: unknown, label: 'microphone' | 'camera'): string {
@@ -87,23 +103,26 @@ function mediaErrorMessage(error: unknown, label: 'microphone' | 'camera'): stri
 }
 
 /**
- * Owns one full-duplex Live session: mic PCM in, model audio out, 1 FPS camera
- * frames, rolling transcription, and non-blocking tool calls. All media is
- * released by `stop()`.
+ * Owns one full-duplex Live Interaction: native WebRTC mic/audio, 1 FPS camera
+ * frames over the `"events"` data channel, rolling transcription, and
+ * non-blocking tool calls. All media is released by `stop()`.
  */
 export class FieldLiveSession {
-  private session: Session | null = null
+  private ai: GoogleGenAI | null = null
+  private transport: InteractionWebRTCTransport | null = null
+  private connection: InteractionWebRTCConnection | null = null
+  private audioEl: HTMLAudioElement | null = null
   private micStream: MediaStream | null = null
   private cameraStream: MediaStream | null = null
   private videoEl: HTMLVideoElement | null = null
-  private capture: MicCapture | null = null
-  private readonly player = new PcmPlayer()
   private frameTimer: number | null = null
   private canvas: HTMLCanvasElement | null = null
   private facingMode: 'environment' | 'user' = 'environment'
   private cameraPaused = false
   private stopped = false
+  private closedNotified = false
   private callbacks: FieldSessionCallbacks | null = null
+  private readonly transcriptSources = new Map<string, CaptionSpeaker>()
 
   async start(videoEl: HTMLVideoElement | null, callbacks: FieldSessionCallbacks): Promise<void> {
     this.callbacks = callbacks
@@ -115,10 +134,19 @@ export class FieldLiveSession {
         'Camera and microphone need an HTTPS browser context. Run the simulated field walkthrough instead.',
       )
     }
+    if (typeof RTCPeerConnection === 'undefined') {
+      throw new FieldSessionError(
+        'unavailable',
+        'This browser does not support WebRTC. Run the simulated field walkthrough instead.',
+      )
+    }
 
     try {
+      // Native DSP: echo cancellation keeps the co-pilot's own voice out of
+      // the mic, so barge-in works without a manual half-duplex gate.
       this.micStream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false,
       })
     } catch (error) {
       throw new FieldSessionError('permission', mediaErrorMessage(error, 'microphone'))
@@ -127,13 +155,7 @@ export class FieldLiveSession {
     this.ensureActive()
 
     try {
-      this.cameraStream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: { ideal: this.facingMode },
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-        },
-      })
+      await this.enableCamera(this.facingMode)
     } catch (error) {
       this.stop()
       throw new FieldSessionError('permission', mediaErrorMessage(error, 'camera'))
@@ -141,53 +163,29 @@ export class FieldLiveSession {
 
     this.ensureActive()
 
-    await this.attachVideo()
-
     try {
       const token = await fetchLiveToken()
       this.ensureActive()
-      const ai = new GoogleGenAI({
-        apiKey: token.token,
-        httpOptions: { apiVersion: 'v1beta' },
+
+      this.ai = new GoogleGenAI({
+        apiKey: token.authToken,
+        apiVersion: 'v1beta',
       })
 
-      this.session = await ai.live.connect({
-        model: token.model,
-        config: buildFieldLiveConfig(),
-        callbacks: {
-          onmessage: (message: LiveServerMessage) => this.handleMessage(message),
-          onerror: () => {
-            this.callbacks?.onNotice(
-              'The live connection reported an error. You can keep talking or restart the session.',
-            )
-          },
-          onclose: event => {
-            if (this.stopped) return
-            const reason =
-              event.reason ||
-              (event.code === 1008
-                ? 'The live session closed after a period of inactivity.'
-                : 'The live session closed.')
-            this.callbacks?.onClosed(reason)
-          },
-        },
+      const transport = new InteractionWebRTCTransport({
+        mediaStream: this.micStream,
+        audioElement: this.ensureAudioElement(),
+        rtcConfiguration: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] },
       })
+      this.transport = transport
 
+      this.connection = await this.ai.interactions.connect(token.interactionId, {
+        transport,
+        api_version: 'v1beta',
+      })
       this.ensureActive()
-      await this.player.resume()
 
-      this.capture = new MicCapture()
-      await this.capture.start(this.micStream, chunk => {
-        try {
-          this.session?.sendRealtimeInput({
-            audio: { data: chunk, mimeType: 'audio/pcm;rate=16000' },
-          })
-        } catch {
-          // The socket may have just closed; onclose handles the UI state.
-        }
-      })
-
-      this.ensureActive()
+      void this.pumpEvents()
       this.startFrameLoop()
     } catch (error) {
       this.stop()
@@ -212,6 +210,19 @@ export class FieldLiveSession {
     }
   }
 
+  /** Hidden native audio element that receives the model's remote track. */
+  private ensureAudioElement(): HTMLAudioElement {
+    if (this.audioEl) return this.audioEl
+    const audio = document.createElement('audio')
+    audio.autoplay = true
+    audio.setAttribute('playsinline', '')
+    audio.setAttribute('aria-hidden', 'true')
+    audio.style.display = 'none'
+    document.body.appendChild(audio)
+    this.audioEl = audio
+    return audio
+  }
+
   private async attachVideo(): Promise<void> {
     if (!this.videoEl || !this.cameraStream) return
     this.videoEl.srcObject = this.cameraStream
@@ -224,15 +235,50 @@ export class FieldLiveSession {
     }
   }
 
+  /** Acquires the camera, shows the preview, and restarts the frame loop. */
+  private async enableCamera(facing: 'environment' | 'user'): Promise<void> {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new FieldSessionError('permission', 'Camera access is not supported in this browser.')
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: facing },
+        width: { ideal: 1280 },
+        height: { ideal: 720 },
+      },
+      audio: false,
+    })
+
+    if (this.stopped) {
+      stream.getTracks().forEach(track => track.stop())
+      return
+    }
+
+    this.cameraStream?.getTracks().forEach(track => track.stop())
+    this.cameraStream = stream
+    this.facingMode = facing
+    this.cameraPaused = false
+    await this.attachVideo()
+    this.startFrameLoop()
+  }
+
   private startFrameLoop(): void {
-    if (this.frameTimer !== null) window.clearInterval(this.frameTimer)
+    this.stopFrameLoop()
+    if (this.cameraPaused) return
     this.sendFrame()
     this.frameTimer = window.setInterval(() => this.sendFrame(), FRAME_INTERVAL_MS)
   }
 
-  /** Sends one compressed camera frame; the model sees ~1 FPS. */
+  private stopFrameLoop(): void {
+    if (this.frameTimer !== null) {
+      window.clearInterval(this.frameTimer)
+      this.frameTimer = null
+    }
+  }
+
+  /** Sends one compressed camera frame over the events channel; ~1 FPS. */
   private sendFrame(): void {
-    if (!this.session || this.cameraPaused) return
+    if (!this.connection || this.cameraPaused) return
     const video = this.videoEl
     if (!video || video.readyState < 2 || video.videoWidth === 0) return
 
@@ -250,84 +296,166 @@ export class FieldLiveSession {
     const data = dataUrl.slice(dataUrl.indexOf(',') + 1)
     if (!data) return
 
+    void this.sendEvent({
+      event_type: 'input.video.append',
+      data,
+      mime_type: 'image/jpeg',
+      stream_id: 'camera',
+    })
+  }
+
+  private async sendEvent(event: { event_type: string } & Record<string, unknown>): Promise<void> {
     try {
-      this.session.sendRealtimeInput({ video: { data, mimeType: 'image/jpeg' } })
+      await this.connection?.send(event)
     } catch {
-      // Ignore frames raced against a closing socket.
+      // The connection may have just closed; the receive loop handles UI state.
     }
   }
 
-  private handleMessage(message: LiveServerMessage): void {
+  /** Reads server events until the interaction ends or the session stops. */
+  private async pumpEvents(): Promise<void> {
+    const connection = this.connection
+    if (!connection) return
+    try {
+      for await (const event of connection.receive()) {
+        if (this.stopped) break
+        this.handleServerEvent(event as ServerEvent)
+      }
+    } catch {
+      if (!this.stopped) {
+        this.callbacks?.onNotice(
+          'The live connection ended unexpectedly. Start the session again to continue.',
+        )
+      }
+    } finally {
+      this.notifyClosed('The live session ended. Start again if you need another walkthrough.')
+    }
+  }
+
+  private handleServerEvent(event: ServerEvent): void {
     const callbacks = this.callbacks
     if (!callbacks) return
 
-    const content = message.serverContent
-    if (content) {
-      if (content.interrupted) {
-        this.player.interrupt()
+    switch (event.event_type) {
+      case 'output.transcript.start':
+        if (event.transcript_id) {
+          this.transcriptSources.set(
+            event.transcript_id,
+            event.source === 'user' ? 'contractor' : 'copilot',
+          )
+        }
+        break
+
+      case 'output.transcript.delta': {
+        const text = event.text ?? ''
+        if (!text) break
+        const speaker =
+          (event.transcript_id && this.transcriptSources.get(event.transcript_id)) || 'copilot'
+        if (event.transcription_type === 'interim' && speaker === 'contractor') {
+          callbacks.onInterim(text)
+        } else {
+          callbacks.onCaption(speaker, text)
+        }
+        break
+      }
+
+      case 'output.transcript.stop':
+        if (event.transcript_id) this.transcriptSources.delete(event.transcript_id)
+        callbacks.onTurnComplete()
+        break
+
+      case 'output.interrupted':
         callbacks.onInterrupted()
-      }
+        break
 
-      for (const part of content.modelTurn?.parts ?? []) {
-        const audio = part.inlineData?.data
-        if (audio) this.player.enqueue(audio)
-      }
+      case 'function_call':
+        void this.handleFunctionCall(event)
+        break
 
-      if (content.inputTranscription?.text) {
-        callbacks.onCaption('contractor', content.inputTranscription.text)
-      }
-      if (content.interimInputTranscription?.text) {
-        callbacks.onInterim(content.interimInputTranscription.text)
-      }
-      if (content.outputTranscription?.text) {
-        callbacks.onCaption('copilot', content.outputTranscription.text)
-      }
-      if (content.turnComplete) callbacks.onTurnComplete()
+      case 'interaction.requires_reconnection':
+        callbacks.onNotice('The live session needs to reconnect. End and restart to continue.')
+        break
+
+      case 'interaction.completed':
+      case 'interaction.cancelled':
+        this.notifyClosed('The live session ended. Start again if you need another walkthrough.')
+        break
+
+      case 'media.standby':
+        callbacks.onNotice(
+          'The live session went idle. Speak or restart the session to wake it back up.',
+        )
+        break
+
+      case 'error':
+        callbacks.onNotice(
+          event.error?.message
+            ? `Live session error: ${event.error.message}`
+            : 'The live session reported an error. You can keep talking or restart.',
+        )
+        break
+
+      default:
+        break
     }
+  }
 
-    const calls = message.toolCall?.functionCalls ?? []
-    if (calls.length > 0) {
-      const known = new Set(['stage_estimate_line_item', 'stage_field_note', 'flag_change_order'])
-      const items = calls
-        .map(call => createStagedItem(call))
-        .filter((item): item is StagedFieldItem => item !== null)
-      if (items.length > 0) callbacks.onToolCalls(items)
+  private async handleFunctionCall(
+    event: Extract<ServerEvent, { event_type: 'function_call' }>,
+  ): Promise<void> {
+    const item = createStagedItem({
+      id: event.call_id,
+      name: event.name,
+      args: event.arguments,
+    })
+    if (item) this.callbacks?.onToolCalls([item])
 
-      try {
-        this.session?.sendToolResponse({
-          functionResponses: calls.map(call => ({
-            id: call.id,
-            name: call.name,
-            response: known.has(call.name ?? '')
-              ? { status: 'staged_pending_approval', human_approval_required: true }
-              : { error: 'Unsupported field tool.' },
-          })),
-        })
-      } catch {
-        // Socket already closing.
-      }
-    }
+    await this.sendEvent({
+      event_type: 'function_result',
+      call_id: event.call_id,
+      name: event.name,
+      result: KNOWN_TOOLS.has(event.name ?? '')
+        ? { status: 'staged_pending_approval', human_approval_required: true }
+        : { error: 'Unsupported field tool.' },
+    })
+  }
 
-    if (message.goAway) {
-      callbacks.onNotice(
-        'The live session is approaching its time limit. End and restart if you need more time.',
-      )
-    }
+  private notifyClosed(reason: string): void {
+    if (this.closedNotified || this.stopped) return
+    this.closedNotified = true
+    this.callbacks?.onClosed(reason)
   }
 
   setMuted(muted: boolean): void {
-    this.capture?.setMuted(muted)
-    if (muted) {
-      try {
-        this.session?.sendRealtimeInput({ audioStreamEnd: true })
-      } catch {
-        // Socket already closing.
-      }
-    }
+    this.transport?.setAudioEnabled(!muted)
+    this.micStream?.getAudioTracks().forEach(track => {
+      track.enabled = !muted
+    })
   }
 
+  /**
+   * Pausing fully stops and removes the camera track: a disabled track keeps
+   * sending black frames and keeps video billing active.
+   */
   setCameraPaused(paused: boolean): void {
-    this.cameraPaused = paused
+    if (paused) {
+      this.cameraPaused = true
+      this.stopFrameLoop()
+      this.cameraStream?.getTracks().forEach(track => track.stop())
+      this.cameraStream = null
+      if (this.videoEl) this.videoEl.srcObject = null
+      return
+    }
+
+    this.cameraPaused = false
+    void this.enableCamera(this.facingMode).catch(error => {
+      this.cameraPaused = true
+      this.callbacks?.onNotice(
+        error instanceof FieldSessionError
+          ? error.message
+          : 'Could not resume the camera. The live session is still running audio-only.',
+      )
+    })
   }
 
   async flipCamera(): Promise<'environment' | 'user'> {
@@ -335,6 +463,11 @@ export class FieldLiveSession {
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new Error('Camera switching is not supported in this browser.')
     }
+    if (this.cameraPaused) {
+      this.facingMode = next
+      return next
+    }
+
     const stream = await navigator.mediaDevices.getUserMedia({
       video: {
         facingMode: { ideal: next },
@@ -346,43 +479,52 @@ export class FieldLiveSession {
     const previous = this.cameraStream
     this.cameraStream = stream
     this.facingMode = next
-    if (this.videoEl) {
-      this.videoEl.srcObject = stream
-      try {
-        await this.videoEl.play()
-      } catch {
-        // Keep the previous frame path alive; the user can tap to resume.
-      }
-    }
+    await this.attachVideo()
     previous?.getTracks().forEach(track => track.stop())
+    this.startFrameLoop()
     return next
   }
 
-  /** Releases every media track, audio node, interval, and socket. */
+  /** Releases every media track, the peer connection, and the interaction. */
   stop(): void {
     this.stopped = true
-    if (this.frameTimer !== null) {
-      window.clearInterval(this.frameTimer)
-      this.frameTimer = null
+    this.stopFrameLoop()
+
+    try {
+      // Sends a best-effort interaction.disconnect frame, then closes the
+      // RTCPeerConnection and the events data channel.
+      this.connection?.detach()
+    } catch {
+      // Already detached.
     }
-    this.capture?.stop()
-    this.capture = null
+    this.connection = null
+
+    try {
+      this.transport?.close()
+    } catch {
+      // Already closed.
+    }
+    this.transport = null
+    this.ai = null
+
     this.micStream?.getTracks().forEach(track => track.stop())
     this.micStream = null
     this.cameraStream?.getTracks().forEach(track => track.stop())
     this.cameraStream = null
+
     if (this.videoEl) {
       this.videoEl.srcObject = null
       this.videoEl = null
     }
-    try {
-      this.session?.close()
-    } catch {
-      // Already closed.
+    if (this.audioEl) {
+      this.audioEl.pause()
+      this.audioEl.srcObject = null
+      this.audioEl.remove()
+      this.audioEl = null
     }
-    this.session = null
-    this.player.close()
+
     this.canvas = null
+    this.transcriptSources.clear()
     this.callbacks = null
   }
 }

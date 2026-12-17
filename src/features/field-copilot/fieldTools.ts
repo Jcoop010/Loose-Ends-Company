@@ -31,6 +31,9 @@ export const usdFormatter = new Intl.NumberFormat('en-US', {
  * Human-in-the-loop tool declarations. NON_BLOCKING lets the co-pilot keep the
  * voice conversation going while these run. Each tool only stages work; none
  * of them can send a message or write to a customer system.
+ *
+ * Mirror of FIELD_TOOLS in api/_lib/liveToken.mjs, which configures the live
+ * interaction server-side. Keep names, descriptions, and schemas in sync.
  */
 export const FIELD_TOOL_DECLARATIONS: FunctionDeclaration[] = [
   {
@@ -100,6 +103,12 @@ export const FIELD_TOOL_DECLARATIONS: FunctionDeclaration[] = [
   },
 ]
 
+/**
+ * Field Co-Pilot system instruction.
+ *
+ * Mirrored in api/_lib/liveToken.mjs (FIELD_SYSTEM_INSTRUCTION) because the
+ * live interaction is created server-side. Keep both copies identical.
+ */
 export const FIELD_SYSTEM_INSTRUCTION = [
   'You are the Loose Ends OS Field Co-Pilot, a voice and camera assistant for contractors and trades owners walking a jobsite.',
   'Keep spoken replies short, practical, and hands-free. Confirm what you saw or heard before staging it.',

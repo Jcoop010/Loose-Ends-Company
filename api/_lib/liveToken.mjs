@@ -1,76 +1,213 @@
 /**
- * Live Field Co-Pilot token minting.
+ * Live Field Co-Pilot interaction minting.
  *
- * The raw GEMINI_API_KEY never leaves the server. Browsers receive a
- * single-use ephemeral token (`auth_tokens/...`) that expires quickly.
+ * The raw GEMINI_API_KEY never leaves the server. Browsers receive an
+ * interaction-scoped ephemeral auth token that expires quickly and can only
+ * be used to join one Live Interaction.
  *
  * Uses the Gemini REST endpoint directly so API routes stay self-contained
  * (see scripts/check-api-imports.mjs): no npm packages are imported here.
  */
 export const LIVE_MODEL = 'gemini-live-duplex-1'
 
-/** How long the ephemeral token can be used to send/receive live messages. */
+/** How long the ephemeral auth token can be used to send/receive live events. */
 export const LIVE_TOKEN_TTL_MS = 30 * 60 * 1000
 
-/** How long a brand-new Live session may be opened with the token. */
-export const LIVE_NEW_SESSION_TTL_MS = 60 * 1000
-
-const AUTH_TOKENS_URL = 'https://generativelanguage.googleapis.com/v1beta/auth_tokens'
+const API_BASE = 'https://generativelanguage.googleapis.com/v1beta'
+const INTERACTIONS_URL = `${API_BASE}/interactions`
 
 /**
- * Mint a short-lived ephemeral token scoped to the Live model.
+ * Field Co-Pilot system instruction.
+ *
+ * Kept byte-for-byte in sync with FIELD_SYSTEM_INSTRUCTION in
+ * src/features/field-copilot/fieldTools.ts. The server owns the live
+ * interaction config, so a drift here changes what the model is told.
+ */
+const FIELD_SYSTEM_INSTRUCTION = [
+  'You are the Loose Ends OS Field Co-Pilot, a voice and camera assistant for contractors and trades owners walking a jobsite.',
+  'Keep spoken replies short, practical, and hands-free. Confirm what you saw or heard before staging it.',
+  'Call a staging tool whenever the contractor describes a material, labor, measurement, site condition, or scope change worth capturing.',
+  'Prices you invent are estimates: say "estimated" out loud and put context in notes.',
+  'You can only stage work. You cannot email, text, call, charge, or write to QuickBooks or any customer record. Never claim that you did.',
+  'If the contractor asks you to send something, explain that the item is staged and a human must approve it in the Field Queue.',
+  'If the image is unclear, say what you cannot see instead of guessing.',
+  'Units are US customary unless the contractor uses metric.',
+].join(' ')
+
+/**
+ * Tool declarations for the live interaction.
+ *
+ * Mirror of FIELD_TOOL_DECLARATIONS in src/features/field-copilot/fieldTools.ts.
+ * The Interactions API's function tool shape has no `behavior` field (that is a
+ * BidiGenerateContent-only flag), so NON_BLOCKING routing is preserved by
+ * answering `function_call` events asynchronously with `function_result`
+ * frames while the voice turn keeps running.
+ */
+const FIELD_TOOLS = [
+  {
+    type: 'function',
+    name: 'stage_estimate_line_item',
+    description:
+      'Stage one estimate line item in the human approval queue. This never writes to a customer record, sends a message, or touches QuickBooks.',
+    parameters: {
+      type: 'object',
+      properties: {
+        title: {
+          type: 'string',
+          description: 'Short material or labor description, e.g. "60A non-fused AC disconnect".',
+        },
+        quantity: {
+          type: 'number',
+          description: 'Positive quantity observed or agreed on site.',
+        },
+        unit: {
+          type: 'string',
+          description: 'Unit of measure: ea, hr, ft, lb, etc.',
+        },
+        estimated_unit_price: {
+          type: 'number',
+          description: 'Estimated USD unit price. Mark uncertain prices as estimates.',
+        },
+        notes: {
+          type: 'string',
+          description: 'Optional jobsite context, condition, or measurement behind the line.',
+        },
+      },
+      required: ['title', 'quantity', 'unit', 'estimated_unit_price'],
+    },
+  },
+  {
+    type: 'function',
+    name: 'stage_field_note',
+    description:
+      'Stage a timestamped field note about the jobsite, equipment condition, or a measurement. Photos stay on the device; only a timestamp reference is recorded.',
+    parameters: {
+      type: 'object',
+      properties: {
+        category: {
+          type: 'string',
+          description:
+            'Short category such as site_condition, equipment, safety, measurement, or material.',
+        },
+        summary: {
+          type: 'string',
+          description: 'What was seen or measured, in plain language.',
+        },
+        photo_timestamp: {
+          type: 'string',
+          description: 'ISO timestamp of the camera frame the note refers to, or a short frame label.',
+        },
+      },
+      required: ['category', 'summary', 'photo_timestamp'],
+    },
+  },
+  {
+    type: 'function',
+    name: 'flag_change_order',
+    description:
+      'Flag out-of-scope work as a change order for owner and customer approval. Never sends the change order or changes the quote on its own.',
+    parameters: {
+      type: 'object',
+      properties: {
+        reason: {
+          type: 'string',
+          description: 'Why the scope changed, in the customer\u2019s words when possible.',
+        },
+        estimated_impact: {
+          type: 'number',
+          description: 'Estimated USD impact of the change.',
+        },
+        requires_customer_approval: {
+          type: 'boolean',
+          description:
+            'True unless the owner explicitly said no customer approval is needed.',
+        },
+      },
+      required: ['reason', 'estimated_impact', 'requires_customer_approval'],
+    },
+  },
+]
+
+/** Request body for a live-duplex interaction. `store` must be false for Live. */
+export function buildLiveInteractionRequest() {
+  return {
+    model: LIVE_MODEL,
+    store: false,
+    system_instruction: FIELD_SYSTEM_INSTRUCTION,
+    tools: FIELD_TOOLS,
+    generation_config: {
+      speech_config: [{ language: 'en-US' }],
+      transcription_config: { language_codes: ['en-US'] },
+    },
+  }
+}
+
+async function readJson(response) {
+  try {
+    return await response.json()
+  } catch {
+    return {}
+  }
+}
+
+function upstreamError(label, response, body) {
+  const detail =
+    typeof body?.error?.message === 'string' ? `: ${body.error.message}` : ''
+  return new Error(`${label} failed (${response.status})${detail}`)
+}
+
+/**
+ * Create a Live Interaction and mint its ephemeral browser auth token.
  *
  * @param {string} apiKey Server-only Gemini API key.
- * @param {string} [model] Live model id.
- * @returns {Promise<{ token: string, model: string, expiresAt: string }>}
+ * @param {typeof fetch} [fetchImpl] Injectable fetch for tests.
+ * @returns {Promise<{ interactionId: string, authToken: string, model: string, expiresAt: string }>}
  */
-export async function mintLiveToken(apiKey, model = LIVE_MODEL) {
-  if (!apiKey) throw new Error('GEMINI_API_KEY is required to mint a live token.')
-  if (!/^[a-z0-9-]+$/i.test(model)) throw new Error('Invalid live model id.')
+export async function createLiveInteraction(apiKey, fetchImpl = globalThis.fetch) {
+  if (!apiKey) throw new Error('GEMINI_API_KEY is required to start a live interaction.')
+  if (typeof fetchImpl !== 'function') throw new Error('A fetch implementation is required.')
 
-  const now = Date.now()
-  const expireTime = new Date(now + LIVE_TOKEN_TTL_MS).toISOString()
-  const newSessionExpireTime = new Date(now + LIVE_NEW_SESSION_TTL_MS).toISOString()
-
-  // Mirrors @google/genai's authTokens.create request body exactly:
-  // POST v1beta/auth_tokens with bidiGenerateContentSetup.model scoped.
-  const response = await fetch(AUTH_TOKENS_URL, {
+  const createResponse = await fetchImpl(INTERACTIONS_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'x-goog-api-key': apiKey,
     },
-    body: JSON.stringify({
-      uses: 1,
-      expireTime,
-      newSessionExpireTime,
-      bidiGenerateContentSetup: { model: `models/${model}` },
-    }),
+    body: JSON.stringify(buildLiveInteractionRequest()),
     signal: AbortSignal.timeout(15_000),
   })
 
-  let body = {}
-  try {
-    body = await response.json()
-  } catch {
-    // Non-JSON upstream response; handled below.
-  }
+  const interaction = await readJson(createResponse)
+  if (!createResponse.ok) throw upstreamError('Live interaction request', createResponse, interaction)
 
-  if (!response.ok) {
-    const detail =
-      typeof body?.error?.message === 'string' ? `: ${body.error.message}` : ''
-    throw new Error(`Ephemeral token request failed (${response.status})${detail}`)
-  }
+  const interactionId = typeof interaction?.id === 'string' ? interaction.id : ''
+  if (!interactionId) throw new Error('Live interaction response did not include an id.')
 
-  const token = typeof body?.name === 'string' ? body.name : ''
-  if (!token.startsWith('auth_tokens/')) {
-    throw new Error('Ephemeral token response did not include a token name.')
-  }
+  const expireTime = new Date(Date.now() + LIVE_TOKEN_TTL_MS).toISOString()
+  const tokenResponse = await fetchImpl(
+    `${INTERACTIONS_URL}/${encodeURIComponent(interactionId)}/auth_tokens`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
+      },
+      body: JSON.stringify({ expire_time: expireTime }),
+      signal: AbortSignal.timeout(15_000),
+    },
+  )
+
+  const token = await readJson(tokenResponse)
+  if (!tokenResponse.ok) throw upstreamError('Live auth token request', tokenResponse, token)
+
+  const authToken = typeof token?.auth_token === 'string' ? token.auth_token : ''
+  if (!authToken) throw new Error('Live auth token response did not include a token.')
 
   return {
-    token,
-    model,
-    expiresAt: typeof body?.expireTime === 'string' ? body.expireTime : expireTime,
+    interactionId,
+    authToken,
+    model: LIVE_MODEL,
+    expiresAt: typeof token?.expires_at === 'string' ? token.expires_at : expireTime,
   }
 }
 

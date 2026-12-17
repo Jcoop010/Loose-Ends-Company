@@ -182,8 +182,9 @@ const SECURITY: LegalDocument = {
       heading: '4. Field Co-Pilot: ephemeral Live tokens',
       bullets: [
         'The raw GEMINI_API_KEY lives only in the server environment and is never sent to the browser.',
-        'POST /api/live-token mints a single-use ephemeral token (auth_tokens/...) against v1beta/auth_tokens, scoped to gemini-live-duplex-1.',
-        'Tokens are short-lived: 30 minutes of session use, and 60 seconds to open a new session. The endpoint is same-origin guarded and rate-limited.',
+        'POST /api/live-token creates a Live Interaction and mints an interaction-scoped ephemeral token against v1beta/interactions/{id}/auth_tokens, scoped to gemini-live-duplex-1.',
+        'The token is short-lived (30 minutes). The endpoint is same-origin guarded and rate-limited.',
+        'Audio uses the browser\u2019s native WebRTC stack (echo cancellation, noise suppression, and gain control); the token authorizes only the SDP exchange and the events data channel.',
         'Camera frames are sent at 1 FPS during a live session and are not recorded or stored by the app. Tool calls only stage work in the Field Queue.',
       ],
     },

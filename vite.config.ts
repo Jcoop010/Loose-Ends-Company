@@ -1,7 +1,7 @@
 import type { ServerResponse } from 'node:http'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { mintLiveToken } from './api/_lib/liveToken.mjs'
+import { createLiveInteraction } from './api/_lib/liveToken.mjs'
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.statusCode = status
@@ -22,14 +22,14 @@ function liveTokenDevApi(): Plugin {
       server.middlewares.use('/api/live-token', (req, res) => {
         void (async () => {
           if (req.method !== 'POST') {
-            sendJson(res, 405, { error: 'Use POST to mint a live session token.' })
+            sendJson(res, 405, { error: 'Use POST to start a live session.' })
             return
           }
 
           const env = loadEnv(server.config.mode, process.cwd(), '')
           const apiKey = env.GEMINI_API_KEY || process.env.GEMINI_API_KEY
           if (!apiKey) {
-            sendJson(res, 503, {
+            sendJson(res, 200, {
               error:
                 'GEMINI_API_KEY is not configured in this environment. Run the simulated field walkthrough instead.',
               demoFallback: true,
@@ -38,10 +38,10 @@ function liveTokenDevApi(): Plugin {
           }
 
           try {
-            const payload = await mintLiveToken(apiKey)
+            const payload = await createLiveInteraction(apiKey)
             sendJson(res, 200, payload)
           } catch (error) {
-            console.error('[live-token:dev] failed to mint ephemeral token:', error)
+            console.error('[live-token:dev] failed to create live interaction:', error)
             sendJson(res, 502, {
               error:
                 'The live co-pilot could not start a session right now. Run the simulated field walkthrough instead.',
