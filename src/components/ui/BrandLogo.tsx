@@ -7,7 +7,7 @@
  * recolored, stretched, or cropped. Files live in /public/brand:
  *   loose-ends-os-logo.png        full "Loose Ends OS" lockup (with OS badge)
  *   loose-ends-co-logo.png        "Loose Ends" lockup without the OS badge
- *   loose-ends-octopus-icon.png   standalone octopus mark
+ *   loose-ends-geometric-octopus-transparent.png   standalone octopus mark
  *
  * The lockup renders at `h-8 sm:h-9` on one line so sticky headers never clip.
  * The mark keeps the caller's pixel height for compact mobile / sidebar slots.
@@ -37,7 +37,7 @@ export interface BrandLogoProps {
 export const BRAND_ASSETS = {
   osLockup: '/brand/loose-ends-os-logo.png',
   coLockup: '/brand/loose-ends-co-logo.png',
-  mark: '/brand/loose-ends-octopus-icon.png',
+  mark: '/brand/loose-ends-geometric-octopus-transparent.png',
 } as const
 
 /** Square ratio of the standalone octopus mark. */

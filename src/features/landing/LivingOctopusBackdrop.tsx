@@ -3,8 +3,8 @@ import React from 'react'
 /**
  * Living octopus watermark behind the landing hero.
  *
- * The owner's traced octopus master (public/brand/loose-ends-octopus-mark-
- * transparent.svg) is never redrawn or distorted: it is layered as-is.
+ * The owner's geometric octopus master (public/brand/loose-ends-geometric-
+ * octopus-transparent.png) is never redrawn or distorted: it is layered as-is.
  *   - stage    fills the hero behind both columns, centered just below the header
  *   - body     slow breathing scale/float on the mantle, warm orange edge glow
  *   - echoes   two staggered, offset copies that sway out of phase, which reads
@@ -16,7 +16,7 @@ import React from 'react'
  * Transform/opacity only, pointer-events-none, and a static watermark under
  * prefers-reduced-motion.
  */
-const OCTOPUS_MARK = '/brand/loose-ends-octopus-mark-transparent.svg'
+const OCTOPUS_MARK = '/brand/loose-ends-geometric-octopus-transparent.png'
 
 export function LivingOctopusBackdrop(): React.ReactElement {
   return (

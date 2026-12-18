@@ -1050,8 +1050,8 @@
   .living-octopus__pulse {
     opacity: 0.5;
     overflow: hidden;
-    -webkit-mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
-    mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
+    -webkit-mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
+    mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
     -webkit-mask-size: contain;
     mask-size: contain;
     -webkit-mask-repeat: no-repeat;
@@ -1084,8 +1084,8 @@
       transparent 70%
     );
     opacity: 0;
-    -webkit-mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
-    mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
+    -webkit-mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
+    mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
     -webkit-mask-size: min(92vw, 960px) min(88vh, 960px);
     mask-size: min(92vw, 960px) min(88vh, 960px);
     -webkit-mask-repeat: no-repeat;
