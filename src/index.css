@@ -867,6 +867,67 @@
 }
 
 
+/* ---------------------------------------------------------------------------
+ * Workspace cockpit glass: frosted navy cards with woven Convergence
+ * filaments and a pointer-tracked specular sheen.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .os-cockpit-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(249, 115, 22, 0.55);
+    background-color: rgba(11, 20, 36, 0.78);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.06);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .os-cockpit-card:hover {
+    border-color: #f97316;
+    box-shadow: 0 0 26px rgba(249, 115, 22, 0.14);
+  }
+
+  /* Cursor-tracked warm specular sheen inside the glass. */
+  .os-cockpit-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(249, 115, 22, 0.16),
+      transparent 66%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .os-cockpit-etch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    background:
+      linear-gradient(200deg, rgba(249, 115, 22, 0.35), transparent 38%),
+      linear-gradient(20deg, rgba(249, 115, 22, 0.25), transparent 34%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .os-cockpit-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-cockpit-card::before {
+    display: none;
+  }
+}
+
 /* Anchor targets land just below the 68px sticky header */
 [id] {
   scroll-margin-top: 68px;

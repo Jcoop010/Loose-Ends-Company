@@ -8,6 +8,7 @@ import type {
   VerifiedRecoveryPayment,
 } from '../../../types/domain'
 import { Badge, Skeleton } from '../../../components/ui/MetricCard'
+import { CockpitCard } from '../../../components/ui/CockpitCard'
 
 export interface VerifiedRevenueCardProps {
   workspaceId: string
@@ -70,9 +71,10 @@ export function VerifiedRevenueCard({
   const displayedVerifiedTotal = Math.max(summary.verified_collections, ledgerVerifiedSum)
 
   return (
-    <section
-      aria-label="Provider-verified and owner-reported revenue separation"
-      className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6"
+    <CockpitCard
+      label="Provider-verified and owner-reported revenue separation"
+      className="p-5 sm:p-6"
+      contentClassName="space-y-4"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
@@ -179,6 +181,6 @@ export function VerifiedRevenueCard({
           </ul>
         )}
       </div>
-    </section>
+    </CockpitCard>
   )
 }

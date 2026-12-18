@@ -19,6 +19,7 @@ import type {
   Task,
 } from '../../../types/domain'
 import { Badge, EmptyState } from '../../../components/ui/MetricCard'
+import { CockpitCard } from '../../../components/ui/CockpitCard'
 import { useToast } from '../../../components/ui/Toast'
 
 export interface LeakScannerPanelProps {
@@ -126,9 +127,10 @@ export function LeakScannerPanel({
   }
 
   return (
-    <section
-      aria-label="Evidence-based revenue and billing leak scanner"
-      className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6"
+    <CockpitCard
+      label="Evidence-based revenue and billing leak scanner"
+      className="p-5 sm:p-6"
+      contentClassName="space-y-4"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
@@ -144,11 +146,11 @@ export function LeakScannerPanel({
           </p>
         </div>
 
-        <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-right shrink-0">
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-900">
+        <div className="shrink-0 rounded-xl border border-amber-300/40 bg-amber-400/10 px-3.5 py-2 text-right">
+          <span className="block text-[10px] font-semibold uppercase tracking-wider text-amber-200/90">
             Documented Exposure
           </span>
-          <span className="text-lg font-extrabold text-amber-950 tabular-nums">
+          <span className="text-lg font-black text-white tabular-nums">
             {formatCurrency(scan.documentedExposureTotal)}
           </span>
         </div>
@@ -258,6 +260,6 @@ export function LeakScannerPanel({
         Documented exposure counts linked quote/invoice amounts once per opportunity and never
         transmits automated messages without explicit recorded customer consent and owner approval.
       </p>
-    </section>
+    </CockpitCard>
   )
 }

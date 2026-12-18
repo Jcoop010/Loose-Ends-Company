@@ -27,6 +27,7 @@ import { BrandLogo } from '../ui/BrandLogo'
 import { Badge } from '../ui/MetricCard'
 import { useToast } from '../ui/Toast'
 import { GlobalSearch } from './GlobalSearch'
+import { HeroFilamentCanvas } from '../../features/landing/HeroFilamentCanvas'
 
 interface NavItemConfig {
   section: DashboardSection
@@ -178,10 +179,15 @@ export function AppShell({
         Skip to main content
       </a>
 
+      {/* Page-wide Convergence filament field + volumetric beam behind the shell */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-[0.45]">
+        <HeroFilamentCanvas />
+      </div>
+
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between exec-rail border-r border-[#F97316]/25"
+        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-[#F97316]/30 bg-[#070E1A]/85 backdrop-blur-xl"
       >
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
@@ -290,7 +296,7 @@ export function AppShell({
                   className={`h-4 w-4 shrink-0 ${section === 'inventory' ? 'text-[#FF7849]' : ''}`}
                   aria-hidden="true"
                 />
-                <span className="truncate">Inventory &amp; Procurement</span>
+                <span className="truncate">Inventory</span>
               </button>
             ) : null}
 
@@ -475,7 +481,7 @@ export function AppShell({
       </aside>
 
       {/* Main Content Area */}
-      <div className="relative flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
         {/* Ambient orange / steel glow behind the executive header */}
         <div
           aria-hidden="true"
@@ -484,7 +490,7 @@ export function AppShell({
         {/* Sticky Executive Top Header */}
         <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060B14]/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-2.5 min-w-[180px] flex-1">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <span className="md:hidden shrink-0">
                 <BrandLogo variant="mark" surface="dark" height={40} />
               </span>
@@ -506,8 +512,8 @@ export function AppShell({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-2.5 py-1.5">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
+              <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-2 py-1.5">
                 <Building2 className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
                 <select
                   id="header-entity-switcher"
@@ -515,7 +521,7 @@ export function AppShell({
                   value={activeEntityId}
                   onChange={e => switchEntity(e.target.value)}
                   style={{ colorScheme: 'dark' }}
-                  className="max-w-[175px] truncate rounded-md bg-[#0e1726] pr-1 text-xs font-semibold text-slate-100 focus:outline-none"
+                  className="max-w-[150px] truncate rounded-md bg-[#0e1726] pr-1 text-xs font-semibold text-slate-100 focus:outline-none"
                 >
                   <option value="consolidated" className="bg-[#0e1726] text-slate-100">
                     Consolidated View
@@ -535,7 +541,7 @@ export function AppShell({
                       setEntityModalOpen(true)
                     }}
                     aria-label="Add legal entity"
-                    className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-2 py-0.5 text-[11px] font-semibold text-[#FF9F7A] hover:border-[#FF7849]/50"
+                    className="ml-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-1.5 py-0.5 text-[11px] font-semibold text-[#FF9F7A] hover:border-[#FF7849]/50"
                   >
                     <Plus className="h-3 w-3" aria-hidden="true" />
                     Entity
@@ -546,7 +552,7 @@ export function AppShell({
               <button
                 type="button"
                 onClick={() => navigate('/capture')}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-3 py-1.5 text-xs font-bold text-white touch-target transition"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-[#F2541B] hover:bg-[#D9430E] px-3 py-1.5 text-xs font-bold text-white touch-target transition"
               >
                 <ScanLine className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Snap &amp; Route</span>
@@ -555,7 +561,7 @@ export function AppShell({
                 type="button"
                 onClick={() => void handleSignOut()}
                 aria-label="Sign out"
-                className="md:hidden touch-target inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 p-2.5 text-slate-200 hover:bg-slate-800"
+                className="md:hidden touch-target inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 p-2.5 text-slate-200 hover:bg-slate-800"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>

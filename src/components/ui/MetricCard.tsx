@@ -1,5 +1,6 @@
 import React from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CardFilaments } from './CockpitCard'
 
 export type BadgeTone =
   | 'neutral'
@@ -58,8 +59,7 @@ const ACCENT_TOP_BAR: Record<NonNullable<MetricCardProps['accent']>, string> = {
   sky: 'bg-[#F97316]',
 }
 
-const KPI_SURFACE =
-  'exec-surface border border-[#F97316]/55 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition-[border-color,box-shadow] hover:border-[#F97316] hover:shadow-[0_0_26px_rgba(249,115,22,0.16)]'
+const KPI_SURFACE = 'os-cockpit-card group relative w-full overflow-hidden text-left'
 
 export function MetricCard({
   label,
@@ -70,10 +70,19 @@ export function MetricCard({
   accent = 'slate',
   onClick,
 }: MetricCardProps): React.ReactElement {
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>): void => {
+    if (event.pointerType !== 'mouse') return
+    const node = event.currentTarget
+    const rect = node.getBoundingClientRect()
+    node.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    node.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }
+
   const content = (
     <>
-      <div className={`h-1 w-full ${ACCENT_TOP_BAR[accent]}`} aria-hidden="true" />
-      <div className="p-4 sm:p-5">
+      <div className={`relative z-10 h-1 w-full ${ACCENT_TOP_BAR[accent]}`} aria-hidden="true" />
+      <CardFilaments />
+      <div className="relative z-10 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <span className="min-w-0 text-xs font-semibold uppercase tracking-wider leading-snug text-slate-400">
             {label}
@@ -102,14 +111,19 @@ export function MetricCard({
       <button
         type="button"
         onClick={onClick}
-        className={`${KPI_SURFACE} group relative w-full overflow-hidden text-left`}
+        onPointerMove={handlePointerMove}
+        className={KPI_SURFACE}
       >
         {content}
       </button>
     )
   }
 
-  return <div className={`${KPI_SURFACE} relative overflow-hidden`}>{content}</div>
+  return (
+    <div onPointerMove={handlePointerMove} className={KPI_SURFACE}>
+      {content}
+    </div>
+  )
 }
 
 export function PaginationBar({

@@ -139,7 +139,7 @@ export function GlobalSearch({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open global command bar (Command or Control + K)"
-        className="touch-target inline-flex min-w-[44px] items-center justify-between gap-3 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-3 py-2 text-xs text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-[#F97316]/60 hover:text-white sm:min-w-[300px] sm:text-sm lg:min-w-[360px]"
+        className="touch-target inline-flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-3 py-2 text-xs text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-[#F97316]/60 hover:text-white sm:max-w-[380px] sm:min-w-[220px] sm:text-sm"
       >
         <span className="inline-flex min-w-0 items-center gap-2 truncate">
           <Search className="h-4 w-4 shrink-0 text-[#FF9F7A]" aria-hidden="true" />

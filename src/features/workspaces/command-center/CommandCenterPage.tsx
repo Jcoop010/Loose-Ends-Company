@@ -47,6 +47,7 @@ import {
   MetricCard,
   MetricCardSkeleton,
 } from '../../../components/ui/MetricCard'
+import { CockpitCard } from '../../../components/ui/CockpitCard'
 import { FinanceAgingPanel } from './FinanceAgingPanel'
 import { LeakScannerPanel } from './LeakScannerPanel'
 import { VerifiedRevenueCard } from './VerifiedRevenueCard'
@@ -71,13 +72,13 @@ function BriefStat({
   const barTone =
     tone === 'emerald' ? 'bg-emerald-400/80' : tone === 'amber' ? 'bg-amber-400/80' : 'bg-white/40'
   return (
-    <div className="rounded-xl border border-white/15 bg-[#0A1424]/90 p-3">
+    <CockpitCard className="p-3" contentClassName="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
         <Badge tone={badge.tone}>{badge.text}</Badge>
       </div>
       <p
-        className={`mt-1 text-2xl font-black leading-tight tabular-nums [overflow-wrap:anywhere] sm:text-3xl ${valueTone}`}
+        className={`mt-1 whitespace-nowrap text-lg font-black leading-tight tabular-nums sm:text-xl xl:text-2xl ${valueTone}`}
       >
         {value}
       </p>
@@ -88,7 +89,7 @@ function BriefStat({
           style={{ width: `${Math.max(4, Math.min(100, barPercent))}%` }}
         />
       </div>
-    </div>
+    </CockpitCard>
   )
 }
 
@@ -389,19 +390,24 @@ export function CommandCenterPage(): React.ReactElement {
       </div>
 
       {/* Field Co-Pilot entry point */}
-      <section
-        aria-label="Live Field Camera and Voice Co-Pilot"
-        className="relative flex flex-col gap-3 overflow-hidden rounded-xl border border-[#F97316]/55 bg-[#0E1A2F]/95 p-4 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:flex-row sm:items-center sm:justify-between"
+      <CockpitCard
+        label="Live Field Camera and Voice Co-Pilot"
+        className="p-4"
+        contentClassName="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        decorations={
+          <>
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#F97316] via-[#FF9F7A] to-[#F97316]/20"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-12 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-[#F97316]/15 blur-3xl"
+            />
+          </>
+        }
       >
-        <span
-          aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#F97316] via-[#FF9F7A] to-[#F97316]/20"
-        />
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-12 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-[#F97316]/15 blur-3xl"
-        />
-        <div className="relative flex items-start gap-3">
+        <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F97316]/50 bg-[#F97316]/15 text-[#FFB089] shadow-[0_0_16px_rgba(249,115,22,0.2)]">
             <Camera className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -419,12 +425,12 @@ export function CommandCenterPage(): React.ReactElement {
         <button
           type="button"
           onClick={() => navigate('/field-copilot')}
-          className="exec-btn-primary touch-target relative shrink-0 !text-xs"
+          className="exec-btn-primary touch-target shrink-0 !text-xs"
         >
           Open Field Co-Pilot
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
-      </section>
+      </CockpitCard>
 
       {error ? (
         <div
@@ -446,9 +452,10 @@ export function CommandCenterPage(): React.ReactElement {
         <>
           {/* Pinned 60-Second Owner Morning Brief */}
           {snapshot.morningBrief ? (
-            <section
-              aria-label="60-Second Owner Morning Brief"
-              className="exec-surface space-y-3 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-4 text-slate-100 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-5"
+            <CockpitCard
+              label="60-Second Owner Morning Brief"
+              className="p-4 text-slate-100 sm:p-5"
+              contentClassName="space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -533,7 +540,7 @@ export function CommandCenterPage(): React.ReactElement {
               ) : (
                 <p className="text-xs text-slate-400">{snapshot.morningBrief.executive_summary}</p>
               )}
-            </section>
+            </CockpitCard>
           ) : null}
 
           {/* 6 Executive KPI Cards (`ops_summary`) */}
@@ -629,9 +636,10 @@ export function CommandCenterPage(): React.ReactElement {
 
           {/* Prioritized Next Best Actions + Verified Revenue Separation */}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <section
-              aria-label="Prioritized next best operational actions"
-              className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6 lg:col-span-6"
+            <CockpitCard
+              label="Prioritized next best operational actions"
+              className="p-5 sm:p-6 lg:col-span-6"
+              contentClassName="space-y-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <div>
@@ -669,7 +677,7 @@ export function CommandCenterPage(): React.ReactElement {
                   </li>
                 ))}
               </ul>
-            </section>
+            </CockpitCard>
 
             <div className="lg:col-span-6">
               <VerifiedRevenueCard
