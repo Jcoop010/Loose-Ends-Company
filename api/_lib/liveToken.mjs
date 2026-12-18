@@ -10,6 +10,29 @@
  */
 export const LIVE_MODEL = 'gemini-live-duplex-1'
 
+/**
+ * Dual-model architecture:
+ *   standard  turn-based voice with barge-in and session resumption
+ *   duplex    full-duplex audio + 1 FPS camera troubleshooting
+ */
+export const LIVE_MODELS = {
+  standard: 'gemini-live-1',
+  duplex: 'gemini-live-duplex-1',
+}
+
+/**
+ * Validates a requested live mode. Missing values default to `standard`;
+ * unknown values return null so the route can answer 400.
+ *
+ * @param {unknown} value
+ * @returns {'standard' | 'duplex' | null}
+ */
+export function resolveLiveMode(value) {
+  if (value === undefined || value === null || value === '') return 'standard'
+  if (value === 'standard' || value === 'duplex') return value
+  return null
+}
+
 /** How long the ephemeral auth token can be used to send/receive live events. */
 export const LIVE_TOKEN_TTL_MS = 30 * 60 * 1000
 
@@ -128,10 +151,11 @@ const FIELD_TOOLS = [
   },
 ]
 
-/** Request body for a live-duplex interaction. `store` must be false for Live. */
-export function buildLiveInteractionRequest() {
+/** Request body for a live interaction. `store` must be false for Live. */
+export function buildLiveInteractionRequestForMode(mode = 'standard') {
+  const resolved = mode === 'duplex' ? 'duplex' : 'standard'
   return {
-    model: LIVE_MODEL,
+    model: LIVE_MODELS[resolved],
     store: false,
     system_instruction: FIELD_SYSTEM_INSTRUCTION,
     tools: FIELD_TOOLS,
@@ -140,6 +164,11 @@ export function buildLiveInteractionRequest() {
       transcription_config: { language_codes: ['en-US'] },
     },
   }
+}
+
+/** Legacy duplex-default builder kept for the existing token contract. */
+export function buildLiveInteractionRequest() {
+  return buildLiveInteractionRequestForMode('duplex')
 }
 
 async function readJson(response) {
@@ -163,17 +192,18 @@ function upstreamError(label, response, body) {
  * @param {typeof fetch} [fetchImpl] Injectable fetch for tests.
  * @returns {Promise<{ interactionId: string, authToken: string, model: string, expiresAt: string }>}
  */
-export async function createLiveInteraction(apiKey, fetchImpl = globalThis.fetch) {
+async function mintLiveInteraction(apiKey, mode, fetchImpl) {
   if (!apiKey) throw new Error('GEMINI_API_KEY is required to start a live interaction.')
   if (typeof fetchImpl !== 'function') throw new Error('A fetch implementation is required.')
 
+  const resolvedMode = mode === 'duplex' ? 'duplex' : 'standard'
   const createResponse = await fetchImpl(INTERACTIONS_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'x-goog-api-key': apiKey,
     },
-    body: JSON.stringify(buildLiveInteractionRequest()),
+    body: JSON.stringify(buildLiveInteractionRequestForMode(resolvedMode)),
     signal: AbortSignal.timeout(15_000),
   })
 
@@ -206,9 +236,19 @@ export async function createLiveInteraction(apiKey, fetchImpl = globalThis.fetch
   return {
     interactionId,
     authToken,
-    model: LIVE_MODEL,
+    model: LIVE_MODELS[resolvedMode],
     expiresAt: typeof token?.expires_at === 'string' ? token.expires_at : expireTime,
   }
+}
+
+/** Legacy duplex-default entry point. */
+export function createLiveInteraction(apiKey, fetchImpl = globalThis.fetch) {
+  return mintLiveInteraction(apiKey, 'duplex', fetchImpl)
+}
+
+/** Mode-aware entry point used by /api/live-token. */
+export function createLiveInteractionForMode(apiKey, mode, fetchImpl = globalThis.fetch) {
+  return mintLiveInteraction(apiKey, mode, fetchImpl)
 }
 
 /** Best-effort per-instance rate limit for the public demo endpoint. */

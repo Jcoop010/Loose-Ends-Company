@@ -11,7 +11,7 @@ import {
   type InteractionWebRTCConnection,
   type ServerEvent,
 } from '@google/genai'
-import { createStagedItem, FIELD_LIVE_MODEL } from './fieldTools'
+import { createStagedItem, FIELD_LIVE_MODEL, type FieldCopilotMode } from './fieldTools'
 import type { CaptionSpeaker, StagedFieldItem } from './types'
 
 const FRAME_INTERVAL_MS = 1000
@@ -51,7 +51,7 @@ interface LiveTokenResponse {
   demoFallback?: boolean
 }
 
-async function fetchLiveToken(): Promise<{
+async function fetchLiveToken(mode: FieldCopilotMode): Promise<{
   interactionId: string
   authToken: string
   model: string
@@ -60,7 +60,8 @@ async function fetchLiveToken(): Promise<{
   try {
     response = await fetch('/api/live-token', {
       method: 'POST',
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode }),
     })
   } catch {
     throw new FieldSessionError(
@@ -119,14 +120,21 @@ export class FieldLiveSession {
   private canvas: HTMLCanvasElement | null = null
   private facingMode: 'environment' | 'user' = 'environment'
   private cameraPaused = false
+  private copilotMode: FieldCopilotMode = 'standard'
   private stopped = false
   private closedNotified = false
   private callbacks: FieldSessionCallbacks | null = null
   private readonly transcriptSources = new Map<string, CaptionSpeaker>()
 
-  async start(videoEl: HTMLVideoElement | null, callbacks: FieldSessionCallbacks): Promise<void> {
+  async start(
+    videoEl: HTMLVideoElement | null,
+    callbacks: FieldSessionCallbacks,
+    mode: FieldCopilotMode = 'standard',
+  ): Promise<void> {
     this.callbacks = callbacks
     this.videoEl = videoEl
+    this.copilotMode = mode
+    this.cameraPaused = mode !== 'duplex'
 
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new FieldSessionError(
@@ -154,17 +162,19 @@ export class FieldLiveSession {
 
     this.ensureActive()
 
-    try {
-      await this.enableCamera(this.facingMode)
-    } catch (error) {
-      this.stop()
-      throw new FieldSessionError('permission', mediaErrorMessage(error, 'camera'))
+    // Standard Copilot is voice-only; the camera is exclusive to Live Camera Assist.
+    if (mode === 'duplex') {
+      try {
+        await this.enableCamera(this.facingMode)
+      } catch (error) {
+        this.stop()
+        throw new FieldSessionError('permission', mediaErrorMessage(error, 'camera'))
+      }
+      this.ensureActive()
     }
 
-    this.ensureActive()
-
     try {
-      const token = await fetchLiveToken()
+      const token = await fetchLiveToken(this.copilotMode)
       this.ensureActive()
 
       this.ai = new GoogleGenAI({
@@ -264,7 +274,7 @@ export class FieldLiveSession {
 
   private startFrameLoop(): void {
     this.stopFrameLoop()
-    if (this.cameraPaused) return
+    if (this.copilotMode !== 'duplex' || this.cameraPaused) return
     this.sendFrame()
     this.frameTimer = window.setInterval(() => this.sendFrame(), FRAME_INTERVAL_MS)
   }
@@ -438,6 +448,7 @@ export class FieldLiveSession {
    * sending black frames and keeps video billing active.
    */
   setCameraPaused(paused: boolean): void {
+    if (this.copilotMode !== 'duplex') return
     if (paused) {
       this.cameraPaused = true
       this.stopFrameLoop()
@@ -458,7 +469,12 @@ export class FieldLiveSession {
     })
   }
 
+  get mode(): FieldCopilotMode {
+    return this.copilotMode
+  }
+
   async flipCamera(): Promise<'environment' | 'user'> {
+    if (this.copilotMode !== 'duplex') return this.facingMode
     const next = this.facingMode === 'environment' ? 'user' : 'environment'
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new Error('Camera switching is not supported in this browser.')

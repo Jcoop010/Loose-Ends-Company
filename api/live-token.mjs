@@ -1,7 +1,8 @@
 import {
   allowLiveTokenRequest,
-  createLiveInteraction,
+  createLiveInteractionForMode,
   isSameOriginRequest,
+  resolveLiveMode,
 } from './_lib/liveToken.mjs'
 
 /**
@@ -26,6 +27,21 @@ export default async function handler(req, res) {
 
   if (!isSameOriginRequest(req)) {
     res.status(403).json({ error: 'Cross-origin live token requests are not allowed.' })
+    return
+  }
+
+  // Accept { mode: 'standard' | 'duplex' }; anything else is a 400.
+  let body = req.body
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body)
+    } catch {
+      body = {}
+    }
+  }
+  const mode = resolveLiveMode(body?.mode)
+  if (!mode) {
+    res.status(400).json({ error: "mode must be 'standard' or 'duplex'." })
     return
   }
 
@@ -56,7 +72,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const payload = await createLiveInteraction(apiKey)
+    const payload = await createLiveInteractionForMode(apiKey, mode)
     res.status(200).json(payload)
   } catch (error) {
     // Log server-side only; never echo key material or upstream details.

@@ -11,6 +11,12 @@ import type { CaptionSpeaker, FieldItemData, StagedFieldItem } from './types'
 /** The live model used by the Field Co-Pilot. */
 export const FIELD_LIVE_MODEL = 'gemini-live-duplex-1'
 
+/** Turn-based voice model used by Standard Copilot mode. */
+export const FIELD_STANDARD_MODEL = 'gemini-live-1'
+
+/** Standard = voice only; duplex = voice plus 1 FPS live camera. */
+export type FieldCopilotMode = 'standard' | 'duplex'
+
 let idSequence = 0
 
 /** Stable id generator that also works outside secure contexts. */

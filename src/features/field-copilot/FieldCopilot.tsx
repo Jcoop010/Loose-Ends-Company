@@ -29,9 +29,11 @@ import {
   createStagedItem,
   FIELD_LIVE_MODEL,
   FIELD_SIMULATION_SCRIPT,
+  FIELD_STANDARD_MODEL,
   makeId,
   materializeSimulationArgs,
   usdFormatter,
+  type FieldCopilotMode,
 } from './fieldTools'
 import { FieldLiveSession, FieldSessionError } from './liveSession'
 import type {
@@ -186,9 +188,13 @@ export function FieldCopilot(): React.ReactElement {
   const [facing, setFacing] = useState<'environment' | 'user'>('environment')
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
   const [simulationRun, setSimulationRun] = useState(0)
+  const [copilotMode, setCopilotMode] = useState<FieldCopilotMode>('standard')
+  const [fallbackText, setFallbackText] = useState('')
 
   const sessionActive = mode === 'live' || mode === 'simulated'
-  const cameraVisible = mode === 'live'
+  const cameraVisible = mode === 'live' && copilotMode === 'duplex'
+  // Duplex audio+video runs ~$0.105/min; shown live so a tech can watch spend.
+  const runningCostUsd = (elapsedSeconds / 60) * 0.105
 
   useEffect(() => {
     if (!sessionActive) return undefined
@@ -241,6 +247,40 @@ export function FieldCopilot(): React.ReactElement {
     setInterim('')
   }, [])
 
+  /** Switching models ends any running session first so no media keeps billing. */
+  const switchCopilotMode = (next: FieldCopilotMode): void => {
+    if (next === copilotMode) return
+    if (mode === 'connecting' || mode === 'live' || mode === 'simulated') {
+      stopSession()
+      closeCaptionTurn()
+      setMode('ended')
+      setNotice('Session ended so you can switch modes. Start again when ready.')
+    }
+    setCopilotMode(next)
+  }
+
+  /**
+   * Text fallback for Standard mode. The Live 1 API has no mid-session text
+   * input, so typed notes are staged locally in the same approval queue.
+   */
+  const handleTextFallback = (event: React.FormEvent): void => {
+    event.preventDefault()
+    const text = fallbackText.trim()
+    if (!text) return
+    const item = createStagedItem({
+      id: makeId('text_fallback'),
+      name: 'stage_field_note',
+      args: {
+        category: 'field_text',
+        summary: text,
+        photo_timestamp: new Date().toISOString(),
+      },
+    })
+    if (item) addStagedItems([item])
+    pushCaption('contractor', text)
+    setFallbackText('')
+  }
+
   useEffect(
     () => () => {
       sessionRef.current?.stop()
@@ -273,7 +313,7 @@ export function FieldCopilot(): React.ReactElement {
           setMode('ended')
           stopSession()
         },
-      })
+      }, copilotMode)
       // The user may have started the simulated walkthrough (or left the
       // page) while the permission prompt was open. Never override that.
       if (sessionRef.current !== session) {
@@ -437,6 +477,12 @@ export function FieldCopilot(): React.ReactElement {
         body: 'Captions and staged items are scripted. The camera feed is not used in this mode.',
       }
     }
+    if (mode === 'live') {
+      return {
+        title: 'Standard Copilot · voice only',
+        body: 'Live audio is running. Switch to Live Camera Assist to share 1 FPS camera frames with the co-pilot.',
+      }
+    }
     if (mode === 'ended') {
       return {
         title: 'Field session ended',
@@ -472,7 +518,7 @@ export function FieldCopilot(): React.ReactElement {
             <div className="flex items-center gap-2">
               <h1 className="truncate text-sm font-bold text-white sm:text-base">Field Co-Pilot</h1>
               <span className="hidden rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400 md:inline-flex">
-                {FIELD_LIVE_MODEL}
+                {copilotMode === 'duplex' ? FIELD_LIVE_MODEL : FIELD_STANDARD_MODEL}
               </span>
             </div>
             <p className="hidden truncate text-[11px] text-slate-400 sm:block">
@@ -485,6 +531,37 @@ export function FieldCopilot(): React.ReactElement {
       </header>
 
       <main id="field-copilot-main" tabIndex={-1} className="mx-auto max-w-7xl space-y-5 px-4 py-5 outline-none sm:px-6">
+        <div
+          role="group"
+          aria-label="Field Co-Pilot mode"
+          className="grid grid-cols-2 gap-1 rounded-xl border border-slate-700 bg-slate-900/70 p-1"
+        >
+          <button
+            type="button"
+            aria-pressed={copilotMode === 'standard'}
+            onClick={() => switchCopilotMode('standard')}
+            className={`rounded-lg px-2 py-2 text-[11px] font-bold transition active:scale-[0.99] sm:text-xs ${
+              copilotMode === 'standard'
+                ? 'bg-slate-700 text-white shadow-sm'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Standard Copilot · gemini-live-1
+          </button>
+          <button
+            type="button"
+            aria-pressed={copilotMode === 'duplex'}
+            onClick={() => switchCopilotMode('duplex')}
+            className={`rounded-lg px-2 py-2 text-[11px] font-bold transition active:scale-[0.99] sm:text-xs ${
+              copilotMode === 'duplex'
+                ? 'bg-[#F2541B] text-white shadow-sm'
+                : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            Live Camera Assist · gemini-live-duplex-1
+          </button>
+        </div>
+
         {notice ? (
           <div className="flex flex-col gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs text-amber-100 sm:flex-row sm:items-center sm:justify-between">
             <span className="flex items-start gap-2">
@@ -548,12 +625,14 @@ export function FieldCopilot(): React.ReactElement {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="rounded border border-white/15 bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-slate-200">
                     {mode === 'live'
-                      ? facing === 'environment'
-                        ? 'REAR CAM'
-                        : 'FRONT CAM'
+                      ? copilotMode === 'duplex'
+                        ? facing === 'environment'
+                          ? 'REAR CAM'
+                          : 'FRONT CAM'
+                        : 'VOICE ONLY'
                       : 'Field Capture'}
                   </span>
-                  {mode === 'live' ? (
+                  {mode === 'live' && copilotMode === 'duplex' ? (
                     <span className="rounded border border-emerald-300/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-emerald-200">
                       1 FPS VISION
                     </span>
@@ -565,9 +644,16 @@ export function FieldCopilot(): React.ReactElement {
                   ) : null}
                 </div>
                 {sessionActive ? (
-                  <span className="rounded border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200 tabular-nums">
-                    {formatElapsed(elapsedSeconds)}
-                  </span>
+                  <div className="flex flex-col items-end gap-1">
+                    <span className="rounded border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200 tabular-nums">
+                      {formatElapsed(elapsedSeconds)}
+                    </span>
+                    {copilotMode === 'duplex' ? (
+                      <span className="rounded border border-[#F97316]/35 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FFB089] tabular-nums">
+                        ~$0.105/min · ${runningCostUsd.toFixed(3)}
+                      </span>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
 
@@ -626,34 +712,38 @@ export function FieldCopilot(): React.ReactElement {
                     {muted ? <MicOff className="h-4 w-4" aria-hidden="true" /> : <Mic className="h-4 w-4" aria-hidden="true" />}
                     {muted ? 'Unmute Mic' : 'Mute Mic'}
                   </button>
-                  <button
-                    type="button"
-                    onClick={handleToggleCamera}
-                    aria-pressed={cameraPaused}
-                    className={`touch-target inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
-                      cameraPaused
-                        ? 'border-amber-400/40 bg-amber-400/15 text-amber-200'
-                        : 'border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800'
-                    }`}
-                  >
-                    {cameraPaused ? <VideoOff className="h-4 w-4" aria-hidden="true" /> : <Video className="h-4 w-4" aria-hidden="true" />}
-                    {cameraPaused ? 'Resume Cam' : 'Pause Cam'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleFlipCamera()}
-                    className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-bold text-slate-100 transition hover:bg-slate-800"
-                  >
-                    <SwitchCamera className="h-4 w-4" aria-hidden="true" />
-                    Flip Cam
-                  </button>
+                  {copilotMode === 'duplex' ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={handleToggleCamera}
+                        aria-pressed={cameraPaused}
+                        className={`touch-target inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-bold transition ${
+                          cameraPaused
+                            ? 'border-amber-400/40 bg-amber-400/15 text-amber-200'
+                            : 'border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800'
+                        }`}
+                      >
+                        {cameraPaused ? <VideoOff className="h-4 w-4" aria-hidden="true" /> : <Video className="h-4 w-4" aria-hidden="true" />}
+                        {cameraPaused ? 'Resume Cam' : 'Pause Cam'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleFlipCamera()}
+                        className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs font-bold text-slate-100 transition hover:bg-slate-800"
+                      >
+                        <SwitchCamera className="h-4 w-4" aria-hidden="true" />
+                        Flip Cam
+                      </button>
+                    </>
+                  ) : null}
                   <button
                     type="button"
                     onClick={handleEndSession}
                     className="touch-target inline-flex items-center justify-center gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3 py-2.5 text-xs font-bold text-rose-200 transition hover:bg-rose-500/25"
                   >
                     <PhoneOff className="h-4 w-4" aria-hidden="true" />
-                    End Session
+                    {copilotMode === 'duplex' ? 'End Live Camera Session' : 'End Session'}
                   </button>
                 </>
               ) : mode === 'simulated' ? (
@@ -705,6 +795,27 @@ export function FieldCopilot(): React.ReactElement {
                 </>
               )}
             </div>
+
+            {copilotMode === 'standard' && sessionActive ? (
+              <form
+                onSubmit={handleTextFallback}
+                className="flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 p-2"
+              >
+                <input
+                  value={fallbackText}
+                  onChange={event => setFallbackText(event.target.value)}
+                  placeholder="Text fallback · type a field note"
+                  aria-label="Text fallback field note"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-600 bg-[#0B1424] px-2.5 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-[#F97316] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="shrink-0 rounded-lg bg-[#F2541B] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#D9430E]"
+                >
+                  Stage
+                </button>
+              </form>
+            ) : null}
 
             <div className="rounded-xl border border-slate-800 bg-[#101f2f] px-3.5 py-3 text-[11px] leading-relaxed text-slate-400">
               <span className="font-semibold text-slate-200">Field privacy:</span> camera frames are
