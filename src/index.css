@@ -1002,45 +1002,53 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    -webkit-mask-image: radial-gradient(75% 65% at 62% 50%, #000 45%, transparent 80%);
-    mask-image: radial-gradient(75% 65% at 62% 50%, #000 45%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 58%, transparent 94%);
+    mask-image: radial-gradient(circle at 50% 48%, #000 58%, transparent 94%);
+  }
+
+  .living-octopus__stage {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: min(92vw, 960px);
+    height: min(88vh, 960px);
+    transform: translate(-50%, -50%);
   }
 
   .living-octopus__body,
   .living-octopus__echo,
   .living-octopus__pulse {
     position: absolute;
-    top: 50%;
-    right: 4%;
-    width: min(70vw, 640px);
-    height: min(70vw, 640px);
-    transform: translateY(-50%);
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .living-octopus__body {
     object-fit: contain;
-    opacity: 0.07;
+    opacity: 0.3;
+    filter: drop-shadow(0 0 32px rgba(249, 115, 22, 0.28));
     animation: octo-breathe 7s ease-in-out infinite;
     will-change: transform;
   }
 
   .living-octopus__echo {
     object-fit: contain;
-    opacity: 0.05;
+    opacity: 0.18;
     mix-blend-mode: screen;
     will-change: transform;
   }
 
   .living-octopus__echo--a {
-    animation: octo-drift-a 11s ease-in-out infinite;
+    animation: octo-drift-a 6.5s ease-in-out infinite;
   }
 
   .living-octopus__echo--b {
-    animation: octo-drift-b 13s ease-in-out 1.4s infinite;
+    animation: octo-drift-b 8s ease-in-out 1.2s infinite;
   }
 
   .living-octopus__pulse {
-    opacity: 0.16;
+    opacity: 0.5;
     overflow: hidden;
     -webkit-mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
     mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
@@ -1078,27 +1086,29 @@
     opacity: 0;
     -webkit-mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
     mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
-    -webkit-mask-size: min(70vw, 640px);
-    mask-size: min(70vw, 640px);
+    -webkit-mask-size: min(92vw, 960px) min(88vh, 960px);
+    mask-size: min(92vw, 960px) min(88vh, 960px);
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
-    -webkit-mask-position: right 4% center;
-    mask-position: right 4% center;
+    -webkit-mask-position: center 52%;
+    mask-position: center 52%;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .living-octopus__cursor {
-    opacity: 0.18;
+    opacity: 0.26;
   }
 }
 
 @media (max-width: 640px) {
-  .living-octopus__body,
-  .living-octopus__echo,
-  .living-octopus__pulse {
-    width: min(88vw, 360px);
-    height: min(88vw, 360px);
+  .living-octopus__stage {
+    top: 48%;
+    height: min(70vh, 620px);
+  }
+
+  .living-octopus__body {
+    opacity: 0.24;
   }
 
   .living-octopus__echo--b,
@@ -1126,30 +1136,30 @@
 @keyframes octo-breathe {
   0%,
   100% {
-    transform: translateY(-50%) scale(1);
+    transform: scale(1);
   }
   50% {
-    transform: translateY(calc(-50% - 6px)) scale(1.035);
+    transform: translateY(-6px) scale(1.035);
   }
 }
 
 @keyframes octo-drift-a {
   0%,
   100% {
-    transform: translateY(-50%) rotate(-0.6deg) scale(1.005);
+    transform: rotate(-0.8deg) scale(1.01);
   }
   50% {
-    transform: translateY(-50%) rotate(0.8deg) scale(1.025);
+    transform: translateY(-4px) rotate(1deg) scale(1.035);
   }
 }
 
 @keyframes octo-drift-b {
   0%,
   100% {
-    transform: translateY(-50%) rotate(0.7deg) scale(1.02);
+    transform: translateY(-2px) rotate(0.8deg) scale(1.02);
   }
   50% {
-    transform: translateY(-50%) rotate(-0.5deg) scale(1);
+    transform: translateY(3px) rotate(-0.6deg) scale(1.005);
   }
 }
 

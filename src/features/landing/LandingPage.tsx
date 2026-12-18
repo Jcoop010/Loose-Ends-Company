@@ -207,9 +207,16 @@ export function LandingPage(): React.ReactElement {
           <StudioGlow />
           <LivingOctopusBackdrop />
           <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
-            <div className="lg:col-span-7">
+            <div className="relative lg:col-span-7">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-4 -inset-y-6 bg-[radial-gradient(75%_70%_at_36%_46%,rgba(6,11,20,0.82),rgba(6,11,20,0.45)_58%,transparent_82%)] sm:-inset-x-8"
+              />
+              <div className="relative">
               <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Read-only revenue leak audit</Eyebrow>
-              <h1 className="tac-display mt-4 max-w-3xl text-white">{CONVERGENCE_HEADLINE}</h1>
+              <h1 className="tac-display mt-4 max-w-3xl text-white [text-shadow:0_2px_22px_rgba(6,11,20,0.9)]">
+                {CONVERGENCE_HEADLINE}
+              </h1>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
                 {HERO_HEADLINE} Find unbilled completed jobs, missed change orders, overdue
                 invoices, and vendor creep across QuickBooks and your field-service export. No
@@ -252,6 +259,7 @@ export function LandingPage(): React.ReactElement {
                   </div>
                 ))}
               </dl>
+              </div>
             </div>
 
             <div className="relative lg:col-span-5">

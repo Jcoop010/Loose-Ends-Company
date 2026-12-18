@@ -5,37 +5,46 @@ import React from 'react'
  *
  * The owner's traced octopus master (public/brand/loose-ends-octopus-mark-
  * transparent.svg) is never redrawn or distorted: it is layered as-is.
- *   - body     slow 7s breathing scale/float on the mantle
- *   - echoes   two staggered, slightly offset copies that drift out of phase,
- *              which reads as gentle tentacle undulation at the silhouette
+ *   - stage    fills the hero behind both columns, centered just below the header
+ *   - body     slow breathing scale/float on the mantle, warm orange edge glow
+ *   - echoes   two staggered, offset copies that sway out of phase, which reads
+ *              as fluid tentacle undulation at the silhouette
  *   - pulse    a rotating burnt-orange conic gradient clipped by the octopus
- *              silhouette (mask), so energy glides along the tentacle contours
+ *              silhouette (mask), so energy sweeps visibly down the tentacles
  *   - cursor   the same clip lit by a radial gradient that follows --hero-x/y
  *
- * Everything is transform/opacity only, pointer-events-none, and collapses to
- * a static watermark under prefers-reduced-motion.
+ * Transform/opacity only, pointer-events-none, and a static watermark under
+ * prefers-reduced-motion.
  */
 const OCTOPUS_MARK = '/brand/loose-ends-octopus-mark-transparent.svg'
 
 export function LivingOctopusBackdrop(): React.ReactElement {
   return (
     <div aria-hidden="true" className="living-octopus">
-      <img src={OCTOPUS_MARK} alt="" className="living-octopus__body" decoding="async" draggable={false} />
-      <img
-        src={OCTOPUS_MARK}
-        alt=""
-        className="living-octopus__echo living-octopus__echo--a"
-        decoding="async"
-        draggable={false}
-      />
-      <img
-        src={OCTOPUS_MARK}
-        alt=""
-        className="living-octopus__echo living-octopus__echo--b"
-        decoding="async"
-        draggable={false}
-      />
-      <span className="living-octopus__pulse" />
+      <div className="living-octopus__stage">
+        <img
+          src={OCTOPUS_MARK}
+          alt=""
+          className="living-octopus__body"
+          decoding="async"
+          draggable={false}
+        />
+        <img
+          src={OCTOPUS_MARK}
+          alt=""
+          className="living-octopus__echo living-octopus__echo--a"
+          decoding="async"
+          draggable={false}
+        />
+        <img
+          src={OCTOPUS_MARK}
+          alt=""
+          className="living-octopus__echo living-octopus__echo--b"
+          decoding="async"
+          draggable={false}
+        />
+        <span className="living-octopus__pulse" />
+      </div>
       <span className="living-octopus__cursor" />
     </div>
   )
