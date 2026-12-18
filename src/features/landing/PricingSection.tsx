@@ -38,8 +38,8 @@ function TierAction({
 function PricingCard({ tier, index }: { tier: PublicPricingTier; index: number }): React.ReactElement {
   return (
     <TacticalPanel
-      className={`flex h-full flex-col p-5 sm:p-6 ${
-        tier.featured ? 'border-[#F97316]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_30px_80px_-40px_rgba(249,115,22,0.5)]' : ''
+      className={`flex h-full flex-col border-[#F97316]/65 p-5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-6 ${
+        tier.featured ? 'border-[#F97316] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_30px_80px_-40px_rgba(249,115,22,0.5)]' : ''
       }`}
     >
       <div className="flex items-start justify-between gap-2">

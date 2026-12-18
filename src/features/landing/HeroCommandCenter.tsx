@@ -92,6 +92,7 @@ const RAW_BACK_OFFICE = [
   'from: dispatch@oakwooddental · re: rtu-2 cap thing · [IMG_4471.heic]',
   'INV1884,paid?,1180.00,,Mercer (dup?)',
   'Q204 harborview signed 4850 ! invoice??',
+  'TXT 555-0142: “cap blew at oakwood, add 60a disco + whip”',
 ] as const
 
 const RECOVERY_ROWS = [
@@ -509,7 +510,10 @@ export function HeroCommandCenter(): React.ReactElement {
   }, [])
 
   return (
-    <TacticalPanel className="w-full p-3.5 sm:p-4" spotlight>
+    <TacticalPanel
+      className="w-full border-[#F97316]/65 p-3.5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-4"
+      spotlight
+    >
       <div className="mb-3 flex items-center justify-between gap-2">
         <Eyebrow className="tac-eyebrow-lg">INTERACTIVE COMMAND CENTER</Eyebrow>
         <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-slate-500">

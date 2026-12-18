@@ -37,7 +37,7 @@ export function LeakPaybackEstimator(): React.ReactElement {
   }, [revenue, jobs])
 
   return (
-    <TacticalPanel className="p-5 sm:p-7">
+    <TacticalPanel className="border-[#F97316]/65 p-5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-xl">
           <Eyebrow>LEAK &amp; PAYBACK ESTIMATOR</Eyebrow>

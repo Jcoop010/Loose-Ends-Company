@@ -53,7 +53,7 @@ export function FaqSection({ id = 'faq' }: { id?: string }): React.ReactElement 
           {FAQ_ITEMS.map((item, index) => (
             <details
               key={item.question}
-              className="group rounded-xl border border-white/10 bg-[#101829]/70 px-4 py-3.5 transition open:border-[#F97316]/30 open:bg-[#101829]"
+              className="group rounded-xl border border-[#F97316]/50 bg-[#0E1A2F]/95 px-4 py-3.5 transition hover:border-[#F97316] open:border-[#F97316] open:bg-[#0E1A2F]"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-slate-100">
                 <span className="flex min-w-0 items-start gap-2.5">

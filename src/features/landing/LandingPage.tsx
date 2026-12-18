@@ -360,15 +360,15 @@ export function LandingPage(): React.ReactElement {
               <PricingSection />
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.07] px-4 py-4 text-xs leading-relaxed text-emerald-100 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div className="mt-5 flex flex-col gap-3 rounded-xl border border-[#F97316]/65 bg-[#0E1A2F]/95 px-4 py-4 text-xs leading-relaxed text-[#CBD5E1] shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
               <p>
-                <strong className="font-bold">$500+ in 48 hours or $0.</strong> If the read-only
-                audit does not surface $500+ in real, collectable leaks in 48 hours, you pay
-                nothing.
+                <strong className="font-bold text-white">$500+ in 48 hours or $0.</strong> If the
+                read-only audit does not surface $500+ in real, collectable leaks in 48 hours, you
+                pay nothing.
               </p>
               <a
                 href="#audit"
-                className="shrink-0 font-bold text-emerald-200 underline underline-offset-4 hover:text-white"
+                className="shrink-0 font-bold text-[#FFB089] underline underline-offset-4 hover:text-white"
               >
                 Request a 48-Hour Read-Only Diagnostic
               </a>
