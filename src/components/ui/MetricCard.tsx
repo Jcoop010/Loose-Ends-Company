@@ -47,6 +47,8 @@ export interface MetricCardProps {
   icon?: React.ReactNode
   accent?: 'slate' | 'brand' | 'emerald' | 'amber' | 'rose' | 'sky'
   onClick?: () => void
+  /** One-accent discipline: false renders quiet obsidian glass with no orange stripe. */
+  active?: boolean
 }
 
 // Flagship language: every KPI tile carries the crisp burnt-orange top stripe.
@@ -59,8 +61,6 @@ const ACCENT_TOP_BAR: Record<NonNullable<MetricCardProps['accent']>, string> = {
   sky: 'bg-[#F97316]',
 }
 
-const KPI_SURFACE = 'os-cockpit-card group relative w-full overflow-hidden text-left'
-
 export function MetricCard({
   label,
   value,
@@ -69,7 +69,12 @@ export function MetricCard({
   icon,
   accent = 'slate',
   onClick,
+  active = true,
 }: MetricCardProps): React.ReactElement {
+  const surface = active
+    ? 'os-cockpit-card'
+    : 'os-cockpit-card os-cockpit-card--quiet'
+  const topBar = active ? ACCENT_TOP_BAR[accent] : 'bg-white/10'
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>): void => {
     if (event.pointerType !== 'mouse') return
     const node = event.currentTarget
@@ -80,7 +85,7 @@ export function MetricCard({
 
   const content = (
     <>
-      <div className={`relative z-10 h-1 w-full ${ACCENT_TOP_BAR[accent]}`} aria-hidden="true" />
+      <div className={`relative z-10 h-1 w-full ${topBar}`} aria-hidden="true" />
       <CardFilaments />
       <div className="relative z-10 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
@@ -112,7 +117,7 @@ export function MetricCard({
         type="button"
         onClick={onClick}
         onPointerMove={handlePointerMove}
-        className={KPI_SURFACE}
+        className={`${surface} group relative w-full overflow-hidden text-left`}
       >
         {content}
       </button>
@@ -120,7 +125,7 @@ export function MetricCard({
   }
 
   return (
-    <div onPointerMove={handlePointerMove} className={KPI_SURFACE}>
+    <div onPointerMove={handlePointerMove} className={`${surface} relative overflow-hidden`}>
       {content}
     </div>
   )

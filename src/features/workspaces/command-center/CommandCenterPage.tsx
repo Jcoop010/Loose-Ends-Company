@@ -72,7 +72,7 @@ function BriefStat({
   const barTone =
     tone === 'emerald' ? 'bg-emerald-400/80' : tone === 'amber' ? 'bg-amber-400/80' : 'bg-white/40'
   return (
-    <CockpitCard className="p-3" contentClassName="min-w-0">
+    <CockpitCard className="p-3" contentClassName="min-w-0" emphasis="quiet">
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
         <Badge tone={badge.tone}>{badge.text}</Badge>
@@ -456,6 +456,12 @@ export function CommandCenterPage(): React.ReactElement {
               label="60-Second Owner Morning Brief"
               className="p-4 text-slate-100 sm:p-5"
               contentClassName="space-y-3"
+              emphasis={
+                snapshot.morningBrief.pending_approval_count > 0 ||
+                snapshot.morningBrief.runway_status !== 'healthy'
+                  ? 'active'
+                  : 'quiet'
+              }
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
@@ -548,6 +554,7 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Open Jobs"
               value={snapshot.summary.open_jobs}
+              active={snapshot.summary.urgent_tasks > 0}
               subtitle={
                 snapshot.summary.urgent_tasks > 0 ? (
                   <span className="font-semibold text-amber-300">
@@ -564,6 +571,7 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Open Estimates"
               value={snapshot.summary.open_estimates}
+              active={snapshot.coordination.drafts_waiting > 0}
               subtitle={
                 snapshot.coordination.drafts_waiting > 0 ? (
                   <span className="font-semibold text-amber-300">
@@ -580,6 +588,7 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Today's Jobs"
               value={snapshot.summary.today_jobs}
+              active={false}
               subtitle={`${snapshot.coordination.recurring_services} recurring plan(s)`}
               icon={<CalendarClock className="h-4 w-4" />}
               accent="emerald"
@@ -588,6 +597,7 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Low-Stock SKUs"
               value={snapshot.summary.low_stock}
+              active={snapshot.summary.low_stock > 0}
               subtitle={`Value ${formatCurrency(snapshot.summary.inventory_value)}`}
               icon={<Boxes className="h-4 w-4" />}
               accent={snapshot.summary.low_stock > 0 ? 'amber' : 'emerald'}
@@ -596,6 +606,7 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Awaiting Approval"
               value={snapshot.summary.awaiting_approval}
+              active={snapshot.summary.awaiting_approval > 0}
               subtitle={
                 snapshot.summary.awaiting_approval > 0 ? (
                   <span className="font-semibold text-amber-300">
@@ -612,6 +623,9 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Failed Ops"
               value={snapshot.summary.failed_operations}
+              active={
+                snapshot.summary.failed_operations > 0 || snapshot.coordination.events_pending > 0
+              }
               subtitle={
                 snapshot.summary.failed_operations > 0 ||
                 snapshot.coordination.events_pending > 0 ? (
@@ -640,6 +654,7 @@ export function CommandCenterPage(): React.ReactElement {
               label="Prioritized next best operational actions"
               className="p-5 sm:p-6 lg:col-span-6"
               contentClassName="space-y-4"
+              emphasis="quiet"
             >
               <div className="flex items-center justify-between gap-2">
                 <div>

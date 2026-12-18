@@ -27,7 +27,7 @@ import { BrandLogo } from '../ui/BrandLogo'
 import { Badge } from '../ui/MetricCard'
 import { useToast } from '../ui/Toast'
 import { GlobalSearch } from './GlobalSearch'
-import { HeroFilamentCanvas } from '../../features/landing/HeroFilamentCanvas'
+import { SignalTopologyBackdrop } from './SignalTopologyBackdrop'
 
 interface NavItemConfig {
   section: DashboardSection
@@ -198,9 +198,9 @@ export function AppShell({
         Skip to main content
       </a>
 
-      {/* Page-wide Convergence filament field + volumetric beam behind the shell */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 opacity-[0.45]">
-        <HeroFilamentCanvas />
+      {/* Whisper-quiet executive signal topology behind the shell */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+        <SignalTopologyBackdrop />
       </div>
 
       {/* Desktop Navigation Rail */}
@@ -212,7 +212,10 @@ export function AppShell({
         <div className="relative z-10 p-4 lg:p-5 space-y-5">
           {/* Brand */}
           <div className="space-y-2">
-            <BrandLogo variant="lockup" surface="dark" height={64} />
+            <div className="flex items-center gap-2.5">
+              <BrandLogo variant="mark" height={36} />
+              <span className="text-sm font-bold tracking-tight text-white">Loose Ends OS</span>
+            </div>
             {role ? (
               <span className="inline-flex rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
                 {role}

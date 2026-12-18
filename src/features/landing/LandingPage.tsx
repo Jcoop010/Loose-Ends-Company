@@ -61,6 +61,7 @@ function SectionHeading({
 export function LandingPage(): React.ReactElement {
   const { navigate } = useAppRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [surgeSignal, setSurgeSignal] = useState(0)
   const closeMenu = () => setMobileMenuOpen(false)
 
   // Plain left-clicks become SPA navigation; modified clicks keep the native
@@ -205,7 +206,7 @@ export function LandingPage(): React.ReactElement {
           className="relative overflow-hidden border-b border-white/10 bg-[#060B14]"
         >
           <StudioGlow />
-          <LivingOctopusBackdrop />
+          <LivingOctopusBackdrop surgeSignal={surgeSignal} />
           <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
             <div className="relative lg:col-span-7">
               <div
@@ -265,7 +266,9 @@ export function LandingPage(): React.ReactElement {
             <div className="relative lg:col-span-5">
               <div aria-hidden="true" className="hero-volumetric-beam" />
               <div className="relative z-10">
-                <HeroCommandCenter />
+                <HeroCommandCenter
+                  onApproveLeak={() => setSurgeSignal(signal => signal + 1)}
+                />
               </div>
             </div>
           </div>

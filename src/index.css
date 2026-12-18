@@ -976,6 +976,34 @@
     background: #f97316;
     box-shadow: 0 0 10px rgba(249, 115, 22, 0.8);
   }
+
+  /* Whisper-quiet signal topology behind the workspace shell. */
+  .signal-topology {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+
+  /* One-accent discipline: quiet cards keep an obsidian glass hairline. */
+  .os-cockpit-card--quiet {
+    border-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(11, 21, 38, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .os-cockpit-card--quiet:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .os-cockpit-card--quiet::before {
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(148, 163, 184, 0.08),
+      transparent 65%
+    );
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1010,46 +1038,19 @@
     position: absolute;
     left: 50%;
     top: 52%;
-    width: min(92vw, 960px);
-    height: min(88vh, 960px);
+    width: min(90vw, 940px);
+    height: min(86vh, 920px);
     transform: translate(-50%, -50%);
   }
 
   .living-octopus__body,
-  .living-octopus__echo,
-  .living-octopus__pulse {
+  .living-octopus__specular,
+  .living-octopus__pulse,
+  .living-octopus__surge {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-  }
-
-  .living-octopus__body {
-    object-fit: contain;
-    opacity: 0.3;
-    filter: drop-shadow(0 0 32px rgba(249, 115, 22, 0.28));
-    animation: octo-breathe 7s ease-in-out infinite;
-    will-change: transform;
-  }
-
-  .living-octopus__echo {
-    object-fit: contain;
-    opacity: 0.18;
-    mix-blend-mode: screen;
-    will-change: transform;
-  }
-
-  .living-octopus__echo--a {
-    animation: octo-drift-a 6.5s ease-in-out infinite;
-  }
-
-  .living-octopus__echo--b {
-    animation: octo-drift-b 8s ease-in-out 1.2s infinite;
-  }
-
-  .living-octopus__pulse {
-    opacity: 0.5;
-    overflow: hidden;
     -webkit-mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
     mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
     -webkit-mask-size: contain;
@@ -1058,6 +1059,61 @@
     mask-repeat: no-repeat;
     -webkit-mask-position: center;
     mask-position: center;
+  }
+
+  .living-octopus__body {
+    object-fit: contain;
+    opacity: 0.28;
+    filter: drop-shadow(0 0 32px rgba(249, 115, 22, 0.28));
+    animation: octo-breathe 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Diagonal brushed-copper specular sweep masked cleanly to the silhouette. */
+  .living-octopus__specular {
+    overflow: hidden;
+    opacity: 0.55;
+  }
+
+  .living-octopus__specular::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background:
+      repeating-linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0 6px,
+        rgba(255, 200, 150, 0.05) 6px 7px
+      ),
+      linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(255, 214, 170, 0.55) 50%,
+        transparent 62%
+      );
+    transform: translateX(-55%);
+    animation: octo-specular 9s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .living-octopus__pulse {
+    opacity: 0.5;
+    overflow: hidden;
+  }
+
+  /* 850ms energy surge fired by Approve in the hero deck. */
+  .living-octopus__surge {
+    opacity: 0;
+    background: radial-gradient(
+      60% 60% at 50% 45%,
+      rgba(249, 115, 22, 0.85),
+      rgba(249, 115, 22, 0.3) 55%,
+      transparent 75%
+    );
+  }
+
+  .living-octopus--surge .living-octopus__surge {
+    animation: octo-surge 850ms ease-out;
   }
 
   .living-octopus__pulse::before {
@@ -1086,8 +1142,8 @@
     opacity: 0;
     -webkit-mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
     mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
-    -webkit-mask-size: min(92vw, 960px) min(88vh, 960px);
-    mask-size: min(92vw, 960px) min(88vh, 960px);
+    -webkit-mask-size: min(90vw, 940px) min(86vh, 920px);
+    mask-size: min(90vw, 940px) min(86vh, 920px);
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-position: center 52%;
@@ -1111,7 +1167,6 @@
     opacity: 0.24;
   }
 
-  .living-octopus__echo--b,
   .living-octopus__cursor {
     display: none;
   }
@@ -1119,8 +1174,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .living-octopus__body,
-  .living-octopus__echo,
-  .living-octopus__pulse::before {
+  .living-octopus__specular::before,
+  .living-octopus__pulse::before,
+  .living-octopus--surge .living-octopus__surge {
     animation: none !important;
   }
 
@@ -1131,6 +1187,10 @@
   .living-octopus__pulse {
     opacity: 0.1;
   }
+
+  .living-octopus__surge {
+    display: none;
+  }
 }
 
 @keyframes octo-breathe {
@@ -1139,27 +1199,54 @@
     transform: scale(1);
   }
   50% {
-    transform: translateY(-6px) scale(1.035);
+    transform: scale(1.018);
   }
 }
 
-@keyframes octo-drift-a {
-  0%,
-  100% {
-    transform: rotate(-0.8deg) scale(1.01);
+@keyframes octo-specular {
+  0% {
+    transform: translateX(-55%);
   }
-  50% {
-    transform: translateY(-4px) rotate(1deg) scale(1.035);
+  55%,
+  100% {
+    transform: translateX(55%);
   }
 }
 
-@keyframes octo-drift-b {
-  0%,
-  100% {
-    transform: translateY(-2px) rotate(0.8deg) scale(1.02);
+@keyframes octo-surge {
+  0% {
+    opacity: 0;
+    transform: scale(1);
   }
-  50% {
-    transform: translateY(3px) rotate(-0.6deg) scale(1.005);
+  30% {
+    opacity: 0.55;
+    transform: scale(1.012);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+/* Recovered Cash counter pop in the hero deck. */
+.hero-recovered-pop {
+  animation: recovered-pop 420ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes recovered-pop {
+  0% {
+    transform: translateY(3px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-recovered-pop {
+    animation: none;
   }
 }
 

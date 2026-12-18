@@ -131,6 +131,7 @@ export function LeakScannerPanel({
       label="Evidence-based revenue and billing leak scanner"
       className="p-5 sm:p-6"
       contentClassName="space-y-4"
+      emphasis={scan.totalCount > 0 ? 'active' : 'quiet'}
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>

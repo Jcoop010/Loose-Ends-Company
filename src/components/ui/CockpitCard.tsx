@@ -10,6 +10,8 @@ export interface CockpitCardProps {
   label?: string
   /** Layers rendered under the content wrapper (edge accents, halos). */
   decorations?: React.ReactNode
+  /** 'active' keeps the burnt-orange rim; 'quiet' uses an obsidian glass hairline. */
+  emphasis?: 'active' | 'quiet'
 }
 
 /**
@@ -25,6 +27,7 @@ export function CockpitCard({
   contentClassName = '',
   label,
   decorations,
+  emphasis = 'active',
 }: CockpitCardProps): React.ReactElement {
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
     if (event.pointerType !== 'mouse') return
@@ -39,7 +42,9 @@ export function CockpitCard({
       role={label ? 'region' : undefined}
       aria-label={label}
       onPointerMove={handlePointerMove}
-      className={`os-cockpit-card ${className}`}
+      className={`os-cockpit-card ${
+        emphasis === 'quiet' ? 'os-cockpit-card--quiet' : ''
+      } ${className}`}
     >
       <CardFilaments />
       {decorations}

@@ -75,6 +75,7 @@ export function VerifiedRevenueCard({
       label="Provider-verified and owner-reported revenue separation"
       className="p-5 sm:p-6"
       contentClassName="space-y-4"
+      emphasis="quiet"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
