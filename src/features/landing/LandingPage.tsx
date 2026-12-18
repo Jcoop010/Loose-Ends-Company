@@ -5,7 +5,7 @@ import { BrandLogo } from '../../components/ui/BrandLogo'
 import { SiteFooter } from '../../components/layout/SiteFooter'
 import { FaqSection } from './FaqSection'
 import { HeroCommandCenter } from './HeroCommandCenter'
-import { HeroFilamentCanvas } from './HeroFilamentCanvas'
+import { LivingOctopusBackdrop } from './LivingOctopusBackdrop'
 import { LeakPaybackEstimator } from './LeakPaybackEstimator'
 import { PricingSection } from './PricingSection'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
@@ -205,18 +205,8 @@ export function LandingPage(): React.ReactElement {
           className="relative overflow-hidden border-b border-white/10 bg-[#060B14]"
         >
           <StudioGlow />
-          <HeroFilamentCanvas />
-          <div aria-hidden="true" className="hero-telemetry">
-            <span className="hero-telemetry-grid" />
-            <div className="hero-telemetry-labels">
-              <span className="absolute left-[5%] top-[16%]">QB → LEDGER · SYNC OK</span>
-              <span className="absolute right-[7%] top-[28%]">INV-3188 · $2,450.00</span>
-              <span className="absolute left-[9%] top-[48%]">AR AGING · 22D</span>
-              <span className="absolute right-[12%] top-[62%]">STRIPE · VERIFIED</span>
-              <span className="absolute left-[16%] top-[78%]">MCP · 17 TOOLS</span>
-            </div>
-          </div>
-          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
+          <LivingOctopusBackdrop />
+          <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
             <div className="lg:col-span-7">
               <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Read-only revenue leak audit</Eyebrow>
               <h1 className="tac-display mt-4 max-w-3xl text-white">{CONVERGENCE_HEADLINE}</h1>

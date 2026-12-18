@@ -990,6 +990,178 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * Living octopus hero watermark: the owner's traced mark, layered and gently
+ * animated (breathing, staggered drift, contour pulses, cursor glow).
+ * Transform/opacity only; static under prefers-reduced-motion.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .living-octopus {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(75% 65% at 62% 50%, #000 45%, transparent 80%);
+    mask-image: radial-gradient(75% 65% at 62% 50%, #000 45%, transparent 80%);
+  }
+
+  .living-octopus__body,
+  .living-octopus__echo,
+  .living-octopus__pulse {
+    position: absolute;
+    top: 50%;
+    right: 4%;
+    width: min(70vw, 640px);
+    height: min(70vw, 640px);
+    transform: translateY(-50%);
+  }
+
+  .living-octopus__body {
+    object-fit: contain;
+    opacity: 0.07;
+    animation: octo-breathe 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .living-octopus__echo {
+    object-fit: contain;
+    opacity: 0.05;
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  .living-octopus__echo--a {
+    animation: octo-drift-a 11s ease-in-out infinite;
+  }
+
+  .living-octopus__echo--b {
+    animation: octo-drift-b 13s ease-in-out 1.4s infinite;
+  }
+
+  .living-octopus__pulse {
+    opacity: 0.16;
+    overflow: hidden;
+    -webkit-mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
+    mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  .living-octopus__pulse::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 52%,
+      rgba(234, 88, 12, 0.9) 68%,
+      rgba(249, 115, 22, 0.35) 76%,
+      transparent 86% 100%
+    );
+    animation: octo-pulse 10s linear infinite;
+    will-change: transform;
+  }
+
+  .living-octopus__cursor {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      240px circle at var(--hero-x, 72%) var(--hero-y, 38%),
+      rgba(234, 88, 12, 0.9),
+      transparent 70%
+    );
+    opacity: 0;
+    -webkit-mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
+    mask-image: url('/brand/loose-ends-octopus-mark-transparent.svg');
+    -webkit-mask-size: min(70vw, 640px);
+    mask-size: min(70vw, 640px);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: right 4% center;
+    mask-position: right 4% center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .living-octopus__cursor {
+    opacity: 0.18;
+  }
+}
+
+@media (max-width: 640px) {
+  .living-octopus__body,
+  .living-octopus__echo,
+  .living-octopus__pulse {
+    width: min(88vw, 360px);
+    height: min(88vw, 360px);
+  }
+
+  .living-octopus__echo--b,
+  .living-octopus__cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living-octopus__body,
+  .living-octopus__echo,
+  .living-octopus__pulse::before {
+    animation: none !important;
+  }
+
+  .living-octopus__cursor {
+    display: none;
+  }
+
+  .living-octopus__pulse {
+    opacity: 0.1;
+  }
+}
+
+@keyframes octo-breathe {
+  0%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(calc(-50% - 6px)) scale(1.035);
+  }
+}
+
+@keyframes octo-drift-a {
+  0%,
+  100% {
+    transform: translateY(-50%) rotate(-0.6deg) scale(1.005);
+  }
+  50% {
+    transform: translateY(-50%) rotate(0.8deg) scale(1.025);
+  }
+}
+
+@keyframes octo-drift-b {
+  0%,
+  100% {
+    transform: translateY(-50%) rotate(0.7deg) scale(1.02);
+  }
+  50% {
+    transform: translateY(-50%) rotate(-0.5deg) scale(1);
+  }
+}
+
+@keyframes octo-pulse {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 /* Anchor targets land just below the 68px sticky header */
 [id] {
   scroll-margin-top: 68px;
