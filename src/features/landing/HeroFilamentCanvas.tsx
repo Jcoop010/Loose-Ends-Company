@@ -27,7 +27,10 @@ export function HeroFilamentCanvas(): React.ReactElement {
     const ctx = canvas.getContext('2d')
     if (!ctx) return undefined
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const reduceMotion =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null
     let frame = 0
     let width = 0
     let height = 0
@@ -46,7 +49,7 @@ export function HeroFilamentCanvas(): React.ReactElement {
 
     const draw = (timeMs: number): void => {
       if (width < 2 || height < 2) return
-      const t = reduceMotion.matches ? 0 : timeMs / 1000
+      const t = reduceMotion?.matches ? 0 : timeMs / 1000
       const beamX = width * 0.52
       ctx.clearRect(0, 0, width, height)
 
@@ -126,7 +129,7 @@ export function HeroFilamentCanvas(): React.ReactElement {
 
     const start = (): void => {
       window.cancelAnimationFrame(frame)
-      if (reduceMotion.matches) {
+      if (reduceMotion?.matches) {
         draw(0)
         return
       }
@@ -147,13 +150,13 @@ export function HeroFilamentCanvas(): React.ReactElement {
 
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
-    reduceMotion.addEventListener('change', start)
+    reduceMotion?.addEventListener('change', start)
     resize()
     start()
 
     return () => {
       observer.disconnect()
-      reduceMotion.removeEventListener('change', start)
+      reduceMotion?.removeEventListener('change', start)
       window.cancelAnimationFrame(frame)
     }
   }, [])

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   BookOpenCheck,
   Boxes,
@@ -115,6 +115,25 @@ export function AppShell({
   } = useSession()
   const toast = useToast()
 
+  // One delegated pointer listener feeds the specular sheen of every cockpit
+  // card on the page (fine pointers only; touch and reduced motion stay static).
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined
+    const onMove = (event: PointerEvent): void => {
+      if (event.pointerType !== 'mouse') return
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const card = target.closest('.exec-surface, .os-cockpit-card')
+      if (!(card instanceof HTMLElement)) return
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [])
+
   const [entityModalOpen, setEntityModalOpen] = useState(false)
   const [newEntityName, setNewEntityName] = useState('')
   const [newEntityType, setNewEntityType] = useState<WorkspaceEntityType>('llc')
@@ -187,9 +206,10 @@ export function AppShell({
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-[#F97316]/30 bg-[#070E1A]/85 backdrop-blur-xl"
+        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-[#F97316]/35 bg-[#070E1A]/82 backdrop-blur-xl"
       >
-        <div className="p-4 lg:p-5 space-y-5">
+        <span aria-hidden="true" className="os-sidebar-etch" />
+        <div className="relative z-10 p-4 lg:p-5 space-y-5">
           {/* Brand */}
           <div className="space-y-2">
             <BrandLogo variant="lockup" surface="dark" height={64} />
@@ -201,7 +221,7 @@ export function AppShell({
           </div>
 
           {/* Workspace Switcher */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+          <div className="rounded-xl border border-[#F97316]/45 bg-[#0B1424]/78 p-3 backdrop-blur-xl transition hover:border-[#F97316]/80">
             <label
               htmlFor="rail-workspace-switcher"
               className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400"
@@ -265,10 +285,10 @@ export function AppShell({
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => navigateSection(item.section)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                      : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                      ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                      : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                   }`}
                 >
                   <Icon
@@ -286,10 +306,10 @@ export function AppShell({
                 type="button"
                 aria-current={section === 'inventory' ? 'page' : undefined}
                 onClick={() => navigateSection('inventory')}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                   section === 'inventory'
-                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                    ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                    : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                 }`}
               >
                 <Boxes
@@ -305,10 +325,10 @@ export function AppShell({
                 type="button"
                 aria-current={section === 'bookkeeping' ? 'page' : undefined}
                 onClick={() => navigateSection('bookkeeping')}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                   section === 'bookkeeping'
-                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                    ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                    : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                 }`}
               >
                 <BookOpenCheck
@@ -326,10 +346,10 @@ export function AppShell({
                   type="button"
                   aria-current={section === 'vault' ? 'page' : undefined}
                   onClick={() => navigateSection('vault')}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     section === 'vault'
-                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                      : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                      ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                      : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                   }`}
                 >
                   <Lock
@@ -343,10 +363,10 @@ export function AppShell({
                   type="button"
                   aria-current={section === 'sops' ? 'page' : undefined}
                   onClick={() => navigateSection('sops')}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     section === 'sops'
-                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                      : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                      ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                      : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                   }`}
                 >
                   <FileText
@@ -363,10 +383,10 @@ export function AppShell({
               type="button"
               aria-current={section === 'shadow' ? 'page' : undefined}
               onClick={() => navigateSection('shadow')}
-              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+              className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                 section === 'shadow'
-                  ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                  ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                  : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
               }`}
             >
               <Radar
@@ -381,10 +401,10 @@ export function AppShell({
               type="button"
               aria-current={section === 'migrate' ? 'page' : undefined}
               onClick={() => navigateSection('migrate')}
-              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+              className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                 section === 'migrate'
-                  ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                  ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                  : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
               }`}
             >
               <FolderSync
@@ -397,10 +417,10 @@ export function AppShell({
               type="button"
               aria-current={section === 'operate' ? 'page' : undefined}
               onClick={() => navigateSection('operate')}
-              className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+              className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                 section === 'operate'
-                  ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                  ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                  : 'text-slate-300 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
               }`}
             >
               <Radar
@@ -416,10 +436,10 @@ export function AppShell({
                   type="button"
                   aria-current={section === 'dispatch' ? 'page' : undefined}
                   onClick={() => navigateSection('dispatch')}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
+                  className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                     section === 'dispatch'
-                      ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                      ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                      : 'text-slate-400 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                   }`}
                 >
                   <CalendarClock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -431,10 +451,10 @@ export function AppShell({
                 type="button"
                 aria-current={section === 'autopilot' ? 'page' : undefined}
                 onClick={() => navigateSection('autopilot')}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
+                className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                   section === 'autopilot'
-                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                    : 'text-slate-400 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                    ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                    : 'text-slate-400 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-white border border-transparent'
                 }`}
               >
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -445,10 +465,10 @@ export function AppShell({
                 type="button"
                 aria-current={section === 'autonomy' && getParam('view') === 'modules' ? 'page' : undefined}
                 onClick={() => navigate('/dashboard/autonomy?view=modules')}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
+                className={`rail-item flex w-full items-center gap-3 rounded-xl px-3.5 py-2 text-xs font-medium transition ${
                   section === 'autonomy' && getParam('view') === 'modules'
-                    ? 'bg-[rgba(242, 84, 27,0.14)] text-[#FF9F7A] border border-[#FF7849]/40 font-semibold'
-                    : 'border border-transparent text-slate-400 hover:bg-slate-800/70 hover:text-slate-200'
+                    ? 'rail-item-active border border-[#F97316]/50 bg-[radial-gradient(120%_100%_at_0%_50%,rgba(249,115,22,0.22),rgba(249,115,22,0.08)_45%,transparent_78%)] text-white font-semibold shadow-[0_0_18px_rgba(249,115,22,0.16)]'
+                    : 'border border-transparent text-slate-400 hover:border-[#F97316]/30 hover:bg-[#F97316]/[0.06] hover:text-slate-200'
                 }`}
               >
                 <Settings2
@@ -464,19 +484,21 @@ export function AppShell({
         </div>
 
         {/* Account Footer & Synchronous Sign Out */}
-        <div className="border-t border-slate-800 p-4 space-y-3">
-          <div className="min-w-0">
-            <p className="truncate text-xs font-medium text-slate-200">{user?.email}</p>
-            <p className="text-[11px] text-slate-400">Zero browser storage cache</p>
+        <div className="relative z-10 border-t border-[#F97316]/20 p-4">
+          <div className="space-y-3 rounded-xl border border-[#F97316]/45 bg-[#0B1424]/78 p-3 backdrop-blur-xl transition hover:border-[#F97316]/80">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-medium text-slate-200">{user?.email}</p>
+              <p className="text-[11px] text-slate-400">Zero browser storage cache</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void handleSignOut()}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#F97316]/45 bg-[#08101E]/72 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-[#F97316]/80 hover:text-white"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              Sign Out
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => void handleSignOut()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 hover:text-white"
-          >
-            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-            Sign Out
-          </button>
         </div>
       </aside>
 

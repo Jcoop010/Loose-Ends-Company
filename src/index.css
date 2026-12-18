@@ -158,11 +158,22 @@
     text-wrap: balance;
   }
 
+  /* Cockpit glass: every workspace surface carries the Convergence tint. */
   .exec-surface {
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-hairline);
+    background-color: rgba(11, 20, 36, 0.78);
+    background-image:
+      radial-gradient(
+        240px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(249, 115, 22, 0.1),
+        transparent 65%
+      ),
+      radial-gradient(120% 90% at 100% 0%, rgba(249, 115, 22, 0.1), transparent 44%),
+      radial-gradient(90% 70% at 0% 100%, rgba(249, 115, 22, 0.07), transparent 46%);
+    border: 1px solid rgba(249, 115, 22, 0.5);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-card), 0 0 20px rgba(249, 115, 22, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .exec-rail {
@@ -325,6 +336,8 @@
 @layer utilities {
   .tabular-nums {
     font-variant-numeric: tabular-nums lining-nums;
+    /* Dollar amounts must never wrap mid-number. */
+    white-space: nowrap;
   }
 
   .touch-target {
@@ -913,6 +926,55 @@
     background:
       linear-gradient(200deg, rgba(249, 115, 22, 0.35), transparent 38%),
       linear-gradient(20deg, rgba(249, 115, 22, 0.25), transparent 34%);
+  }
+
+  /* Recessed glass for nested panels and empty states inside cockpit cards. */
+  .os-recessed-panel {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(249, 115, 22, 0.07), transparent 46%),
+      rgba(8, 16, 30, 0.72);
+    transition: border-color 200ms ease;
+  }
+
+  .os-recessed-panel:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+  }
+
+  /* Filament etching forged into the frosted left rail. */
+  .os-sidebar-etch {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background:
+      linear-gradient(200deg, rgba(249, 115, 22, 0.4), transparent 30%),
+      linear-gradient(20deg, rgba(249, 115, 22, 0.28), transparent 26%),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 10px,
+        rgba(148, 163, 184, 0.07) 10px 11px
+      );
+  }
+
+  .rail-item {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rail-item-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 999px;
+    background: #f97316;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.8);
   }
 }
 

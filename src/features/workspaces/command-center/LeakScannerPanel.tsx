@@ -188,7 +188,7 @@ export function LeakScannerPanel({
           description="All matching invoices, quotes, completed jobs, and scheduled bookings are either settled or covered by an active follow-up."
         />
       ) : (
-        <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+        <ul className="os-recessed-panel divide-y divide-white/10 rounded-xl">
           {filteredItems.map(item => {
             const busy = Boolean(creatingLeakIds[item.id])
             const destSection = targetSectionForLeak(item.category)

@@ -244,7 +244,7 @@ export function FinanceAgingPanel({
             }
           />
         ) : (
-          <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+          <ul className="os-recessed-panel divide-y divide-white/10 rounded-xl">
             {expenses.slice(0, 12).map(expense => {
               const busy = togglingId === expense.id
               return (

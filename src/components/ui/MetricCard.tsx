@@ -195,10 +195,10 @@ export function EmptyState({
   action?: React.ReactNode
 }): React.ReactElement {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-10 text-center">
+    <div className="os-recessed-panel flex flex-col items-center justify-center border-dashed px-6 py-10 text-center">
       {icon ? (
         <div
-          className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-500 shadow-xs"
+          className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[#F97316]/25 bg-[#0E1A2F] text-[#FFB089]"
           aria-hidden="true"
         >
           {icon}

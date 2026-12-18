@@ -109,7 +109,7 @@ export function VerifiedRevenueCard({
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-700 bg-slate-900/80 p-4">
+        <div className="os-recessed-panel p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
               Owner-Reported Paid
@@ -147,12 +147,12 @@ export function VerifiedRevenueCard({
             <Skeleton className="h-11 w-full" />
           </div>
         ) : payments.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-4 text-xs text-slate-300">
+          <div className="os-recessed-panel border-dashed px-4 py-4 text-xs text-slate-300">
             No provider-verified webhook payments recorded yet. Settlements from Stripe invoice
             links appear here automatically once verified.
           </div>
         ) : (
-          <ul className="divide-y divide-white/10 rounded-xl border border-white/15">
+          <ul className="os-recessed-panel divide-y divide-white/10 rounded-xl">
             {payments.slice(0, 5).map(payment => {
               const customer = payment.customer_id
                 ? customersById.get(payment.customer_id)
