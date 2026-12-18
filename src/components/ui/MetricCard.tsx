@@ -41,21 +41,25 @@ export function Badge({
 export interface MetricCardProps {
   label: string
   value: string | number
-  subtitle?: string
+  subtitle?: React.ReactNode
   badge?: { text: string; tone?: BadgeTone }
   icon?: React.ReactNode
   accent?: 'slate' | 'brand' | 'emerald' | 'amber' | 'rose' | 'sky'
   onClick?: () => void
 }
 
+// Flagship language: every KPI tile carries the crisp burnt-orange top stripe.
 const ACCENT_TOP_BAR: Record<NonNullable<MetricCardProps['accent']>, string> = {
-  slate: 'bg-slate-600',
-  brand: 'bg-[#F2541B]',
-  emerald: 'bg-emerald-600',
-  amber: 'bg-amber-500',
-  rose: 'bg-rose-600',
-  sky: 'bg-[#F2541B]',
+  slate: 'bg-[#F97316]/70',
+  brand: 'bg-[#F97316]',
+  emerald: 'bg-[#F97316]',
+  amber: 'bg-[#F97316]',
+  rose: 'bg-[#F97316]',
+  sky: 'bg-[#F97316]',
 }
+
+const KPI_SURFACE =
+  'exec-surface border border-[#F97316]/55 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition-[border-color,box-shadow] hover:border-[#F97316] hover:shadow-[0_0_26px_rgba(249,115,22,0.16)]'
 
 export function MetricCard({
   label,
@@ -81,13 +85,13 @@ export function MetricCard({
           ) : null}
         </div>
         <div className="mt-2 flex items-baseline justify-between gap-2">
-          <span className="text-2xl sm:text-[1.65rem] font-bold tracking-tight text-slate-50 tabular-nums">
+          <span className="text-3xl font-black tracking-tight text-white tabular-nums">
             {value}
           </span>
           {badge ? <Badge tone={badge.tone}>{badge.text}</Badge> : null}
         </div>
         {subtitle ? (
-          <p className="mt-1.5 text-xs text-slate-300 leading-snug">{subtitle}</p>
+          <div className="mt-1.5 text-xs leading-snug text-slate-300">{subtitle}</div>
         ) : null}
       </div>
     </>
@@ -98,14 +102,14 @@ export function MetricCard({
       <button
         type="button"
         onClick={onClick}
-        className="exec-surface group relative overflow-hidden text-left w-full transition-shadow hover:border-slate-600 hover:shadow-md"
+        className={`${KPI_SURFACE} group relative w-full overflow-hidden text-left`}
       >
         {content}
       </button>
     )
   }
 
-  return <div className="exec-surface relative overflow-hidden">{content}</div>
+  return <div className={`${KPI_SURFACE} relative overflow-hidden`}>{content}</div>
 }
 
 export function PaginationBar({

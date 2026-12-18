@@ -157,7 +157,7 @@ export function FinanceAgingPanel({
       {/* Left: Accounts Receivable Invoice Aging */}
       <section
         aria-label="Accounts receivable invoice aging"
-        className="exec-surface p-5 sm:p-6 lg:col-span-5 space-y-4"
+        className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6 lg:col-span-5"
       >
         <div className="flex items-center justify-between gap-2">
           <div>
@@ -203,7 +203,7 @@ export function FinanceAgingPanel({
       {/* Right: Vendor Bills & Expenses (`ops_expenses`) */}
       <section
         aria-label="Vendor bills and operational expenses"
-        className="exec-surface p-5 sm:p-6 lg:col-span-7 space-y-4"
+        className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6 lg:col-span-7"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>

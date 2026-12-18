@@ -66,7 +66,7 @@ export const WORKSPACE_NAV_ITEMS: NavItemConfig[] = [
   },
   {
     section: 'autonomy',
-    label: 'Agent Ledger & Autonomy',
+    label: 'Agent Ledger',
     mobileLabel: 'Autonomy',
     icon: SlidersHorizontal,
   },
@@ -173,7 +173,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[var(--surface-canvas)] text-slate-100">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#060B14] text-slate-100">
       <a href="#main-workspace-content" className="skip-link">
         Skip to main content
       </a>
@@ -181,7 +181,7 @@ export function AppShell({
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between exec-rail border-r border-[var(--border-hairline)]"
+        className="hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between exec-rail border-r border-[#F97316]/25"
       >
         <div className="p-4 lg:p-5 space-y-5">
           {/* Brand */}
@@ -475,9 +475,14 @@ export function AppShell({
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
+      <div className="relative flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
+        {/* Ambient orange / steel glow behind the executive header */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(249,115,22,0.12),rgba(56,139,189,0.07)_45%,transparent_80%)]"
+        />
         {/* Sticky Executive Top Header */}
-        <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#0D1B2A]/95 backdrop-blur-xs">
+        <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060B14]/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-2.5 min-w-[180px] flex-1">
               <span className="md:hidden shrink-0">
@@ -501,8 +506,8 @@ export function AppShell({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#0e1726] px-2.5 py-1.5">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-2.5 py-1.5">
                 <Building2 className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
                 <select
                   id="header-entity-switcher"
@@ -634,7 +639,7 @@ export function AppShell({
         <main
           id="main-workspace-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-6 outline-none"
+          className="relative mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-6 outline-none"
         >
           {children}
         </main>

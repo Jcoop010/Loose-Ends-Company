@@ -139,13 +139,15 @@ export function GlobalSearch({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open global command bar (Command or Control + K)"
-        className="touch-target inline-flex items-center justify-between gap-3 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-600 shadow-2xs hover:border-slate-400 hover:text-slate-900 min-w-[44px] sm:min-w-[240px]"
+        className="touch-target inline-flex min-w-[44px] items-center justify-between gap-3 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-3 py-2 text-xs text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-[#F97316]/60 hover:text-white sm:min-w-[300px] sm:text-sm lg:min-w-[360px]"
       >
-        <span className="inline-flex items-center gap-2 truncate">
-          <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-          <span className="hidden sm:inline truncate">Command Bar · Search or What-If…</span>
+        <span className="inline-flex min-w-0 items-center gap-2 truncate">
+          <Search className="h-4 w-4 shrink-0 text-[#FF9F7A]" aria-hidden="true" />
+          <span className="hidden truncate text-slate-300 sm:inline">
+            Command Bar · Search or What-If…
+          </span>
         </span>
-        <kbd className="hidden sm:inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
+        <kbd className="hidden sm:inline-flex items-center rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-300">
           ⌘K
         </kbd>
       </button>

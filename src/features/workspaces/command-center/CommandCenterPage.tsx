@@ -51,6 +51,47 @@ import { FinanceAgingPanel } from './FinanceAgingPanel'
 import { LeakScannerPanel } from './LeakScannerPanel'
 import { VerifiedRevenueCard } from './VerifiedRevenueCard'
 
+function BriefStat({
+  label,
+  value,
+  hint,
+  tone,
+  badge,
+  barPercent,
+}: {
+  label: string
+  value: string
+  hint?: string
+  tone: 'white' | 'emerald' | 'amber'
+  badge: { text: string; tone: 'emerald' | 'amber' | 'rose' | 'brand' }
+  barPercent: number
+}): React.ReactElement {
+  const valueTone =
+    tone === 'emerald' ? 'text-emerald-300' : tone === 'amber' ? 'text-amber-300' : 'text-white'
+  const barTone =
+    tone === 'emerald' ? 'bg-emerald-400/80' : tone === 'amber' ? 'bg-amber-400/80' : 'bg-white/40'
+  return (
+    <div className="rounded-xl border border-white/15 bg-[#0A1424]/90 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-1.5">
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
+        <Badge tone={badge.tone}>{badge.text}</Badge>
+      </div>
+      <p
+        className={`mt-1 text-2xl font-black leading-tight tabular-nums [overflow-wrap:anywhere] sm:text-3xl ${valueTone}`}
+      >
+        {value}
+      </p>
+      {hint ? <p className="mt-0.5 font-mono text-[10px] text-slate-500 tabular-nums">{hint}</p> : null}
+      <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+        <div
+          className={`h-full rounded-full ${barTone}`}
+          style={{ width: `${Math.max(4, Math.min(100, barPercent))}%` }}
+        />
+      </div>
+    </div>
+  )
+}
+
 interface CommandCenterSnapshot {
   summary: OpsSummary
   coordination: OpsCoordinationSummary
@@ -350,10 +391,18 @@ export function CommandCenterPage(): React.ReactElement {
       {/* Field Co-Pilot entry point */}
       <section
         aria-label="Live Field Camera and Voice Co-Pilot"
-        className="flex flex-col gap-3 rounded-xl border border-[#FF7849]/25 bg-[linear-gradient(120deg,#101f2f,#152536)] p-4 sm:flex-row sm:items-center sm:justify-between"
+        className="relative flex flex-col gap-3 overflow-hidden rounded-xl border border-[#F97316]/55 bg-[#0E1A2F]/95 p-4 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:flex-row sm:items-center sm:justify-between"
       >
-        <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF7849]/30 bg-[#F2541B]/10 text-[#FF7849]">
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#F97316] via-[#FF9F7A] to-[#F97316]/20"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-12 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-[#F97316]/15 blur-3xl"
+        />
+        <div className="relative flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F97316]/50 bg-[#F97316]/15 text-[#FFB089] shadow-[0_0_16px_rgba(249,115,22,0.2)]">
             <Camera className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -361,7 +410,7 @@ export function CommandCenterPage(): React.ReactElement {
               Live Field Camera &amp; Voice Co-Pilot
               <Badge tone="brand">Field-ready</Badge>
             </h2>
-            <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-slate-400">
+            <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-slate-300">
               Walk the jobsite with camera + voice. Estimate lines, field notes, and change orders
               are staged for your approval — never sent on their own.
             </p>
@@ -370,7 +419,7 @@ export function CommandCenterPage(): React.ReactElement {
         <button
           type="button"
           onClick={() => navigate('/field-copilot')}
-          className="exec-btn-primary touch-target shrink-0 !text-xs"
+          className="exec-btn-primary touch-target relative shrink-0 !text-xs"
         >
           Open Field Co-Pilot
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -399,14 +448,14 @@ export function CommandCenterPage(): React.ReactElement {
           {snapshot.morningBrief ? (
             <section
               aria-label="60-Second Owner Morning Brief"
-              className="exec-surface border border-slate-800 bg-[#0D1B2A] p-4 sm:p-5 space-y-3 text-slate-100"
+              className="exec-surface space-y-3 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-4 text-slate-100 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#FF7849]" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4 text-[#FF9F7A]" aria-hidden="true" />
                   <h2 className="text-sm font-bold text-white">60-Second Owner Morning Brief</h2>
                   <Badge
-                    tone={snapshot.morningBrief.runway_status === 'healthy' ? 'emerald' : 'rose'}
+                    tone={snapshot.morningBrief.runway_status === 'healthy' ? 'emerald' : 'amber'}
                   >
                     {snapshot.morningBrief.runway_status === 'healthy'
                       ? '90d Runway Healthy'
@@ -418,38 +467,50 @@ export function CommandCenterPage(): React.ReactElement {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs tabular-nums">
-                <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">Cash Position</p>
-                  <p className="mt-1 text-lg font-extrabold text-white">
-                    {formatExactCents(snapshot.morningBrief.cash_position_cents)}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">
-                    Collected Yesterday
-                  </p>
-                  <p className="mt-1 text-lg font-extrabold text-emerald-300">
-                    {formatExactCents(snapshot.morningBrief.collected_yesterday_cents)}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">
-                    1-Click Approvals
-                  </p>
-                  <p className="mt-1 text-lg font-extrabold text-[#FF7849]">
-                    {snapshot.morningBrief.pending_approval_count} (
-                    {formatExactCents(snapshot.morningBrief.pending_approval_total_cents)})
-                  </p>
-                </div>
-                <div className="rounded-xl border border-slate-800 bg-[#0e1726] p-3">
-                  <p className="text-[10px] font-semibold uppercase text-slate-400">
-                    90d Runway Low
-                  </p>
-                  <p className="mt-1 text-lg font-extrabold text-white">
-                    {formatExactCents(snapshot.morningBrief.runway_90d_lowest_cents)}
-                  </p>
-                </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <BriefStat
+                  label="Cash Position"
+                  value={formatExactCents(snapshot.morningBrief.cash_position_cents)}
+                  tone="white"
+                  badge={{ text: 'On hand', tone: 'emerald' }}
+                  barPercent={70}
+                />
+                <BriefStat
+                  label="Collected Yesterday"
+                  value={formatExactCents(snapshot.morningBrief.collected_yesterday_cents)}
+                  tone="emerald"
+                  badge={{ text: 'Collected', tone: 'emerald' }}
+                  barPercent={
+                    snapshot.morningBrief.cash_position_cents > 0
+                      ? (snapshot.morningBrief.collected_yesterday_cents /
+                          snapshot.morningBrief.cash_position_cents) *
+                        100
+                      : 8
+                  }
+                />
+                <BriefStat
+                  label="1-Click Approvals"
+                  value={`${snapshot.morningBrief.pending_approval_count}`}
+                  hint={formatExactCents(snapshot.morningBrief.pending_approval_total_cents)}
+                  tone={snapshot.morningBrief.pending_approval_count > 0 ? 'amber' : 'emerald'}
+                  badge={
+                    snapshot.morningBrief.pending_approval_count > 0
+                      ? { text: 'Needs owner', tone: 'amber' }
+                      : { text: 'Clear', tone: 'emerald' }
+                  }
+                  barPercent={snapshot.morningBrief.pending_approval_count * 14 + 10}
+                />
+                <BriefStat
+                  label="90d Runway Low"
+                  value={formatExactCents(snapshot.morningBrief.runway_90d_lowest_cents)}
+                  tone={snapshot.morningBrief.runway_status === 'healthy' ? 'white' : 'amber'}
+                  badge={
+                    snapshot.morningBrief.runway_status === 'healthy'
+                      ? { text: 'Healthy', tone: 'emerald' }
+                      : { text: 'Below floor', tone: 'amber' }
+                  }
+                  barPercent={snapshot.morningBrief.runway_status === 'healthy' ? 78 : 30}
+                />
               </div>
 
               {snapshot.morningBrief.approval_items.length > 0 ? (
@@ -480,7 +541,15 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Open Jobs"
               value={snapshot.summary.open_jobs}
-              subtitle={`${snapshot.summary.urgent_tasks} overdue open task(s)`}
+              subtitle={
+                snapshot.summary.urgent_tasks > 0 ? (
+                  <span className="font-semibold text-amber-300">
+                    {snapshot.summary.urgent_tasks} overdue open task(s)
+                  </span>
+                ) : (
+                  '0 overdue open task(s)'
+                )
+              }
               icon={<Wrench className="h-4 w-4" />}
               accent="brand"
               onClick={() => navigateSection('dispatch')}
@@ -488,7 +557,15 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Open Estimates"
               value={snapshot.summary.open_estimates}
-              subtitle={`${snapshot.coordination.drafts_waiting} draft(s) waiting`}
+              subtitle={
+                snapshot.coordination.drafts_waiting > 0 ? (
+                  <span className="font-semibold text-amber-300">
+                    {snapshot.coordination.drafts_waiting} draft(s) waiting
+                  </span>
+                ) : (
+                  '0 draft(s) waiting'
+                )
+              }
               icon={<FileSpreadsheet className="h-4 w-4" />}
               accent="slate"
               onClick={() => navigateSection('pipeline')}
@@ -512,7 +589,15 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Awaiting Approval"
               value={snapshot.summary.awaiting_approval}
-              subtitle="Draft supplier POs"
+              subtitle={
+                snapshot.summary.awaiting_approval > 0 ? (
+                  <span className="font-semibold text-amber-300">
+                    {snapshot.summary.awaiting_approval} draft supplier PO(s)
+                  </span>
+                ) : (
+                  'No draft supplier POs'
+                )
+              }
               icon={<ClipboardList className="h-4 w-4" />}
               accent={snapshot.summary.awaiting_approval > 0 ? 'amber' : 'slate'}
               onClick={() => navigateSection('inventory')}
@@ -520,7 +605,16 @@ export function CommandCenterPage(): React.ReactElement {
             <MetricCard
               label="Failed Ops"
               value={snapshot.summary.failed_operations}
-              subtitle={`${snapshot.coordination.events_pending} event(s) pending`}
+              subtitle={
+                snapshot.summary.failed_operations > 0 ||
+                snapshot.coordination.events_pending > 0 ? (
+                  <span className="font-semibold text-amber-300">
+                    {snapshot.coordination.events_pending} event(s) pending
+                  </span>
+                ) : (
+                  '0 event(s) pending'
+                )
+              }
               icon={
                 snapshot.summary.failed_operations > 0 ? (
                   <AlertOctagon className="h-4 w-4 text-rose-600" />
@@ -537,19 +631,19 @@ export function CommandCenterPage(): React.ReactElement {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <section
               aria-label="Prioritized next best operational actions"
-              className="exec-surface p-5 sm:p-6 lg:col-span-6 space-y-4"
+              className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6 lg:col-span-6"
             >
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">Prioritized Next Actions</h2>
-                  <p className="text-xs text-slate-600">
+                  <h2 className="text-base font-bold text-white">Prioritized Next Actions</h2>
+                  <p className="text-xs text-slate-400">
                     Direct operational handoffs derived from your live queue and ledger balances.
                   </p>
                 </div>
                 <Badge tone="neutral">{nextBestActions.length} active</Badge>
               </div>
 
-              <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+              <ul className="divide-y divide-white/10 rounded-xl border border-white/15">
                 {nextBestActions.map(action => (
                   <li
                     key={action.id}
@@ -558,11 +652,11 @@ export function CommandCenterPage(): React.ReactElement {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge tone={action.tone}>{action.section}</Badge>
-                        <span className="text-sm font-bold leading-snug text-slate-900">
+                        <span className="text-sm font-bold leading-snug text-white">
                           {action.title}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-slate-600">{action.detail}</p>
+                      <p className="mt-1 text-xs text-slate-400">{action.detail}</p>
                     </div>
                     <button
                       type="button"

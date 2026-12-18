@@ -128,7 +128,7 @@ export function LeakScannerPanel({
   return (
     <section
       aria-label="Evidence-based revenue and billing leak scanner"
-      className="exec-surface p-5 sm:p-6 space-y-4"
+      className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>

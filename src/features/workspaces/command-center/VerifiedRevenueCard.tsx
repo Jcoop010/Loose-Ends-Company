@@ -72,18 +72,18 @@ export function VerifiedRevenueCard({
   return (
     <section
       aria-label="Provider-verified and owner-reported revenue separation"
-      className="exec-surface p-5 sm:p-6 space-y-4"
+      className="exec-surface space-y-4 border border-[#F97316]/55 bg-[#0E1A2F]/95 p-5 shadow-[0_0_20px_rgba(249,115,22,0.08)] transition hover:border-[#F97316] sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-base font-bold text-slate-900">Collections & Ledger Integrity</h2>
+            <h2 className="text-base font-bold text-white">Collections &amp; Ledger Integrity</h2>
             <Badge tone="emerald">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Non-Commingled
             </Badge>
           </div>
-          <p className="mt-0.5 text-xs text-slate-600">
+          <p className="mt-0.5 text-xs text-slate-400">
             Webhook-verified payment settlements are tracked separately from self-reported paid
             invoices.
           </p>
@@ -145,12 +145,12 @@ export function VerifiedRevenueCard({
             <Skeleton className="h-11 w-full" />
           </div>
         ) : payments.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 px-4 py-4 text-xs text-slate-600">
+          <div className="rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-4 py-4 text-xs text-slate-300">
             No provider-verified webhook payments recorded yet. Settlements from Stripe invoice
             links appear here automatically once verified.
           </div>
         ) : (
-          <ul className="divide-y divide-slate-200 rounded-xl border border-slate-200">
+          <ul className="divide-y divide-white/10 rounded-xl border border-white/15">
             {payments.slice(0, 5).map(payment => {
               const customer = payment.customer_id
                 ? customersById.get(payment.customer_id)
