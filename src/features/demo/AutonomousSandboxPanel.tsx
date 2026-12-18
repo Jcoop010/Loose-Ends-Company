@@ -454,11 +454,11 @@ export function AutonomousSandboxPanel(): React.ReactElement {
 
                   <p className="text-xs font-semibold text-slate-900">{entry.summary}</p>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:justify-between">
                     <span className="text-[11px] text-slate-400 tabular-nums">
                       {formatDateTime(entry.created_at)}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex w-full flex-col gap-1.5 md:w-auto md:flex-row md:items-center">
                       {entry.status === 'pending_approval' ? (
                         <button
                           type="button"
@@ -466,7 +466,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                             demo.approveDemoLedgerAction(entry.id)
                             toast.success('Approved & executed in sandbox', entry.summary)
                           }}
-                          className="exec-btn-emerald !px-2.5 !py-1 !text-[11px]"
+                          className="exec-btn-emerald !min-h-[48px] w-full justify-center !px-2.5 !text-[11px] md:!min-h-0 md:w-auto md:!py-1"
                         >
                           1-Tap Approve
                         </button>
@@ -478,7 +478,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                             demo.undoDemoLedgerAction(entry.id)
                             toast.info('1-Click Undo executed', 'Previous quote/invoice state restored.')
                           }}
-                          className="exec-btn-secondary !px-2.5 !py-1 !text-[11px]"
+                          className="exec-btn-secondary !min-h-[48px] w-full justify-center !px-2.5 !text-[11px] md:!min-h-0 md:w-auto md:!py-1"
                         >
                           <RotateCcw className="h-3 w-3 text-[#F2541B]" aria-hidden="true" />
                           1-Click Undo
@@ -789,7 +789,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:flex-wrap md:items-center">
                 {shadowPromotionLedgerId ? (
                   <button
                     type="button"
@@ -800,7 +800,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                         'Shadow Mode session restored cleanly to pre-promotion state.',
                       )
                     }}
-                    className="exec-btn-secondary !px-3 !py-1.5 !text-xs border-amber-500/40 text-amber-300"
+                    className="exec-btn-secondary !min-h-[48px] w-full justify-center !px-3 !text-xs border-amber-500/40 text-amber-300 md:!min-h-0 md:w-auto md:!py-1.5"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     1-Click Undo Promotion
@@ -822,7 +822,7 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                       )
                     }
                   }}
-                  className="exec-btn-emerald !px-3 !py-1.5 !text-xs"
+                  className="exec-btn-emerald !min-h-[48px] w-full justify-center !px-3 !text-xs md:!min-h-0 md:w-auto md:!py-1.5"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {shadowSession.status === 'promoted'
@@ -914,14 +914,14 @@ export function AutonomousSandboxPanel(): React.ReactElement {
                   </div>
 
                   {item.status === 'open' ? (
-                    <div className="flex justify-end">
+                    <div className="flex">
                       <button
                         type="button"
                         onClick={() => {
                           demo.dismissDemoShadowFinding(item.id)
                           toast.info('Finding dismissed in Shadow Mode', item.counterparty)
                         }}
-                        className="exec-btn-secondary !px-2.5 !py-1 !text-[11px]"
+                        className="exec-btn-secondary !min-h-[48px] w-full justify-center !px-2.5 !text-[11px] md:!min-h-0 md:w-auto md:!py-1"
                       >
                         <EyeOff className="h-3 w-3" aria-hidden="true" />
                         Dismiss

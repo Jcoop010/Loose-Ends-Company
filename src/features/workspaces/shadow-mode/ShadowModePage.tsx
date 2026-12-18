@@ -556,13 +556,13 @@ export function ShadowModePage(): React.ReactElement {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-2.5">
               {latestPromotionLedger && latestPromotionLedger.status === 'executed' ? (
                 <button
                   type="button"
                   disabled={undoing}
                   onClick={() => void handleUndoPromotion()}
-                  className="exec-btn-secondary !text-xs border-amber-500/40 text-amber-300 touch-target"
+                  className="exec-btn-secondary !min-h-[48px] w-full justify-center !text-xs border-amber-500/40 text-amber-300 touch-target md:!min-h-0 md:w-auto"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   {undoing ? 'Reversing…' : 'Undo promotion'}
@@ -577,7 +577,7 @@ export function ShadowModePage(): React.ReactElement {
                   activeFindings.every(f => f.status !== 'open')
                 }
                 onClick={() => void handlePromoteToLiveOs()}
-                className="exec-btn-emerald !text-xs touch-target"
+                className="exec-btn-emerald !min-h-[48px] w-full justify-center !text-xs touch-target md:!min-h-0 md:w-auto"
               >
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 {activeSession.status === 'promoted'
@@ -592,7 +592,7 @@ export function ShadowModePage(): React.ReactElement {
                   type="button"
                   disabled={transferring}
                   onClick={() => void handleTransferAllToLiveOs()}
-                  className="exec-btn-primary !text-xs touch-target"
+                  className="exec-btn-primary !min-h-[48px] w-full justify-center !text-xs touch-target md:!min-h-0 md:w-auto"
                 >
                   <FolderSync className="h-4 w-4" aria-hidden="true" />
                   {transferring ? 'Staging…' : 'Transfer All Records to Live OS'}
@@ -602,7 +602,7 @@ export function ShadowModePage(): React.ReactElement {
               <button
                 type="button"
                 onClick={handleOpenMigrationCenter}
-                className="exec-btn-secondary !text-xs touch-target"
+                className="exec-btn-secondary !min-h-[48px] w-full justify-center !text-xs touch-target md:!min-h-0 md:w-auto"
               >
                 <FolderSync className="h-3.5 w-3.5" aria-hidden="true" />
                 Full Migration Center
@@ -722,8 +722,8 @@ export function ShadowModePage(): React.ReactElement {
                           </p>
                         </div>
 
-                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                          <span className="text-base font-bold text-slate-50 tabular-nums">
+                        <div className="flex w-full flex-col gap-2 shrink-0 sm:w-auto sm:items-end">
+                          <span className="text-base font-bold text-slate-50 tabular-nums sm:text-right">
                             {formatCents(item.amount_cents)}
                           </span>
                           {item.status === 'open' ? (
@@ -731,7 +731,7 @@ export function ShadowModePage(): React.ReactElement {
                               type="button"
                               disabled={busyFindingId === item.id}
                               onClick={() => void handleDismissFinding(item.id)}
-                              className="exec-btn-secondary !px-3 !py-1.5 !text-[11px]"
+                              className="exec-btn-secondary !min-h-[48px] w-full justify-center !px-3 !text-[11px] md:!min-h-0 md:w-auto md:!py-1.5"
                             >
                               <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
                               {busyFindingId === item.id ? 'Dismissing…' : 'Dismiss'}
