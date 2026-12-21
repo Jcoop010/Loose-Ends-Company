@@ -24,62 +24,142 @@ export interface PricingOffer {
 /**
  * Single source of truth for public pricing copy and checkout links.
  * Keep this aligned across the landing page and /check.
- * Existing live Stripe checkout URLs are preserved verbatim.
+ *
+ * This catalog is retained for the existing Stripe payment links and the
+ * pricing/checkout regression contracts. Public pages render
+ * PUBLIC_PRICING_TIERS below.
  */
 export const PRICING_OFFERS: readonly PricingOffer[] = [
   {
-    key: 'free-check',
-    name: 'Free 60-Sec Browser-Local Check',
-    price: '$0',
-    cadence: '',
-    detail: 'Zero signup · zero OAuth · anonymized CSV',
-    bestFor: 'Any owner who wants proof before a call',
-    action: { label: 'Run free check', href: '/check' },
+    key: 'core',
+    name: 'Core Plan',
+    price: '$199',
+    cadence: '/mo',
+    detail: 'Flat price · unlimited seats',
+    bestFor: 'Shops starting with the free read-only audit',
+    action: { label: 'Start free audit', href: '/#audit' },
     primary: true,
   },
   {
-    key: 'pilot',
-    name: 'Done-For-You 48-Hr Pilot',
-    price: '$249',
-    cadence: ' one-time',
-    detail: '$500+ found or $0 guarantee',
-    bestFor: 'Owners who want the queue worked for them',
-    action: { label: 'Request the pilot', href: '/#audit' },
-  },
-  {
-    key: 'single-shop',
-    name: 'Single-Shop Unlimited Seats',
-    price: '$199',
+    key: 'managed',
+    name: 'Managed / Growth Plan',
+    price: '$499',
     cadence: '/mo',
-    detail: 'Unlimited seats · one shop',
-    bestFor: 'Shops running their own recovery queue',
-    action: { label: 'Start with an audit', href: '/#audit' },
-  },
-  {
-    key: 'founding',
-    name: 'Founding 10 Annual Pass',
-    price: '$999',
-    cadence: '/yr',
-    detail: 'Unlimited seats · founding cohort',
-    bestFor: 'Owners ready to lock in a year after the audit',
-    action: { label: 'Annual checkout', href: STRIPE_CHECKOUT_LINKS.annual, external: true },
+    detail: 'Managed review queue',
+    bestFor: 'Shops that want the queue worked with them',
+    action: { label: 'Talk to Justin', href: '/#audit' },
   },
   {
     key: 'partner',
-    name: 'Bookkeeping Firm Partner License',
+    name: 'Bookkeeping Firm Partner',
     price: '$499',
     cadence: '/mo',
-    detail: 'Up to 15 trades clients · or 20% recurring rev-share',
+    detail: '20% recurring revenue share',
     bestFor: 'CPAs and bookkeepers serving trades',
     action: { label: 'Firm checkout', href: STRIPE_CHECKOUT_LINKS.partner, external: true },
   },
   {
-    key: 'sprint',
-    name: '48-Hr Deep Recovery Sprint',
+    key: 'annual',
+    name: 'Annual Plan',
+    price: '$999',
+    cadence: '/yr',
+    detail: 'Unlimited seats · Founding 10 checkout',
+    bestFor: 'Owners ready to lock in the year after the audit',
+    action: { label: 'Annual checkout', href: STRIPE_CHECKOUT_LINKS.annual, external: true },
+  },
+  {
+    key: 'shadow',
+    name: '48-Hour Read-Only Shadow Audit',
     price: '$1,500',
     cadence: ' one-time',
-    detail: 'Full 12-month audit',
-    bestFor: 'Owners who want the whole year checked at once',
-    action: { label: 'Book the sprint', href: STRIPE_CHECKOUT_LINKS.shadowAudit, external: true },
+    detail: 'Read-only proof before switching',
+    bestFor: 'Owners who want the leaks checked first',
+    action: { label: 'Book the audit', href: STRIPE_CHECKOUT_LINKS.shadowAudit, external: true },
   },
 ]
+
+export interface FoundingAnnualOffer {
+  original: string
+  price: string
+  savings: string
+  href: string
+}
+
+export interface PublicPricingTier {
+  key: string
+  name: string
+  price: string
+  cadence: string
+  tagline: string
+  features: readonly string[]
+  action: PricingAction
+  secondaryAction?: PricingAction
+  featured?: boolean
+  foundingAnnual?: FoundingAnnualOffer
+}
+
+/**
+ * The three non-overlapping tiers rendered on public surfaces:
+ * free local check, flat Core Plan, and the managed / firm partner path.
+ */
+export const PUBLIC_PRICING_TIERS: readonly PublicPricingTier[] = [
+  {
+    key: 'check',
+    name: 'Free Self-Serve Check',
+    price: '$0',
+    cadence: ' forever',
+    tagline: '100% browser-local 3-column CSV scan',
+    features: [
+      'Zero login · zero server upload',
+      'Ranked leaks with category totals',
+      'Same engine used by the Core Plan audit',
+    ],
+    action: { label: 'Run Free Check', href: '/check' },
+  },
+  {
+    key: 'core',
+    name: 'Core Plan',
+    price: '$199',
+    cadence: '/mo',
+    tagline: 'Flat price · unlimited seats · every workspace',
+    features: [
+      'Command Center · CRM · Quotes & E-Sign · Invoices & AR',
+      'Agent Ledger with 1-Click Undo',
+      'Field Co-Pilot: live camera + voice staging',
+      'Human approval before every customer write',
+    ],
+    action: { label: 'Get My Free 48-Hour Leak Audit', href: '/#audit' },
+    secondaryAction: {
+      label: 'Founding 10 annual checkout',
+      href: STRIPE_CHECKOUT_LINKS.annual,
+      external: true,
+    },
+    featured: true,
+    foundingAnnual: {
+      original: '$2,388/yr',
+      price: '$999/yr',
+      savings: 'save 58%',
+      href: STRIPE_CHECKOUT_LINKS.annual,
+    },
+  },
+  {
+    key: 'partner',
+    name: 'Managed / Bookkeeping Partner',
+    price: '$499',
+    cadence: '/mo',
+    tagline: 'Managed review queue, or a firm partner seat',
+    features: [
+      'We work the review queue with your shop',
+      'OR up to 15 client workspaces',
+      '20% recurring rev-share for CPAs & bookkeepers',
+      'Same human-in-the-loop guardrails per client',
+    ],
+    action: { label: 'Talk to Justin', href: '/#audit' },
+    secondaryAction: {
+      label: 'Firm checkout',
+      href: STRIPE_CHECKOUT_LINKS.partner,
+      external: true,
+    },
+  },
+]
+

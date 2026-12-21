@@ -59,7 +59,7 @@ export function WorkPage(): React.ReactElement {
 
       {/* Single-line sticky desktop header */}
       <header className="sticky top-0 z-40 border-b border-[rgba(148,163,184,0.16)] bg-[#0F172A]/95 backdrop-blur">
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
           <button
             type="button"
             onClick={() => go('/')}
@@ -104,7 +104,7 @@ export function WorkPage(): React.ReactElement {
             </button>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-3 pr-1 sm:pr-2">
             <button
               type="button"
               onClick={() => go('/dashboard')}
@@ -115,7 +115,7 @@ export function WorkPage(): React.ReactElement {
             <button
               type="button"
               onClick={() => go('/check')}
-              className="fd-btn fd-btn-primary !min-h-[40px] whitespace-nowrap px-3 text-xs sm:px-4 sm:text-sm"
+              className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#F97316] px-3 py-2 text-xs font-bold text-[#0B1220] transition hover:bg-[#FB923C] sm:px-4 sm:text-sm"
             >
               <span className="hidden sm:inline">Run free check</span>
               <span className="sm:hidden">Free check</span>
@@ -185,7 +185,7 @@ export function WorkPage(): React.ReactElement {
               <span aria-hidden="true" className="inline-block h-1.5 w-1.5 bg-[#EA580C]" />
               Flagship portfolio · Parkersburg, WV · Custom engineered
             </p>
-            <h1 className="fd-display mt-4 max-w-4xl text-[clamp(2.4rem,5vw,4.15rem)] leading-[1.03] text-[#F8FAFC]">
+            <h1 className="mt-4 max-w-4xl font-bold tracking-tight text-[clamp(2.4rem,5vw,4.15rem)] leading-[1.03] text-[#F8FAFC]">
               10 Custom Builds. Zero Templates.
             </h1>
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#CBD5E1] sm:text-[17px]">
@@ -197,7 +197,7 @@ export function WorkPage(): React.ReactElement {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={BOOK_SITE_HREF}
-                className="fd-btn fd-btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-5 text-sm font-semibold text-white"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#F97316] px-5 text-sm font-bold text-[#0B1220] transition hover:bg-[#FB923C]"
               >
                 Book a Custom Site ($2,500–$4,500)
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -441,7 +441,7 @@ export function WorkPage(): React.ReactElement {
                 </div>
                 <a
                   href="mailto:justin@looseendsos.app?subject=Live%20Before%20%26%20After%20Walkthrough"
-                  className="fd-btn fd-btn-primary inline-flex min-h-[44px] shrink-0 items-center gap-2 px-5 text-sm font-semibold text-white"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-[#F97316] px-5 text-sm font-bold text-[#0B1220] transition hover:bg-[#FB923C]"
                 >
                   Request a Live Before &amp; After Walkthrough
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

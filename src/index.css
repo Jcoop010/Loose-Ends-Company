@@ -17,43 +17,6 @@
   src: url(/fonts/inter-latin-opsz-normal.woff2) format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* Self-hosted front-door faces: Clash Display (display) + Satoshi (body). */
-@font-face {
-  font-family: 'Clash Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(/fonts/clash-display-600.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Clash Display';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(/fonts/clash-display-700.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Satoshi';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url(/fonts/satoshi-400.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Satoshi';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url(/fonts/satoshi-500.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'Satoshi';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url(/fonts/satoshi-700.woff2) format('woff2');
-}
-
 @config "../tailwind.config.js";
 @source "./**/*.{ts,tsx}";
 
@@ -195,11 +158,22 @@
     text-wrap: balance;
   }
 
+  /* Cockpit glass: every workspace surface carries the Convergence tint. */
   .exec-surface {
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-hairline);
+    background-color: rgba(11, 20, 36, 0.78);
+    background-image:
+      radial-gradient(
+        240px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(249, 115, 22, 0.1),
+        transparent 65%
+      ),
+      radial-gradient(120% 90% at 100% 0%, rgba(249, 115, 22, 0.1), transparent 44%),
+      radial-gradient(90% 70% at 0% 100%, rgba(249, 115, 22, 0.07), transparent 46%);
+    border: 1px solid rgba(249, 115, 22, 0.5);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-card), 0 0 20px rgba(249, 115, 22, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
 
   .exec-rail {
@@ -362,6 +336,8 @@
 @layer utilities {
   .tabular-nums {
     font-variant-numeric: tabular-nums lining-nums;
+    /* Dollar amounts must never wrap mid-number. */
+    white-space: nowrap;
   }
 
   .touch-target {
@@ -687,282 +663,823 @@
   color: #fefefe;
 }
 
+/* ---------------------------------------------------------------------------
+ * Tactical studio system
+ * Deep obsidian canvas, machined slate panels, signal orange, telemetry
+ * emerald/amber. Used by the homepage, /check, and the trust routes.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .tac-canvas {
+    background-color: #090E1A;
+    color: #E7EDF5;
+  }
+
+  .tac-panel {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background:
+      linear-gradient(180deg, rgba(21, 32, 50, 0.94) 0%, rgba(16, 24, 41, 0.98) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 24px 60px -38px rgba(0, 0, 0, 0.9);
+  }
+
+  .tac-panel-flat {
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(16, 24, 41, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .tac-spotlight {
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .tac-spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--tac-x, 50%) var(--tac-y, 0%),
+      rgba(249, 115, 22, 0.12),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .tac-spotlight:hover::before {
+    opacity: 1;
+  }
+
+  .tac-spotlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tac-eyebrow {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #93A4B8;
+  }
+
+  .tac-eyebrow-lg {
+    font-size: 11px;
+  }
+
+  .tac-display {
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .tac-display-sm {
+    font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .tac-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+  }
+
+  .tac-blueprint-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .tac-hairline {
+    border-color: rgba(148, 163, 184, 0.16);
+  }
+
+  .tac-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 23, 42, 0.6);
+    padding: 0.2rem 0.55rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #C7D2E0;
+    white-space: nowrap;
+  }
+
+  .tac-chip-orange {
+    border-color: rgba(249, 115, 22, 0.4);
+    background: rgba(249, 115, 22, 0.12);
+    color: #FFB089;
+  }
+
+  .tac-chip-emerald {
+    border-color: rgba(16, 185, 129, 0.36);
+    background: rgba(16, 185, 129, 0.12);
+    color: #6EE7B7;
+  }
+
+  .tac-chip-amber {
+    border-color: rgba(245, 158, 11, 0.36);
+    background: rgba(245, 158, 11, 0.12);
+    color: #FCD34D;
+  }
+
+  .tac-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.35rem 0.5rem;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #93A4B8;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .tac-tab:hover {
+    color: #E7EDF5;
+    background: rgba(148, 163, 184, 0.08);
+  }
+
+  .tac-tab[aria-selected='true'] {
+    color: #FFB089;
+    background: rgba(249, 115, 22, 0.13);
+    border-color: rgba(249, 115, 22, 0.32);
+  }
+
+  .tac-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 26px;
+    background: transparent;
+    cursor: pointer;
+    accent-color: #F97316;
+  }
+
+  .tac-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #F97316 var(--tac-fill, 50%), rgba(148, 163, 184, 0.22) var(--tac-fill, 50%));
+  }
+
+  .tac-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -7px;
+    height: 18px;
+    width: 18px;
+    border-radius: 999px;
+    border: 2px solid #FFB089;
+    background: #0B1220;
+    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
+  }
+
+  .tac-slider::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+  }
+
+  .tac-slider::-moz-range-progress {
+    height: 4px;
+    border-radius: 999px;
+    background: #F97316;
+  }
+
+  .tac-slider::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    border: 2px solid #FFB089;
+    background: #0B1220;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Workspace cockpit glass: frosted navy cards with woven Convergence
+ * filaments and a pointer-tracked specular sheen.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .os-cockpit-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(249, 115, 22, 0.55);
+    background-color: rgba(11, 20, 36, 0.78);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.06);
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .os-cockpit-card:hover {
+    border-color: #f97316;
+    box-shadow: 0 0 26px rgba(249, 115, 22, 0.14);
+  }
+
+  /* Cursor-tracked warm specular sheen inside the glass. */
+  .os-cockpit-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(249, 115, 22, 0.16),
+      transparent 66%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .os-cockpit-etch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.14;
+    background:
+      linear-gradient(200deg, rgba(249, 115, 22, 0.35), transparent 38%),
+      linear-gradient(20deg, rgba(249, 115, 22, 0.25), transparent 34%);
+  }
+
+  /* Recessed glass for nested panels and empty states inside cockpit cards. */
+  .os-recessed-panel {
+    position: relative;
+    border-radius: 12px;
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(249, 115, 22, 0.07), transparent 46%),
+      rgba(8, 16, 30, 0.72);
+    transition: border-color 200ms ease;
+  }
+
+  .os-recessed-panel:hover {
+    border-color: rgba(249, 115, 22, 0.5);
+  }
+
+  /* Filament etching forged into the frosted left rail. */
+  .os-sidebar-etch {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background:
+      linear-gradient(200deg, rgba(249, 115, 22, 0.4), transparent 30%),
+      linear-gradient(20deg, rgba(249, 115, 22, 0.28), transparent 26%),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 10px,
+        rgba(148, 163, 184, 0.07) 10px 11px
+      );
+  }
+
+  .rail-item {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rail-item-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3px;
+    border-radius: 999px;
+    background: #f97316;
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.8);
+  }
+
+  /* Whisper-quiet signal topology behind the workspace shell. */
+  .signal-topology {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.12;
+  }
+
+  /* One-accent discipline: quiet cards keep an obsidian glass hairline. */
+  .os-cockpit-card--quiet {
+    border-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(11, 21, 38, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .os-cockpit-card--quiet:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .os-cockpit-card--quiet::before {
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(148, 163, 184, 0.08),
+      transparent 65%
+    );
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .os-cockpit-card:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-cockpit-card::before {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Living octopus hero watermark: the owner's traced mark, layered and gently
+ * animated (breathing, staggered drift, contour pulses, cursor glow).
+ * Transform/opacity only; static under prefers-reduced-motion.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .living-octopus {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 58%, transparent 94%);
+    mask-image: radial-gradient(circle at 50% 48%, #000 58%, transparent 94%);
+  }
+
+  .living-octopus__stage {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    width: min(90vw, 940px);
+    height: min(86vh, 920px);
+    transform: translate(-50%, -50%);
+  }
+
+  .living-octopus__body,
+  .living-octopus__specular,
+  .living-octopus__pulse,
+  .living-octopus__surge {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
+    mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  .living-octopus__body {
+    object-fit: contain;
+    opacity: 0.28;
+    filter: drop-shadow(0 0 32px rgba(249, 115, 22, 0.28));
+    animation: octo-breathe 7s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Diagonal brushed-copper specular sweep masked cleanly to the silhouette. */
+  .living-octopus__specular {
+    overflow: hidden;
+    opacity: 0.55;
+  }
+
+  .living-octopus__specular::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background:
+      repeating-linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0) 0 6px,
+        rgba(255, 200, 150, 0.05) 6px 7px
+      ),
+      linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(255, 214, 170, 0.55) 50%,
+        transparent 62%
+      );
+    transform: translateX(-55%);
+    animation: octo-specular 9s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .living-octopus__pulse {
+    opacity: 0.5;
+    overflow: hidden;
+  }
+
+  /* 850ms energy surge fired by Approve in the hero deck. */
+  .living-octopus__surge {
+    opacity: 0;
+    background: radial-gradient(
+      60% 60% at 50% 45%,
+      rgba(249, 115, 22, 0.85),
+      rgba(249, 115, 22, 0.3) 55%,
+      transparent 75%
+    );
+  }
+
+  .living-octopus--surge .living-octopus__surge {
+    animation: octo-surge 850ms ease-out;
+  }
+
+  .living-octopus__pulse::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 52%,
+      rgba(234, 88, 12, 0.9) 68%,
+      rgba(249, 115, 22, 0.35) 76%,
+      transparent 86% 100%
+    );
+    animation: octo-pulse 10s linear infinite;
+    will-change: transform;
+  }
+
+  .living-octopus__cursor {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      240px circle at var(--hero-x, 72%) var(--hero-y, 38%),
+      rgba(234, 88, 12, 0.9),
+      transparent 70%
+    );
+    opacity: 0;
+    -webkit-mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
+    mask-image: url('/brand/loose-ends-geometric-octopus-transparent.png');
+    -webkit-mask-size: min(90vw, 940px) min(86vh, 920px);
+    mask-size: min(90vw, 940px) min(86vh, 920px);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center 52%;
+    mask-position: center 52%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .living-octopus__cursor {
+    opacity: 0.26;
+  }
+}
+
+@media (max-width: 640px) {
+  .living-octopus__stage {
+    top: 48%;
+    height: min(70vh, 620px);
+  }
+
+  .living-octopus__body {
+    opacity: 0.24;
+  }
+
+  .living-octopus__cursor {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living-octopus__body,
+  .living-octopus__specular::before,
+  .living-octopus__pulse::before,
+  .living-octopus--surge .living-octopus__surge {
+    animation: none !important;
+  }
+
+  .living-octopus__cursor {
+    display: none;
+  }
+
+  .living-octopus__pulse {
+    opacity: 0.1;
+  }
+
+  .living-octopus__surge {
+    display: none;
+  }
+}
+
+@keyframes octo-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+@keyframes octo-specular {
+  0% {
+    transform: translateX(-55%);
+  }
+  55%,
+  100% {
+    transform: translateX(55%);
+  }
+}
+
+@keyframes octo-surge {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  30% {
+    opacity: 0.55;
+    transform: scale(1.012);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+/* Recovered Cash counter pop in the hero deck. */
+.hero-recovered-pop {
+  animation: recovered-pop 420ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes recovered-pop {
+  0% {
+    transform: translateY(3px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-recovered-pop {
+    animation: none;
+  }
+}
+
+@keyframes octo-pulse {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 /* Anchor targets land just below the 68px sticky header */
 [id] {
   scroll-margin-top: 68px;
 }
 
 /* ---------------------------------------------------------------------------
- * Front door (/ and /check shell) - drafting-sheet system
- * Editorial paper surfaces, navy title blocks, 1px architectural rules.
- * Scoped to fd-* classes so dashboard surfaces keep their existing theme.
+ * Landing choreography: volumetric hero beam, cursor telemetry reveal,
+ * specular CTA rim light, and living bento micro-demos.
+ * Motion is compositor-only (transform / opacity) and reduced-motion safe.
  * ------------------------------------------------------------------------- */
-:root {
-  /* Operations Control Room: one dark system for the whole public front door. */
-  --fd-navy: #070D19;
-  --fd-navy-deep: #0A1220;
-  --fd-ink: #F8FAFC;
-  --fd-ink-body: #CBD5E1;
-  --fd-ink-muted: #94A3B8;
-  --fd-paper: #070D19;
-  --fd-paper-raised: #111C2E;
-  --fd-paper-strong: #0A1220;
-  --fd-orange: #EA580C;
-  --fd-orange-deep: #FB923C;
-  --fd-emerald: #10B981;
-  --fd-cyan: #38BDF8;
-  --fd-line-paper: rgba(148, 163, 184, 0.16);
-  --fd-line-paper-strong: rgba(148, 163, 184, 0.32);
-  --fd-line-dark: rgba(148, 163, 184, 0.16);
-  --fd-display: 'Clash Display', 'Inter Variable', sans-serif;
-  --fd-body: 'Satoshi', 'Inter Variable', sans-serif;
-  --fd-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
-}
-
 @layer components {
-  .fd-root {
-    font-family: var(--fd-body);
-    background-color: var(--fd-paper);
-    color: var(--fd-ink);
-    font-feature-settings: 'ss01' on;
+  .hero-volumetric-beam {
+    position: absolute;
+    inset: -14% -8% -6%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
   }
 
-  .fd-display {
-    font-family: var(--fd-display);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
-    text-wrap: balance;
-  }
-
-  .fd-mono {
-    font-family: var(--fd-mono);
-    font-variant-numeric: tabular-nums lining-nums;
-  }
-
-  .fd-eyebrow {
-    font-family: var(--fd-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .fd-plate {
-    position: relative;
-    border: 1px solid var(--fd-line-paper);
-    background-color: var(--fd-paper-raised);
-  }
-
-  .fd-plate-dark {
-    position: relative;
-    border: 1px solid var(--fd-line-dark);
-    background-color: var(--fd-navy);
-    color: #F8FAFC;
-  }
-
-  .fd-rule {
-    border-color: var(--fd-line-paper);
-  }
-
-  .fd-rule-dark {
-    border-color: var(--fd-line-dark);
-  }
-
-  .fd-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 48px;
-    padding: 0 1.25rem;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    font-family: var(--fd-body);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    text-align: center;
-    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-  }
-
-  .fd-btn-primary {
-    background-color: var(--fd-orange);
-    border-color: var(--fd-orange);
-    color: #101623;
-  }
-
-  .fd-btn-primary:hover {
-    background-color: #F97316;
-    border-color: #F97316;
-  }
-
-  .fd-btn-navy {
-    background-color: #F8FAFC;
-    border-color: #F8FAFC;
-    color: #070D19;
-  }
-
-  .fd-btn-navy:hover {
-    background-color: #E2E8F0;
-    border-color: #E2E8F0;
-  }
-
-  .fd-btn-ghost-dark {
-    background-color: transparent;
-    border-color: var(--fd-line-dark);
-    color: #F8FAFC;
-  }
-
-  .fd-btn-ghost-dark:hover {
-    border-color: rgba(226, 232, 240, 0.42);
-    background-color: rgba(226, 232, 240, 0.06);
-  }
-
-  .fd-btn-ghost-paper {
-    background-color: transparent;
-    border-color: var(--fd-line-paper-strong);
-    color: #E2E8F0;
-  }
-
-  .fd-btn-ghost-paper:hover {
-    border-color: #F8FAFC;
-    background-color: rgba(248, 250, 252, 0.06);
-  }
-
-  .fd-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    border: 1px solid var(--fd-line-paper);
+  .hero-volumetric-beam::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -18%;
+    bottom: -12%;
+    width: min(72%, 420px);
+    transform: translateX(-50%);
     border-radius: 999px;
-    padding: 0.25rem 0.625rem;
-    font-family: var(--fd-mono);
+    background:
+      radial-gradient(45% 55% at 28% 58%, rgba(56, 139, 189, 0.22), transparent 72%),
+      radial-gradient(52% 62% at 72% 44%, rgba(249, 115, 22, 0.3), transparent 74%),
+      linear-gradient(
+        180deg,
+        rgba(249, 115, 22, 0) 0%,
+        rgba(249, 115, 22, 0.3) 26%,
+        rgba(251, 146, 60, 0.2) 52%,
+        rgba(56, 139, 189, 0.16) 76%,
+        rgba(15, 23, 42, 0) 100%
+      );
+    filter: blur(26px);
+    opacity: 0.9;
+  }
+
+  .hero-volumetric-beam::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: -4%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 184, 137, 0.5) 30%,
+      rgba(147, 197, 253, 0.25) 70%,
+      transparent
+    );
+    filter: blur(1px);
+    opacity: 0.75;
+  }
+
+  .hero-telemetry {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .hero-telemetry-grid,
+  .hero-telemetry-labels {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: radial-gradient(
+      280px circle at var(--hero-x, 72%) var(--hero-y, 38%),
+      #000 0%,
+      transparent 72%
+    );
+    mask-image: radial-gradient(
+      280px circle at var(--hero-x, 72%) var(--hero-y, 38%),
+      #000 0%,
+      transparent 72%
+    );
+  }
+
+  .hero-telemetry-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    background-size: 100% 46px, 72px 100%;
+  }
+
+  .hero-telemetry-labels {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 10px;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    white-space: nowrap;
+    color: rgba(148, 163, 184, 0.55);
   }
 
-  .fd-pill-dark {
-    border-color: var(--fd-line-dark);
-    color: #CBD5E1;
+  .specular-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      0 0 0 1px rgba(249, 115, 22, 0.2),
+      0 16px 44px -20px rgba(249, 115, 22, 0.7);
   }
 
-  .fd-card-hover {
-    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  .specular-cta::before {
+    content: '';
+    position: absolute;
+    inset: -40%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      150px circle at var(--spec-x, 50%) var(--spec-y, 50%),
+      rgba(255, 214, 170, 0.6),
+      rgba(249, 115, 22, 0.18) 46%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
   }
 
-  .fd-card-hover:hover {
-    border-color: rgba(234, 88, 12, 0.5);
-    box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.16), 0 24px 48px -32px rgba(234, 88, 12, 0.4);
+  .specular-cta:hover::before,
+  .specular-cta:focus-visible::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-telemetry {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-telemetry {
+    opacity: 0.4;
+    transition: none;
   }
 
-  /* Blueprint field for the control-room hero and section grounds. */
-  .fd-grid-field {
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-    background-size: 56px 56px;
+  .hero-telemetry-grid,
+  .hero-telemetry-labels {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  /* Range controls for the Trade Margin-Leak Simulator. */
-  .fd-range {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    height: 24px;
-    background: transparent;
-    cursor: pointer;
+  .specular-cta::before {
+    display: none;
   }
 
-  .fd-range::-webkit-slider-runnable-track {
-    height: 3px;
-    background: rgba(148, 163, 184, 0.28);
+  .bento-live {
+    animation: none !important;
+    transition: none !important;
   }
+}
 
-  .fd-range::-moz-range-track {
-    height: 3px;
-    background: rgba(148, 163, 184, 0.28);
+@keyframes bento-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
   }
-
-  .fd-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    margin-top: -6.5px;
-    height: 16px;
-    width: 16px;
-    border: 1px solid #070D19;
-    background: #EA580C;
-    box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.5);
+  15% {
+    opacity: 1;
   }
-
-  .fd-range::-moz-range-thumb {
-    height: 16px;
-    width: 16px;
-    border: 1px solid #070D19;
-    border-radius: 0;
-    background: #EA580C;
+  85% {
+    opacity: 1;
   }
-
-  .fd-range:focus-visible {
-    outline: 2px solid #38BDF8;
-    outline-offset: 4px;
+  100% {
+    transform: translateY(340%);
+    opacity: 0;
   }
+}
 
-  .fd-sim-bar {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes bento-wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
   }
-
-  .fd-sim-pulse {
-    animation: fd-pulse 2.8s ease-in-out infinite;
+  50% {
+    transform: scaleY(1);
   }
+}
 
-  @keyframes fd-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
+@keyframes bento-sync-right {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
   }
-
-  /* Public front door only: bring the shared primary button onto the
-     control-room accent and keep its label at WCAG AA. Dashboard untouched. */
-  .fd-root .exec-btn-primary {
-    background-color: var(--fd-orange);
-    border-color: var(--fd-orange);
-    color: #101623;
+  15% {
+    opacity: 1;
   }
-
-  .fd-root .exec-btn-primary:hover:not(:disabled) {
-    background-color: #F97316;
-    border-color: #F97316;
+  80% {
+    opacity: 1;
   }
-
-  .fd-pill-orange {
-    border-color: rgba(234, 88, 12, 0.45);
-    background-color: rgba(234, 88, 12, 0.12);
-    color: #FFB089;
+  100% {
+    transform: translateX(340%);
+    opacity: 0;
   }
+}
 
-  .fd-link {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+@keyframes bento-sync-left {
+  0% {
+    transform: translateX(340%);
+    opacity: 0;
   }
-
-  /* 3-4% surface grain for large flat control-room fields */
-  .fd-grain {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' fill='%23FFFFFF' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  15% {
+    opacity: 1;
   }
-
-  .fd-grain-dark {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' fill='%23FFFFFF' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  80% {
+    opacity: 1;
   }
-
-  .fd-cols-rule {
-    background-image: linear-gradient(to right, var(--fd-line-paper) 1px, transparent 1px);
-    background-size: 25% 100%;
+  100% {
+    transform: translateX(-120%);
+    opacity: 0;
   }
 }

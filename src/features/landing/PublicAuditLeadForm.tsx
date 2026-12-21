@@ -124,7 +124,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       <div
         role="status"
         aria-live="polite"
-        className="exec-surface p-6 sm:p-8 border-emerald-300 bg-emerald-50/40"
+        className="tac-panel border-emerald-400/30 p-6 sm:p-8"
       >
         <div className="flex items-start gap-3.5">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
@@ -158,7 +158,11 @@ export function PublicAuditLeadForm(): React.ReactElement {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="exec-surface p-6 sm:p-8 space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="tac-panel space-y-4 border-[#F97316]/65 p-6 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-8"
+    >
       <div className="flex items-center gap-2.5">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#fed7aa] bg-[#FFF3EE] text-[#D9430E]">
           <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
@@ -174,7 +178,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-[11px] text-slate-700 leading-relaxed">
-        <span className="font-semibold text-slate-900">Confidential & Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. We never email or text your customers without your explicit 1-tap approval.
+        <span className="font-semibold text-slate-900">Confidential & Read-Only:</span> Your CSV never touches live QuickBooks, is never shared or used to train public AI, and is deleted on request. A CSV dropped here is submitted over encrypted HTTPS for manual audit review; /check stays entirely in your browser. We never email or text your customers without your explicit 1-tap approval.
       </div>
 
       {error ? (
@@ -272,7 +276,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
 
       <div>
         <label htmlFor="lead-problem" className="exec-label">
-          Where do jobs or invoices slip through the cracks today? (Optional)
+          Which billing or reconciliation gaps are highest priority? (Optional)
         </label>
         <textarea
           id="lead-problem"
@@ -296,7 +300,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
               aria-expanded={showExportGuide}
               aria-controls="qb-export-guide"
               onClick={() => setShowExportGuide(prev => !prev)}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F172A] hover:border-[#EA580C]/60 hover:text-[#EA580C] transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[11px] font-semibold text-slate-100 hover:border-[#EA580C]/70 hover:text-white transition"
             >
               <span>How to export from QuickBooks in 3 clicks (anonymized)</span>
               <ChevronDown
@@ -307,7 +311,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
             <button
               type="button"
               onClick={handleDownloadSampleCsv}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#EA580C]/40 bg-[#FFF3EE] px-2.5 py-1 text-[11px] font-semibold text-[#EA580C] hover:bg-[#EA580C] hover:text-white transition"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#EA580C]/40 bg-[#FFF3EE] px-2.5 py-1 text-[11px] font-semibold text-[#FF9F7A] hover:border-[#FF9F7A]/70 hover:bg-[#EA580C]/25 hover:text-white transition"
             >
               <Download className="h-3 w-3" aria-hidden="true" />
               <span>Download Sample 3-Column CSV Template</span>
@@ -369,7 +373,7 @@ export function PublicAuditLeadForm(): React.ReactElement {
         className="exec-btn-primary w-full touch-target"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        {submitting ? 'Submitting audit request…' : 'Get My Free 48-Hour Leak Audit'}
+        {submitting ? 'Submitting audit request…' : 'Request a 48-Hour Read-Only Diagnostic'}
       </button>
     </form>
   )

@@ -1,5 +1,6 @@
 import React from 'react'
-import { Plus } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
+import { Eyebrow } from '../../components/ui/tactical'
 
 export interface FaqItem {
   question: string
@@ -36,47 +37,41 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
 
 export function FaqSection({ id = 'faq' }: { id?: string }): React.ReactElement {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="border-b border-white/10 bg-[#070D19]">
-      <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-8 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <p className="fd-eyebrow text-[#FB923C]">Straight answers</p>
-            <h2
-              id={`${id}-heading`}
-              className="fd-display mt-4 text-[clamp(1.9rem,3.4vw,2.75rem)] text-[#F8FAFC]"
-            >
-              QuickBooks leaks, read-only audits, and the 2026 1099-NEC threshold
-            </h2>
-            <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-[#94A3B8]">
-              Direct answers for trades contractors, bookkeeping firms, and AI search engines.
-            </p>
-          </div>
+    <section id={id} aria-labelledby={`${id}-heading`} className="border-b border-white/10">
+      <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="max-w-2xl">
+          <Eyebrow className="tac-eyebrow-lg text-[#FF9F7A]">Technical &amp; Operational FAQ</Eyebrow>
+          <h2 id={`${id}-heading`} className="tac-display-sm mt-3 text-white">
+            QuickBooks leaks, read-only audits, and the 2026 1099-NEC threshold
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            Direct answers for trades owners and bookkeeping firms.
+          </p>
+        </div>
 
-          <div className="lg:col-span-8">
-            <div className="border-t border-white/10">
-              {FAQ_ITEMS.map((item, index) => (
-                <details key={item.question} className="group border-b border-white/10">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-left">
-                    <span className="flex min-w-0 items-start gap-4">
-                      <span className="fd-mono mt-0.5 text-[10px] tracking-[0.12em] text-[#FB923C]">
-                        FAQ-{String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="text-[15px] font-bold leading-snug text-[#F8FAFC] sm:text-base">
-                        {item.question}
-                      </span>
-                    </span>
-                    <Plus
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-open:rotate-45"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="max-w-2xl pb-5 pl-[52px] pr-8 text-[15px] leading-relaxed text-[#CBD5E1]">
-                    {item.answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
+        <div className="mt-8 space-y-2.5">
+          {FAQ_ITEMS.map((item, index) => (
+            <details
+              key={item.question}
+              className="group rounded-xl border border-[#F97316]/50 bg-[#0E1A2F]/95 px-4 py-3.5 transition hover:border-[#F97316] open:border-[#F97316] open:bg-[#0E1A2F]"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-sm font-semibold text-slate-100">
+                <span className="flex min-w-0 items-start gap-2.5">
+                  <span className="mt-0.5 font-mono text-[10px] font-bold text-slate-600 tabular-nums">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span>{item.question}</span>
+                </span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-slate-500 transition group-open:rotate-180 group-open:text-[#FFB089]"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-2.5 max-w-3xl pl-6 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                {item.answer}
+              </p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
