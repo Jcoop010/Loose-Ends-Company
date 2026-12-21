@@ -8,6 +8,9 @@ import { prepareIngestBatch } from '../../../lib/intake/ingestBatch'
 import { MAPPABLE_FIELDS, type CanonicalEntity, type MappableField } from '../../../lib/intake/canonical'
 import { migrationBundleForRecords } from '../../../lib/intake/mergeEngine'
 import { evaluateJobMargin } from '../../../lib/autonomousOs/jobMarginEngine'
+import { fetchAgentActionLedger, reverseLedgerEntryInDb } from '../../../lib/autonomousOs/queries'
+import { commitMigrationBundleInDb, undoMigrationBatchInDb } from '../../../lib/migration/migrationQueries'
+import { supabase } from '../../../lib/supabase'
 import {
   cockpitLens,
   demoOperationsView,
@@ -163,7 +166,6 @@ export function OperationsOsWorkbench({
     try {
       const bundle = migrationBundleForRecords(accepted)
       if (!bundle.validation.cent_verified) throw new Error(bundle.validation.errors[0] || 'Cent check failed.')
-      const { commitMigrationBundleInDb } = await import('../../../lib/migration/migrationQueries')
       const result = await commitMigrationBundleInDb({ workspaceId, bundle })
       setMigrationBatchId(result.batch_id)
       toast.success('Posted to the books', `Migration ${result.batch_id} is on the Agent Action Ledger.`)
@@ -181,7 +183,6 @@ export function OperationsOsWorkbench({
     }
     setBusy(true)
     try {
-      const { undoMigrationBatchInDb } = await import('../../../lib/migration/migrationQueries')
       await undoMigrationBatchInDb({ workspaceId, batchId: migrationBatchId })
       toast.success('Batch rolled back', migrationBatchId)
       setMigrationBatchId(null)
@@ -214,7 +215,6 @@ export function OperationsOsWorkbench({
       if (onApplyPlaybook) {
         await onApplyPlaybook(preview)
       } else {
-        const { supabase } = await import('../../../lib/supabase')
         const { error } = await supabase.rpc('apply_ops_playbook', {
           p_workspace_id: workspaceId,
           p_playbook: preview.kind,
@@ -251,7 +251,6 @@ export function OperationsOsWorkbench({
       if (onUndoLedger) {
         await onUndoLedger(ledgerId)
       } else {
-        const { fetchAgentActionLedger, reverseLedgerEntryInDb } = await import('../../../lib/autonomousOs/queries')
         const rows = await fetchAgentActionLedger(workspaceId)
         const entry = rows.find(row => row.id === ledgerId)
         if (!entry) throw new Error('That ledger entry is no longer on this workspace.')

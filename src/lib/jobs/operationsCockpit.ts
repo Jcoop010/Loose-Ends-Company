@@ -1,4 +1,7 @@
 import { formatCents } from '../autonomousOs/engine.ts'
+import { fetchAgentActionLedger, fetchInvoicesAndItems } from '../autonomousOs/queries.ts'
+import { fetchBookkeepingData, fetchRelease2InventoryData } from '../autonomousOs/release2Queries.ts'
+import { fetchJobMarginRecords } from '../autonomousOs/release5Queries.ts'
 import { evaluateJobMarginPortfolio } from '../autonomousOs/jobMarginEngine.ts'
 import type { JobMarginRecord } from '../autonomousOs/types.ts'
 import type { RadarInput, RadarException, ExceptionKind } from './exceptionRadar.ts'
@@ -249,11 +252,6 @@ export function demoOperationsView(asOf = '2026-12-03'): OperationsViewModel {
 }
 
 export async function loadWorkspaceOperations(workspaceId: string, asOf: string): Promise<OperationsViewModel> {
-  const [{ fetchAgentActionLedger, fetchInvoicesAndItems }, { fetchBookkeepingData, fetchRelease2InventoryData }, { fetchJobMarginRecords }] = await Promise.all([
-    import('../autonomousOs/queries.ts'),
-    import('../autonomousOs/release2Queries.ts'),
-    import('../autonomousOs/release5Queries.ts'),
-  ])
   const [invoiceBundle, inventory, jobs, books, actions] = await Promise.all([
     fetchInvoicesAndItems(workspaceId),
     fetchRelease2InventoryData(workspaceId),

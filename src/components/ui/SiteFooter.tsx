@@ -38,6 +38,11 @@ export function SiteFooter(): React.ReactElement {
                   </button>
                 </li>
                 <li>
+                  <button type="button" onClick={() => navigate('/work')} className={linkClass}>
+                    Work
+                  </button>
+                </li>
+                <li>
                   <button type="button" onClick={() => navigate('/demo')} className={linkClass}>
                     Demo
                   </button>

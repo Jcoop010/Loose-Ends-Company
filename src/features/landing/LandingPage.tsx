@@ -189,7 +189,7 @@ export function LandingPage(): React.ReactElement {
 
           <nav
             aria-label="Public navigation"
-            className="fd-eyebrow hidden items-center gap-7 text-[#CBD5E1] lg:flex"
+            className="fd-eyebrow hidden items-center gap-7 whitespace-nowrap text-[#CBD5E1] lg:flex"
           >
             <a href="#ledger" className="transition-colors hover:text-white">
               Leak ledger
@@ -200,6 +200,9 @@ export function LandingPage(): React.ReactElement {
             <a href="#pricing" className="transition-colors hover:text-white">
               Pricing
             </a>
+            <button type="button" onClick={() => navigate('/work')} className="transition-colors hover:text-white">
+              Work
+            </button>
             <button type="button" onClick={() => navigate('/demo')} className="transition-colors hover:text-white">
               Demo
             </button>
@@ -256,6 +259,13 @@ export function LandingPage(): React.ReactElement {
                   {label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => go('/work')}
+                className="border-b border-white/[0.06] px-1 py-3 text-left hover:text-white"
+              >
+                Work
+              </button>
               <button
                 type="button"
                 onClick={() => go('/demo')}
@@ -472,9 +482,14 @@ export function LandingPage(): React.ReactElement {
                   The website up front. The books behind it.
                 </h2>
               </div>
-              <p className="fd-mono max-w-sm text-[10px] uppercase leading-relaxed tracking-[0.1em] text-[#94A3B8] sm:text-right">
-                Four Mid-Ohio Valley flagship builds · live links
-              </p>
+              <button
+                type="button"
+                onClick={() => navigate('/work')}
+                className="fd-mono inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FB923C] transition hover:text-[#FDBA74] sm:justify-end"
+              >
+                View all 10 custom builds
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
