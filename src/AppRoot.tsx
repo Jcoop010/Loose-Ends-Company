@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react'
 import { AppShell } from './components/shell/AppShell'
 import { AuthGate } from './components/shell/AuthGate'
+import { WebMcpBridge } from './components/shell/WebMcpBridge'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ToastProvider } from './components/ui/Toast'
 import { DemoWorkspacePage } from './features/demo/DemoWorkspacePage'
@@ -139,6 +140,7 @@ export function AppRoot(): React.ReactElement {
     <ErrorBoundary fallbackTitle="Loose Ends OS encountered an unexpected error">
       <ToastProvider>
         <RouterProvider>
+          <WebMcpBridge />
           <RoutedApplication />
         </RouterProvider>
       </ToastProvider>

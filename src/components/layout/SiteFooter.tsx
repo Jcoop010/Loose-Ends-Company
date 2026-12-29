@@ -144,7 +144,16 @@ export function SiteFooter(): React.ReactElement {
         </div>
 
         <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-4 text-[10px] leading-relaxed text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Loose Ends OS. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p>© {year} Loose Ends OS. All rights reserved.</p>
+            <span aria-hidden="true" className="text-slate-700">·</span>
+            <a
+              href="/.well-known/mcp"
+              className="font-medium text-slate-400 transition hover:text-[#F97316]"
+            >
+              Agent-Ready · MCP
+            </a>
+          </div>
           <p className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3 w-3 shrink-0 text-emerald-400/80" aria-hidden="true" />
             Nothing is emailed, texted, or written to QuickBooks without human approval.

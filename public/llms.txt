@@ -1,0 +1,49 @@
+# Loose Ends OS
+
+> Practical revenue-recovery software, custom websites, and fixed-scope operations audits built and operated by Justin Cooper in Parkersburg, WV. Read-only first, zero accounting logins, zero AI hype.
+
+I build Loose Ends OS and deliver direct web and operations engineering for trades contractors, small manufacturers, service businesses, and CPA/bookkeeping firms. Every engagement starts with read-only proof before anything in your live books or workflows changes.
+
+## Founder & Contact
+- Brand: Loose Ends OS
+- Founder: Justin Cooper
+- Location: Parkersburg, WV
+- Phone: (304) 483-2253
+- Email: justin@looseendsos.app
+- Website: https://www.looseendsos.app
+
+## Live Links
+- Portfolio & Live Work: https://www.looseendsos.app/work
+- Free Browser-Local CSV Check: https://looseendsos.app/check
+- Public Read-Only MCP Endpoint: https://www.looseendsos.app/.well-known/mcp
+- Music Showcase Build: https://alcardwell-music.vercel.app
+- Stripe Launch Deposit: https://buy.stripe.com/28E9AU2de1IybT64Fy7Zu0a
+
+## 4-Layer Offer Ladder
+
+### 1. Fast Proof & Rescue
+- **$249 — Read-Only CSV Cash & Close Sweep** (48-hour turnaround, zero logins): Export an anonymized CSV and I identify unbilled completed work, overdue receivables, and close leaks with a plain-English action list.
+- **$500 — 48-Hr Mobile Website Rescue**: Targeted mobile speed, layout, click-to-call, and lead-capture fixes delivered in 48 hours without rebuilding your whole site.
+
+### 2. Custom Web Builds
+- **$2,500–$4,500 — Custom-Engineered Next.js Websites** (50% deposit): Fast, mobile-first sites built cleanly for local lead generation, technical portfolios, or interactive product showcases.
+- **$2,500 — 7-Day White-Label Agency Builds**: Fixed-scope, agency-ready frontend builds shipped in 7 days under your brand.
+
+### 3. Operations Audits & Retainers
+- **$750–$1,500 — Fixed 7-Day Operations & Time-Leak Audit + 1st Workflow Fix**: I map manual bottlenecks, close delays, and billing gaps, then ship your first workflow fix in 7 days.
+- **$1,000/mo — Ongoing Operations Retainer**: Continued reconciliation checks, workflow fixes, and reporting support backed by hands-on experience in SAP, QuickBooks, Zoho Books, IFS, and Sage 100.
+
+### 4. Loose Ends OS Platform
+- **$199/mo — Loose Ends OS (Single Shop, Unlimited Seats)**: Full one-ledger operations OS covering Command Center, CRM, Quotes & E-Sign, Invoices & AR, Agent Ledger with 1-Click Undo, and human approval before every customer write.
+- **$499/mo — CPA Firm Partner**: Multi-client review queue and recurring partner access for CPAs and bookkeeping firms serving trades and small businesses.
+
+## Live Work & Capabilities
+- https://www.looseendsos.app/work — Live engineering showcase and interactive capability demos
+- https://alcardwell-music.vercel.app — Custom music platform build with persistent audio playback
+- Highlighted capabilities (anonymized): interactive 3D configurators, NDT inspection lenses, persistent audio players, and mobile lead drawers
+
+## Read-Only & Data-Safety Rules
+- `/check` runs 100% inside your browser with zero server uploads and zero database writes.
+- For CSV sweeps and operations audits, I work strictly from read-only exported CSV files.
+- I never request QuickBooks, Jobber, ServiceTitan, or Gusto logins or write credentials.
+- Nothing is emailed, texted, or written to live accounting systems without explicit human approval.

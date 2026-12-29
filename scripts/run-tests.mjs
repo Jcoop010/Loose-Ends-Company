@@ -67,6 +67,7 @@ const testFiles = [
   'tests/instant-local-csv-checker.test.mjs',
   'tests/posthog-check-geo.test.mjs',
   'tests/live-token.test.mjs',
+  'tests/agent-ready-mcp.test.mjs',
 ]
 
 execFileSync(process.execPath, [path.join(repoRoot, 'scripts', 'precompile-test-src.mjs')], {

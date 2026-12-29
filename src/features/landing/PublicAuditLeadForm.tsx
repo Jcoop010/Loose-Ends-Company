@@ -1,8 +1,13 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { CheckCircle2, ChevronDown, ClipboardCheck, Download, FileSpreadsheet, Send, ShieldCheck } from 'lucide-react'
 import { analyzeShadowCsv, SHADOW_SOURCE_LABELS } from '../../lib/autonomousOs/shadowEngine'
 import { formatCents } from '../../lib/format'
 import { submitPublicLead } from '../../lib/queries'
+import {
+  consumePendingInquiryPrefill,
+  type InquiryPrefillPayload,
+  PREFILL_INQUIRY_EVENT,
+} from '../../lib/webMcp'
 
 const BUSINESS_TYPES = [
   'Plumbing, HVAC, Electrical & Field Service',
@@ -39,6 +44,34 @@ export function PublicAuditLeadForm(): React.ReactElement {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
+
+  useEffect(() => {
+    const applyPrefill = (payload: InquiryPrefillPayload | null | undefined) => {
+      if (!payload) return
+      if (payload.name) setName(payload.name)
+      if (payload.business) setBusiness(payload.business)
+      if (payload.email) setEmail(payload.email)
+      if (payload.phone) setPhone(payload.phone)
+      if (payload.businessType) {
+        const matched = BUSINESS_TYPES.find(
+          trade => trade.toLowerCase() === payload.businessType?.trim().toLowerCase(),
+        )
+        if (matched) setBusinessType(matched)
+      }
+      if (payload.notes) setBiggestProblem(payload.notes)
+    }
+
+    applyPrefill(consumePendingInquiryPrefill())
+
+    const onPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<InquiryPrefillPayload>).detail
+      applyPrefill(detail)
+      consumePendingInquiryPrefill()
+    }
+
+    window.addEventListener(PREFILL_INQUIRY_EVENT, onPrefill)
+    return () => window.removeEventListener(PREFILL_INQUIRY_EVENT, onPrefill)
+  }, [])
 
   const handleCsvUpload = async (file: File | null | undefined) => {
     setCsvError(null)
@@ -161,6 +194,8 @@ export function PublicAuditLeadForm(): React.ReactElement {
     <form
       onSubmit={handleSubmit}
       noValidate
+      toolname="looseends_request_readonly_audit"
+      tooldescription="Request a 48-hour read-only CSV cash and operations audit from Justin Cooper at Loose Ends OS. Read-only CSV only; never requests QuickBooks, Jobber, ServiceTitan, or Gusto logins."
       className="tac-panel space-y-4 border-[#F97316]/65 p-6 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-8"
     >
       <div className="flex items-center gap-2.5">
