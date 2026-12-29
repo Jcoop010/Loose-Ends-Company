@@ -1,10 +1,11 @@
 import React from 'react'
-import { ArrowRight, Mail, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import { BrandLogo } from '../ui/BrandLogo'
 import { useAppRouter } from '../../state/RouterContext'
 
 const PRODUCT_LINKS = [
   { label: 'Free self-serve check', path: '/check' },
+  { label: 'Live work', path: '/work' },
   { label: 'Live demo', path: '/demo' },
   { label: 'Field Co-Pilot', path: '/field-copilot' },
 ] as const
@@ -123,6 +124,15 @@ export function SiteFooter(): React.ReactElement {
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
                   justin@looseendsos.app
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+13044832253"
+                  className="inline-flex items-center gap-1.5 transition hover:text-white"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
+                  (304) 483-2253
                 </a>
               </li>
               <li className="inline-flex items-center gap-1.5">

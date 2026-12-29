@@ -133,6 +133,9 @@ export function LandingPage(): React.ReactElement {
             <a href="#pricing" className="transition-colors hover:text-white">
               Pricing
             </a>
+            <a href="/work" onClick={event => handleLink(event, '/work')} className="transition-colors hover:text-white">
+              Work
+            </a>
             <a href="/demo" onClick={event => handleLink(event, '/demo')} className="transition-colors hover:text-white">
               Demo
             </a>
@@ -178,6 +181,9 @@ export function LandingPage(): React.ReactElement {
               </a>
               <a href="#pricing" onClick={closeMenu} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Pricing
+              </a>
+              <a href="/work" onClick={event => handleLink(event, '/work')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
+                Work
               </a>
               <a href="/demo" onClick={event => handleLink(event, '/demo')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Demo

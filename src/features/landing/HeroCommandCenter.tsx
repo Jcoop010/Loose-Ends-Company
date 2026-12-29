@@ -117,7 +117,7 @@ function PersonaDeck({
         id={PERSONA_TABS_ID}
         role="tablist"
         aria-label="Choose your trade"
-        className="grid grid-cols-3 gap-1 rounded-lg bg-slate-900/80 p-1"
+        className="grid grid-cols-3 gap-1 rounded-lg bg-slate-900/80 p-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1.05fr)]"
       >
         {PERSONAS.map(option => {
           const active = option.id === persona.id
@@ -129,7 +129,7 @@ function PersonaDeck({
               aria-selected={active}
               aria-controls={personaPanelId(option.id)}
               onClick={() => onPersonaChange(option.id)}
-              className={`min-w-0 truncate rounded-md px-1.5 py-1.5 text-[11px] font-bold transition active:scale-[0.98] sm:text-xs ${
+              className={`min-w-0 truncate rounded-md px-1.5 py-1.5 text-[11px] font-bold whitespace-nowrap transition active:scale-[0.98] sm:overflow-visible sm:text-clip sm:px-2 sm:text-xs ${
                 active ? 'bg-[#F97316] text-[#0B1220] shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >

@@ -183,7 +183,7 @@ export function DemoWorkspacePage(): React.ReactElement {
 
       {/* Top Sandbox Header */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[#0D1B2A]/95 backdrop-blur-xs">
-        <div className="page-wrap flex items-center justify-between gap-3 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <button
               type="button"
@@ -201,7 +201,7 @@ export function DemoWorkspacePage(): React.ReactElement {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2 min-w-0">
-                <h1 className="truncate text-sm sm:text-base font-bold text-slate-950">
+                <h1 className="truncate text-sm font-bold text-slate-950 sm:overflow-visible sm:text-clip sm:whitespace-nowrap">
                   {demo.state.workspace.name}
                 </h1>
                 <Badge tone="brand" className="whitespace-nowrap shrink-0">
@@ -215,7 +215,7 @@ export function DemoWorkspacePage(): React.ReactElement {
           </div>
 
           {/* Utility Actions: Snap & Route + Leak Calculator + Cmd+K Command Bar */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setSnapOpen(true)}
@@ -777,7 +777,8 @@ export function DemoWorkspacePage(): React.ReactElement {
                     Consent-Gated Outbound Drafts
                   </h3>
                   <p className="text-xs text-slate-600">
-                    Approving a draft verifies active channel consent (`granted`) and keeps{' '}
+                    Approving a draft verifies active channel consent (
+                    <span className="font-semibold text-emerald-300">granted</span>) and keeps it
                     unsent until preflight approval.
                   </p>
                 </div>

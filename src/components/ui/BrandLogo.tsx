@@ -58,9 +58,10 @@ export function BrandLogo({
         width={height}
         height={height}
         draggable={false}
-        decoding="async"
-        className={`shrink-0 select-none ${className}`}
-        style={{ height, width: height, objectFit: 'contain' }}
+        loading="eager"
+        decoding="sync"
+        className={`shrink-0 select-none opacity-100 ${className}`}
+        style={{ height, width: height, objectFit: 'contain', opacity: 1 }}
       />
     )
   }
@@ -70,8 +71,10 @@ export function BrandLogo({
       src={BRAND_ASSETS.osLockup}
       alt={label}
       draggable={false}
-      decoding="async"
-      className={`h-8 w-auto shrink-0 select-none sm:h-9 ${className}`}
+      loading="eager"
+      decoding="sync"
+      className={`h-8 w-auto shrink-0 select-none opacity-100 sm:h-9 ${className}`}
+      style={{ opacity: 1 }}
     />
   )
 }

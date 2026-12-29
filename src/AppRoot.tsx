@@ -8,6 +8,7 @@ import { DemoWorkspacePage } from './features/demo/DemoWorkspacePage'
 import { CalculatorPage } from './features/calculator/CalculatorPage'
 import { InstantLeakCheckPage } from './features/check/InstantLeakCheckPage'
 import { LandingPage } from './features/landing/LandingPage'
+import { WorkPage } from './features/work/WorkPage'
 import { LegalDocumentPage } from './features/legal/LegalPages'
 import { ClientPortalPage } from './features/portal/ClientPortalPage'
 import { MagicLinkPortal } from './features/portal/MagicLinkPortal'
@@ -81,6 +82,10 @@ function RoutedApplication(): React.ReactElement {
 
   if (topRoute === 'landing') {
     return <LandingPage />
+  }
+
+  if (topRoute === 'work') {
+    return <WorkPage />
   }
 
   if (topRoute === 'terms' || topRoute === 'privacy' || topRoute === 'security') {

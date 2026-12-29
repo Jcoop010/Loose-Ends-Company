@@ -350,4 +350,23 @@ assert.match(formSrc, /toolname="looseends_request_readonly_audit"/)
 assert.match(formSrc, /tooldescription="/)
 assert.match(formSrc, /PREFILL_INQUIRY_EVENT/)
 
+// 7. /work showcase route, footer phone, BrandLogo eager loading, and /demo/pipeline clean copy
+const { parseAppLocation } = loadSrcModule('src/state/RouterContext.tsx')
+assert.equal(parseAppLocation('/work').topRoute, 'work')
+assert.ok(
+  vercelConfig.rewrites.some(
+    rule => rule.source === '/work' && rule.destination === '/index.html',
+  ),
+  'vercel.json must rewrite /work to /index.html',
+)
+assert.match(footerSrc, /href="tel:\+13044832253"/)
+assert.match(footerSrc, /\(304\) 483-2253/)
+
+const brandLogoSrc = readSrc('src/components/ui/BrandLogo.tsx')
+assert.match(brandLogoSrc, /loading="eager"/)
+assert.match(brandLogoSrc, /decoding="sync"/)
+
+const demoPageSrc = readSrc('src/features/demo/DemoWorkspacePage.tsx')
+assert.equal(demoPageSrc.includes('(`granted`)'), false, 'DemoWorkspacePage must not render literal backticks around granted')
+
 console.log('Agent-ready llms.txt, public MCP endpoint, WebMCP bridge, and footer link checks passed')

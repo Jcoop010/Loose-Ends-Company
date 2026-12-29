@@ -223,7 +223,7 @@ export function InstantLeakCheckPage(): React.ReactElement {
   return (
     <div className="tac-canvas relative min-h-screen overflow-x-clip">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090E1A]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <a
             href="/"
             onClick={event => handleLink(event, '/')}
@@ -231,14 +231,39 @@ export function InstantLeakCheckPage(): React.ReactElement {
             aria-label="Loose Ends OS Home"
           >
             <span className="hidden sm:inline-flex">
-              <BrandLogo variant="lockup" surface="dark" height={48} />
+              <BrandLogo variant="lockup" surface="dark" height={52} />
             </span>
             <span className="inline-flex sm:hidden">
-              <BrandLogo variant="mark" surface="dark" height={40} />
+              <BrandLogo variant="mark" surface="dark" height={38} />
             </span>
           </a>
 
+          <nav
+            aria-label="Public navigation"
+            className="hidden items-center gap-6 text-[13px] font-medium text-slate-300 md:flex"
+          >
+            <a href="/" onClick={event => handleLink(event, '/')} className="transition-colors hover:text-white">
+              Home
+            </a>
+            <a href="/work" onClick={event => handleLink(event, '/work')} className="transition-colors hover:text-white">
+              Work
+            </a>
+            <a href="/demo" onClick={event => handleLink(event, '/demo')} className="transition-colors hover:text-white">
+              Demo
+            </a>
+            <a href="/#pricing" className="transition-colors hover:text-white">
+              Pricing
+            </a>
+          </nav>
+
           <div className="flex items-center gap-2">
+            <a
+              href="/dashboard"
+              onClick={event => handleLink(event, '/dashboard')}
+              className="hidden text-[13px] font-semibold text-slate-300 transition hover:text-white md:inline-flex"
+            >
+              Sign in
+            </a>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
@@ -257,20 +282,6 @@ export function InstantLeakCheckPage(): React.ReactElement {
             >
               {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
-            <div className="hidden items-center gap-4 text-sm font-semibold text-slate-300 md:flex">
-              <a href="/" onClick={event => handleLink(event, '/')} className="hover:text-white">
-                Home
-              </a>
-              <a href="/demo" onClick={event => handleLink(event, '/demo')} className="hover:text-white">
-                Demo
-              </a>
-              <a href="/#pricing" className="hover:text-white">
-                Pricing
-              </a>
-              <a href="/dashboard" onClick={event => handleLink(event, '/dashboard')} className="hover:text-white">
-                Sign in
-              </a>
-            </div>
           </div>
         </div>
         {mobileMenuOpen ? (
@@ -278,6 +289,9 @@ export function InstantLeakCheckPage(): React.ReactElement {
             <div className="flex flex-col gap-1 text-sm font-medium text-slate-200">
               <a href="/" onClick={event => handleLink(event, '/')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Home
+              </a>
+              <a href="/work" onClick={event => handleLink(event, '/work')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
+                Work
               </a>
               <a href="/demo" onClick={event => handleLink(event, '/demo')} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 Demo
