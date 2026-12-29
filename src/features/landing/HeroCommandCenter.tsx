@@ -112,7 +112,7 @@ function PersonaDeck({
   }
 
   return (
-    <div className="mb-3 rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-2.5">
+    <div className="mb-3 min-w-0 max-w-full rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-2.5">
       <div
         id={PERSONA_TABS_ID}
         role="tablist"
@@ -129,7 +129,7 @@ function PersonaDeck({
               aria-selected={active}
               aria-controls={personaPanelId(option.id)}
               onClick={() => onPersonaChange(option.id)}
-              className={`rounded-md px-1.5 py-1.5 text-[11px] font-bold transition active:scale-[0.98] sm:text-xs ${
+              className={`min-w-0 truncate rounded-md px-1.5 py-1.5 text-[11px] font-bold transition active:scale-[0.98] sm:text-xs ${
                 active ? 'bg-[#F97316] text-[#0B1220] shadow-sm' : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -238,7 +238,7 @@ function PersonaDeck({
               {usd.format(recovered)}
             </p>
           </div>
-          <span className={`tac-chip ${paybackMonths > 0 ? 'tac-chip-orange' : ''}`}>
+          <span className={`tac-chip max-w-full whitespace-normal text-left sm:whitespace-nowrap ${paybackMonths > 0 ? 'tac-chip-orange' : ''}`}>
             {paybackMonths > 0
               ? `1 click = ${paybackMonths} months of Loose Ends OS paid for`
               : `$${persona.rate}/mo · unlimited seats`}
@@ -540,7 +540,7 @@ function CsvDropStrip(): React.ReactElement {
         setDragging(false)
         void handleFile(event.dataTransfer.files?.[0])
       }}
-      className={`mt-3 rounded-xl border border-dashed px-3 py-2.5 text-[11px] transition ${
+      className={`mt-3 min-w-0 max-w-full rounded-xl border border-dashed px-3 py-2.5 text-[11px] transition ${
         dragging
           ? 'border-[#F97316] bg-[#F97316]/10'
           : 'border-slate-600 bg-slate-900/50 hover:border-[#F97316]/50'
@@ -551,7 +551,7 @@ function CsvDropStrip(): React.ReactElement {
           <FileUp className="h-3.5 w-3.5 shrink-0 text-[#FF9F7A]" aria-hidden="true" />
           Or drop your own QuickBooks / Jobber CSV here — runs 100% in your browser, zero login
         </p>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
@@ -626,8 +626,8 @@ export function HeroCommandCenter({
   }, [])
 
   return (
-    <TacticalPanel className="w-full border-[#F97316]/65 p-3.5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-4" spotlight>
-      <div className="mb-3 flex items-center justify-between gap-2">
+    <TacticalPanel className="w-full min-w-0 max-w-full border-[#F97316]/65 p-3.5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-4" spotlight>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Eyebrow className="tac-eyebrow-lg">INTERACTIVE COMMAND CENTER</Eyebrow>
         <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-slate-500">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
@@ -645,7 +645,7 @@ export function HeroCommandCenter({
         role="tablist"
         aria-label="Hero command center preview"
         onKeyDown={handleTabKeyDown}
-        className="grid grid-cols-3 gap-1 rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-1"
+        className="grid w-full min-w-0 grid-cols-3 gap-1 rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-1"
       >
         {TABS.map(({ id, label, Icon }) => (
           <button
@@ -658,7 +658,7 @@ export function HeroCommandCenter({
             aria-controls={`hero-panel-${id}`}
             tabIndex={tab === id ? 0 : -1}
             onClick={() => setTab(id)}
-            className="tac-tab"
+            className="tac-tab min-w-0 max-w-full"
           >
             <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="truncate">{label}</span>
@@ -671,7 +671,7 @@ export function HeroCommandCenter({
         role="tabpanel"
         aria-labelledby={`hero-tab-${tab}`}
         tabIndex={0}
-        className="mt-3 min-h-[340px] rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 sm:min-h-[360px]"
+        className="mt-3 min-h-[340px] min-w-0 max-w-full rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]/60 sm:min-h-[360px]"
       >
         {tab === 'radar' ? <LeakRadarPreview persona={persona} /> : null}
         {tab === 'ledger' ? <AgentLedgerPreview /> : null}
@@ -680,7 +680,7 @@ export function HeroCommandCenter({
 
       <CsvDropStrip />
 
-      <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-700/50 pt-2.5">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-slate-700/50 pt-2.5">
         <span className="inline-flex items-center gap-1.5 text-[10px] text-slate-500">
           <Mic className="h-3 w-3" aria-hidden="true" />
           Full-duplex · barge-in ready

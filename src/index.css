@@ -808,6 +808,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.35rem;
+    min-width: 0;
+    max-width: 100%;
     min-height: 38px;
     border-radius: 8px;
     border: 1px solid transparent;

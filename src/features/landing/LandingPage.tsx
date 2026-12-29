@@ -207,8 +207,8 @@ export function LandingPage(): React.ReactElement {
         >
           <StudioGlow />
           <LivingOctopusBackdrop surgeSignal={surgeSignal} />
-          <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
-            <div className="relative lg:col-span-7">
+          <div className="relative z-10 mx-auto grid w-full grid-cols-1 max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
+            <div className="relative min-w-0 max-w-full lg:col-span-7">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-x-4 -inset-y-6 bg-[radial-gradient(75%_70%_at_36%_46%,rgba(6,11,20,0.82),rgba(6,11,20,0.45)_58%,transparent_82%)] sm:-inset-x-8"
@@ -254,7 +254,7 @@ export function LandingPage(): React.ReactElement {
                   { label: 'Server uploads', value: '0' },
                   { label: 'Autonomous writes', value: '0' },
                 ].map(stat => (
-                  <div key={stat.label}>
+                  <div key={stat.label} className="min-w-0">
                     <dt className="tac-eyebrow">{stat.label}</dt>
                     <dd className="mt-1 text-lg font-bold text-white tabular-nums">{stat.value}</dd>
                   </div>
@@ -263,9 +263,9 @@ export function LandingPage(): React.ReactElement {
               </div>
             </div>
 
-            <div className="relative lg:col-span-5">
+            <div className="relative min-w-0 max-w-full lg:col-span-5">
               <div aria-hidden="true" className="hero-volumetric-beam" />
-              <div className="relative z-10">
+              <div className="relative z-10 min-w-0 max-w-full">
                 <HeroCommandCenter
                   onApproveLeak={() => setSurgeSignal(signal => signal + 1)}
                 />
