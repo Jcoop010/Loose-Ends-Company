@@ -186,7 +186,7 @@ export function WorkPage(): React.ReactElement {
               Flagship portfolio · Parkersburg, WV · Custom engineered
             </p>
             <h1 className="mt-4 max-w-4xl font-bold tracking-tight text-[clamp(2.4rem,5vw,4.15rem)] leading-[1.03] text-[#F8FAFC]">
-              10 Custom Builds. Zero Templates.
+              7 Custom Builds. Zero Templates.
             </h1>
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[#CBD5E1] sm:text-[17px]">
               Every site below is color-matched to the client&apos;s real brand with bespoke layout
@@ -217,7 +217,7 @@ export function WorkPage(): React.ReactElement {
                 <dt className="fd-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">
                   Live builds
                 </dt>
-                <dd className="fd-display mt-1 text-2xl text-[#F8FAFC]">10</dd>
+                <dd className="fd-display mt-1 text-2xl text-[#F8FAFC]">7</dd>
               </div>
               <div>
                 <dt className="fd-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">
