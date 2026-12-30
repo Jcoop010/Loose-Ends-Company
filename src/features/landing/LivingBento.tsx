@@ -25,14 +25,14 @@ import {
  */
 
 const CARD =
-  'group relative flex flex-col overflow-hidden rounded-2xl border border-[#F97316]/65 bg-[#0E1A2F]/95 p-5 shadow-[0_0_24px_rgba(249,115,22,0.12)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-[#F97316] hover:shadow-[0_0_32px_rgba(249,115,22,0.22)] focus-within:-translate-y-1 focus-within:border-[#F97316] motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0'
+  'os-box os-box-interactive group relative flex flex-col overflow-hidden rounded-2xl p-5 motion-reduce:hover:translate-y-0 motion-reduce:focus-within:translate-y-0'
 
 const EYEBROW =
-  'inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FFB089]'
+  'inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#FDBA74]'
 const TITLE = 'mt-2 text-sm font-bold text-white'
-const BODY = 'mt-1 text-xs leading-relaxed text-[#CBD5E1]'
-const META = 'font-mono text-xs font-semibold text-slate-400'
-const INNER = 'rounded-xl border border-white/15 bg-[#0A1424]/90'
+const BODY = 'mt-1 text-xs leading-relaxed text-[#D4D4D8]'
+const META = 'font-mono text-xs font-semibold text-[#A1A1AA]'
+const INNER = 'os-well rounded-xl'
 
 function LeakRadarCard(): React.ReactElement {
   const rows = [
@@ -78,7 +78,7 @@ function LeakRadarCard(): React.ReactElement {
                 </span>
                 <span className="block font-mono text-xs text-slate-400">{row.state}</span>
               </span>
-              <span className="relative shrink-0 font-mono font-bold text-white tabular-nums">
+              <span className="os-kpi relative shrink-0 font-bold text-white">
                 {row.amount}
               </span>
             </li>
@@ -103,7 +103,7 @@ function LeakRadarCard(): React.ReactElement {
 function ErpSyncCard(): React.ReactElement {
   const systems = ['QuickBooks', 'Sage', 'SAP', 'Zoho']
   return (
-    <article className={`${CARD} sm:col-span-2`} aria-label="ERP and CRM sync micro-demo">
+    <article className={`${CARD} os-box--v2 sm:col-span-2`} aria-label="ERP and CRM sync micro-demo">
       <span className={EYEBROW}>
         <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
         ERP / CRM Sync
@@ -160,7 +160,7 @@ function ModuleCard({
         </span>
         <span className={META}>{label}</span>
       </div>
-      <p className="mt-3 text-2xl font-bold tracking-tight text-white tabular-nums">{value}</p>
+      <p className="os-kpi mt-3 text-2xl font-bold text-white">{value}</p>
       <p className="mt-1 text-xs leading-relaxed text-[#CBD5E1]">{detail}</p>
     </article>
   )
@@ -171,7 +171,7 @@ export function ExecutiveLightBento(): React.ReactElement {
   return (
     <section
       aria-label="Core platform modules"
-      className="relative border-y border-white/10 bg-[#060B14]"
+      className="relative border-y border-white/10 bg-[#050B10]/45"
     >
       <div
         aria-hidden="true"
@@ -288,7 +288,7 @@ function ShadowGuardrailCard(): React.ReactElement {
 /** Band 2: deep dark spotlight with a warm rim-light halo. */
 export function SpotlightDarkBand(): React.ReactElement {
   return (
-    <section aria-label="Field and shadow spotlight" className="relative overflow-hidden bg-[#060B14]">
+    <section aria-label="Field and shadow spotlight" className="relative overflow-hidden bg-[#050B10]/35">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[min(90vw,760px)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.16),rgba(56,139,189,0.08)_55%,transparent_78%)] blur-2xl"

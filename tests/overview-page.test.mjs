@@ -208,6 +208,10 @@ assert.equal(engine.clampAutonomyCap(1500), 1500)
   assert.equal(res.statusCode, 200)
   assert.equal(res.payload.jsonrpc, '2.0')
   assert.equal(res.payload.result.tools.length, 3)
+  assert.match(
+    res.payload.result.tools[0].description,
+    /5 Loose Ends OS Commercial Model tiers.*Self-Serve Evaluation/i,
+  )
 }
 
 {
@@ -223,6 +227,8 @@ assert.equal(engine.clampAutonomyCap(1500), 1500)
   assert.equal(res.statusCode, 200)
   assert.equal(res.payload.jsonrpc, '2.0')
   assert.equal(res.payload.result.structuredContent.tiers.length, 4)
+  assert.equal(res.payload.result.structuredContent.commercialTierCount, 5)
+  assert.equal(res.payload.result.structuredContent.selfServeEvaluation.price, '$0')
 }
 
 // 6. Brand, framing, DNC, and hype guardrails across all /overview files
@@ -257,5 +263,27 @@ for (const relPath of overviewFiles) {
     assert.equal(src.includes(forbidden), false, `${relPath} must not list DNC: ${forbidden}`)
   }
 }
+
+// 7. Regression guards from audit
+assert.equal(
+  /offer ladder/i.test(readSrc('src/features/overview/overviewData.ts')),
+  false,
+  'overviewData.ts must not use "offer ladder" jargon',
+)
+assert.ok(
+  readSrc('src/features/overview/CommercialLaunchpadSection.tsx').includes(', and ${'),
+  'CommercialLaunchpadSection must format founder systems with ", and " before QuickBooks',
+)
+const tcoFileSrc = readSrc('src/features/overview/TcoCalculatorModule.tsx')
+assert.ok(tcoFileSrc.includes('first 10 businesses'), 'TcoCalculatorModule must say "first 10 businesses"')
+assert.ok(
+  (tcoFileSrc.match(/illustrative/gi) || []).length <= 1,
+  'TcoCalculatorModule must include at most one "illustrative" note',
+)
+assert.equal(
+  /font-mono[^>]*>[^<]*formatCurrency\(calc\.annualSavingsVsCoreUsd\)/.test(tcoFileSrc),
+  false,
+  'TcoCalculatorModule must use proportional os-kpi (not font-mono) for large dollar figures',
+)
 
 console.log('Overview page routing, interactive modules, TCO math, MCP payload, and guardrail tests passed')

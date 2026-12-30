@@ -54,14 +54,18 @@ export function CommercialLaunchpadSection(): React.ReactElement {
 
       {/* Commercial Licensing Grid */}
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {COMMERCIAL_TIERS.map(tier => (
+        {COMMERCIAL_TIERS.map((tier, idx) => {
+          const surfaceVariant = tier.featured
+            ? 'os-box--featured md:col-span-2 lg:col-span-1'
+            : idx % 3 === 1
+              ? 'os-box--v2'
+              : idx % 3 === 2
+                ? 'os-box--v3'
+                : ''
+          return (
           <article
             key={tier.id}
-            className={`overview-print-card flex flex-col justify-between rounded-2xl border p-5 transition sm:p-6 ${
-              tier.featured
-                ? 'border-[#F97316]/60 bg-[#14161B] shadow-[0_18px_40px_-26px_rgba(234,88,12,0.4)] hover:border-[#F97316] hover:bg-[#191C22] md:col-span-2 lg:col-span-1'
-                : 'border-white/[0.11] bg-[#14161B] hover:border-white/20 hover:bg-[#191C22]'
-            }`}
+            className={`overview-print-card os-box os-box-interactive flex flex-col justify-between rounded-2xl p-5 sm:p-6 ${surfaceVariant}`}
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -73,14 +77,14 @@ export function CommercialLaunchpadSection(): React.ReactElement {
                   {tier.eyebrow}
                 </span>
                 {tier.featured ? (
-                  <span className="rounded-full border border-[#F97316]/50 bg-[#EA580C]/20 px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#FED7AA]">
+                  <span className="os-pill-orange rounded-full px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.08em]">
                     Primary
                   </span>
                 ) : null}
               </div>
 
               <h3 className="mt-2.5 text-lg font-semibold text-[#F8FAFC]">{tier.name}</h3>
-              <p className="mt-2 font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums">
+              <p className="os-kpi mt-2 text-2xl font-bold text-[#F8FAFC]">
                 {tier.price}
               </p>
               <p className="mt-1 text-xs font-medium text-[#A1A1AA]">{tier.subPrice}</p>
@@ -92,7 +96,7 @@ export function CommercialLaunchpadSection(): React.ReactElement {
                 <li key={highlight} className="flex items-start gap-2 text-xs text-[#D4D4D8]">
                   <CheckCircle2
                     className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                      tier.featured ? 'text-[#F97316]' : 'text-emerald-400'
+                      tier.featured ? 'text-[#FB923C]' : 'text-[#5EEAD4]'
                     }`}
                     aria-hidden="true"
                   />
@@ -101,12 +105,13 @@ export function CommercialLaunchpadSection(): React.ReactElement {
               ))}
             </ul>
           </article>
-        ))}
+          )
+        })}
 
         {/* Founder Contact Card filling the 6th grid slot on desktop */}
-        <article className="overview-print-card flex flex-col justify-between rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 transition hover:border-white/20 hover:bg-[#191C22] sm:p-6">
+        <article className="overview-print-card os-box os-box--v2 os-box-interactive flex flex-col justify-between rounded-2xl p-5 sm:p-6">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7DD3FC]">
               Direct Founder Access
             </p>
             <h3 className="mt-2.5 text-lg font-semibold text-[#F8FAFC]">{FOUNDER_CONTACT.name}</h3>
@@ -115,8 +120,8 @@ export function CommercialLaunchpadSection(): React.ReactElement {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#D4D4D8]">
               Built from hands-on operations work across{' '}
-              {FOUNDER_CONTACT.systemsExperience.join(', ')}. Reach out directly for a live
-              walkthrough or fixed-scope review.
+              {`${FOUNDER_CONTACT.systemsExperience.slice(0, -1).join(', ')}, and ${FOUNDER_CONTACT.systemsExperience[FOUNDER_CONTACT.systemsExperience.length - 1]}`}
+              . Reach out directly for a live walkthrough or fixed-scope review.
             </p>
           </div>
 
@@ -131,7 +136,7 @@ export function CommercialLaunchpadSection(): React.ReactElement {
                 className="inline-flex items-center gap-2 transition hover:text-[#F8FAFC]"
               >
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
-                <span className="font-mono tabular-nums">{FOUNDER_CONTACT.phoneDisplay}</span>
+                <span className="os-kpi">{FOUNDER_CONTACT.phoneDisplay}</span>
               </a>
             </li>
             <li>
@@ -157,29 +162,32 @@ export function CommercialLaunchpadSection(): React.ReactElement {
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {SURFACE_LAUNCHPAD_ITEMS.map(item => (
+          {SURFACE_LAUNCHPAD_ITEMS.map((item, idx) => {
+            const variant = idx % 3 === 1 ? 'os-box--v2' : idx % 3 === 2 ? 'os-box--v3' : ''
+            return (
             <a
               key={item.path}
               href={item.path}
               onClick={event => handleLaunchClick(event, item.path, item.kind)}
-              className="overview-print-card group flex flex-col justify-between rounded-xl border border-white/[0.11] bg-[#14161B] p-4 transition hover:border-white/20 hover:bg-[#191C22]"
+              className={`overview-print-card os-box os-box-interactive ${variant} group flex flex-col justify-between rounded-xl p-4`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded border border-white/[0.08] bg-[#0D0F13] px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D8]">
+                  <span className="os-well rounded px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D8]">
                     {item.tag}
                   </span>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[#A1A1AA] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F97316]"
+                    className="h-4 w-4 text-[#A1A1AA] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FDBA74]"
                     aria-hidden="true"
                   />
                 </div>
                 <h4 className="mt-2.5 text-sm font-semibold text-[#F8FAFC]">{item.title}</h4>
                 <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">{item.subtitle}</p>
               </div>
-              <p className="mt-3 font-mono text-[11px] text-[#F97316]">{item.path}</p>
+              <p className="mt-3 font-mono text-[11px] text-[#5EEAD4]">{item.path}</p>
             </a>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

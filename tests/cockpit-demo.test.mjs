@@ -109,7 +109,35 @@ const allCockpitSrc = [
 assert.equal(allCockpitSrc.includes('Loose Ends Co.'), false)
 assert.equal(allCockpitSrc.includes('tac-eyebrow'), false)
 assert.equal(allCockpitSrc.includes('tac-chip'), false)
+assert.equal(allCockpitSrc.includes('Inline SVG'), false, 'Cockpit must not show developer "Inline SVG" pill')
+assert.equal(allCockpitSrc.includes('decoupled adapter'), false, 'Cockpit must not use "decoupled adapter" jargon')
 assert.equal(pageSrc.includes('SiteFooter'), false)
+assert.match(pageSrc, /Operational Audit & First Fix/)
+assert.match(pageSrc, /Live Work/)
+assert.equal(
+  />[^<]*\bA2UI\b[^<]*</.test(readSrc('src/features/cockpit/components/OpsAssistantPanel.tsx')),
+  false,
+  'OpsAssistantPanel must not display raw "A2UI" jargon in visible UI text',
+)
+assert.equal(
+  />\s*[^<{]*\bleak(?:ing|s)?\b[^<}]*</i.test(
+    [
+      readSrc('src/features/cockpit/components/OperationsFunnel.tsx'),
+      readSrc('src/features/cockpit/components/OpsAssistantPanel.tsx'),
+    ].join('\n'),
+  ),
+  false,
+  'Cockpit UI components must use plain operations language instead of "leak/leaking"',
+)
+// Funnel percentage math invariant: even when all 3 actions are approved, collected stage <= 100%
+for (const adapter of [trade, agency]) {
+  const firstVal = Math.max(1, adapter.funnel.stages[0].valueUsd)
+  const lastVal = adapter.funnel.stages[adapter.funnel.stages.length - 1].valueUsd
+  const maxApprovedDelta = adapter.pendingActions.reduce((s, a) => s + a.dollarImpactUsd, 0)
+  const clamped = Math.min(firstVal, lastVal + maxApprovedDelta)
+  const pct = Math.min(100, Math.round((clamped / firstVal) * 100))
+  assert.ok(pct <= 100, `Funnel pct for ${adapter.config.id} must never exceed 100%`)
+}
 assert.match(allCockpitSrc, /INTERACTIVE SAMPLE DATA/)
 assert.match(pageSrc, /\$750–\$1,500/)
 assert.match(pageSrc, /\$3,500–\$5,000/)

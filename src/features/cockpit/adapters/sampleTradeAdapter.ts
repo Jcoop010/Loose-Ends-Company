@@ -40,7 +40,7 @@ export const sampleTradeAdapter: CockpitAdapter = {
       {
         id: 'webhook-ready',
         label: 'Webhook-Ready',
-        detail: 'Drop-in connector contract for future QBO sync',
+        detail: 'Drop-in read/write sync contract for future QBO integration',
         status: 'ready',
       },
     ],
@@ -70,7 +70,7 @@ export const sampleTradeAdapter: CockpitAdapter = {
         label: 'Jobs Completed',
         count: 31,
         valueUsd: 112400,
-        conversionLabel: '74% won',
+        conversionLabel: '60% of baseline',
         tone: 'cyan',
       },
       {
@@ -78,7 +78,7 @@ export const sampleTradeAdapter: CockpitAdapter = {
         label: 'Invoiced',
         count: 26,
         valueUsd: 68900,
-        conversionLabel: '84% billed',
+        conversionLabel: '37% of baseline',
         tone: 'orange',
         isBottleneck: true,
       },
@@ -87,7 +87,7 @@ export const sampleTradeAdapter: CockpitAdapter = {
         label: 'Cash Collected',
         count: 21,
         valueUsd: 48200,
-        conversionLabel: '81% paid',
+        conversionLabel: '26% collected',
         tone: 'emerald',
       },
     ],
@@ -155,13 +155,13 @@ export const sampleTradeAdapter: CockpitAdapter = {
   a2uiResponses: [
     {
       chipId: 'leaks',
-      chipLabel: 'Where are we leaking cash?',
-      keywords: ['leak', 'cash', 'unbilled', 'short', 'po', 'quote', 'where', 'gap', 'money'],
+      chipLabel: 'Stalled Cash',
+      keywords: ['leak', 'stalled', 'cash', 'unbilled', 'short', 'po', 'quote', 'where', 'gap', 'money'],
       summaryText:
         'Three read-only exceptions account for $9,740 in stalled cash across this week’s exports. Start with the closed Oakridge Plaza retrofit first.',
       card: {
         kind: 'leak-breakdown',
-        title: 'Cash Leak Breakdown — Sample Export',
+        title: 'Stalled Cash Breakdown — Sample Export',
         subtitle: 'Ranked by dollar impact and fastest billing path',
         totalLeakUsd: 9740,
         items: [
@@ -190,7 +190,7 @@ export const sampleTradeAdapter: CockpitAdapter = {
     },
     {
       chipId: 'followup',
-      chipLabel: 'Draft overdue follow-up',
+      chipLabel: 'Follow-Up Draft',
       keywords: ['draft', 'followup', 'follow-up', 'overdue', 'email', 'sms', 'message', 'remind'],
       summaryText:
         'Prepared a plain-English billing follow-up for Oakridge Plaza. Review and copy before sending—nothing sends without your approval.',
@@ -207,7 +207,7 @@ export const sampleTradeAdapter: CockpitAdapter = {
     },
     {
       chipId: 'pulse',
-      chipLabel: 'Preview Client Pulse link',
+      chipLabel: 'Client Portal',
       keywords: ['pulse', 'link', 'portal', 'client', 'revoke', 'share', 'status', 'readonly'],
       summaryText:
         'Share a revocable read-only status card with commercial property managers so they can view job closeout and pay open invoices without logins.',

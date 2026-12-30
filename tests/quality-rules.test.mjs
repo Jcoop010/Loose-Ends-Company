@@ -133,4 +133,12 @@ function readFileSyncSafe(filePath) {
   return fs.readFileSync(filePath, 'utf8')
 }
 
-console.log('Quality rules passed: brand lock, /overview regressions, and llms.txt route parity')
+const footerSrc = readSrc('src/components/layout/SiteFooter.tsx')
+for (const label of ['Security & Architecture', 'Privacy Policy', 'Terms of Service', 'Live Work']) {
+  assert.ok(
+    footerSrc.includes(`label: '${label}'`),
+    `SiteFooter must use Title Case link label: ${label}`,
+  )
+}
+
+console.log('Quality rules passed: brand lock, /overview regressions, SiteFooter Title Case, and llms.txt route parity')

@@ -151,8 +151,8 @@ export function Dialog({
       <div
         className={
           isDrawer
-            ? 'relative z-10 ml-auto flex h-full w-full max-w-xl flex-col bg-[#14161B] shadow-2xl border-l border-white/[0.11]'
-            : 'relative z-10 m-auto flex max-h-[90vh] w-[calc(100vw-1.5rem)] flex-col rounded-2xl bg-[#14161B] shadow-2xl border border-white/[0.11] ' +
+            ? 'relative z-10 ml-auto flex h-full w-full max-w-xl flex-col os-box rounded-none border-l border-white/[0.14]'
+            : 'relative z-10 m-auto flex max-h-[90vh] w-[calc(100vw-1.5rem)] flex-col rounded-2xl os-box ' +
               maxWidthClass
         }
         ref={panelRef}
@@ -186,7 +186,7 @@ export function Dialog({
         <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-6">{children}</div>
 
         {footer ? (
-          <div className="border-t border-white/[0.11] bg-[#0D0F13] px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-end gap-2.5 rounded-b-2xl">
+          <div className="border-t border-white/[0.11] bg-[#060C11]/75 px-5 py-3.5 sm:px-6 flex flex-wrap items-center justify-end gap-2.5 rounded-b-2xl">
             {footer}
           </div>
         ) : null}

@@ -14,7 +14,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import { useAppRouter } from '../../state/RouterContext'
-import { Eyebrow, SignalMeter, TacticalPanel } from '../../components/ui/tactical'
+import { Eyebrow, SignalMeter } from '../../components/ui/tactical'
 import { analyzeShadowCsv } from '../../lib/autonomousOs/shadowEngine'
 
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
@@ -112,12 +112,12 @@ function PersonaDeck({
   }
 
   return (
-    <div className="mb-3 min-w-0 max-w-full rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-2.5">
+    <div className="os-well mb-3 min-w-0 max-w-full rounded-xl p-2.5">
       <div
         id={PERSONA_TABS_ID}
         role="tablist"
         aria-label="Choose your trade"
-        className="grid grid-cols-3 gap-1 rounded-lg bg-slate-900/80 p-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1.05fr)]"
+        className="grid grid-cols-3 gap-1 rounded-lg bg-white/[0.04] p-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_minmax(0,1.05fr)]"
       >
         {PERSONAS.map(option => {
           const active = option.id === persona.id
@@ -130,7 +130,7 @@ function PersonaDeck({
               aria-controls={personaPanelId(option.id)}
               onClick={() => onPersonaChange(option.id)}
               className={`min-w-0 truncate rounded-md px-1.5 py-1.5 text-[11px] font-bold whitespace-nowrap transition active:scale-[0.98] sm:overflow-visible sm:text-clip sm:px-2 sm:text-xs ${
-                active ? 'bg-[#F97316] text-[#0B1220] shadow-sm' : 'text-slate-400 hover:text-white'
+                active ? 'os-cta-primary shadow-sm' : 'text-[#A1A1AA] hover:text-white'
               }`}
             >
               <span className="hidden sm:inline">{option.label}</span>
@@ -233,7 +233,7 @@ function PersonaDeck({
             </p>
             <p
               key={recovered}
-              className="hero-recovered-pop text-lg font-black text-white tabular-nums"
+              className="os-kpi hero-recovered-pop text-lg font-black text-white"
             >
               {usd.format(recovered)}
             </p>
@@ -263,7 +263,7 @@ function LeakRadarPreview({ persona }: { persona: Persona }): React.ReactElement
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <Eyebrow>SAMPLE · {persona.label.toUpperCase()}</Eyebrow>
-          <p className="mt-1 text-2xl font-bold tracking-tight text-white tabular-nums">
+          <p className="os-kpi mt-1 text-2xl font-bold text-white">
             {usd.format(totalCents / 100)}
           </p>
           <p className="text-[11px] text-slate-400">flagged across 4 sample leaks</p>
@@ -626,11 +626,11 @@ export function HeroCommandCenter({
   }, [])
 
   return (
-    <TacticalPanel className="w-full min-w-0 max-w-full border-[#F97316]/65 p-3.5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-4" spotlight>
+    <div className="os-box os-box--featured w-full min-w-0 max-w-full rounded-2xl p-3.5 sm:p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Eyebrow className="tac-eyebrow-lg">INTERACTIVE COMMAND CENTER</Eyebrow>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-slate-500">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#14B8A6]" aria-hidden="true" />
           Sample data
         </span>
       </div>
@@ -645,7 +645,7 @@ export function HeroCommandCenter({
         role="tablist"
         aria-label="Hero command center preview"
         onKeyDown={handleTabKeyDown}
-        className="grid w-full min-w-0 grid-cols-3 gap-1 rounded-xl border border-slate-700/60 bg-[#0B1220]/80 p-1"
+        className="os-well grid w-full min-w-0 grid-cols-3 gap-1 rounded-xl p-1"
       >
         {TABS.map(({ id, label, Icon }) => (
           <button
@@ -685,10 +685,10 @@ export function HeroCommandCenter({
           <Mic className="h-3 w-3" aria-hidden="true" />
           Full-duplex · barge-in ready
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-slate-600">
+        <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">
           Human approval on every write
         </span>
       </div>
-    </TacticalPanel>
+    </div>
   )
 }

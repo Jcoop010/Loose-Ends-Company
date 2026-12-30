@@ -40,22 +40,22 @@ function outcomeMeta(outcome: ExecutionOutcome): { label: string; className: str
     case 'staged_manual':
       return {
         label: 'Staged (Manual)',
-        className: 'border-white/15 bg-white/[0.06] text-[#D4D4D8]',
+        className: 'os-well text-[#D4D4D8]',
       }
     case 'approved_one_tap':
       return {
         label: 'Executed (1-Tap)',
-        className: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300',
+        className: 'os-pill-teal',
       }
     case 'auto_executed':
       return {
         label: 'Auto-Executed',
-        className: 'border-[#F97316]/40 bg-[#EA580C]/15 text-[#FDBA74]',
+        className: 'os-pill-orange',
       }
     case 'held_over_cap':
       return {
         label: 'Held Over Cap',
-        className: 'border-amber-400/40 bg-amber-500/15 text-amber-300',
+        className: 'os-pill-amber',
       }
   }
 }
@@ -79,10 +79,10 @@ export function AutonomyUndoModule(): React.ReactElement {
   const activeModeMeta = AUTONOMY_MODES.find(item => item.id === state.mode) ?? AUTONOMY_MODES[1]
 
   return (
-    <article className="overview-print-card rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 sm:p-6">
+    <article className="overview-print-card os-box os-box--v2 rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col gap-3 border-b border-white/[0.11] pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F97316]">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7DD3FC]">
             Module B · Governance &amp; Reversibility
           </p>
           <h3 className="mt-1 text-lg font-semibold text-[#F8FAFC] sm:text-xl">
@@ -93,19 +93,19 @@ export function AutonomyUndoModule(): React.ReactElement {
             action appends to an immutable ledger with instant 1-Click Undo rollback.
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-3 self-start rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-2">
+        <div className="os-well flex shrink-0 items-center gap-3 self-start rounded-xl px-3 py-2">
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#A1A1AA]">
               Committed Total
             </p>
-            <p className="font-mono text-sm font-bold text-[#F8FAFC] tabular-nums">
+            <p className="os-kpi text-sm font-bold text-[#F8FAFC]">
               {formatExactCents(state.committedTotalCents)}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setState(resetAutonomyState())}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/[0.11] bg-[#14161B] px-2.5 text-[11px] font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]"
+            className="os-well inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:text-[#F8FAFC]"
             aria-label="Reset Autonomy Simulator"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function AutonomyUndoModule(): React.ReactElement {
 
       {/* Controls: Autonomy Dial + Dollar Cap Slider */}
       <div className="mt-5 grid gap-4 lg:grid-cols-12">
-        <div className="rounded-xl border border-white/[0.08] bg-[#0D0F13] p-4 lg:col-span-7">
+        <div className="os-well rounded-xl p-4 lg:col-span-7">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
             Autonomy Dial
           </p>
@@ -130,10 +130,10 @@ export function AutonomyUndoModule(): React.ReactElement {
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setState(prev => ({ ...prev, mode: mode.id }))}
-                  className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${
+                  className={`rounded-lg px-3 py-2 text-left text-xs font-semibold transition ${
                     isSelected
-                      ? 'border-[#F97316] bg-[#EA580C]/18 text-[#F8FAFC]'
-                      : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8] hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]'
+                      ? 'os-pill-nav-active'
+                      : 'border border-white/[0.11] bg-white/[0.03] text-[#D4D4D8] hover:border-white/20 hover:text-[#F8FAFC]'
                   }`}
                 >
                   {mode.label}
@@ -144,7 +144,7 @@ export function AutonomyUndoModule(): React.ReactElement {
           <p className="mt-2.5 text-xs text-[#A1A1AA]">{activeModeMeta.description}</p>
         </div>
 
-        <div className="rounded-xl border border-white/[0.08] bg-[#0D0F13] p-4 lg:col-span-5">
+        <div className="os-well rounded-xl p-4 lg:col-span-5">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="overview-autonomy-cap"
@@ -152,7 +152,7 @@ export function AutonomyUndoModule(): React.ReactElement {
             >
               Auto-Execution Dollar Cap
             </label>
-            <span className="font-mono text-base font-bold text-[#F97316] tabular-nums">
+            <span className="os-kpi text-base font-bold text-[#FDBA74]">
               {formatExactCents(capCents)}
             </span>
           </div>
@@ -169,9 +169,9 @@ export function AutonomyUndoModule(): React.ReactElement {
                 capDollars: Number(event.target.value),
               }))
             }
-            className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#191C22] accent-[#F97316]"
+            className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-white/[0.10] accent-[#F97316]"
           />
-          <div className="relative mt-1.5 h-4 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+          <div className="os-kpi relative mt-1.5 h-4 text-[10px] text-[#A1A1AA]">
             <span className="absolute left-0 top-0">$250</span>
             <span
               className="absolute top-0 -translate-x-1/2"
@@ -189,7 +189,7 @@ export function AutonomyUndoModule(): React.ReactElement {
       {/* Queued Actions + Immutable Action Ledger */}
       <div className="mt-5 grid gap-5 lg:grid-cols-12">
         {/* Queue */}
-        <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0D0F13] p-4 lg:col-span-5">
+        <div className="os-well min-w-0 rounded-xl p-4 lg:col-span-5">
           <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4D4D8]">
               Pending Operational Queue
@@ -201,7 +201,7 @@ export function AutonomyUndoModule(): React.ReactElement {
 
           {state.queuedActions.length === 0 ? (
             <div className="py-8 text-center">
-              <ShieldCheck className="mx-auto h-6 w-6 text-emerald-400" aria-hidden="true" />
+              <ShieldCheck className="mx-auto h-6 w-6 text-[#5EEAD4]" aria-hidden="true" />
               <p className="mt-2 text-xs text-[#D4D4D8]">
                 All sample actions have been recorded in the ledger.
               </p>
@@ -216,14 +216,14 @@ export function AutonomyUndoModule(): React.ReactElement {
                 return (
                   <li
                     key={action.id}
-                    className="rounded-xl border border-white/[0.11] bg-[#14161B] p-3 transition hover:border-white/20 hover:bg-[#191C22]"
+                    className="rounded-xl border border-white/[0.11] bg-white/[0.03] p-3 transition hover:border-white/20 hover:bg-white/[0.05]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="text-xs font-semibold text-[#F8FAFC]">{action.label}</p>
                         <p className="mt-0.5 text-[11px] text-[#A1A1AA]">{action.counterparty}</p>
                       </div>
-                      <span className="shrink-0 font-mono text-xs font-bold text-[#F8FAFC] tabular-nums">
+                      <span className="os-kpi shrink-0 text-xs font-bold text-[#F8FAFC]">
                         {formatExactCents(action.amountCents)}
                       </span>
                     </div>
@@ -232,10 +232,10 @@ export function AutonomyUndoModule(): React.ReactElement {
                     </p>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                       <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.08em] ${
+                        className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.08em] ${
                           withinCap
-                            ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300'
-                            : 'border-amber-400/35 bg-amber-500/12 text-amber-300'
+                            ? 'os-pill-teal'
+                            : 'os-pill-amber'
                         }`}
                       >
                         {withinCap ? 'Within Cap' : 'Exceeds Cap'}
@@ -243,7 +243,7 @@ export function AutonomyUndoModule(): React.ReactElement {
                       <button
                         type="button"
                         onClick={() => setState(prev => runQueuedAction(prev, action.id))}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#EA580C] bg-[#EA580C] px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#F97316]"
+                        className="os-cta-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold"
                       >
                         <Play className="h-3 w-3" aria-hidden="true" />
                         <span>Run Queued Action</span>
@@ -257,8 +257,8 @@ export function AutonomyUndoModule(): React.ReactElement {
         </div>
 
         {/* Immutable Action Ledger */}
-        <div className="min-w-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#0D0F13] lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#191C22]/75 px-4 py-2.5">
+        <div className="os-well min-w-0 overflow-hidden rounded-xl lg:col-span-7">
+          <div className="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.04] px-4 py-2.5">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F8FAFC]">
               Immutable Action Ledger
             </span>
@@ -284,7 +284,7 @@ export function AutonomyUndoModule(): React.ReactElement {
                   <div
                     key={entry.entryId}
                     className={`flex flex-col gap-2.5 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
-                      isRolledBack ? 'bg-[#14161B]/60 opacity-80' : ''
+                      isRolledBack ? 'bg-white/[0.02] opacity-80' : ''
                     }`}
                   >
                     <div className="min-w-0">
@@ -293,15 +293,15 @@ export function AutonomyUndoModule(): React.ReactElement {
                           {formatClock(entry.timestamp)}
                         </span>
                         <span
-                          className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.06em] ${outcome.className}`}
+                          className={`rounded-full px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-[0.06em] ${outcome.className}`}
                         >
                           {outcome.label}
                         </span>
                         <span
                           className={`font-mono text-[9.5px] uppercase tracking-[0.06em] ${
                             entry.capStatus === 'within_cap'
-                              ? 'text-emerald-300'
-                              : 'text-amber-300'
+                              ? 'text-[#5EEAD4]'
+                              : 'text-[#FDE68A]'
                           }`}
                         >
                           {entry.capStatus === 'within_cap' ? 'Cap Pass' : 'Over Cap'}
@@ -314,7 +314,7 @@ export function AutonomyUndoModule(): React.ReactElement {
                       >
                         {entry.label}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#A1A1AA]">
+                      <p className="os-kpi mt-0.5 text-[10px] text-[#A1A1AA]">
                         {entry.counterparty} · {formatExactCents(entry.amountCents)} · Cap{' '}
                         {formatExactCents(entry.capCents)}
                       </p>
@@ -322,14 +322,14 @@ export function AutonomyUndoModule(): React.ReactElement {
 
                     <div className="flex shrink-0 items-center gap-2">
                       {isRolledBack ? (
-                        <span className="inline-flex items-center gap-1 rounded-lg border border-white/[0.11] bg-[#14161B] px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D8]">
+                        <span className="os-well inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#D4D4D8]">
                           Rolled Back {entry.rolledBackAt ? formatClock(entry.rolledBackAt) : ''}
                         </span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => setState(prev => undoLedgerEntry(prev, entry.entryId))}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#14161B] px-3 py-1.5 text-[11px] font-semibold text-[#F8FAFC] transition hover:border-[#F97316]/60 hover:bg-[#EA580C]/15 hover:text-[#FDBA74]"
+                          className="os-well inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#F8FAFC] transition hover:border-[#F97316]/60 hover:text-[#FDBA74]"
                         >
                           <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>1-Click Undo</span>

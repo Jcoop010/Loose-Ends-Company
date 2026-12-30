@@ -193,7 +193,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#090A0C] text-[#F8FAFC]">
+    <div className="os-canvas min-h-screen flex flex-col md:flex-row text-[#F8FAFC]">
       <a href="#main-workspace-content" className="skip-link">
         Skip to main content
       </a>
@@ -206,7 +206,7 @@ export function AppShell({
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-white/[0.11] bg-[#090A0C]"
+        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-white/[0.10] bg-[#050B10]/82 backdrop-blur-xl"
       >
         <span aria-hidden="true" className="os-sidebar-etch" />
         <div className="relative z-10 p-4 lg:p-5 space-y-5">
@@ -513,7 +513,7 @@ export function AppShell({
           className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(234,88,12,0.09),rgba(255,255,255,0.02)_45%,transparent_80%)]"
         />
         {/* Sticky Executive Top Header */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.11] bg-[#090A0C]/92 backdrop-blur-md">
+        <header className="os-header sticky top-0 z-30">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <span className="md:hidden shrink-0">
@@ -690,7 +690,7 @@ export function AppShell({
       {/* Mobile 5-Tab Bottom Navigation Bar (44x44px minimum tap targets) */}
       <nav
         aria-label="Mobile workspace navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.11] bg-[#090A0C]/98 backdrop-blur-xs md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.10] bg-[#050B10]/92 backdrop-blur-md md:hidden"
       >
         <div className="grid grid-cols-5">
           {WORKSPACE_NAV_ITEMS.map(item => {

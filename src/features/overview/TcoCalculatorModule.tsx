@@ -20,28 +20,28 @@ export function TcoCalculatorModule(): React.ReactElement {
   const foundingWidthPct = Math.max(3, Math.round((calc.foundingAnnualUsd / maxAnnual) * 100))
 
   return (
-    <article className="overview-print-card rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 sm:p-6">
+    <article className="overview-print-card os-box os-box--v3 rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col gap-3 border-b border-white/[0.11] pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F97316]">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FDE68A]">
             Module C · Flat-Rate Licensing Economics
           </p>
           <h3 className="mt-1 text-lg font-semibold text-[#F8FAFC] sm:text-xl">
             Flat-Rate vs. Per-Seat TCO Calculator
           </h3>
           <p className="mt-1 max-w-2xl text-sm text-[#D4D4D8]">
-            Slide across field, warehouse, and office headcount to compare an illustrative per-seat
+            Slide across field, warehouse, and office headcount to compare a standard per-seat
             benchmark (${BENCHMARK_PER_SEAT_MONTHLY_USD}/seat/mo) against flat-rate Loose Ends OS.
           </p>
         </div>
-        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-white/[0.11] bg-[#0D0F13] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#D4D4D8]">
-          Illustrative Market Benchmark
+        <span className="os-pill-amber inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em]">
+          Market Benchmark Model
         </span>
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-12">
         {/* Controls */}
-        <div className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#0D0F13] p-4 lg:col-span-5">
+        <div className="os-well flex flex-col justify-between rounded-xl p-4 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between gap-2">
               <label
@@ -51,7 +51,7 @@ export function TcoCalculatorModule(): React.ReactElement {
                 <Users className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
                 Team Size (Field + Warehouse + Office)
               </label>
-              <span className="font-mono text-2xl font-bold text-[#F8FAFC] tabular-nums">
+              <span className="os-kpi text-2xl font-bold text-[#F8FAFC]">
                 {calc.teamSize}
               </span>
             </div>
@@ -64,9 +64,9 @@ export function TcoCalculatorModule(): React.ReactElement {
               step={1}
               value={calc.teamSize}
               onChange={event => setTeamSize(Number(event.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#191C22] accent-[#F97316]"
+              className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-white/[0.10] accent-[#F97316]"
             />
-            <div className="relative mt-1.5 h-4 font-mono text-[10px] text-[#A1A1AA] tabular-nums">
+            <div className="os-kpi relative mt-1.5 h-4 text-[10px] text-[#A1A1AA]">
               <span className="absolute left-0 top-0">{MIN_TEAM_USERS} users</span>
               <span
                 className="absolute top-0 -translate-x-1/2"
@@ -85,10 +85,10 @@ export function TcoCalculatorModule(): React.ReactElement {
                   key={preset}
                   type="button"
                   onClick={() => setTeamSize(preset)}
-                  className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums transition ${
+                  className={`os-kpi rounded-lg px-2.5 py-1 text-[11px] font-semibold transition ${
                     calc.teamSize === preset
-                      ? 'border-[#F97316] bg-[#EA580C]/18 text-[#F8FAFC]'
-                      : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8] hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]'
+                      ? 'os-pill-orange'
+                      : 'border border-white/[0.11] bg-white/[0.03] text-[#D4D4D8] hover:border-white/20 hover:text-[#F8FAFC]'
                   }`}
                 >
                   {preset} users
@@ -97,16 +97,16 @@ export function TcoCalculatorModule(): React.ReactElement {
             </div>
           </div>
 
-          <div className="mt-5 rounded-xl border border-[#EA580C]/40 bg-[#14161B] p-4">
+          <div className="os-box os-box--featured mt-5 rounded-xl p-4">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FDBA74]">
               Estimated Annual Savings (vs. Core $199/mo)
             </p>
-            <p className="mt-1 font-mono text-3xl font-bold text-[#F8FAFC] tabular-nums">
+            <p className="os-kpi mt-1 text-3xl font-bold text-[#F8FAFC]">
               {formatCurrency(calc.annualSavingsVsCoreUsd)}
             </p>
             <p className="mt-1.5 text-xs text-[#D4D4D8]">
               Or{' '}
-              <span className="font-mono font-semibold text-emerald-300 tabular-nums">
+              <span className="os-kpi font-semibold text-[#5EEAD4]">
                 {formatCurrency(calc.annualSavingsVsFoundingUsd)}/yr
               </span>{' '}
               saved on the Founding 10 annual plan ({formatCurrency(calc.foundingAnnualUsd)}/yr).
@@ -115,26 +115,25 @@ export function TcoCalculatorModule(): React.ReactElement {
         </div>
 
         {/* Comparison Bars */}
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#0D0F13] p-4 lg:col-span-7">
+        <div className="os-well flex flex-col justify-between gap-4 rounded-xl p-4 lg:col-span-7">
           {/* Benchmark */}
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold text-[#D4D4D8]">
-                  Illustrative Per-Seat Field Software
+                  Per-Seat Field Software Benchmark
                 </p>
                 <p className="text-[11px] text-[#A1A1AA]">
-                  Illustrative benchmark: ${BENCHMARK_PER_SEAT_MONTHLY_USD}/seat/mo × {calc.teamSize}{' '}
-                  users
+                  ${BENCHMARK_PER_SEAT_MONTHLY_USD}/seat/mo × {calc.teamSize} users
                 </p>
               </div>
-              <span className="font-mono text-lg font-bold text-[#D4D4D8] tabular-nums">
+              <span className="os-kpi text-lg font-bold text-[#D4D4D8]">
                 {formatCurrency(calc.benchmarkAnnualUsd)}
                 <span className="text-xs font-normal text-[#A1A1AA]">/yr</span>
               </span>
             </div>
-            <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#191C22]">
-              <div className="h-full w-full rounded-full bg-zinc-600" />
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/[0.08]">
+              <div className="h-full w-full rounded-full bg-zinc-600/80" />
             </div>
           </div>
 
@@ -145,20 +144,20 @@ export function TcoCalculatorModule(): React.ReactElement {
                 <p className="text-xs font-semibold text-[#F8FAFC]">Loose Ends OS Core</p>
                 <p className="text-[11px] text-[#A1A1AA]">
                   {formatCurrency(calc.coreMonthlyUsd)}/mo flat · Unlimited seats (
-                  <span className="font-mono tabular-nums">
+                  <span className="os-kpi">
                     {formatCurrency(calc.effectivePerSeatMonthlyUsd, { maximumFractionDigits: 2 })}
                   </span>
                   /user/mo effective)
                 </p>
               </div>
-              <span className="font-mono text-lg font-bold text-[#F97316] tabular-nums">
+              <span className="os-kpi text-lg font-bold text-[#FDBA74]">
                 {formatCurrency(calc.coreAnnualUsd)}
                 <span className="text-xs font-normal text-[#A1A1AA]">/yr</span>
               </span>
             </div>
-            <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#191C22]">
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#EA580C] to-[#F97316] transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#EA580C] to-[#FB923C] transition-all duration-300"
                 style={{ width: `${coreWidthPct}%` }}
               />
             </div>
@@ -168,21 +167,21 @@ export function TcoCalculatorModule(): React.ReactElement {
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold text-emerald-300">
+                <p className="text-xs font-semibold text-[#5EEAD4]">
                   Loose Ends OS — Founding 10 Annual
                 </p>
                 <p className="text-[11px] text-[#A1A1AA]">
-                  Locked annual rate for the first 10 shops · Unlimited seats
+                  Locked annual rate for the first 10 businesses · Unlimited seats
                 </p>
               </div>
-              <span className="font-mono text-lg font-bold text-emerald-300 tabular-nums">
+              <span className="os-kpi text-lg font-bold text-[#5EEAD4]">
                 {formatCurrency(calc.foundingAnnualUsd)}
                 <span className="text-xs font-normal text-[#A1A1AA]">/yr</span>
               </span>
             </div>
-            <div className="mt-2 h-3 overflow-hidden rounded-full bg-[#191C22]">
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/[0.08]">
               <div
-                className="h-full rounded-full bg-emerald-400 transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#14B8A6] to-[#5EEAD4] transition-all duration-300"
                 style={{ width: `${foundingWidthPct}%` }}
               />
             </div>

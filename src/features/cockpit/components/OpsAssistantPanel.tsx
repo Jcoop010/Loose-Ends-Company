@@ -36,29 +36,29 @@ interface OpsAssistantPanelProps {
 }
 
 const BAR_COLORS: Record<'orange' | 'cyan' | 'amber', string> = {
-  orange: '#F97316',
-  cyan: '#A1A1AA',
+  orange: '#F47A46',
+  cyan: '#38BDF8',
   amber: '#FBBF24',
 }
 
-function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
+function OpsCardView({ card }: { card: A2UICardPayload }): React.ReactElement {
   const [copied, setCopied] = useState(false)
   const [revoked, setRevoked] = useState(false)
 
   if (card.kind === 'leak-breakdown') {
     return (
       <div
-        data-testid="a2ui-card-leak-breakdown"
-        className="mt-2.5 rounded-xl border border-white/[0.11] bg-[#14161B] p-3.5"
+        data-testid="ops-card-breakdown"
+        className="os-well mt-2.5 rounded-xl p-3.5"
       >
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#A1A1AA]">
-              A2UI · Leak Breakdown
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7DD3FC]">
+              Operations Summary
             </p>
             <h4 className="mt-0.5 text-[14px] font-semibold text-[#F8FAFC]">{card.title}</h4>
           </div>
-          <span className="shrink-0 text-[15px] font-bold text-[#FDBA74] tabular-nums">
+          <span className="os-kpi shrink-0 text-[15px] font-bold text-[#FDBA74]">
             {formatCurrency(card.totalLeakUsd)}
           </span>
         </div>
@@ -68,24 +68,24 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
         <div className="mt-3 space-y-2.5">
           {card.items.map((item) => (
             <div key={item.label}>
-              <div className="mb-1 flex items-baseline justify-between gap-2 text-[12px]">
-                <span className="min-w-0 truncate text-[#D4D4D8]">{item.label}</span>
-                <span className="shrink-0 font-semibold text-[#F8FAFC] tabular-nums">
+              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[12px]">
+                <span className="min-w-0 text-[#D4D4D8] whitespace-normal">{item.label}</span>
+                <span className="os-kpi shrink-0 font-semibold text-[#F8FAFC]">
                   {formatCurrency(item.amountUsd)} ({item.pct}%)
                 </span>
               </div>
               <svg
-                viewBox="0 0 240 10"
+                viewBox="0 0 240 8"
                 preserveAspectRatio="none"
-                className="h-[10px] w-full overflow-hidden rounded-full bg-[#0D0F13]"
+                className="h-[8px] w-full overflow-hidden rounded-full bg-white/[0.06]"
                 aria-hidden="true"
               >
                 <rect
                   x="0"
                   y="0"
                   width={Math.max(12, Math.round((item.pct / 100) * 240))}
-                  height="10"
-                  rx="5"
+                  height="8"
+                  rx="4"
                   fill={BAR_COLORS[item.tone]}
                 />
               </svg>
@@ -112,23 +112,23 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
 
     return (
       <div
-        data-testid="a2ui-card-followup-draft"
-        className="mt-2.5 rounded-xl border border-[#F97316]/35 bg-[#14161B] p-3.5"
+        data-testid="ops-card-followup-draft"
+        className="os-well mt-2.5 rounded-xl border-[#FB923C]/30 p-3.5"
       >
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FDBA74]">
-              A2UI · Follow-Up Draft
+            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FDBA74]">
+              Follow-Up Draft
             </p>
             <h4 className="mt-0.5 text-[14px] font-semibold text-[#F8FAFC]">{card.title}</h4>
           </div>
-          <span className="rounded border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300 tabular-nums">
+          <span className="os-pill-teal rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums">
             {formatCurrency(card.dollarImpactUsd)}
           </span>
         </div>
 
-        <div className="mt-2.5 space-y-1 rounded-lg border border-white/[0.08] bg-[#0D0F13] p-2.5 text-[12px] text-[#D4D4D8]">
-          <p className="truncate">
+        <div className="mt-2.5 space-y-1 rounded-lg border border-white/[0.08] bg-white/[0.03] p-2.5 text-[12px] text-[#D4D4D8]">
+          <p className="break-words">
             <span className="font-semibold text-[#A1A1AA]">To:</span> {card.recipient}
           </p>
           <p>
@@ -136,19 +136,19 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
           </p>
         </div>
 
-        <pre className="mt-2.5 whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-[#0D0F13] p-3 font-sans text-[13px] leading-relaxed text-[#D4D4D8]">
+        <pre className="mt-2.5 whitespace-pre-wrap rounded-lg border border-white/[0.08] bg-white/[0.02] p-3 font-sans text-[12.5px] leading-relaxed text-[#D4D4D8]">
           {card.body}
         </pre>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-400" aria-hidden="true" />
             {card.guardNote}
           </span>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#F97316]/45 bg-[#EA580C]/20 px-3 text-[12px] font-semibold text-[#FDBA74] transition hover:bg-[#EA580C] hover:text-white"
+            className="os-cta-primary inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-3 text-[12px] font-semibold"
           >
             {copied ? (
               <>
@@ -169,21 +169,19 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
 
   return (
     <div
-      data-testid="a2ui-card-client-pulse"
-      className="mt-2.5 rounded-xl border border-emerald-500/30 bg-[#14161B] p-3.5"
+      data-testid="ops-card-client-portal"
+      className="os-well mt-2.5 rounded-xl border-teal-400/25 p-3.5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-emerald-300">
-            A2UI · Client Pulse Preview
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5EEAD4]">
+            Client Portal Preview
           </p>
           <h4 className="mt-0.5 text-[14px] font-semibold text-[#F8FAFC]">{card.clientName}</h4>
         </div>
         <span
-          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
-            revoked
-              ? 'border-rose-400/40 bg-rose-500/15 text-rose-300'
-              : 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300'
+          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+            revoked ? 'pill-rose' : 'os-pill-teal'
           }`}
         >
           {revoked ? (
@@ -200,12 +198,12 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
         </span>
       </div>
 
-      <div className="mt-2.5 rounded-lg border border-white/[0.08] bg-[#0D0F13] px-2.5 py-2">
-        <p className="font-mono text-[12px] text-[#FDBA74] break-all">
+      <div className="mt-2.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-2">
+        <p className="font-mono text-[12px] text-[#7DD3FC] break-all">
           {revoked ? 'LINK REVOKED — access cut immediately' : card.pulsePath}
         </p>
-        <p className="mt-1 font-mono text-[11px] text-[#A1A1AA]">
-          Token: {card.tokenMask} · {card.expiresLabel}
+        <p className="mt-1 text-[11px] text-[#A1A1AA]">
+          Token: <span className="font-mono">{card.tokenMask}</span> · {card.expiresLabel}
         </p>
       </div>
 
@@ -213,10 +211,10 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
         {card.metrics.map((metric) => (
           <div
             key={metric.label}
-            className="rounded-lg border border-white/[0.08] bg-[#0D0F13] px-2 py-2 text-center"
+            className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2 py-2 text-center"
           >
             <p className="text-[11px] text-[#A1A1AA]">{metric.label}</p>
-            <p className="mt-0.5 text-[12px] font-bold text-[#F8FAFC] tabular-nums">{metric.value}</p>
+            <p className="os-kpi mt-0.5 text-[12px] font-bold text-[#F8FAFC]">{metric.value}</p>
           </div>
         ))}
       </div>
@@ -228,7 +226,7 @@ function A2UICardView({ card }: { card: A2UICardPayload }): React.ReactElement {
           onClick={() => setRevoked((prev) => !prev)}
           className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 text-[12px] font-semibold transition ${
             revoked
-              ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+              ? 'os-pill-teal hover:brightness-110'
               : 'border-rose-400/40 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25'
           }`}
         >
@@ -263,26 +261,26 @@ export function OpsAssistantPanel({
   return (
     <section
       aria-label="Ops Assistant and Audit Ledger"
-      className="flex min-w-0 flex-col rounded-2xl border border-white/[0.11] bg-[#14161B] shadow-[0_18px_48px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)] lg:max-h-[820px]"
+      className="os-box os-box--v2 flex min-w-0 flex-col rounded-2xl lg:max-h-[620px]"
     >
       {/* Tabs */}
       <div
         role="tablist"
         aria-label="Assistant and ledger views"
-        className="grid grid-cols-2 border-b border-white/[0.08] p-2 gap-1.5"
+        className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] p-2"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'ask'}
           onClick={() => setActiveTab('ask')}
-          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-semibold transition ${
+          className={`flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 text-[12.5px] font-semibold transition ${
             activeTab === 'ask'
-              ? 'bg-[#EA580C] text-white shadow-[0_4px_12px_rgba(234,88,12,0.3)]'
-              : 'text-[#D4D4D8] hover:bg-[#191C22] hover:text-[#F8FAFC]'
+              ? 'os-pill-nav-active'
+              : 'text-[#D4D4D8] hover:bg-white/[0.05] hover:text-[#F8FAFC]'
           }`}
         >
-          <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Ask Ops
         </button>
 
@@ -291,21 +289,17 @@ export function OpsAssistantPanel({
           role="tab"
           aria-selected={activeTab === 'ledger'}
           onClick={() => setActiveTab('ledger')}
-          className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 text-[13px] font-semibold transition ${
+          className={`flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 text-[12.5px] font-semibold transition ${
             activeTab === 'ledger'
-              ? 'bg-[#EA580C] text-white shadow-[0_4px_12px_rgba(234,88,12,0.3)]'
-              : 'text-[#D4D4D8] hover:bg-[#191C22] hover:text-[#F8FAFC]'
+              ? 'os-pill-nav-active'
+              : 'text-[#D4D4D8] hover:bg-white/[0.05] hover:text-[#F8FAFC]'
           }`}
         >
-          <History className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <History className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Audit Ledger
           <span
             data-testid="audit-ledger-count"
-            className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
-              activeTab === 'ledger'
-                ? 'bg-[#090A0C]/45 text-white'
-                : 'bg-[#0D0F13] text-[#D4D4D8]'
-            }`}
+            className="rounded-full bg-black/30 px-1.5 py-0.5 text-[11px] font-bold text-[#F8FAFC] tabular-nums"
           >
             {ledgerEntries.length}
           </span>
@@ -314,23 +308,23 @@ export function OpsAssistantPanel({
 
       {activeTab === 'ask' ? (
         <div className="flex min-h-0 flex-1 flex-col">
-          {/* Quick chips */}
-          <div className="flex flex-wrap gap-1.5 border-b border-white/[0.08] px-4 py-3">
+          {/* Quick chips — balanced 3-up grid so labels never orphan 2+1 */}
+          <div className="grid grid-cols-1 gap-1.5 border-b border-white/[0.08] px-3.5 py-2.5 sm:grid-cols-3">
             {adapter.a2uiResponses.map((resp) => (
               <button
                 key={resp.chipId}
                 type="button"
                 onClick={() => onRunChip(resp.chipId)}
-                className="min-h-[34px] rounded-full border border-white/[0.11] bg-[#0D0F13] px-3 text-[12px] font-medium text-[#D4D4D8] transition hover:border-[#F97316]/60 hover:bg-[#EA580C]/15 hover:text-[#F8FAFC]"
+                className="os-well min-h-[34px] rounded-lg px-2.5 text-center text-[11.5px] font-medium text-[#D4D4D8] transition hover:border-[#5EEAD4]/40 hover:bg-[#14B8A6]/15 hover:text-[#F8FAFC] whitespace-nowrap"
               >
                 {resp.chipLabel}
               </button>
             ))}
           </div>
 
-          {/* Native A2UI card feed */}
+          {/* Native operations card feed */}
           <div
-            className="flex-1 space-y-3 overflow-y-auto px-4 py-4"
+            className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3.5"
             aria-live="polite"
             data-testid="ask-ops-feed"
           >
@@ -339,12 +333,12 @@ export function OpsAssistantPanel({
                 key={item.id}
                 className={
                   item.role === 'user'
-                    ? 'ml-auto max-w-[90%] rounded-xl border border-[#F97316]/35 bg-[#EA580C]/15 px-3.5 py-2.5 text-[13px] font-medium text-[#F8FAFC]'
-                    : 'rounded-xl border border-white/[0.08] bg-[#0D0F13] p-3.5 text-[13px] leading-relaxed text-[#D4D4D8]'
+                    ? 'ml-auto max-w-[90%] rounded-xl border border-[#5EEAD4]/30 bg-[#14B8A6]/15 px-3.5 py-2 text-[12.5px] font-medium text-[#F8FAFC]'
+                    : 'rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 text-[12.5px] leading-relaxed text-[#D4D4D8]'
                 }
               >
                 <p>{item.text}</p>
-                {item.card ? <A2UICardView card={item.card} /> : null}
+                {item.card ? <OpsCardView card={item.card} /> : null}
               </div>
             ))}
           </div>
@@ -355,19 +349,19 @@ export function OpsAssistantPanel({
             className="flex items-center gap-2 border-t border-white/[0.08] p-3"
           >
             <label htmlFor="cockpit-ops-input" className="sr-only">
-              Ask about cash leaks, drafts, or Client Pulse links
+              Ask about stalled cash, follow-up drafts, or client portals
             </label>
             <input
               id="cockpit-ops-input"
               type="text"
               value={draftQuery}
               onChange={(event) => setDraftQuery(event.target.value)}
-              placeholder="Ask about leaks, drafts, or Pulse link..."
-              className="min-h-[42px] min-w-0 flex-1 rounded-xl border border-white/[0.11] bg-[#0D0F13] px-3.5 text-[13px] text-[#F8FAFC] placeholder:text-[#A1A1AA] focus:border-[#F97316] focus:outline-none"
+              placeholder="Ask about stalled cash, drafts, or portal..."
+              className="os-well min-h-[40px] min-w-0 flex-1 rounded-xl px-3.5 text-[12.5px] text-[#F8FAFC] placeholder:text-[#A1A1AA] focus:border-[#5EEAD4]/60 focus:outline-none"
             />
             <button
               type="submit"
-              className="inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-xl bg-[#EA580C] px-3.5 text-[13px] font-semibold text-white transition hover:bg-[#F97316]"
+              className="os-cta-primary inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-[12.5px] font-semibold"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
               Ask
@@ -376,7 +370,7 @@ export function OpsAssistantPanel({
         </div>
       ) : (
         <div
-          className="flex-1 space-y-2.5 overflow-y-auto p-4"
+          className="flex-1 space-y-2.5 overflow-y-auto p-3.5"
           data-testid="audit-ledger-list"
         >
           <p className="text-[12px] text-[#A1A1AA]">
@@ -388,34 +382,30 @@ export function OpsAssistantPanel({
             return (
               <article
                 key={entry.id}
-                className={`rounded-xl border p-3.5 ${
-                  entry.status === 'executed'
-                    ? 'border-emerald-500/35 bg-emerald-500/[0.08]'
-                    : 'border-white/[0.08] bg-[#0D0F13]'
+                className={`os-well rounded-xl p-3 ${
+                  entry.status === 'executed' ? 'border-teal-400/35' : ''
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
-                      entry.status === 'executed'
-                        ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-300'
-                        : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8]'
+                    className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
+                      entry.status === 'executed' ? 'os-pill-teal' : 'os-pill-sky'
                     }`}
                   >
                     {entry.status === 'executed' ? 'Executed' : 'Baseline'}
                   </span>
-                  <span className="font-mono text-[11px] text-[#A1A1AA]">{entry.timestamp}</span>
+                  <span className="text-[11px] text-[#A1A1AA] tabular-nums">{entry.timestamp}</span>
                 </div>
 
                 <h4 className="mt-2 text-[13px] font-semibold text-[#F8FAFC]">{entry.title}</h4>
                 <p className="mt-1 text-[12px] leading-relaxed text-[#D4D4D8]">{entry.detail}</p>
 
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2">
                   <span className="min-w-0 truncate font-mono text-[11px] text-[#A1A1AA]">
                     {entry.idempotencyKey}
                   </span>
                   {entry.dollarImpactUsd > 0 ? (
-                    <span className="font-mono text-[12px] font-semibold text-emerald-300 tabular-nums">
+                    <span className="os-kpi text-[12px] font-semibold text-teal-300">
                       {entry.status === 'executed' ? '+' : ''}
                       {formatCurrency(entry.dollarImpactUsd)}
                     </span>
@@ -428,7 +418,7 @@ export function OpsAssistantPanel({
                     <button
                       type="button"
                       onClick={() => onUndoAction(linkedAction)}
-                      className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-amber-400/40 bg-amber-500/15 px-2.5 text-[11px] font-semibold text-amber-200 transition hover:bg-amber-500/25"
+                      className="os-pill-amber inline-flex min-h-[30px] items-center gap-1 rounded-lg px-2.5 text-[11px] font-semibold transition hover:brightness-110"
                     >
                       <RotateCcw className="h-3 w-3" aria-hidden="true" />
                       1-Click Undo

@@ -18,9 +18,9 @@ const AUTONOMY_OPTIONS: ReadonlyArray<{ id: AutonomyMode; label: string }> = [
 ]
 
 const SOURCE_STATUS_CLASSES: Record<'read-only' | 'connected' | 'ready', string> = {
-  'read-only': 'border-amber-400/35 bg-amber-500/10 text-amber-300',
-  connected: 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300',
-  ready: 'border-white/[0.11] bg-[#0D0F13] text-[#D4D4D8]',
+  'read-only': 'os-pill-amber',
+  connected: 'os-pill-teal',
+  ready: 'os-pill-sky',
 }
 
 export function CashRecoveryGauge({
@@ -46,7 +46,7 @@ export function CashRecoveryGauge({
       {/* Radial Monthly Cash Gauge */}
       <section
         aria-label={kpis.cashPeriodLabel}
-        className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)]"
+        className="os-box rounded-2xl p-5"
       >
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">

@@ -70,7 +70,7 @@ export const sampleAgencyAdapter: CockpitAdapter = {
         label: 'Deliverables Staged',
         count: 14,
         valueUsd: 40000,
-        conversionLabel: '100% scoped',
+        conversionLabel: '100% of baseline',
         tone: 'cyan',
       },
       {
@@ -78,7 +78,7 @@ export const sampleAgencyAdapter: CockpitAdapter = {
         label: 'Client Approvals',
         count: 11,
         valueUsd: 34250,
-        conversionLabel: '79% signed',
+        conversionLabel: '86% of baseline',
         tone: 'orange',
         isBottleneck: true,
       },
@@ -155,13 +155,13 @@ export const sampleAgencyAdapter: CockpitAdapter = {
   a2uiResponses: [
     {
       chipId: 'leaks',
-      chipLabel: 'Where are we leaking cash?',
-      keywords: ['leak', 'cash', 'retainer', 'scope', 'approval', 'where', 'gap', 'money'],
+      chipLabel: 'Stalled Cash',
+      keywords: ['leak', 'stalled', 'cash', 'retainer', 'scope', 'approval', 'where', 'gap', 'money'],
       summaryText:
         'Across 14 active retainers, $7,850 is held up by three missed handoffs—not churn. Clearing Harbor Dental and Keystone recovers 80% of it.',
       card: {
         kind: 'leak-breakdown',
-        title: 'Retainer & Scope Leak Breakdown',
+        title: 'Retainer & Scope Breakdown',
         subtitle: 'Read-only cross-check of Sheets tracker vs. Stripe status',
         totalLeakUsd: 7850,
         items: [
@@ -190,7 +190,7 @@ export const sampleAgencyAdapter: CockpitAdapter = {
     },
     {
       chipId: 'followup',
-      chipLabel: 'Draft overdue follow-up',
+      chipLabel: 'Follow-Up Draft',
       keywords: ['draft', 'followup', 'follow-up', 'overdue', 'email', 'sms', 'message', 'remind'],
       summaryText:
         'Drafted a friendly status-first nudge for Summit MedSpa that pairs their deliverables summary with the open Invoice #882 link.',
@@ -207,7 +207,7 @@ export const sampleAgencyAdapter: CockpitAdapter = {
     },
     {
       chipId: 'pulse',
-      chipLabel: 'Preview Client Pulse link',
+      chipLabel: 'Client Portal',
       keywords: ['pulse', 'link', 'portal', 'client', 'revoke', 'share', 'status', 'readonly'],
       summaryText:
         'Client Pulse gives each retainer client a clean, revocable link to deliverables, approvals, and invoices—without exposing your internal workspace.',

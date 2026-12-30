@@ -181,7 +181,7 @@ export const PUBLIC_MCP_TOOLS = Object.freeze([
   Object.freeze({
     name: 'get_services_and_pricing',
     description:
-      'Returns structured JSON of all 4 Loose Ends OS service and platform tiers, deliverables, turnaround times, ERP background, and read-only CSV policy.',
+      'Returns structured JSON of all 5 Loose Ends OS Commercial Model tiers (4 paid service & platform tiers plus $0 Self-Serve Evaluation at /demo and /check), deliverables, turnaround times, ERP background, and read-only CSV policy.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -279,6 +279,15 @@ function runPublicTool(name, rawArgs) {
           founder: 'Justin Cooper',
           erpExperience: ['SAP', 'QuickBooks', 'Zoho Books', 'IFS', 'Sage 100'],
           readOnlyPolicy: CONTACT_AND_BOOKING.accessPolicy,
+          commercialTierCount: 5,
+          selfServeEvaluation: {
+            tier: 0,
+            name: 'Self-Serve Evaluation',
+            price: '$0',
+            demoUrl: 'https://www.looseendsos.app/demo',
+            checkUrl: 'https://www.looseendsos.app/check',
+            optionalSweep: '$249 48-hr CSV cash & close sweep',
+          },
           tiers: match,
         },
       }
@@ -290,6 +299,15 @@ function runPublicTool(name, rawArgs) {
         founder: 'Justin Cooper',
         erpExperience: ['SAP', 'QuickBooks', 'Zoho Books', 'IFS', 'Sage 100'],
         readOnlyPolicy: CONTACT_AND_BOOKING.accessPolicy,
+        commercialTierCount: 5,
+        selfServeEvaluation: {
+          tier: 0,
+          name: 'Self-Serve Evaluation',
+          price: '$0',
+          demoUrl: 'https://www.looseendsos.app/demo',
+          checkUrl: 'https://www.looseendsos.app/check',
+          optionalSweep: '$249 48-hr CSV cash & close sweep',
+        },
         tiers: OFFER_TIERS,
       },
     }

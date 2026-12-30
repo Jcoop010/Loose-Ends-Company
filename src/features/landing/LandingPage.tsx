@@ -10,7 +10,7 @@ import { LeakPaybackEstimator } from './LeakPaybackEstimator'
 import { PricingSection } from './PricingSection'
 import { PublicAuditLeadForm } from './PublicAuditLeadForm'
 import { ExecutiveLightBento, SpotlightDarkBand } from './LivingBento'
-import { Eyebrow, GrainOverlay, StudioGlow, TacticalPanel } from '../../components/ui/tactical'
+import { Eyebrow, GrainOverlay, StudioGlow } from '../../components/ui/tactical'
 
 const HERO_HEADLINE = 'Audit unbilled revenue before changing a single workflow.'
 const CONVERGENCE_HEADLINE = 'Find the revenue your ERP missed.'
@@ -101,13 +101,13 @@ export function LandingPage(): React.ReactElement {
   }
 
   return (
-    <div className="tac-canvas relative min-h-screen overflow-x-clip">
+    <div className="os-canvas relative min-h-screen overflow-x-clip">
       <GrainOverlay />
       <a href="#landing-main" className="skip-link">
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090E1A]/90 backdrop-blur-md">
+      <header className="os-header sticky top-0 z-40">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
           <a
             href="/"
@@ -148,7 +148,7 @@ export function LandingPage(): React.ReactElement {
             <a
               href="/check"
               onClick={event => handleLink(event, '/check')}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#F97316] px-3 py-2 text-xs font-bold text-[#0B1220] transition hover:bg-[#FB923C] sm:text-sm"
+              className="os-cta-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold sm:text-sm"
             >
               Run Free Check
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -174,7 +174,7 @@ export function LandingPage(): React.ReactElement {
         </div>
 
         {mobileMenuOpen ? (
-          <div id="mobile-nav" className="border-t border-white/10 bg-[#090E1A] px-4 py-4 md:hidden">
+          <div id="mobile-nav" className="border-t border-white/10 bg-[#050B10]/95 px-4 py-4 backdrop-blur-md md:hidden">
             <div className="flex flex-col gap-1 text-sm font-medium text-slate-200">
               <a href="#architecture" onClick={closeMenu} className="rounded-lg px-3 py-2.5 hover:bg-white/5">
                 What it does
@@ -209,7 +209,7 @@ export function LandingPage(): React.ReactElement {
         <section
           ref={heroRef}
           onPointerMove={handleHeroPointer}
-          className="relative overflow-hidden border-b border-white/10 bg-[#060B14]"
+          className="relative overflow-hidden border-b border-white/10 bg-[#050B10]/45"
         >
           <StudioGlow />
           <LivingOctopusBackdrop surgeSignal={surgeSignal} />
@@ -280,7 +280,7 @@ export function LandingPage(): React.ReactElement {
           </div>
         </section>
 
-        <div className="border-b border-white/10 bg-[#0B1220]/80">
+        <div className="border-b border-white/10 bg-[#050B10]/70 backdrop-blur-sm">
           <ul className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3.5 text-[11px] font-medium text-slate-400 sm:px-6">
             {TRUST_STRIP.map(item => (
               <li key={item} className="inline-flex items-center gap-2">
@@ -323,7 +323,7 @@ export function LandingPage(): React.ReactElement {
 
         <SpotlightDarkBand />
 
-        <section id="comparison" className="border-y border-white/10 bg-[#0B1220]/60">
+        <section id="comparison" className="border-y border-white/10 bg-[#050B10]/40">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
             <SectionHeading
               eyebrow="WHY IT WORKS"
@@ -332,11 +332,14 @@ export function LandingPage(): React.ReactElement {
             />
             <div className="mt-8 grid gap-3 md:grid-cols-3">
               {WHY_ITEMS.map((item, index) => (
-                <TacticalPanel key={item.title} className="p-5">
+                <div
+                  key={item.title}
+                  className={`os-box os-box-interactive rounded-2xl p-5 ${index === 1 ? 'os-box--v2' : index === 2 ? 'os-box--v3' : ''}`}
+                >
                   <span className="tac-eyebrow">{`0${index + 1}`}</span>
                   <h3 className="mt-2 text-sm font-bold text-white">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.body}</p>
-                </TacticalPanel>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#D4D4D8]">{item.body}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -346,7 +349,7 @@ export function LandingPage(): React.ReactElement {
           <LeakPaybackEstimator />
         </section>
 
-        <section id="pricing" className="border-y border-white/10 bg-[#0B1220]/60">
+        <section id="pricing" className="border-y border-white/10 bg-[#050B10]/40">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <SectionHeading
@@ -367,7 +370,7 @@ export function LandingPage(): React.ReactElement {
               <PricingSection />
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 rounded-xl border border-[#F97316]/65 bg-[#0E1A2F]/95 px-4 py-4 text-xs leading-relaxed text-[#CBD5E1] shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div className="os-box os-box--featured mt-5 flex flex-col gap-3 rounded-xl px-4 py-4 text-xs leading-relaxed text-[#D4D4D8] sm:flex-row sm:items-center sm:justify-between sm:px-5">
               <p>
                 <strong className="font-bold text-white">$500+ in 48 hours or $0.</strong> If the
                 read-only audit does not surface $500+ in real, collectable leaks in 48 hours, you

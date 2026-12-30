@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react'
-import { ArrowUpRight, Printer } from 'lucide-react'
+import React, { useEffect, useMemo, useState } from 'react'
+import { ArrowUpRight, Printer, Search } from 'lucide-react'
+import { CommandBarModal } from '../../components/shell/CommandBarModal'
 import { BrandLogo } from '../../components/ui/BrandLogo'
+import type { CommandRouterSnapshot } from '../../lib/autonomousOs'
 import { useAppRouter } from '../../state/RouterContext'
 import { OVERVIEW_CHAPTERS } from './overviewData'
 
@@ -27,6 +29,33 @@ export function OverviewTopBar(): React.ReactElement {
   const { navigate } = useAppRouter()
   const [scrollProgress, setScrollProgress] = useState(0)
   const [activeChapterId, setActiveChapterId] = useState<string>(OVERVIEW_CHAPTERS[0].id)
+  const [commandOpen, setCommandOpen] = useState(false)
+  const [commandQuery, setCommandQuery] = useState('')
+
+  const commandSnapshot = useMemo<CommandRouterSnapshot>(
+    () => ({
+      invoices: [],
+      inventoryItems: [],
+      complianceItems: [],
+      sops: [],
+      ledgerEntries: [],
+      baselineBalanceCents: 0,
+      safetyBufferCents: 500000,
+    }),
+    [],
+  )
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setCommandOpen(prev => !prev)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined
@@ -117,7 +146,8 @@ export function OverviewTopBar(): React.ReactElement {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.11] bg-[#090A0C]/92 backdrop-blur-md print:hidden">
+    <>
+    <header className="os-header sticky top-0 z-40 print:hidden">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <a
           href="/"
@@ -130,7 +160,7 @@ export function OverviewTopBar(): React.ReactElement {
 
         <nav
           aria-label="Executive briefing chapters"
-          className="hidden items-center gap-1 rounded-full border border-white/[0.11] bg-[#14161B] p-1 lg:flex"
+          className="os-well hidden items-center gap-1 rounded-full p-1 lg:flex"
         >
           {OVERVIEW_CHAPTERS.map(chapter => {
             const isActive = activeChapterId === chapter.id
@@ -141,13 +171,13 @@ export function OverviewTopBar(): React.ReactElement {
                 onClick={() => scrollToChapter(chapter.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition ${
                   isActive
-                    ? 'bg-[#191C22] text-[#F8FAFC] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]'
+                    ? 'os-pill-nav-active'
                     : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 <span
                   className={`font-mono text-[10px] tabular-nums ${
-                    isActive ? 'text-[#F97316]' : 'text-[#A1A1AA]'
+                    isActive ? 'text-[#5EEAD4]' : 'text-[#A1A1AA]'
                   }`}
                 >
                   {chapter.num}
@@ -161,8 +191,20 @@ export function OverviewTopBar(): React.ReactElement {
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
+            onClick={() => setCommandOpen(true)}
+            className="os-well hidden h-9 items-center gap-2 rounded-lg px-2.5 text-xs text-[#A1A1AA] transition hover:border-white/20 hover:text-[#F8FAFC] xl:inline-flex"
+            aria-label="Open command bar"
+          >
+            <Search className="h-3.5 w-3.5 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
+            <span className="max-w-[165px] truncate">Snap slip, query job, or run command...</span>
+            <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-[#D4D4D8]">
+              ⌘K
+            </kbd>
+          </button>
+          <button
+            type="button"
             onClick={() => window.print()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.11] bg-[#14161B] px-3 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]"
+            className="os-well inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:text-[#F8FAFC]"
             aria-label="Save executive overview as PDF"
           >
             <Printer className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
@@ -171,7 +213,7 @@ export function OverviewTopBar(): React.ReactElement {
           <a
             href="/demo"
             onClick={event => handleSpaClick(event, '/demo', navigate)}
-            className="hidden h-9 items-center gap-1 rounded-lg border border-[#EA580C] bg-[#EA580C] px-3 text-xs font-semibold text-white transition hover:bg-[#F97316] sm:inline-flex"
+            className="os-cta-primary hidden h-9 items-center gap-1 rounded-lg px-3 text-xs font-semibold sm:inline-flex"
           >
             <span>Launch Demo</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -192,13 +234,13 @@ export function OverviewTopBar(): React.ReactElement {
               key={chapter.id}
               type="button"
               onClick={() => scrollToChapter(chapter.id)}
-              className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
+              className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                 isActive
-                  ? 'border-[#F97316]/60 bg-[#191C22] text-[#F8FAFC]'
-                  : 'border-white/[0.11] bg-[#14161B] text-[#A1A1AA]'
+                  ? 'os-pill-nav-active'
+                  : 'os-well text-[#A1A1AA]'
               }`}
             >
-              <span className="font-mono text-[10px] text-[#F97316] tabular-nums">
+              <span className={`font-mono text-[10px] tabular-nums ${isActive ? 'text-[#5EEAD4]' : 'text-[#F97316]'}`}>
                 {chapter.num}
               </span>
               <span>{chapter.label}</span>
@@ -208,12 +250,22 @@ export function OverviewTopBar(): React.ReactElement {
       </nav>
 
       {/* Scroll progress hairline */}
-      <div className="h-[2px] w-full bg-[#14161B]" aria-hidden="true">
+      <div className="h-[2px] w-full bg-white/[0.06]" aria-hidden="true">
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#EA580C] to-[#F97316] transition-transform duration-75"
+          className="h-full origin-left bg-gradient-to-r from-[#14B8A6] via-[#38BDF8] to-[#F97316] transition-transform duration-75"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
     </header>
+    <CommandBarModal
+      open={commandOpen}
+      onClose={() => setCommandOpen(false)}
+      snapshot={commandSnapshot}
+      isDemo={true}
+      query={commandQuery}
+      onQueryChange={setCommandQuery}
+      onNavigateRoute={route => navigate(route)}
+    />
+    </>
   )
 }

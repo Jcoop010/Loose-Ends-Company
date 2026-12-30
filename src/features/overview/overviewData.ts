@@ -337,7 +337,7 @@ export const SURFACE_LAUNCHPAD_ITEMS: readonly SurfaceLaunchItem[] = [
   {
     path: '/',
     title: 'Main Platform Home',
-    subtitle: 'Public product story, offer ladder, and launch overview.',
+    subtitle: 'Public product story, transparent pricing, and platform overview.',
     kind: 'spa',
     tag: 'Live Site',
   },

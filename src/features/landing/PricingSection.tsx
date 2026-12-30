@@ -1,7 +1,7 @@
 import React from 'react'
 import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import { PUBLIC_PRICING_TIERS, type PublicPricingTier } from '../../lib/pricing'
-import { Eyebrow, TacticalPanel } from '../../components/ui/tactical'
+import { Eyebrow } from '../../components/ui/tactical'
 
 function TierAction({
   tier,
@@ -13,8 +13,8 @@ function TierAction({
   primary: boolean
 }): React.ReactElement {
   const className = primary
-    ? 'exec-btn-primary w-full !text-xs sm:!text-sm'
-    : 'inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-600/80 bg-slate-900/50 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#F97316]/50 hover:text-white'
+    ? 'os-cta-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold sm:text-sm'
+    : 'os-well inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/25 hover:text-white'
 
   return action.external ? (
     <a
@@ -36,16 +36,21 @@ function TierAction({
 }
 
 function PricingCard({ tier, index }: { tier: PublicPricingTier; index: number }): React.ReactElement {
+  const variant = tier.featured
+    ? 'os-box--featured'
+    : index === 1
+      ? 'os-box--v2'
+      : index === 2
+        ? 'os-box--v3'
+        : ''
   return (
-    <TacticalPanel
-      className={`flex h-full flex-col border-[#F97316]/65 p-5 shadow-[0_0_24px_rgba(249,115,22,0.12)] sm:p-6 ${
-        tier.featured ? 'border-[#F97316] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_30px_80px_-40px_rgba(249,115,22,0.5)]' : ''
-      }`}
+    <div
+      className={`os-box os-box-interactive ${variant} flex h-full flex-col rounded-2xl p-5 sm:p-6`}
     >
       <div className="flex items-start justify-between gap-2">
         <Eyebrow>{`TIER 0${index + 1}`}</Eyebrow>
         {tier.featured ? (
-          <span className="tac-chip tac-chip-orange">
+          <span className="os-pill-orange inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">
             <Sparkles className="h-3 w-3" aria-hidden="true" />
             Most popular
           </span>
@@ -53,11 +58,11 @@ function PricingCard({ tier, index }: { tier: PublicPricingTier; index: number }
       </div>
 
       <h3 className="mt-2 text-base font-bold text-white">{tier.name}</h3>
-      <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{tier.tagline}</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-[#A1A1AA]">{tier.tagline}</p>
 
       <p className="mt-4 flex items-baseline gap-1">
-        <span className="text-3xl font-bold tracking-tight text-white tabular-nums">{tier.price}</span>
-        <span className="text-xs font-semibold text-slate-400">{tier.cadence}</span>
+        <span className="os-kpi text-3xl font-bold text-white">{tier.price}</span>
+        <span className="text-xs font-semibold text-[#A1A1AA]">{tier.cadence}</span>
       </p>
 
       {tier.foundingAnnual ? (
@@ -101,7 +106,7 @@ function PricingCard({ tier, index }: { tier: PublicPricingTier; index: number }
           </a>
         ) : null}
       </div>
-    </TacticalPanel>
+    </div>
   )
 }
 

@@ -12,13 +12,13 @@ export type BadgeTone =
   | 'obsidian'
 
 const BADGE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-[#191C22] text-[#D4D4D8] border border-white/[0.11]',
-  brand: 'pill-brand',
-  emerald: 'pill-emerald',
-  amber: 'pill-amber',
+  neutral: 'bg-white/[0.06] text-[#D4D4D8] border border-white/[0.12]',
+  brand: 'os-pill-orange',
+  emerald: 'os-pill-teal',
+  amber: 'os-pill-amber',
   rose: 'pill-rose',
-  sky: 'pill-brand',
-  obsidian: 'bg-[#0D0F13] text-[#F8FAFC] border border-white/[0.08]',
+  sky: 'os-pill-sky',
+  obsidian: 'os-well text-[#F8FAFC]',
 }
 
 export function Badge({
@@ -99,7 +99,7 @@ export function MetricCard({
           ) : null}
         </div>
         <div className="mt-2 flex items-baseline justify-between gap-2">
-          <span className="text-3xl font-black tracking-tight text-[#F8FAFC] tabular-nums">
+          <span className="os-kpi text-3xl font-bold text-[#F8FAFC]">
             {value}
           </span>
           {badge ? <Badge tone={badge.tone}>{badge.text}</Badge> : null}

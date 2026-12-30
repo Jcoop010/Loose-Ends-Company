@@ -18,17 +18,7 @@ export function OverviewPage(): React.ReactElement {
   usePageMeta(PAGE_TITLE, PAGE_DESCRIPTION)
 
   return (
-    <div className="overview-page min-h-screen overflow-x-clip bg-[#090A0C] text-[#F8FAFC]">
-      {/* Subtle neutral & burnt-orange architectural backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 opacity-80 print:hidden"
-        style={{
-          background:
-            'radial-gradient(58% 42% at 20% 0%, rgba(255, 255, 255, 0.03) 0%, rgba(9, 10, 12, 0) 65%), radial-gradient(48% 38% at 88% 8%, rgba(234, 88, 12, 0.08) 0%, rgba(9, 10, 12, 0) 65%)',
-        }}
-      />
-
+    <div className="overview-page os-canvas min-h-screen overflow-x-clip text-[#F8FAFC]">
       {/* Print-only executive masthead */}
       <div className="hidden border-b border-slate-300 px-6 py-4 print:block">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-slate-700">
@@ -70,22 +60,26 @@ export function OverviewPage(): React.ReactElement {
 
           {/* 4 Crisp KPI Blocks */}
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {HERO_KPIS.map(kpi => (
-              <div
-                key={kpi.value}
-                className="overview-print-card rounded-xl border border-white/[0.11] bg-[#14161B] p-4 transition hover:border-white/20 hover:bg-[#191C22] sm:p-5"
-              >
-                <p
-                  className={`font-mono text-2xl font-bold tracking-tight tabular-nums ${
-                    kpi.accent === 'orange' ? 'text-[#F97316]' : 'text-[#F8FAFC]'
-                  }`}
+            {HERO_KPIS.map((kpi, idx) => {
+              const variant =
+                idx === 1 ? 'os-box--v2' : idx === 2 ? 'os-box--v3' : idx === 3 ? 'os-box--featured' : ''
+              return (
+                <div
+                  key={kpi.value}
+                  className={`overview-print-card os-box os-box-interactive ${variant} rounded-xl p-4 sm:p-5`}
                 >
-                  {kpi.value}
-                </p>
-                <p className="mt-1.5 text-sm font-semibold text-[#F8FAFC]">{kpi.label}</p>
-                <p className="mt-0.5 text-xs text-[#A1A1AA]">{kpi.detail}</p>
-              </div>
-            ))}
+                  <p
+                    className={`os-kpi text-2xl font-bold ${
+                      kpi.accent === 'orange' ? 'text-[#FDBA74]' : 'text-[#F8FAFC]'
+                    }`}
+                  >
+                    {kpi.value}
+                  </p>
+                  <p className="mt-1.5 text-sm font-semibold text-[#F8FAFC]">{kpi.label}</p>
+                  <p className="mt-0.5 text-xs text-[#A1A1AA]">{kpi.detail}</p>
+                </div>
+              )
+            })}
           </div>
         </section>
 

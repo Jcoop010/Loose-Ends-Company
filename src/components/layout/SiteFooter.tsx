@@ -13,9 +13,9 @@ const PRODUCT_LINKS = [
 ] as const
 
 const TRUST_LINKS = [
-  { label: 'Security & architecture', path: '/security' },
-  { label: 'Privacy policy', path: '/privacy' },
-  { label: 'Terms of service', path: '/terms' },
+  { label: 'Security & Architecture', path: '/security' },
+  { label: 'Privacy Policy', path: '/privacy' },
+  { label: 'Terms of Service', path: '/terms' },
 ] as const
 
 /**
@@ -55,21 +55,23 @@ export function SiteFooter(): React.ReactElement {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-white/[0.11] bg-[#090A0C]">
+    <footer className="relative border-t border-white/[0.11] bg-[#050B10]/88 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <BrandLogo variant="lockup" surface="dark" height={48} />
-            <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#A1A1AA]">
-              Field-to-books operations OS for trades owners and bookkeeping firms. Read-only
-              first, human approval before every customer write.
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-[#A1A1AA] [text-wrap:balance]">
+              Single-database operations OS for commercial trades and bookkeeping firms. Read-only
+              first, with human approval before every customer action.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="tac-chip tac-chip-emerald">
+              <span className="os-pill-teal inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold">
                 <ShieldSafeIcon />
                 Read-only by default
               </span>
-              <span className="tac-chip">1-Click Undo</span>
+              <span className="os-pill-sky inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold">
+                1-Click Undo
+              </span>
             </div>
           </div>
 
@@ -155,10 +157,10 @@ export function SiteFooter(): React.ReactElement {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/[0.11] pt-4 text-[10px] leading-relaxed text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/[0.11] pt-4 text-[11px] leading-relaxed text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <p>© {year} Loose Ends OS. All rights reserved.</p>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
+            <span aria-hidden="true" className="text-zinc-500">·</span>
             <a
               href="/.well-known/mcp"
               className="font-medium text-[#D4D4D8] transition hover:text-[#F97316]"
@@ -167,8 +169,8 @@ export function SiteFooter(): React.ReactElement {
             </a>
           </div>
           <p className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3 w-3 shrink-0 text-emerald-400/80" aria-hidden="true" />
-            Nothing is emailed, texted, or written to QuickBooks without human approval.
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-teal-400" aria-hidden="true" />
+            Nothing sends or writes to QuickBooks without owner approval.
           </p>
         </div>
       </div>
