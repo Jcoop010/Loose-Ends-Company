@@ -103,13 +103,15 @@ function LeakRadarCard(): React.ReactElement {
 function ErpSyncCard(): React.ReactElement {
   const systems = ['QuickBooks', 'Sage', 'SAP', 'Zoho']
   return (
-    <article className={`${CARD} os-box--v2 sm:col-span-2`} aria-label="ERP and CRM sync micro-demo">
-      <span className={EYEBROW}>
-        <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
-        ERP / CRM Sync
-      </span>
-      <h3 className={TITLE}>Two-way, no migration.</h3>
-      <p className={BODY}>Read-only pulls, approved pushes. Your books stay the system of record.</p>
+    <article className={`${CARD} os-box--v2 flex flex-col justify-between sm:col-span-2`} aria-label="ERP and CRM sync micro-demo">
+      <div>
+        <span className={EYEBROW}>
+          <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+          ERP / CRM Sync
+        </span>
+        <h3 className={TITLE}>Two-way, no migration.</h3>
+        <p className={BODY}>Read-only pulls, approved pushes. Your books stay the system of record.</p>
+      </div>
 
       <div className={`mt-4 px-3 py-3 ${INNER}`}>
         <div className="flex items-center justify-between gap-1.5">
@@ -132,10 +134,15 @@ function ErpSyncCard(): React.ReactElement {
             className="bento-live absolute -top-[3px] left-0 h-[7px] w-[28%] rounded-full bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:animate-[bento-sync-left_2.2s_ease-in-out_500ms_infinite] group-hover:opacity-100 motion-reduce:group-hover:animate-none"
           />
         </div>
-        <p className="mt-3 flex items-center justify-between font-mono text-xs text-slate-400">
+        <p className="mt-3 flex items-center justify-between font-mono text-xs text-[#B4C4CF]">
           <span>pull · verify</span>
           <span>approve · push</span>
         </p>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#B4C4CF]">
+        <span className="os-pill-teal rounded-full px-2 py-0.5 text-[10.5px] font-semibold">Read-only pull</span>
+        <span className="os-pill-sky rounded-full px-2 py-0.5 text-[10.5px] font-semibold">1-Tap approved write</span>
       </div>
     </article>
   )

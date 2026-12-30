@@ -403,7 +403,7 @@ export function CockpitDemoPage(): React.ReactElement {
 
               <div className="min-w-0 border-l border-white/[0.12] pl-3">
                 <p className="truncate text-[11px] font-bold tracking-[0.1em] text-[#F8FAFC]">
-                  LOOSE ENDS OS · WORKBENCH
+                  SPATIAL WORKBENCH
                 </p>
                 <p className="text-[11px] font-medium text-[#5EEAD4]">
                   INTERACTIVE SAMPLE DATA

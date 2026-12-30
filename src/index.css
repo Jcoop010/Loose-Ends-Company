@@ -37,8 +37,8 @@
   --border-hairline: rgba(255, 255, 255, 0.11);
   --border-strong: rgba(255, 255, 255, 0.20);
   --ink-primary: #F8FAFC;
-  --ink-secondary: #D4D4D8;
-  --ink-muted: #A1A1AA;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #B4C4CF;
   --accent-primary: #EA580C;
   --accent-hover: #F97316;
   --accent-active: #C2410C;
@@ -179,10 +179,11 @@
   }
 
   .os-header {
-    background-color: rgba(5, 11, 16, 0.78);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    background-color: rgba(5, 11, 16, 0.94);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
   }
 
   .os-box {

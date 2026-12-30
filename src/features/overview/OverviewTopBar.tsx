@@ -169,15 +169,15 @@ export function OverviewTopBar(): React.ReactElement {
                 key={chapter.id}
                 type="button"
                 onClick={() => scrollToChapter(chapter.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition ${
                   isActive
                     ? 'os-pill-nav-active'
-                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
+                    : 'text-[#B4C4CF] hover:text-[#F8FAFC]'
                 }`}
               >
                 <span
                   className={`font-mono text-[10px] tabular-nums ${
-                    isActive ? 'text-[#5EEAD4]' : 'text-[#A1A1AA]'
+                    isActive ? 'text-[#5EEAD4]' : 'text-[#94A3B8]'
                   }`}
                 >
                   {chapter.num}
@@ -192,31 +192,31 @@ export function OverviewTopBar(): React.ReactElement {
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="os-well hidden h-9 items-center gap-2 rounded-lg px-2.5 text-xs text-[#A1A1AA] transition hover:border-white/20 hover:text-[#F8FAFC] xl:inline-flex"
+            className="os-well hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs text-[#B4C4CF] transition hover:border-white/20 hover:text-[#F8FAFC] lg:inline-flex"
             aria-label="Open command bar"
           >
             <Search className="h-3.5 w-3.5 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
-            <span className="max-w-[165px] truncate">Snap slip, query job, or run command...</span>
-            <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-[#D4D4D8]">
+            <span className="hidden max-w-[155px] truncate 2xl:inline">Snap slip, query job, or run command...</span>
+            <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-[#E2E8F0]">
               ⌘K
             </kbd>
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="os-well inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:text-[#F8FAFC]"
+            className="os-well inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap text-[#E2E8F0] transition hover:border-white/20 hover:text-[#F8FAFC]"
             aria-label="Save executive overview as PDF"
           >
-            <Printer className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
+            <Printer className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
             <span>Save PDF</span>
           </button>
           <a
             href="/demo"
             onClick={event => handleSpaClick(event, '/demo', navigate)}
-            className="os-cta-primary hidden h-9 items-center gap-1 rounded-lg px-3 text-xs font-semibold sm:inline-flex"
+            className="os-cta-primary hidden h-9 items-center gap-1 rounded-lg px-3 text-xs font-semibold whitespace-nowrap sm:inline-flex"
           >
             <span>Launch Demo</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </a>
         </div>
       </div>

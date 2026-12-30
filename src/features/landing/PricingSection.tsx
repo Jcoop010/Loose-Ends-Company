@@ -93,18 +93,20 @@ function PricingCard({ tier, index }: { tier: PublicPricingTier; index: number }
         ))}
       </ul>
 
-      <div className="mt-5 space-y-2">
+      <div className="mt-5 flex min-h-[74px] flex-col justify-start gap-2">
         <TierAction tier={tier} action={tier.action} primary={Boolean(tier.featured)} />
         {tier.secondaryAction ? (
           <a
             href={tier.secondaryAction.href}
             target={tier.secondaryAction.external ? '_blank' : undefined}
             rel={tier.secondaryAction.external ? 'noopener noreferrer' : undefined}
-            className="block text-center text-[10.5px] font-semibold text-slate-400 underline underline-offset-4 transition hover:text-white"
+            className="block text-center text-[11px] font-semibold text-[#B4C4CF] underline underline-offset-4 transition hover:text-white"
           >
             {tier.secondaryAction.label}
           </a>
-        ) : null}
+        ) : (
+          <span aria-hidden="true" className="block h-[16px]" />
+        )}
       </div>
     </div>
   )
