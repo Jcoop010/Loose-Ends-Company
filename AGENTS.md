@@ -42,3 +42,10 @@ Loose Ends is an autonomous business operations OS and revenue/outreach workflow
 - **Demos:** Never ask the founder to manually screen-record; use headed Playwright `recordVideo` scripts.
 - **Anti-Bloat:** Never suggest or add duplicate infrastructure (Heroku, DigitalOcean, MongoDB, Datadog, Azure, Camber, Emergent, LocalStack, Notion) unless explicitly requested.
 - **Next Prod Hook:** Wire Sentry MCP (`https://mcp.sentry.dev/mcp`) into OpenCode once Sentry is claimed.
+
+## Software Factory Quality Rules
+- **5-State Workflow:** `To Plan` → `In Dev` → `In Verification` → `Awaiting Approval` → `Merged`.
+- **No Proof, No Merge:** UI and feature changes require a verified Playwright screenshot or video clip before marking `Awaiting Approval`.
+- **Delete Bad Example → Write a Rule:** Whenever QA catches a bug or UI regression, fix the root cause, remove the bad pattern so agents do not copy it, and add one deterministic test or lint rule.
+- **Hard Human Gates:** Auth, Stripe/billing, external emails/DMs, and production deploys always require explicit human approval.
+- **Scoped Delivery:** 1 scoped commit/PR per bug or feature.
