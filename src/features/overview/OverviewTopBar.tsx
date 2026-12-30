@@ -196,7 +196,7 @@ export function OverviewTopBar(): React.ReactElement {
             aria-label="Open command bar"
           >
             <Search className="h-3.5 w-3.5 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
-            <span className="hidden max-w-[155px] truncate 2xl:inline">Snap slip, query job, or run command...</span>
+            <span className="hidden whitespace-nowrap 2xl:inline">Search or jump...</span>
             <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-[#E2E8F0]">
               ⌘K
             </kbd>
@@ -262,6 +262,7 @@ export function OverviewTopBar(): React.ReactElement {
       onClose={() => setCommandOpen(false)}
       snapshot={commandSnapshot}
       isDemo={true}
+      placeholder="Search modules, run demo, or jump to section..."
       query={commandQuery}
       onQueryChange={setCommandQuery}
       onNavigateRoute={route => navigate(route)}

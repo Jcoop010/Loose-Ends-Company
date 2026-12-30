@@ -36,6 +36,199 @@ export function resolveLiveMode(value) {
 /** How long the ephemeral auth token can be used to send/receive live events. */
 export const LIVE_TOKEN_TTL_MS = 30 * 60 * 1000
 
+/** Duplex Live Camera cost/session guardrails. */
+export const DUPLEX_DEFAULT_MONTHLY_MINUTES = 90
+export const DUPLEX_MAX_SESSION_SECONDS = 240
+export const DUPLEX_WARNING_REMAINING_SECONDS = 30
+export const DUPLEX_IDLE_TIMEOUT_SECONDS = 60
+export const DUPLEX_HIDDEN_DISCONNECT_MS = 15_000
+
+/**
+ * Resolves the monthly Live Camera allowance in seconds.
+ * Configured via `FIELD_COPILOT_DUPLEX_MONTHLY_MINUTES` (default 90 min/mo).
+ *
+ * @param {Record<string, string | undefined>} [env]
+ * @returns {number}
+ */
+export function resolveDuplexMonthlyLimitSeconds(env = process.env) {
+  const raw = env?.FIELD_COPILOT_DUPLEX_MONTHLY_MINUTES
+  if (raw === undefined || raw === null || String(raw).trim() === '') {
+    return DUPLEX_DEFAULT_MONTHLY_MINUTES * 60
+  }
+  const parsed = Number(raw)
+  if (!Number.isFinite(parsed) || parsed < 0) {
+    return DUPLEX_DEFAULT_MONTHLY_MINUTES * 60
+  }
+  return Math.floor(parsed * 60)
+}
+
+/**
+ * UTC calendar month key (`YYYY-MM`).
+ *
+ * @param {number} [now]
+ * @returns {string}
+ */
+export function getCurrentMonthKey(now = Date.now()) {
+  const d = new Date(now)
+  const year = d.getUTCFullYear()
+  const month = String(d.getUTCMonth() + 1).padStart(2, '0')
+  return `${year}-${month}`
+}
+
+/**
+ * Normalizes a workspace/shop identifier for monthly quota bucketing.
+ *
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function normalizeWorkspaceId(value) {
+  const raw = typeof value === 'string' ? value.trim() : ''
+  if (!raw) return 'default'
+  return raw.slice(0, 128).replace(/[^a-zA-Z0-9._:@/-]/g, '_')
+}
+
+/**
+ * In-memory per-instance ledger for duplex Live Camera seconds.
+ * Keyed by `${month}:${workspaceId}`.
+ * Tracks both finalized `usedSeconds` and in-flight `activeSessions` so
+ * unclosed tabs still count up to `DUPLEX_MAX_SESSION_SECONDS`.
+ *
+ * @type {Map<string, { usedSeconds: number, activeSessions: Map<string, number> }>}
+ */
+const duplexUsageBuckets = new Map()
+
+function getOrCreateUsageBucket(workspaceId, monthKey) {
+  const id = `${monthKey}:${normalizeWorkspaceId(workspaceId)}`
+  let bucket = duplexUsageBuckets.get(id)
+  if (!bucket) {
+    bucket = { usedSeconds: 0, activeSessions: new Map() }
+    duplexUsageBuckets.set(id, bucket)
+  }
+  return bucket
+}
+
+function finalizeExpiredSessions(bucket, now) {
+  for (const [sessionId, startedAt] of bucket.activeSessions.entries()) {
+    const elapsedSeconds = Math.max(0, Math.floor((now - startedAt) / 1000))
+    if (elapsedSeconds >= DUPLEX_MAX_SESSION_SECONDS) {
+      bucket.usedSeconds += DUPLEX_MAX_SESSION_SECONDS
+      bucket.activeSessions.delete(sessionId)
+    }
+  }
+}
+
+/**
+ * Returns total accounted duplex seconds (finalized + capped in-flight)
+ * for the given workspace and calendar month.
+ *
+ * @param {string} [workspaceId]
+ * @param {number} [now]
+ * @returns {{ month: string, workspaceId: string, usedSeconds: number, activeCount: number }}
+ */
+export function getDuplexMonthlyUsage(workspaceId = 'default', now = Date.now()) {
+  const month = getCurrentMonthKey(now)
+  const normalized = normalizeWorkspaceId(workspaceId)
+  const bucket = duplexUsageBuckets.get(`${month}:${normalized}`)
+  if (!bucket) {
+    return { month, workspaceId: normalized, usedSeconds: 0, activeCount: 0 }
+  }
+  finalizeExpiredSessions(bucket, now)
+  let inFlightSeconds = 0
+  for (const startedAt of bucket.activeSessions.values()) {
+    inFlightSeconds += Math.min(
+      DUPLEX_MAX_SESSION_SECONDS,
+      Math.max(0, Math.floor((now - startedAt) / 1000)),
+    )
+  }
+  return {
+    month,
+    workspaceId: normalized,
+    usedSeconds: bucket.usedSeconds + inFlightSeconds,
+    activeCount: bucket.activeSessions.size,
+  }
+}
+
+/**
+ * Checks whether a workspace still has monthly Live Camera quota remaining.
+ *
+ * @param {string} [workspaceId]
+ * @param {number} [now]
+ * @param {Record<string, string | undefined>} [env]
+ */
+export function checkDuplexMonthlyQuota(
+  workspaceId = 'default',
+  now = Date.now(),
+  env = process.env,
+) {
+  const limitSeconds = resolveDuplexMonthlyLimitSeconds(env)
+  const usage = getDuplexMonthlyUsage(workspaceId, now)
+  const remainingSeconds = Math.max(0, limitSeconds - usage.usedSeconds)
+  return {
+    allowed: remainingSeconds > 0,
+    month: usage.month,
+    workspaceId: usage.workspaceId,
+    usedSeconds: usage.usedSeconds,
+    limitSeconds,
+    remainingSeconds,
+  }
+}
+
+/**
+ * Records the start of a minted duplex Live Camera session.
+ *
+ * @param {string} workspaceId
+ * @param {string} sessionId
+ * @param {number} [now]
+ */
+export function recordDuplexSessionStart(workspaceId, sessionId, now = Date.now()) {
+  if (!sessionId) return
+  const month = getCurrentMonthKey(now)
+  const bucket = getOrCreateUsageBucket(workspaceId, month)
+  finalizeExpiredSessions(bucket, now)
+  bucket.activeSessions.set(sessionId, now)
+}
+
+/**
+ * Finalizes a duplex Live Camera session and records its elapsed seconds.
+ * Duration is capped at `DUPLEX_MAX_SESSION_SECONDS` to prevent client skew.
+ *
+ * @param {string} workspaceId
+ * @param {string} sessionId
+ * @param {number} [reportedDurationSeconds]
+ * @param {number} [now]
+ */
+export function recordDuplexSessionStop(
+  workspaceId,
+  sessionId,
+  reportedDurationSeconds,
+  now = Date.now(),
+) {
+  const month = getCurrentMonthKey(now)
+  const bucket = getOrCreateUsageBucket(workspaceId, month)
+  finalizeExpiredSessions(bucket, now)
+
+  if (sessionId && bucket.activeSessions.has(sessionId)) {
+    const startedAt = bucket.activeSessions.get(sessionId)
+    bucket.activeSessions.delete(sessionId)
+    const serverElapsed = Math.max(0, Math.floor((now - startedAt) / 1000))
+    const reported =
+      typeof reportedDurationSeconds === 'number' && Number.isFinite(reportedDurationSeconds)
+        ? Math.max(0, Math.floor(reportedDurationSeconds))
+        : serverElapsed
+    // Prefer server elapsed time when larger, bounded by the hard per-session cap.
+    const charged = Math.min(DUPLEX_MAX_SESSION_SECONDS, Math.max(serverElapsed, reported))
+    bucket.usedSeconds += charged
+    return getDuplexMonthlyUsage(workspaceId, now)
+  }
+
+  return getDuplexMonthlyUsage(workspaceId, now)
+}
+
+/** Clears the in-memory duplex usage store (tests only). */
+export function resetDuplexUsageStore() {
+  duplexUsageBuckets.clear()
+}
+
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta'
 const INTERACTIONS_URL = `${API_BASE}/interactions`
 
@@ -270,6 +463,110 @@ export function allowLiveTokenRequest(key, now = Date.now()) {
   if (bucket.count >= RATE_MAX_REQUESTS) return false
   bucket.count += 1
   return true
+}
+
+/** Allowed CORS origins for /api/live-token in production. */
+export const ALLOWED_PROD_CORS_ORIGINS = [
+  'https://www.looseendsos.app',
+  'https://looseendsos.app',
+]
+
+/**
+ * Resolves an allowed CORS origin for /api/live-token.
+ * Production strictly permits only https://www.looseendsos.app and https://looseendsos.app.
+ * Non-production dev environments also allow http://localhost and http://127.0.0.1 (any port).
+ *
+ * @param {string | undefined | null} origin
+ * @param {Record<string, string | undefined>} [env]
+ * @returns {string | null}
+ */
+export function resolveAllowedCorsOrigin(origin, env = process.env) {
+  if (typeof origin !== 'string' || origin.trim() === '') return null
+  const normalized = origin.trim()
+  if (ALLOWED_PROD_CORS_ORIGINS.includes(normalized)) return normalized
+
+  const isProd = env?.VERCEL_ENV === 'production' || env?.NODE_ENV === 'production'
+  if (isProd) return null
+
+  try {
+    const parsed = new URL(normalized)
+    if (
+      parsed.protocol === 'http:' &&
+      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')
+    ) {
+      return normalized
+    }
+  } catch {
+    return null
+  }
+  return null
+}
+
+/**
+ * Extracts a Bearer token from the Authorization header.
+ *
+ * @param {{ headers?: Record<string, string | string[] | undefined> }} req
+ * @returns {string | null}
+ */
+export function extractBearerToken(req) {
+  const raw = req?.headers?.authorization ?? req?.headers?.Authorization
+  const value = Array.isArray(raw) ? raw[0] : raw
+  if (typeof value !== 'string') return null
+  const match = value.trim().match(/^Bearer\s+([^\s]+)$/i)
+  return match ? match[1] : null
+}
+
+const DEFAULT_SUPABASE_URL = 'https://uehfvpnnoitgybsmdgef.supabase.co'
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_Lxk1H5zRhlKkx8IVHV7Aiw_EXC4BC2g'
+
+/**
+ * Verifies a Supabase user JWT server-side against Supabase Auth (/auth/v1/user).
+ * Fails closed (returns null) on malformed tokens, non-2xx responses, or errors.
+ *
+ * @param {string | null | undefined} token
+ * @param {{ env?: Record<string, string | undefined>, fetchImpl?: typeof fetch }} [options]
+ * @returns {Promise<{ id: string, email: string | null } | null>}
+ */
+export async function verifySupabaseUserJwt(
+  token,
+  { env = process.env, fetchImpl = globalThis.fetch } = {},
+) {
+  if (typeof token !== 'string' || token.split('.').length !== 3) return null
+  if (typeof fetchImpl !== 'function') return null
+
+  const supabaseUrl = (env?.SUPABASE_URL || env?.VITE_SUPABASE_URL || DEFAULT_SUPABASE_URL)
+    .trim()
+    .replace(/\/+$/, '')
+  const supabaseKey = (
+    env?.SUPABASE_ANON_KEY ||
+    env?.VITE_SUPABASE_ANON_KEY ||
+    env?.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    DEFAULT_SUPABASE_ANON_KEY
+  ).trim()
+
+  if (!supabaseUrl.startsWith('https://') || !supabaseKey) return null
+
+  try {
+    const response = await fetchImpl(`${supabaseUrl}/auth/v1/user`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        apikey: supabaseKey,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(8_000),
+    })
+    if (!response.ok) return null
+    const user = await readJson(response)
+    const id = typeof user?.id === 'string' ? user.id : ''
+    if (!id) return null
+    return {
+      id,
+      email: typeof user?.email === 'string' ? user.email : null,
+    }
+  } catch {
+    return null
+  }
 }
 
 /**

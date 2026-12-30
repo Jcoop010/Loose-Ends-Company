@@ -139,6 +139,13 @@ for (const adapter of [trade, agency]) {
   assert.ok(pct <= 100, `Funnel pct for ${adapter.config.id} must never exceed 100%`)
 }
 assert.match(allCockpitSrc, /INTERACTIVE SAMPLE DATA/)
+assert.match(pageSrc, /status:\s*'rolled_back'/, 'handleUndoAction must append a rolled_back compensating entry')
+assert.match(pageSrc, /ROLLED BACK/, 'handleUndoAction must label compensating entries ROLLED BACK')
+assert.equal(
+  pageSrc.includes('ledgerEntries.filter('),
+  false,
+  'handleUndoAction must remain append-only and never filter out ledgerEntries',
+)
 assert.match(pageSrc, /\$750–\$1,500/)
 assert.match(pageSrc, /\$3,500–\$5,000/)
 assert.match(pageSrc, /\$7,500/)

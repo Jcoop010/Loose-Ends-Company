@@ -67,7 +67,8 @@ export interface AuditLedgerEntry {
   title: string
   detail: string
   dollarImpactUsd: number
-  status: 'executed' | 'baseline'
+  status: 'executed' | 'baseline' | 'rolled_back'
+  rolledBack?: boolean
   actor: string
 }
 

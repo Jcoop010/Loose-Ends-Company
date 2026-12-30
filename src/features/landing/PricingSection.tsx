@@ -13,8 +13,8 @@ function TierAction({
   primary: boolean
 }): React.ReactElement {
   const className = primary
-    ? 'os-cta-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold sm:text-sm'
-    : 'os-well inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/25 hover:text-white'
+    ? 'os-cta-primary inline-flex h-[42px] w-full items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold sm:text-sm'
+    : 'os-well inline-flex h-[42px] w-full items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/25 hover:text-white'
 
   return action.external ? (
     <a

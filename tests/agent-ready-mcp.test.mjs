@@ -73,8 +73,14 @@ for (const forbidden of DO_NOT_CONTACT) {
   assert.equal(llmsTxt.includes(forbidden), false, `public/llms.txt must not list DNC: ${forbidden}`)
 }
 
-// 3. vercel.json rewrite + /llms.txt header + intact ard.json
-assert.ok(existsSync(new URL('../public/.well-known/ard.json', import.meta.url)))
+// 3. vercel.json rewrite + /llms.txt header + aligned ard.json
+const ardPath = new URL('../public/.well-known/ard.json', import.meta.url)
+assert.ok(existsSync(ardPath))
+const ardJson = JSON.parse(readFileSync(ardPath, 'utf8'))
+assert.match(ardJson.description, /single-database business operations OS/i)
+assert.match(ardJson.description, /\/check/)
+assert.equal(ardJson.description.includes('Loose Ends Co.'), false)
+assert.equal(/revenue-leak/i.test(ardJson.description), false)
 const vercelConfig = JSON.parse(readSrc('vercel.json'))
 assert.ok(
   vercelConfig.rewrites.some(

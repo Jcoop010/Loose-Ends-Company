@@ -315,12 +315,28 @@ export function CockpitDemoPage(): React.ReactElement {
   const handleUndoAction = (action: PendingAction) => {
     updateCurrentState((prev) => {
       if (!prev.executedIds.includes(action.id)) return prev
+      const rollbackEntry: AuditLedgerEntry = {
+        id: `undo-${action.id}-${Date.now()}`,
+        timestamp: formatNowTime(),
+        actionId: action.id,
+        idempotencyKey: `${action.idempotencyKey}:undo`,
+        title: `ROLLED BACK — ${action.title}`,
+        detail: action.undoDetail,
+        dollarImpactUsd: -action.dollarImpactUsd,
+        status: 'rolled_back',
+        actor: 'Owner (1-Click Undo)',
+      }
+      const markedEntries = prev.ledgerEntries.map((entry) =>
+        entry.actionId === action.id && entry.status === 'executed' && !entry.rolledBack
+          ? { ...entry, rolledBack: true }
+          : entry,
+      )
       return {
         ...prev,
         selectedActionId: action.id,
         executedIds: prev.executedIds.filter((id) => id !== action.id),
-        ledgerEntries: prev.ledgerEntries.filter((entry) => entry.actionId !== action.id),
-        statusBanner: `Undid ${action.title}. Reversed ${formatCurrency(action.dollarImpactUsd)} from cash totals and Audit Trail.`,
+        ledgerEntries: [rollbackEntry, ...markedEntries],
+        statusBanner: `Appended ROLLED BACK entry for ${action.title} (-${formatCurrency(action.dollarImpactUsd)}) to the immutable Audit Trail.`,
       }
     })
   }

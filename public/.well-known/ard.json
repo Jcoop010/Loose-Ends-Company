@@ -2,7 +2,7 @@
   "name": "Loose Ends OS MCP",
   "id": "loose-ends-mcp",
   "website": "https://looseendsos.app",
-  "description": "Read-only QuickBooks, Jobber, and Gusto revenue-leak auditing MCP for trades contractors and bookkeepers. Catches unbilled jobs, missed change orders, and payroll/labor leaks with zero write permissions.",
+  "description": "Single-database business operations OS for commercial trades, contractors, and bookkeeping firms—unifying field capture, purchasing, inventory control, quoting, live job costing, client portals, CRM, and billing on one PostgreSQL ledger with human-approved autonomy and 1-Click Undo. Start risk-free with the browser-local /check read-only diagnostic wedge.",
   "transport": "streamable-http",
   "endpoint": "https://uehfvpnnoitgybsmdgef.supabase.co/functions/v1/loose-ends-mcp",
   "auth": {

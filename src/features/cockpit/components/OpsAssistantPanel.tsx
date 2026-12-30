@@ -379,21 +379,42 @@ export function OpsAssistantPanel({
 
           {ledgerEntries.map((entry) => {
             const linkedAction = entry.actionId ? pendingActionsById[entry.actionId] : undefined
+            const isRolledBackEntry = entry.status === 'rolled_back'
+            const isReversedOriginal = entry.status === 'executed' && Boolean(entry.rolledBack)
             return (
               <article
                 key={entry.id}
                 className={`os-well rounded-xl p-3 ${
-                  entry.status === 'executed' ? 'border-teal-400/35' : ''
+                  isRolledBackEntry
+                    ? 'border-amber-400/35'
+                    : entry.status === 'executed'
+                      ? 'border-teal-400/35'
+                      : ''
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-                      entry.status === 'executed' ? 'os-pill-teal' : 'os-pill-sky'
-                    }`}
-                  >
-                    {entry.status === 'executed' ? 'Executed' : 'Baseline'}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
+                        isRolledBackEntry
+                          ? 'os-pill-amber'
+                          : entry.status === 'executed'
+                            ? 'os-pill-teal'
+                            : 'os-pill-sky'
+                      }`}
+                    >
+                      {isRolledBackEntry
+                        ? 'ROLLED BACK'
+                        : entry.status === 'executed'
+                          ? 'Executed'
+                          : 'Baseline'}
+                    </span>
+                    {isReversedOriginal ? (
+                      <span className="rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 text-[10px] font-semibold text-[#A1A1AA]">
+                        Reversed
+                      </span>
+                    ) : null}
+                  </div>
                   <span className="text-[11px] text-[#A1A1AA] tabular-nums">{entry.timestamp}</span>
                 </div>
 
@@ -404,17 +425,24 @@ export function OpsAssistantPanel({
                   <span className="min-w-0 truncate font-mono text-[11px] text-[#A1A1AA]">
                     {entry.idempotencyKey}
                   </span>
-                  {entry.dollarImpactUsd > 0 ? (
-                    <span className="os-kpi text-[12px] font-semibold text-teal-300">
-                      {entry.status === 'executed' ? '+' : ''}
-                      {formatCurrency(entry.dollarImpactUsd)}
+                  {entry.dollarImpactUsd !== 0 ? (
+                    <span
+                      className={`os-kpi text-[12px] font-semibold ${
+                        isRolledBackEntry ? 'text-[#FDE68A]' : 'text-teal-300'
+                      }`}
+                    >
+                      {isRolledBackEntry
+                        ? `-${formatCurrency(Math.abs(entry.dollarImpactUsd))}`
+                        : entry.status === 'executed'
+                          ? `+${formatCurrency(entry.dollarImpactUsd)}`
+                          : formatCurrency(entry.dollarImpactUsd)}
                     </span>
                   ) : null}
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[11px] text-[#A1A1AA]">Actor: {entry.actor}</span>
-                  {linkedAction && entry.status === 'executed' ? (
+                  {linkedAction && entry.status === 'executed' && !isReversedOriginal ? (
                     <button
                       type="button"
                       onClick={() => onUndoAction(linkedAction)}

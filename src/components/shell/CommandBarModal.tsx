@@ -153,6 +153,7 @@ export function CommandBarModal({
   skus = [],
   searching = false,
   searchError = null,
+  placeholder,
   onSelectCustomer,
   onSelectSku,
   onNavigateRoute,
@@ -168,6 +169,7 @@ export function CommandBarModal({
   skus?: readonly InventoryItem[]
   searching?: boolean
   searchError?: string | null
+  placeholder?: string
   onSelectCustomer?: (customer: Customer) => void
   onSelectSku?: (item: InventoryItem) => void
   onNavigateRoute: (route: string) => void
@@ -312,7 +314,12 @@ export function CommandBarModal({
                 type="search"
                 value={query}
                 onChange={e => onQueryChange(e.target.value)}
-                placeholder='Ask or execute: "overdue invoices over $1000", "simulate hiring 2 staff at $5000/mo", "undo last action"...'
+                placeholder={
+                  placeholder ??
+                  (isDemo
+                    ? 'Search modules, run demo, or jump to section...'
+                    : 'Search records, run a command, or jump to workspace...')
+                }
                 aria-label="Global command input"
                 className="exec-input pl-10"
               />
@@ -482,39 +489,41 @@ export function CommandBarModal({
             ) : null}
 
             {/* Workspace Quick Jumps */}
-            <div>
-              <span className="block mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Workspaces
-              </span>
-              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                {matchingWorkspaces.map(item => (
-                  <button
-                    key={item.section}
-                    type="button"
-                    onClick={() => {
-                      onClose()
-                      onNavigateRoute(item.route)
-                    }}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs hover:border-[#FF7849] hover:bg-[#FFF3EE]/40"
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                        {item.icon}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate font-semibold text-slate-900">
-                          {item.title}
+            {matchingWorkspaces.length > 0 ? (
+              <div>
+                <span className="block mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  Workspaces
+                </span>
+                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                  {matchingWorkspaces.map(item => (
+                    <button
+                      key={item.section}
+                      type="button"
+                      onClick={() => {
+                        onClose()
+                        onNavigateRoute(item.route)
+                      }}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-xs hover:border-[#FF7849] hover:bg-[#FFF3EE]/40"
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                          {item.icon}
                         </span>
-                        <span className="block truncate text-[11px] text-slate-500">
-                          {item.subtitle}
+                        <span className="min-w-0">
+                          <span className="block truncate font-semibold text-slate-900">
+                            {item.title}
+                          </span>
+                          <span className="block truncate text-[11px] text-slate-500">
+                            {item.subtitle}
+                          </span>
                         </span>
                       </span>
-                    </span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
-                  </button>
-                ))}
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
         ) : (
           /* Tab 2: Interactive Integer-Cent 90-Day What-If Cashflow Simulator */

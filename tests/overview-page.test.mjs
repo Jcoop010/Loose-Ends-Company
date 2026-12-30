@@ -285,5 +285,15 @@ assert.equal(
   false,
   'TcoCalculatorModule must use proportional os-kpi (not font-mono) for large dollar figures',
 )
+assert.ok(
+  readSrc('src/features/overview/OverviewTopBar.tsx').includes(
+    'placeholder="Search modules, run demo, or jump to section..."',
+  ),
+  'OverviewTopBar must pass concise non-truncating placeholder to CommandBarModal',
+)
+assert.ok(
+  readSrc('src/components/shell/CommandBarModal.tsx').includes('matchingWorkspaces.length > 0'),
+  'CommandBarModal must hide empty Workspaces heading when zero rows match',
+)
 
 console.log('Overview page routing, interactive modules, TCO math, MCP payload, and guardrail tests passed')
