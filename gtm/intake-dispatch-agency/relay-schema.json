@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://looseendsos.app/schemas/intake-dispatch-relay-schema.json",
+  "title": "Loose Ends OS AI Command Hub Relay Schema",
+  "description": "Strict schema for Loose Ends Relay rows, Swarm_Log events, Control Tower kill-switch state, and compact bot handoff envelopes. Live sheet today: AI Command Hub spreadsheet 1V4qBF4sLoEfFz-rukvtsuzlkGKeFlLFyjhNMvsErPjc, tab Loose Ends Relay, columns Lead_ID through Notes_and_Signals. Swarm_Log, SWARM_MODE, and the extra Relay columns listed below are planned additions documented in checklist.md.",
+  "oneOf": [
+    { "$ref": "#/$defs/looseEndsRelayRow" },
+    { "$ref": "#/$defs/swarmLogEvent" },
+    { "$ref": "#/$defs/controlTowerState" },
+    { "$ref": "#/$defs/botHandoffEnvelope" }
+  ],
+  "$defs": {
+    "leadId": {
+      "type": "string",
+      "pattern": "^LE-[0-9]{3,}$",
+      "description": "Live Relay currently holds LE-001 through LE-012. Additional MOV trade-shop IDs are assigned only after those rows are added by hand."
+    },
+    "lockFlag": {
+      "type": "string",
+      "enum": ["OPEN", "LOCKED_BY_GOOGLE"]
+    },
+    "relayStatus": {
+      "type": "string",
+      "enum": [
+        "New",
+        "Enriched_By_Grok",
+        "Draft_Ready",
+        "Sent",
+        "Replied_Warm",
+        "Booking_Requested",
+        "Escalated",
+        "Replied_No",
+        "Unsubscribed",
+        "Scope_Approved",
+        "Paid"
+      ]
+    },
+    "qualifiedTier": {
+      "type": "string",
+      "enum": ["A", "B", "C", ""]
+    },
+    "paymentStatus": {
+      "type": "string",
+      "enum": ["", "Unpaid", "Paid", "Mismatch"]
+    },
+    "swarmMode": {
+      "type": "string",
+      "enum": ["PAUSED", "SHADOW", "LIVE"]
+    },
+    "ownerBot": {
+      "type": "string",
+      "enum": [
+        "Grok_Scout",
+        "Google_Intake",
+        "Justin_Manual",
+        "Billing_Agent",
+        "Make_Outbound_Scout_Router"
+      ]
+    },
+    "offerId": {
+      "type": "string",
+      "enum": [
+        "",
+        "check_free",
+        "pilot_249",
+        "single_shop_monthly",
+        "bookkeeping_partner_monthly",
+        "founding_10_annual",
+        "deep_recovery_sprint"
+      ],
+      "description": "Canonical Offer_ID values reused from supabase/functions/stripe-webhook/index.ts tier keys, plus check_free for the $0 /check wedge. Empty until Justin_Manual selects an offer."
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^$|^[0-9]{4}-[0-2][0-9]-[0-3][0-9]$"
+    },
+    "isoDateTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-2][0-9]-[0-3][0-9]T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "usdAmount": {
+      "type": "number",
+      "minimum": 0
+    },
+    "centsAmount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidenceRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": { "$ref": "#/$defs/evidenceRef" }
+    },
+    "looseEndsRelayRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Lead_ID",
+        "Company",
+        "Segment",
+        "Contact_Info",
+        "Location",
+        "Offer_Hook",
+        "Owner_Bot",
+        "Status",
+        "Lock_Flag",
+        "Last_Touch_Date",
+        "Next_Action_Date",
+        "Draft_Subject",
+        "Notes_and_Signals"
+      ],
+      "properties": {
+        "Lead_ID": { "$ref": "#/$defs/leadId" },
+        "Company": { "type": "string", "minLength": 1 },
+        "Segment": { "type": "string", "minLength": 1 },
+        "Contact_Info": { "type": "string" },
+        "Location": { "type": "string" },
+        "Offer_Hook": { "type": "string" },
+        "Owner_Bot": { "$ref": "#/$defs/ownerBot" },
+        "Status": { "$ref": "#/$defs/relayStatus" },
+        "Lock_Flag": { "$ref": "#/$defs/lockFlag" },
+        "Last_Touch_Date": { "$ref": "#/$defs/isoDate" },
+        "Next_Action_Date": { "$ref": "#/$defs/isoDate" },
+        "Draft_Subject": { "type": "string" },
+        "Notes_and_Signals": { "type": "string" },
+        "Qualified_Tier": { "$ref": "#/$defs/qualifiedTier" },
+        "Leak_Estimate_USD": { "$ref": "#/$defs/usdAmount" },
+        "Leak_Estimate_Cents": { "$ref": "#/$defs/centsAmount" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" },
+        "Offer_ID": { "$ref": "#/$defs/offerId" },
+        "Payment_Status": { "$ref": "#/$defs/paymentStatus" },
+        "Billing_Period": { "type": "string" },
+        "Idempotency_Key": { "type": "string" },
+        "Lock_Expires_At": {
+          "type": "string",
+          "description": "ISO-8601 timestamp. Google_Intake sets LOCKED_BY_GOOGLE with a 15-minute TTL."
+        },
+        "Pass_Count_Stage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Credit protection: max 1 pass per lead per stage."
+        }
+      }
+    },
+    "swarmLogEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Event_ID",
+        "Timestamp",
+        "Actor",
+        "Stage",
+        "Lead_ID",
+        "Action",
+        "SWARM_MODE",
+        "Lock_Flag"
+      ],
+      "properties": {
+        "Event_ID": { "type": "string", "minLength": 1 },
+        "Timestamp": { "$ref": "#/$defs/isoDateTime" },
+        "Actor": { "$ref": "#/$defs/ownerBot" },
+        "Stage": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "Lead_ID": { "$ref": "#/$defs/leadId" },
+        "Action": { "type": "string", "minLength": 1 },
+        "From_Status": { "$ref": "#/$defs/relayStatus" },
+        "To_Status": { "$ref": "#/$defs/relayStatus" },
+        "SWARM_MODE": { "$ref": "#/$defs/swarmMode" },
+        "Lock_Flag": { "$ref": "#/$defs/lockFlag" },
+        "Offer_ID": { "$ref": "#/$defs/offerId" },
+        "Payment_Status": { "$ref": "#/$defs/paymentStatus" },
+        "Idempotency_Key": { "type": "string" },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" },
+        "Notes": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "controlTowerState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["SWARM_MODE", "Approval_Window_ET", "Outbound_Mailbox"],
+      "properties": {
+        "SWARM_MODE": { "$ref": "#/$defs/swarmMode" },
+        "Approval_Window_ET": {
+          "type": "string",
+          "const": "16:30"
+        },
+        "Outbound_Mailbox": {
+          "type": "string",
+          "const": "justin@looseendsos.app"
+        },
+        "Daily_Send_Cap": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 15
+        },
+        "Spreadsheet_ID": {
+          "type": "string",
+          "const": "1V4qBF4sLoEfFz-rukvtsuzlkGKeFlLFyjhNMvsErPjc"
+        }
+      }
+    },
+    "botHandoffEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope_version",
+        "lead_id",
+        "stage",
+        "bot",
+        "pass_count",
+        "swarm_mode",
+        "lock_flag",
+        "evidence_refs"
+      ],
+      "properties": {
+        "envelope_version": { "type": "string", "const": "1" },
+        "lead_id": { "$ref": "#/$defs/leadId" },
+        "stage": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "bot": {
+          "type": "string",
+          "enum": [
+            "Grok_Scout",
+            "quickbooks_leak_hunter",
+            "jobber_qbo_ghost_job_catcher",
+            "gusto_labor_leak_checker",
+            "loose-ends-mcp",
+            "Make_Outbound_Scout_Router",
+            "Google_Intake",
+            "Billing_Agent"
+          ]
+        },
+        "pass_count": { "type": "integer", "const": 1 },
+        "swarm_mode": { "$ref": "#/$defs/swarmMode" },
+        "lock_flag": { "$ref": "#/$defs/lockFlag" },
+        "status": { "$ref": "#/$defs/relayStatus" },
+        "qualified_tier": {
+          "type": "string",
+          "enum": ["A", "B", "C"]
+        },
+        "leak_estimate_usd": { "$ref": "#/$defs/usdAmount" },
+        "leak_estimate_cents": { "$ref": "#/$defs/centsAmount" },
+        "offer_id": { "$ref": "#/$defs/offerId" },
+        "draft_subject": { "type": "string", "maxLength": 140 },
+        "evidence_refs": { "$ref": "#/$defs/evidenceRefs" },
+        "check_url": {
+          "type": "string",
+          "const": "https://looseendsos.app/check"
+        },
+        "mcp_endpoint": {
+          "type": "string",
+          "const": "https://uehfvpnnoitgybsmdgef.supabase.co/functions/v1/loose-ends-mcp"
+        },
+        "error_code": {
+          "type": "string",
+          "description": "On 429 or any tool error, record the code once and stop. Never retry in a loop."
+        }
+      }
+    }
+  }
+}
