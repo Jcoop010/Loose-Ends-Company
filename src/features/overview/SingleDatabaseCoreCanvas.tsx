@@ -13,9 +13,10 @@ interface NodePosition {
 function computeNodePositions(width: number, height: number): NodePosition[] {
   const cx = width / 2
   const cy = height / 2
-  const rx = Math.min(width * 0.36, 215)
-  const ry = Math.min(height * 0.36, 155)
-  const nodeRadius = width < 420 ? 19 : 23
+  const isCompact = width < 480
+  const rx = isCompact ? Math.min(width * 0.31, 130) : Math.min(width * 0.31, 205)
+  const ry = isCompact ? Math.min(height * 0.33, 108) : Math.min(height * 0.34, 138)
+  const nodeRadius = isCompact ? 17 : 21
 
   return CORE_OPERATIONAL_NODES.map(node => {
     const rad = (node.angleDeg * Math.PI) / 180
@@ -56,6 +57,8 @@ export function SingleDatabaseCoreCanvas(): React.ReactElement {
     let width = 640
     let height = 430
     let rafId: number | null = null
+    let resizeRafId: number | null = null
+    let lastWidth = 0
     let lastTs = 0
     let elapsed = 0
 
@@ -69,8 +72,11 @@ export function SingleDatabaseCoreCanvas(): React.ReactElement {
 
     const resize = () => {
       const rect = container.getBoundingClientRect()
-      width = Math.max(280, Math.floor(rect.width))
-      height = width < 480 ? 320 : 420
+      const nextWidth = Math.max(260, Math.floor(rect.width))
+      if (nextWidth === lastWidth) return
+      lastWidth = nextWidth
+      width = nextWidth
+      height = width < 480 ? 316 : 390
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
@@ -87,8 +93,9 @@ export function SingleDatabaseCoreCanvas(): React.ReactElement {
       const positions = positionsRef.current
       const activeId = selectedIdRef.current
       const hoveredId = hoverIdRef.current
-      const rx = Math.min(width * 0.36, 215)
-      const ry = Math.min(height * 0.36, 155)
+      const isCompact = width < 480
+      const rx = isCompact ? Math.min(width * 0.31, 130) : Math.min(width * 0.31, 205)
+      const ry = isCompact ? Math.min(height * 0.33, 108) : Math.min(height * 0.34, 138)
 
       ctx.clearRect(0, 0, width, height)
 
@@ -247,25 +254,21 @@ export function SingleDatabaseCoreCanvas(): React.ReactElement {
         ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
         ctx.fillText(pos.node.index, pos.x, pos.y)
 
-        // Label badge positioned radially outside the node
-        const label = width < 440 ? pos.node.shortLabel : pos.node.label
+        // Label badge centered relative to each node and clamped strictly inside canvas bounds
+        const label = isCompact ? pos.node.shortLabel : pos.node.label
         const rad = (pos.node.angleDeg * Math.PI) / 180
         const sinVal = Math.sin(rad)
-        const cosVal = Math.cos(rad)
-        let labelX = pos.x + cosVal * (pos.radius + 10)
-        let labelY = pos.y + sinVal * (pos.radius + 16)
-        ctx.textAlign = Math.abs(cosVal) < 0.25 ? 'center' : cosVal > 0 ? 'left' : 'right'
-        if (Math.abs(cosVal) < 0.25) {
-          labelX = pos.x
-          labelY = pos.y + (sinVal < 0 ? -(pos.radius + 14) : pos.radius + 14)
-        }
-        // Keep labels inside horizontal bounds
-        const clampedX = Math.max(8, Math.min(width - 8, labelX))
-        const clampedY = Math.max(12, Math.min(height - 12, labelY))
+        ctx.font = `${isActive ? 700 : 600} ${isCompact ? 10 : 11}px Inter, system-ui, sans-serif`
+        ctx.textAlign = 'center'
+        const halfWidth = ctx.measureText(label).width / 2
+        const padX = 10
+        const labelX = Math.max(halfWidth + padX, Math.min(width - halfWidth - padX, pos.x))
+        const labelY =
+          sinVal < -0.5 ? pos.y - pos.radius - 13 : pos.y + pos.radius + 14
+        const clampedY = Math.max(13, Math.min(height - 10, labelY))
 
-        ctx.font = `${isActive ? 700 : 600} ${width < 440 ? 10 : 11}px Inter, system-ui, sans-serif`
         ctx.fillStyle = isActive ? '#FFFFFF' : '#CBD5E1'
-        ctx.fillText(label, clampedX, clampedY)
+        ctx.fillText(label, labelX, clampedY)
         ctx.restore()
       }
     }
@@ -299,7 +302,13 @@ export function SingleDatabaseCoreCanvas(): React.ReactElement {
       rafId = window.requestAnimationFrame(tick)
     }
 
-    const ro = new ResizeObserver(resize)
+    const ro = new ResizeObserver(() => {
+      if (resizeRafId !== null) return
+      resizeRafId = window.requestAnimationFrame(() => {
+        resizeRafId = null
+        resize()
+      })
+    })
     ro.observe(container)
     mediaQuery.addEventListener?.('change', onMotionChange)
 
@@ -307,6 +316,7 @@ export function SingleDatabaseCoreCanvas(): React.ReactElement {
       ro.disconnect()
       mediaQuery.removeEventListener?.('change', onMotionChange)
       if (rafId !== null) window.cancelAnimationFrame(rafId)
+      if (resizeRafId !== null) window.cancelAnimationFrame(resizeRafId)
     }
   }, [])
 
