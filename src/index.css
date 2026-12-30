@@ -376,6 +376,33 @@
     border-color: #cbd5e1;
     break-inside: avoid;
   }
+
+  .overview-page {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .overview-page h1,
+  .overview-page h2,
+  .overview-page h3,
+  .overview-page h4 {
+    color: #0f172a !important;
+  }
+
+  .overview-page p,
+  .overview-page li,
+  .overview-page td,
+  .overview-page th,
+  .overview-page span {
+    color: #1e293b !important;
+  }
+
+  .overview-print-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,462 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, Database, ShieldCheck } from 'lucide-react'
+import { CORE_OPERATIONAL_NODES, type CoreOperationalNode } from './overviewData'
+
+interface NodePosition {
+  id: string
+  x: number
+  y: number
+  radius: number
+  node: CoreOperationalNode
+}
+
+function computeNodePositions(width: number, height: number): NodePosition[] {
+  const cx = width / 2
+  const cy = height / 2
+  const rx = Math.min(width * 0.36, 215)
+  const ry = Math.min(height * 0.36, 155)
+  const nodeRadius = width < 420 ? 19 : 23
+
+  return CORE_OPERATIONAL_NODES.map(node => {
+    const rad = (node.angleDeg * Math.PI) / 180
+    return {
+      id: node.id,
+      x: cx + Math.cos(rad) * rx,
+      y: cy + Math.sin(rad) * ry,
+      radius: nodeRadius,
+      node,
+    }
+  })
+}
+
+export function SingleDatabaseCoreCanvas(): React.ReactElement {
+  const [selectedId, setSelectedId] = useState<string>(CORE_OPERATIONAL_NODES[0].id)
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const selectedIdRef = useRef<string>(selectedId)
+  const positionsRef = useRef<NodePosition[]>([])
+  const hoverIdRef = useRef<string | null>(null)
+
+  selectedIdRef.current = selectedId
+
+  const selectedNode = useMemo(
+    () => CORE_OPERATIONAL_NODES.find(node => node.id === selectedId) ?? CORE_OPERATIONAL_NODES[0],
+    [selectedId],
+  )
+
+  useEffect(() => {
+    const container = containerRef.current
+    const canvas = canvasRef.current
+    if (!container || !canvas) return undefined
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return undefined
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let prefersReduced = mediaQuery.matches
+    let width = 640
+    let height = 430
+    let rafId: number | null = null
+    let lastTs = 0
+    let elapsed = 0
+
+    // Deterministic pulse seeds so every node streams smooth telemetry into PostgreSQL
+    const pulses = CORE_OPERATIONAL_NODES.map((node, index) => ({
+      nodeId: node.id,
+      phase: (index * 0.143) % 1,
+      speed: 0.24 + (index % 3) * 0.04,
+      secondaryPhase: (index * 0.143 + 0.5) % 1,
+    }))
+
+    const resize = () => {
+      const rect = container.getBoundingClientRect()
+      width = Math.max(280, Math.floor(rect.width))
+      height = width < 480 ? 320 : 420
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.floor(width * dpr)
+      canvas.height = Math.floor(height * dpr)
+      canvas.style.width = `${width}px`
+      canvas.style.height = `${height}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      positionsRef.current = computeNodePositions(width, height)
+      drawFrame(elapsed)
+    }
+
+    const drawFrame = (timeSec: number) => {
+      const cx = width / 2
+      const cy = height / 2
+      const positions = positionsRef.current
+      const activeId = selectedIdRef.current
+      const hoveredId = hoverIdRef.current
+      const rx = Math.min(width * 0.36, 215)
+      const ry = Math.min(height * 0.36, 155)
+
+      ctx.clearRect(0, 0, width, height)
+
+      // Subtle radial depth backdrop
+      const bgGlow = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.max(rx, ry) * 1.45)
+      bgGlow.addColorStop(0, 'rgba(56, 189, 248, 0.14)')
+      bgGlow.addColorStop(0.42, 'rgba(19, 32, 56, 0.35)')
+      bgGlow.addColorStop(1, 'rgba(7, 13, 25, 0)')
+      ctx.fillStyle = bgGlow
+      ctx.fillRect(0, 0, width, height)
+
+      // Architectural concentric rings
+      ctx.save()
+      ctx.strokeStyle = 'rgba(31, 47, 74, 0.85)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2)
+      ctx.stroke()
+
+      ctx.setLineDash([4, 6])
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)'
+      ctx.beginPath()
+      ctx.ellipse(cx, cy, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.restore()
+
+      // Connection traces from each node into the PostgreSQL core
+      for (const pos of positions) {
+        const isActive = pos.id === activeId
+        const isHovered = pos.id === hoveredId
+        ctx.save()
+        ctx.beginPath()
+        ctx.moveTo(pos.x, pos.y)
+        ctx.lineTo(cx, cy)
+        if (isActive) {
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.9)'
+          ctx.lineWidth = 2.4
+        } else if (isHovered) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.7)'
+          ctx.lineWidth = 1.6
+        } else {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)'
+          ctx.lineWidth = 1.15
+        }
+        ctx.stroke()
+        ctx.restore()
+      }
+
+      // Animated data pulses moving inward toward PostgreSQL
+      for (const pulse of pulses) {
+        const pos = positions.find(item => item.id === pulse.nodeId)
+        if (!pos) continue
+        const isActive = pos.id === activeId
+
+        const phases = prefersReduced ? [0.42] : [pulse.phase, pulse.secondaryPhase]
+        for (const basePhase of phases) {
+          const t = prefersReduced ? basePhase : (basePhase + timeSec * pulse.speed) % 1
+          const px = pos.x + (cx - pos.x) * t
+          const py = pos.y + (cy - pos.y) * t
+          const alpha = prefersReduced ? 0.9 : Math.sin(t * Math.PI)
+
+          ctx.save()
+          const glowRadius = isActive ? 9 : 5
+          const dotRadius = isActive ? 3.8 : 2.3
+          const color = isActive ? '249, 115, 22' : '56, 189, 248'
+          const glow = ctx.createRadialGradient(px, py, 0, px, py, glowRadius)
+          glow.addColorStop(0, `rgba(${color}, ${Math.min(1, alpha * 0.95)})`)
+          glow.addColorStop(1, `rgba(${color}, 0)`)
+          ctx.fillStyle = glow
+          ctx.beginPath()
+          ctx.arc(px, py, glowRadius, 0, Math.PI * 2)
+          ctx.fill()
+
+          ctx.fillStyle = isActive ? '#FED7AA' : '#E0F2FE'
+          ctx.beginPath()
+          ctx.arc(px, py, dotRadius, 0, Math.PI * 2)
+          ctx.fill()
+          ctx.restore()
+        }
+      }
+
+      // Central PostgreSQL Single-Ledger Core
+      const coreRadius = width < 420 ? 44 : 54
+      const pulseScale = prefersReduced ? 1 : 1 + Math.sin(timeSec * 2.2) * 0.04
+      ctx.save()
+      const coreHalo = ctx.createRadialGradient(cx, cy, coreRadius * 0.4, cx, cy, coreRadius * 1.9 * pulseScale)
+      coreHalo.addColorStop(0, 'rgba(56, 189, 248, 0.28)')
+      coreHalo.addColorStop(0.55, 'rgba(234, 88, 12, 0.14)')
+      coreHalo.addColorStop(1, 'rgba(7, 13, 25, 0)')
+      ctx.fillStyle = coreHalo
+      ctx.beginPath()
+      ctx.arc(cx, cy, coreRadius * 1.9 * pulseScale, 0, Math.PI * 2)
+      ctx.fill()
+
+      ctx.fillStyle = '#0E1729'
+      ctx.strokeStyle = '#38BDF8'
+      ctx.lineWidth = 2
+      ctx.beginPath()
+      ctx.arc(cx, cy, coreRadius, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+
+      ctx.fillStyle = '#132038'
+      ctx.strokeStyle = 'rgba(249, 115, 22, 0.45)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      ctx.arc(cx, cy, coreRadius - 8, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillStyle = '#38BDF8'
+      ctx.font = '700 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+      ctx.fillText('POSTGRESQL', cx, cy - 11)
+      ctx.fillStyle = '#FFFFFF'
+      ctx.font = `700 ${width < 420 ? 11 : 13}px Inter, system-ui, sans-serif`
+      ctx.fillText('1 Ledger', cx, cy + 4)
+      ctx.fillStyle = '#94A3B8'
+      ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+      ctx.fillText('CORE DB', cx, cy + 18)
+      ctx.restore()
+
+      // 7 Operational Nodes
+      for (const pos of positions) {
+        const isActive = pos.id === activeId
+        const isHovered = pos.id === hoveredId
+
+        ctx.save()
+        if (isActive) {
+          const halo = ctx.createRadialGradient(pos.x, pos.y, pos.radius * 0.5, pos.x, pos.y, pos.radius * 1.9)
+          halo.addColorStop(0, 'rgba(249, 115, 22, 0.38)')
+          halo.addColorStop(1, 'rgba(249, 115, 22, 0)')
+          ctx.fillStyle = halo
+          ctx.beginPath()
+          ctx.arc(pos.x, pos.y, pos.radius * 1.9, 0, Math.PI * 2)
+          ctx.fill()
+        }
+
+        ctx.fillStyle = isActive ? '#1C1917' : '#0E1729'
+        ctx.strokeStyle = isActive
+          ? '#F97316'
+          : isHovered
+            ? '#38BDF8'
+            : '#1F2F4A'
+        ctx.lineWidth = isActive ? 2.4 : 1.5
+        ctx.beginPath()
+        ctx.arc(pos.x, pos.y, pos.radius, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.stroke()
+
+        // Inner index code
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.fillStyle = isActive ? '#FDBA74' : '#94A3B8'
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+        ctx.fillText(pos.node.index, pos.x, pos.y)
+
+        // Label badge positioned radially outside the node
+        const label = width < 440 ? pos.node.shortLabel : pos.node.label
+        const rad = (pos.node.angleDeg * Math.PI) / 180
+        const sinVal = Math.sin(rad)
+        const cosVal = Math.cos(rad)
+        let labelX = pos.x + cosVal * (pos.radius + 10)
+        let labelY = pos.y + sinVal * (pos.radius + 16)
+        ctx.textAlign = Math.abs(cosVal) < 0.25 ? 'center' : cosVal > 0 ? 'left' : 'right'
+        if (Math.abs(cosVal) < 0.25) {
+          labelX = pos.x
+          labelY = pos.y + (sinVal < 0 ? -(pos.radius + 14) : pos.radius + 14)
+        }
+        // Keep labels inside horizontal bounds
+        const clampedX = Math.max(8, Math.min(width - 8, labelX))
+        const clampedY = Math.max(12, Math.min(height - 12, labelY))
+
+        ctx.font = `${isActive ? 700 : 600} ${width < 440 ? 10 : 11}px Inter, system-ui, sans-serif`
+        ctx.fillStyle = isActive ? '#FFFFFF' : '#CBD5E1'
+        ctx.fillText(label, clampedX, clampedY)
+        ctx.restore()
+      }
+    }
+
+    const tick = (ts: number) => {
+      if (lastTs === 0) lastTs = ts
+      const dt = Math.min(0.05, (ts - lastTs) / 1000)
+      lastTs = ts
+      elapsed += dt
+      drawFrame(elapsed)
+      if (!prefersReduced) {
+        rafId = window.requestAnimationFrame(tick)
+      }
+    }
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      prefersReduced = event.matches
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId)
+        rafId = null
+      }
+      drawFrame(elapsed)
+      if (!prefersReduced) {
+        lastTs = 0
+        rafId = window.requestAnimationFrame(tick)
+      }
+    }
+
+    resize()
+    if (!prefersReduced) {
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    const ro = new ResizeObserver(resize)
+    ro.observe(container)
+    mediaQuery.addEventListener?.('change', onMotionChange)
+
+    return () => {
+      ro.disconnect()
+      mediaQuery.removeEventListener?.('change', onMotionChange)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  const findNodeAt = (clientX: number, clientY: number): NodePosition | null => {
+    const canvas = canvasRef.current
+    if (!canvas) return null
+    const rect = canvas.getBoundingClientRect()
+    const x = clientX - rect.left
+    const y = clientY - rect.top
+    for (const pos of positionsRef.current) {
+      const dx = x - pos.x
+      const dy = y - pos.y
+      if (Math.hypot(dx, dy) <= pos.radius + 14) {
+        return pos
+      }
+    }
+    return null
+  }
+
+  return (
+    <div className="mt-8 grid gap-5 lg:grid-cols-12 lg:items-stretch">
+      {/* Orbital Canvas Stage */}
+      <div className="overview-print-card flex min-w-0 flex-col rounded-2xl border border-[#1F2F4A] bg-[#0E1729]/90 p-4 sm:p-5 lg:col-span-7">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300">
+              Interactive Single-Database Topology
+            </span>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
+            Click any node to inspect handoff
+          </span>
+        </div>
+
+        <div ref={containerRef} className="relative w-full overflow-hidden rounded-xl border border-[#1F2F4A]/80 bg-[#070D19]">
+          <canvas
+            ref={canvasRef}
+            aria-label="Orbital diagram of 7 core operational modules streaming into one PostgreSQL database"
+            className="block w-full cursor-pointer select-none"
+            onClick={event => {
+              const hit = findNodeAt(event.clientX, event.clientY)
+              if (hit) setSelectedId(hit.id)
+            }}
+            onMouseMove={event => {
+              const hit = findNodeAt(event.clientX, event.clientY)
+              hoverIdRef.current = hit?.id ?? null
+              if (canvasRef.current) {
+                canvasRef.current.style.cursor = hit ? 'pointer' : 'default'
+              }
+            }}
+            onMouseLeave={() => {
+              hoverIdRef.current = null
+            }}
+          />
+        </div>
+
+        {/* Accessible node selector pills (ideal for mobile & keyboard) */}
+        <div
+          className="mt-4 flex flex-wrap gap-1.5"
+          role="tablist"
+          aria-label="Operational database nodes"
+        >
+          {CORE_OPERATIONAL_NODES.map(node => {
+            const isActive = node.id === selectedNode.id
+            return (
+              <button
+                key={node.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedId(node.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                  isActive
+                    ? 'border-[#F97316] bg-[#EA580C]/15 text-white'
+                    : 'border-[#1F2F4A] bg-[#070D19] text-slate-300 hover:border-[#38BDF8]/50 hover:text-white'
+                }`}
+              >
+                <span className="font-mono text-[10px] text-[#F97316] tabular-nums">
+                  {node.index}
+                </span>
+                <span>{node.shortLabel}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Live Workflow & Data Handoff Inspector */}
+      <aside
+        aria-live="polite"
+        className="overview-print-card flex min-w-0 flex-col justify-between rounded-2xl border border-[#1F2F4A] bg-gradient-to-b from-[#132038]/95 to-[#0E1729]/95 p-5 sm:p-6 lg:col-span-5"
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F97316]/40 bg-[#EA580C]/12 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#FDBA74]">
+              Node {selectedNode.index} · Active Path
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[#38BDF8]">
+              <Database className="h-3 w-3" aria-hidden="true" />
+              PostgreSQL
+            </span>
+          </div>
+
+          <h3 className="mt-4 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+            {selectedNode.label}
+          </h3>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+            {selectedNode.workflowSummary}
+          </p>
+
+          <div className="mt-5 space-y-3">
+            <div className="rounded-xl border border-[#1F2F4A] bg-[#070D19]/80 p-3.5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                Upstream Input
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                {selectedNode.upstreamInput}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#1F2F4A] bg-[#070D19]/80 p-3.5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+                Canonical Database Tables
+              </p>
+              <p className="mt-1 break-words font-mono text-xs text-slate-100">
+                {selectedNode.tableTargets}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#1F2F4A] bg-[#070D19]/80 p-3.5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F97316]">
+                Downstream Handoff
+              </p>
+              <p className="mt-1 inline-flex flex-wrap items-center gap-1.5 text-xs font-medium text-white">
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
+                <span>{selectedNode.downstreamHandoff}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#38BDF8]/25 bg-[#38BDF8]/8 p-3.5">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+          <p className="text-xs leading-relaxed text-slate-200">
+            <span className="font-semibold text-white">Zero-rekeying invariant: </span>
+            {selectedNode.ledgerInvariant}
+          </p>
+        </div>
+      </aside>
+    </div>
+  )
+}

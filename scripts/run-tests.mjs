@@ -69,6 +69,7 @@ const testFiles = [
   'tests/live-token.test.mjs',
   'tests/agent-ready-mcp.test.mjs',
   'tests/cockpit-demo.test.mjs',
+  'tests/overview-page.test.mjs',
 ]
 
 execFileSync(process.execPath, [path.join(repoRoot, 'scripts', 'precompile-test-src.mjs')], {

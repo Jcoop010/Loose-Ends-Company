@@ -6,6 +6,7 @@ import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ToastProvider } from './components/ui/Toast'
 import { DemoWorkspacePage } from './features/demo/DemoWorkspacePage'
 import { CockpitDemoPage } from './features/cockpit/CockpitDemoPage'
+import { OverviewPage } from './pages/OverviewPage'
 import { CalculatorPage } from './features/calculator/CalculatorPage'
 import { InstantLeakCheckPage } from './features/check/InstantLeakCheckPage'
 import { LandingPage } from './features/landing/LandingPage'
@@ -83,6 +84,10 @@ function RoutedApplication(): React.ReactElement {
 
   if (topRoute === 'landing') {
     return <LandingPage />
+  }
+
+  if (topRoute === 'overview') {
+    return <OverviewPage />
   }
 
   if (topRoute === 'work') {

@@ -13,6 +13,7 @@ I build Loose Ends OS and deliver direct web and operations engineering for trad
 - Website: https://www.looseendsos.app
 
 ## Live Links
+- Interactive Executive Overview: https://www.looseendsos.app/overview
 - Portfolio & Live Work: https://www.looseendsos.app/work
 - Interactive Operational Cockpit Demo: https://www.looseendsos.app/cockpit-demo
 - Free Browser-Local CSV Check: https://looseendsos.app/check

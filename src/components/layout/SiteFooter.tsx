@@ -4,6 +4,7 @@ import { BrandLogo } from '../ui/BrandLogo'
 import { useAppRouter } from '../../state/RouterContext'
 
 const PRODUCT_LINKS = [
+  { label: 'Executive Overview', path: '/overview' },
   { label: 'Free self-serve check', path: '/check' },
   { label: 'Live work', path: '/work' },
   { label: 'Cockpit Demo', path: '/cockpit-demo' },
