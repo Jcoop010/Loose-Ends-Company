@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { CheckCircle2, FileScan, PackagePlus, RotateCcw } from 'lucide-react'
-import { formatCents } from '../../lib/format'
 import {
   capturePackingSlip,
   createInitialSnapRouteState,
+  formatExactCents,
   resetSnapRouteState,
   type SnapRouteState,
 } from './overviewEngine'
@@ -67,71 +67,98 @@ export function SnapRouteModule(): React.ReactElement {
 
       <div className="mt-5 grid gap-5 lg:grid-cols-12">
         {/* Left: Sample Packing Slip */}
-        <div className="flex min-w-0 flex-col rounded-xl border border-[#1F2F4A] bg-[#070D19] p-4 lg:col-span-5">
-          <div className="flex items-start justify-between gap-2 border-b border-[#1F2F4A] pb-3">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-                Sample Delivery Slip
-              </p>
-              <p className="mt-0.5 text-sm font-semibold text-white">{state.vendor}</p>
+        <div className="flex h-full min-w-0 flex-col justify-between rounded-xl border border-[#1F2F4A] bg-[#070D19] p-4 lg:col-span-5">
+          <div>
+            <div className="flex items-start justify-between gap-2 border-b border-[#1F2F4A] pb-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                  Sample Delivery Slip
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-white">{state.vendor}</p>
+              </div>
+              <span className="rounded border border-[#1F2F4A] bg-[#132038] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#38BDF8]">
+                {state.poNumber}
+              </span>
             </div>
-            <span className="rounded border border-[#1F2F4A] bg-[#132038] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#38BDF8]">
-              {state.poNumber}
-            </span>
+
+            <ul className="mt-3 divide-y divide-[#1F2F4A]/80 text-xs">
+              {state.lineItems.map(item => (
+                <li key={item.sku} className="flex items-start justify-between gap-3 py-2.5">
+                  <div className="min-w-0">
+                    <p className="font-medium text-slate-100">{item.name}</p>
+                    <p className="mt-0.5 font-mono text-[10px] text-slate-400">
+                      {item.sku} · Qty {item.qtyReceived} × {formatExactCents(item.unitCostCents)}
+                    </p>
+                  </div>
+                  <span className="shrink-0 font-mono font-semibold text-white tabular-nums">
+                    {formatExactCents(item.lineTotalCents)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-2 flex items-center justify-between border-t border-[#1F2F4A] pt-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                Receipt Total (Integer Cents)
+              </span>
+              <span className="font-mono text-sm font-bold text-white tabular-nums">
+                {formatExactCents(receiptTotalCents)}
+              </span>
+            </div>
           </div>
 
-          <ul className="mt-3 divide-y divide-[#1F2F4A]/80 text-xs">
-            {state.lineItems.map(item => (
-              <li key={item.sku} className="flex items-start justify-between gap-3 py-2.5">
-                <div className="min-w-0">
-                  <p className="font-medium text-slate-100">{item.name}</p>
-                  <p className="mt-0.5 font-mono text-[10px] text-slate-400">
-                    {item.sku} · Qty {item.qtyReceived} × {formatCents(item.unitCostCents)}
-                  </p>
-                </div>
-                <span className="shrink-0 font-mono font-semibold text-white tabular-nums">
-                  {formatCents(item.lineTotalCents)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-4">
+            <div className="grid grid-cols-2 gap-2 rounded-lg border border-[#1F2F4A]/80 bg-[#0E1729]/75 p-2.5 text-[10px]">
+              <div>
+                <p className="font-mono uppercase tracking-[0.1em] text-slate-500">Receiving Dock</p>
+                <p className="mt-0.5 font-medium text-slate-200">Shop Bay 2</p>
+              </div>
+              <div>
+                <p className="font-mono uppercase tracking-[0.1em] text-slate-500">Target Job</p>
+                <p className="mt-0.5 font-mono font-medium text-slate-200">
+                  {state.activeJob.jobId}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono uppercase tracking-[0.1em] text-slate-500">Match Policy</p>
+                <p className="mt-0.5 font-medium text-slate-200">3-Way · Cents</p>
+              </div>
+              <div>
+                <p className="font-mono uppercase tracking-[0.1em] text-slate-500">Status</p>
+                <p className="mt-0.5 font-medium text-[#38BDF8]">
+                  {state.captured ? 'Posted' : 'Verified PO'}
+                </p>
+              </div>
+            </div>
 
-          <div className="mt-2 flex items-center justify-between border-t border-[#1F2F4A] pt-3">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
-              Receipt Total (Integer Cents)
-            </span>
-            <span className="font-mono text-sm font-bold text-white tabular-nums">
-              {formatCents(receiptTotalCents)}
-            </span>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={handleCapture}
-              disabled={state.captured}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#EA580C] bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#F97316] disabled:cursor-not-allowed disabled:border-emerald-500/40 disabled:bg-emerald-500/15 disabled:text-emerald-200"
-            >
-              {state.captured ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  <span>Packing Slip Captured</span>
-                </>
-              ) : (
-                <>
-                  <FileScan className="h-4 w-4" aria-hidden="true" />
-                  <span>Capture Packing Slip</span>
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1F2F4A] bg-[#0E1729] px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#38BDF8]/50 hover:text-white"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset</span>
-            </button>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleCapture}
+                disabled={state.captured}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#EA580C] bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#F97316] disabled:cursor-not-allowed disabled:border-emerald-500/40 disabled:bg-emerald-500/15 disabled:text-emerald-200"
+              >
+                {state.captured ? (
+                  <>
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    <span>Packing Slip Captured</span>
+                  </>
+                ) : (
+                  <>
+                    <FileScan className="h-4 w-4" aria-hidden="true" />
+                    <span>Capture Packing Slip</span>
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#1F2F4A] bg-[#0E1729] px-3.5 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-[#38BDF8]/50 hover:text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reset</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -169,7 +196,7 @@ export function SnapRouteModule(): React.ReactElement {
                           {record.bin}
                         </td>
                         <td className="px-3 py-2.5 text-right font-mono text-slate-300 tabular-nums">
-                          {formatCents(record.unitCostCents)}
+                          {formatExactCents(record.unitCostCents)}
                         </td>
                         <td className="px-4 py-2.5 text-right">
                           <span className="inline-flex items-center justify-end gap-1.5 font-mono font-semibold text-white tabular-nums">
@@ -201,7 +228,7 @@ export function SnapRouteModule(): React.ReactElement {
                 </p>
               </div>
               <span className="font-mono text-[11px] text-slate-300 tabular-nums">
-                Budget {formatCents(state.activeJob.budgetCents)}
+                Budget {formatExactCents(state.activeJob.budgetCents)}
               </span>
             </div>
 
@@ -209,18 +236,18 @@ export function SnapRouteModule(): React.ReactElement {
               <div className="rounded-lg border border-[#1F2F4A] bg-[#0E1729] p-2.5">
                 <p className="font-mono text-[10px] uppercase text-slate-400">Posted Material</p>
                 <p className="mt-1 font-mono text-sm font-bold text-white tabular-nums">
-                  {formatCents(state.activeJob.postedMaterialCents)}
+                  {formatExactCents(state.activeJob.postedMaterialCents)}
                 </p>
                 {state.captured ? (
                   <p className="mt-0.5 font-mono text-[10px] text-emerald-300 tabular-nums">
-                    +{formatCents(state.lastReceiptTotalCents)} posted
+                    +{formatExactCents(state.lastReceiptTotalCents)} posted
                   </p>
                 ) : null}
               </div>
               <div className="rounded-lg border border-[#1F2F4A] bg-[#0E1729] p-2.5">
                 <p className="font-mono text-[10px] uppercase text-slate-400">Committed Labor</p>
                 <p className="mt-1 font-mono text-sm font-bold text-white tabular-nums">
-                  {formatCents(state.activeJob.laborCommittedCents)}
+                  {formatExactCents(state.activeJob.laborCommittedCents)}
                 </p>
               </div>
               <div className="col-span-2 rounded-lg border border-[#1F2F4A] bg-[#0E1729] p-2.5 sm:col-span-1">

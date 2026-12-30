@@ -7,7 +7,7 @@ export function EngineeringProofSection(): React.ReactElement {
     <section
       id="proof"
       aria-labelledby="proof-heading"
-      className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
+      className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20 lg:scroll-mt-20"
     >
       <div className="max-w-3xl">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">

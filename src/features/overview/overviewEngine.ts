@@ -103,6 +103,19 @@ const INITIAL_JOB: JobCostRecord = {
   laborCommittedCents: 915000,
 }
 
+export function formatExactCents(
+  amountCents: number | null | undefined,
+  currency = 'USD',
+): string {
+  const safeCents = typeof amountCents === 'number' && Number.isFinite(amountCents) ? amountCents : 0
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(safeCents / 100)
+}
+
 export function createInitialSnapRouteState(): SnapRouteState {
   return {
     captured: false,
@@ -148,7 +161,7 @@ export function capturePackingSlip(
     postedMaterialCents: state.activeJob.postedMaterialCents + receiptTotalCents,
   }
 
-  const totalFormatted = `$${(receiptTotalCents / 100).toFixed(2)}`
+  const totalFormatted = formatExactCents(receiptTotalCents)
   const nextLog = [
     `[${timestamp}] Posted ${totalFormatted} material cost to ${nextJob.jobId} (${nextJob.jobName}).`,
     `[${timestamp}] Incremented ${state.lineItems.length} inventory SKU records in PostgreSQL.`,

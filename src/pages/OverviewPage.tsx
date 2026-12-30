@@ -46,7 +46,7 @@ export function OverviewPage(): React.ReactElement {
         <section
           id="architecture"
           aria-labelledby="overview-hero-heading"
-          className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14"
+          className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:scroll-mt-20"
         >
           <div className="max-w-4xl">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F97316]">
@@ -101,7 +101,7 @@ export function OverviewPage(): React.ReactElement {
         <section
           id="modules"
           aria-labelledby="modules-heading"
-          className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
+          className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20 lg:scroll-mt-20"
         >
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">
@@ -111,7 +111,8 @@ export function OverviewPage(): React.ReactElement {
               id="modules-heading"
               className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl"
             >
-              Inspect the Workflows Directly—Not Slide Promises.
+              Inspect the Workflows{' '}
+              <span className="whitespace-nowrap">Directly—Not</span> Slide Promises.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
               Test three core mechanisms live in your browser: field-to-ledger capture,

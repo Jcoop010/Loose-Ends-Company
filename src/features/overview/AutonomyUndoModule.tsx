@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { Play, RotateCcw, ShieldCheck, Undo2 } from 'lucide-react'
-import { formatCents } from '../../lib/format'
 import {
   createInitialAutonomyState,
+  formatExactCents,
   MAX_AUTONOMY_CAP_DOLLARS,
   MIN_AUTONOMY_CAP_DOLLARS,
   resetAutonomyState,
@@ -99,7 +99,7 @@ export function AutonomyUndoModule(): React.ReactElement {
               Committed Total
             </p>
             <p className="font-mono text-sm font-bold text-white tabular-nums">
-              {formatCents(state.committedTotalCents)}
+              {formatExactCents(state.committedTotalCents)}
             </p>
           </div>
           <button
@@ -153,7 +153,7 @@ export function AutonomyUndoModule(): React.ReactElement {
               Auto-Execution Dollar Cap
             </label>
             <span className="font-mono text-base font-bold text-[#38BDF8] tabular-nums">
-              {formatCents(capCents)}
+              {formatExactCents(capCents)}
             </span>
           </div>
           <input
@@ -171,10 +171,17 @@ export function AutonomyUndoModule(): React.ReactElement {
             }
             className="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#132038] accent-[#F97316]"
           />
-          <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500 tabular-nums">
-            <span>$250</span>
-            <span>$2,500</span>
-            <span>$5,000</span>
+          <div className="relative mt-1.5 h-4 font-mono text-[10px] text-slate-500 tabular-nums">
+            <span className="absolute left-0 top-0">$250</span>
+            <span
+              className="absolute top-0 -translate-x-1/2"
+              style={{
+                left: `${((2500 - MIN_AUTONOMY_CAP_DOLLARS) / (MAX_AUTONOMY_CAP_DOLLARS - MIN_AUTONOMY_CAP_DOLLARS)) * 100}%`,
+              }}
+            >
+              $2,500
+            </span>
+            <span className="absolute right-0 top-0">$5,000</span>
           </div>
         </div>
       </div>
@@ -217,7 +224,7 @@ export function AutonomyUndoModule(): React.ReactElement {
                         <p className="mt-0.5 text-[11px] text-slate-400">{action.counterparty}</p>
                       </div>
                       <span className="shrink-0 font-mono text-xs font-bold text-white tabular-nums">
-                        {formatCents(action.amountCents)}
+                        {formatExactCents(action.amountCents)}
                       </span>
                     </div>
                     <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
@@ -256,7 +263,7 @@ export function AutonomyUndoModule(): React.ReactElement {
               Immutable Action Ledger
             </span>
             <span className="font-mono text-[10px] text-slate-400 tabular-nums">
-              {state.ledger.length} entries · append-only
+              {state.ledger.length} {state.ledger.length === 1 ? 'entry' : 'entries'} · append-only
             </span>
           </div>
 
@@ -308,8 +315,8 @@ export function AutonomyUndoModule(): React.ReactElement {
                         {entry.label}
                       </p>
                       <p className="mt-0.5 font-mono text-[10px] text-slate-400">
-                        {entry.counterparty} · {formatCents(entry.amountCents)} · Cap{' '}
-                        {formatCents(entry.capCents)}
+                        {entry.counterparty} · {formatExactCents(entry.amountCents)} · Cap{' '}
+                        {formatExactCents(entry.capCents)}
                       </p>
                     </div>
 

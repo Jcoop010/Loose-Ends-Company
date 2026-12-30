@@ -32,22 +32,32 @@ export function OverviewTopBar(): React.ReactElement {
     if (typeof window === 'undefined') return undefined
 
     let rafId: number | null = null
+    const visibleChapters = new Map<string, number>()
+
+    const syncActiveChapter = () => {
+      const doc = document.documentElement
+      if (window.scrollY < 80) {
+        setActiveChapterId(OVERVIEW_CHAPTERS[0].id)
+        return
+      }
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 48) {
+        setActiveChapterId(OVERVIEW_CHAPTERS[OVERVIEW_CHAPTERS.length - 1].id)
+        return
+      }
+      for (const chapter of OVERVIEW_CHAPTERS) {
+        if ((visibleChapters.get(chapter.id) ?? 0) > 0) {
+          setActiveChapterId(chapter.id)
+          return
+        }
+      }
+    }
 
     const updateProgress = () => {
       const doc = document.documentElement
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight)
       const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll))
       setScrollProgress(ratio)
-
-      const probeY = window.scrollY + 180
-      let nextActive = OVERVIEW_CHAPTERS[0].id
-      for (const chapter of OVERVIEW_CHAPTERS) {
-        const el = document.getElementById(chapter.id)
-        if (el && el.offsetTop <= probeY) {
-          nextActive = chapter.id
-        }
-      }
-      setActiveChapterId(nextActive)
+      syncActiveChapter()
       rafId = null
     }
 
@@ -57,11 +67,39 @@ export function OverviewTopBar(): React.ReactElement {
       }
     }
 
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            entries => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  visibleChapters.set(entry.target.id, entry.intersectionRatio)
+                } else {
+                  visibleChapters.delete(entry.target.id)
+                }
+              }
+              syncActiveChapter()
+            },
+            {
+              rootMargin: '-18% 0px -58% 0px',
+              threshold: [0, 0.1, 0.25, 0.5],
+            },
+          )
+        : null
+
+    if (observer) {
+      for (const chapter of OVERVIEW_CHAPTERS) {
+        const el = document.getElementById(chapter.id)
+        if (el) observer.observe(el)
+      }
+    }
+
     updateProgress()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
 
     return () => {
+      observer?.disconnect()
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (rafId !== null) window.cancelAnimationFrame(rafId)

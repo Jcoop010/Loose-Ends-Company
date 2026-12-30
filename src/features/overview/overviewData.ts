@@ -383,6 +383,13 @@ export const SURFACE_LAUNCHPAD_ITEMS: readonly SurfaceLaunchItem[] = [
     kind: 'external-path',
     tag: 'Plain Text',
   },
+  {
+    path: '/security',
+    title: 'Security & Architecture',
+    subtitle: 'Data-handling guarantees, read-only posture, and infrastructure safeguards.',
+    kind: 'spa',
+    tag: 'Trust',
+  },
 ]
 
 export const FOUNDER_CONTACT = {

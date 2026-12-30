@@ -21,6 +21,12 @@ export function LiveMcpConsole(): React.ReactElement {
   const [result, setResult] = useState<McpRunResult | null>(null)
   const [copied, setCopied] = useState(false)
   const requestCounterRef = useRef(0)
+  const activeAction: McpConsoleAction = loadingAction ?? result?.action ?? 'tools/list'
+
+  const getButtonClassName = (action: McpConsoleAction) =>
+    activeAction === action
+      ? 'inline-flex items-center gap-1.5 rounded-lg border border-[#EA580C] bg-[#EA580C] px-3.5 py-2 font-mono text-xs font-semibold text-white transition hover:bg-[#F97316] disabled:opacity-60'
+      : 'inline-flex items-center gap-1.5 rounded-lg border border-[#38BDF8]/50 bg-[#132038] px-3.5 py-2 font-mono text-xs font-semibold text-[#7DD3FC] transition hover:bg-[#38BDF8]/20 hover:text-white disabled:opacity-60'
 
   const runLiveCall = async (action: McpConsoleAction) => {
     setLoadingAction(action)
@@ -128,22 +134,24 @@ export function LiveMcpConsole(): React.ReactElement {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            aria-pressed={activeAction === 'tools/list'}
             disabled={loadingAction !== null}
             onClick={() => {
               void runLiveCall('tools/list')
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#EA580C] bg-[#EA580C] px-3.5 py-2 font-mono text-xs font-semibold text-white transition hover:bg-[#F97316] disabled:opacity-60"
+            className={getButtonClassName('tools/list')}
           >
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{loadingAction === 'tools/list' ? 'Calling…' : 'tools/list'}</span>
           </button>
           <button
             type="button"
+            aria-pressed={activeAction === 'get_services_and_pricing'}
             disabled={loadingAction !== null}
             onClick={() => {
               void runLiveCall('get_services_and_pricing')
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#38BDF8]/50 bg-[#132038] px-3.5 py-2 font-mono text-xs font-semibold text-[#7DD3FC] transition hover:bg-[#38BDF8]/20 hover:text-white disabled:opacity-60"
+            className={getButtonClassName('get_services_and_pricing')}
           >
             <Play className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
@@ -213,7 +221,7 @@ export function LiveMcpConsole(): React.ReactElement {
           </p>
         ) : null}
 
-        <pre className="max-h-80 overflow-auto rounded-xl border border-[#1F2F4A]/80 bg-[#070D19] p-4 font-mono text-[11.5px] leading-relaxed text-slate-200">
+        <pre className="max-h-80 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words rounded-xl border border-[#1F2F4A]/80 bg-[#070D19] p-4 font-mono text-[11.5px] leading-relaxed text-slate-200">
           {result
             ? result.rawJson
             : JSON.stringify(

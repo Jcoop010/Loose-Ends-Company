@@ -66,10 +66,17 @@ export function TcoCalculatorModule(): React.ReactElement {
               onChange={event => setTeamSize(Number(event.target.value))}
               className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#132038] accent-[#F97316]"
             />
-            <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500 tabular-nums">
-              <span>{MIN_TEAM_USERS} users</span>
-              <span>25 users</span>
-              <span>{MAX_TEAM_USERS} users</span>
+            <div className="relative mt-1.5 h-4 font-mono text-[10px] text-slate-500 tabular-nums">
+              <span className="absolute left-0 top-0">{MIN_TEAM_USERS} users</span>
+              <span
+                className="absolute top-0 -translate-x-1/2"
+                style={{
+                  left: `${((25 - MIN_TEAM_USERS) / (MAX_TEAM_USERS - MIN_TEAM_USERS)) * 100}%`,
+                }}
+              >
+                25 users
+              </span>
+              <span className="absolute right-0 top-0">{MAX_TEAM_USERS} users</span>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">

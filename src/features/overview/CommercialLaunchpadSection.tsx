@@ -34,7 +34,7 @@ export function CommercialLaunchpadSection(): React.ReactElement {
     <section
       id="commercial"
       aria-labelledby="commercial-heading"
-      className="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20"
+      className="mx-auto max-w-7xl scroll-mt-28 px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-20 lg:scroll-mt-20"
     >
       <div className="max-w-3xl">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F97316]">
@@ -152,7 +152,7 @@ export function CommercialLaunchpadSection(): React.ReactElement {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-lg font-semibold text-white">Live Surface Launchpad</h3>
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-            All 7 public endpoints &amp; interactive routes
+            All 8 public endpoints &amp; interactive routes
           </span>
         </div>
 

@@ -5,10 +5,10 @@ import { useAppRouter } from '../../state/RouterContext'
 
 const PRODUCT_LINKS = [
   { label: 'Executive Overview', path: '/overview' },
-  { label: 'Free self-serve check', path: '/check' },
-  { label: 'Live work', path: '/work' },
+  { label: 'Free Self-Serve Check', path: '/check' },
+  { label: 'Live Work', path: '/work' },
   { label: 'Cockpit Demo', path: '/cockpit-demo' },
-  { label: 'Live demo', path: '/demo' },
+  { label: 'Live Demo', path: '/demo' },
   { label: 'Field Co-Pilot', path: '/field-copilot' },
 ] as const
 

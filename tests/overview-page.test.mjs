@@ -59,7 +59,16 @@ assert.match(appRootSrc, /import \{ OverviewPage \} from '\.\/pages\/OverviewPag
 assert.match(appRootSrc, /if \(topRoute === 'overview'\)/)
 
 const footerSrc = readSrc('src/components/layout/SiteFooter.tsx')
-assert.match(footerSrc, /label: 'Executive Overview', path: '\/overview'/)
+for (const label of [
+  'Executive Overview',
+  'Free Self-Serve Check',
+  'Live Work',
+  'Cockpit Demo',
+  'Live Demo',
+  'Field Co-Pilot',
+]) {
+  assert.ok(footerSrc.includes(`label: '${label}'`), `SiteFooter missing Title Case label: ${label}`)
+}
 
 const llmsTxt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8')
 assert.ok(llmsTxt.includes('https://www.looseendsos.app/overview'))
@@ -67,8 +76,20 @@ assert.ok(llmsTxt.includes('https://www.looseendsos.app/overview'))
 const overviewPageSrc = readSrc('src/pages/OverviewPage.tsx')
 assert.ok(overviewPageSrc.includes('Loose Ends OS — Interactive Executive Overview'))
 
-// 2. Snap & Route state transitions
+// 2. Snap & Route state transitions & exact 2-decimal currency formatter
 const engine = loadSrcModule('src/features/overview/overviewEngine.ts')
+assert.equal(engine.formatExactCents(0), '$0.00')
+assert.equal(engine.formatExactCents(3400), '$34.00')
+assert.equal(engine.formatExactCents(99900), '$999.00')
+assert.equal(engine.formatExactCents(185000), '$1,850.00')
+
+const overviewData = loadSrcModule('src/features/overview/overviewData.ts')
+assert.equal(overviewData.SURFACE_LAUNCHPAD_ITEMS.length, 8)
+assert.ok(
+  overviewData.SURFACE_LAUNCHPAD_ITEMS.some(item => item.path === '/security'),
+  'SURFACE_LAUNCHPAD_ITEMS must include /security for balanced 4x2 grid',
+)
+
 const initialSnap = engine.createInitialSnapRouteState()
 assert.equal(initialSnap.captured, false)
 assert.equal(initialSnap.vendor, 'Atlas Mechanical Supply')
@@ -83,6 +104,7 @@ assert.equal(initialSnap.activeJob.postedMaterialCents, 842000)
 const capturedSnap = engine.capturePackingSlip(initialSnap, '2026-12-30T12:00:00.000Z')
 assert.equal(capturedSnap.captured, true)
 assert.equal(capturedSnap.lastReceiptTotalCents, 99900)
+assert.ok(capturedSnap.ledgerLog[0].includes('$999.00'))
 assert.deepEqual(
   capturedSnap.inventory.map(item => item.onHand),
   [10, 26, 15],
