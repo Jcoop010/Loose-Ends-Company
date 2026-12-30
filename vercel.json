@@ -43,6 +43,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/cockpit-demo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/cockpit-demo/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/check",
       "destination": "/index.html"
     },

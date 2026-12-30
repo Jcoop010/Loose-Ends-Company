@@ -6,6 +6,7 @@ import { useAppRouter } from '../../state/RouterContext'
 const PRODUCT_LINKS = [
   { label: 'Free self-serve check', path: '/check' },
   { label: 'Live work', path: '/work' },
+  { label: 'Cockpit Demo', path: '/cockpit-demo' },
   { label: 'Live demo', path: '/demo' },
   { label: 'Field Co-Pilot', path: '/field-copilot' },
 ] as const

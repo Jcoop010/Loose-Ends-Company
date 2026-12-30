@@ -5,6 +5,7 @@ import { WebMcpBridge } from './components/shell/WebMcpBridge'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { ToastProvider } from './components/ui/Toast'
 import { DemoWorkspacePage } from './features/demo/DemoWorkspacePage'
+import { CockpitDemoPage } from './features/cockpit/CockpitDemoPage'
 import { CalculatorPage } from './features/calculator/CalculatorPage'
 import { InstantLeakCheckPage } from './features/check/InstantLeakCheckPage'
 import { LandingPage } from './features/landing/LandingPage'
@@ -86,6 +87,10 @@ function RoutedApplication(): React.ReactElement {
 
   if (topRoute === 'work') {
     return <WorkPage />
+  }
+
+  if (topRoute === 'cockpit-demo') {
+    return <CockpitDemoPage />
   }
 
   if (topRoute === 'terms' || topRoute === 'privacy' || topRoute === 'security') {

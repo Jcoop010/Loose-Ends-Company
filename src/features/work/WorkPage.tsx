@@ -94,6 +94,13 @@ export function WorkPage(): React.ReactElement {
             </button>
             <button
               type="button"
+              onClick={() => go('/cockpit-demo')}
+              className="transition-colors hover:text-white"
+            >
+              Cockpit Demo
+            </button>
+            <button
+              type="button"
               onClick={() => go('/demo')}
               className="transition-colors hover:text-white"
             >
@@ -157,6 +164,13 @@ export function WorkPage(): React.ReactElement {
                 className="rounded-lg px-3 py-2.5 text-left text-[#FB923C] hover:bg-white/5"
               >
                 Work
+              </button>
+              <button
+                type="button"
+                onClick={() => go('/cockpit-demo')}
+                className="rounded-lg px-3 py-2.5 text-left hover:bg-white/5"
+              >
+                Cockpit Demo
               </button>
               <button
                 type="button"

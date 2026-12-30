@@ -14,6 +14,7 @@ I build Loose Ends OS and deliver direct web and operations engineering for trad
 
 ## Live Links
 - Portfolio & Live Work: https://www.looseendsos.app/work
+- Interactive Operational Cockpit Demo: https://www.looseendsos.app/cockpit-demo
 - Free Browser-Local CSV Check: https://looseendsos.app/check
 - Public Read-Only MCP Endpoint: https://www.looseendsos.app/.well-known/mcp
 - Music Showcase Build: https://alcardwell-music.vercel.app
