@@ -10,9 +10,9 @@ interface OperationsFunnelProps {
 
 const TONE_FILLS: Record<'cyan' | 'orange' | 'emerald', { start: string; end: string; badge: string }> = {
   cyan: {
-    start: '#0284C7',
-    end: '#38BDF8',
-    badge: 'border-[#38BDF8]/35 bg-[#38BDF8]/12 text-[#7DD3FC]',
+    start: '#52525B',
+    end: '#71717A',
+    badge: 'border-white/[0.11] bg-[#0D0F13] text-[#D4D4D8]',
   },
   orange: {
     start: '#EA580C',
@@ -37,19 +37,19 @@ export function OperationsFunnel({
   return (
     <section
       aria-label={funnel.title}
-      className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/90 p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
+      className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)]"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDBA74]">
             Live Pipeline Flow
           </p>
-          <h2 className="mt-1 text-[18px] font-bold tracking-tight text-white">
+          <h2 className="mt-1 text-[18px] font-bold tracking-tight text-[#F8FAFC]">
             {funnel.title}
           </h2>
-          <p className="mt-1 text-[13px] text-slate-400">{funnel.subtitle}</p>
+          <p className="mt-1 text-[13px] text-[#A1A1AA]">{funnel.subtitle}</p>
         </div>
-        <span className="rounded-full border border-slate-400/25 bg-[#08101E] px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-300">
+        <span className="rounded-full border border-white/[0.11] bg-[#0D0F13] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#D4D4D8]">
           Inline SVG
         </span>
       </div>
@@ -99,7 +99,7 @@ export function OperationsFunnel({
               <svg
                 viewBox="0 0 300 22"
                 preserveAspectRatio="none"
-                className="h-[22px] w-full overflow-hidden rounded-md bg-[#08101E]"
+                className="h-[22px] w-full overflow-hidden rounded-md bg-[#0D0F13]"
                 role="img"
                 aria-label={`${stage.label}: ${liveCount} items, ${formatCurrency(liveValue)}, ${livePctLabel}`}
               >
@@ -109,7 +109,7 @@ export function OperationsFunnel({
                     <stop offset="100%" stopColor={tone.end} stopOpacity="0.95" />
                   </linearGradient>
                 </defs>
-                <rect x="0" y="0" width="300" height="22" fill="rgba(148,163,184,0.08)" />
+                <rect x="0" y="0" width="300" height="22" fill="rgba(255,255,255,0.04)" />
                 <polygon
                   points={`0,0 ${barEnd},0 ${taper},22 0,22`}
                   fill={`url(#${gradId})`}

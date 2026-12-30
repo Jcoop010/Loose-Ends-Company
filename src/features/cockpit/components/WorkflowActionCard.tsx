@@ -22,8 +22,8 @@ export function WorkflowActionCard({
       data-executed={isExecuted ? 'true' : 'false'}
       className={`min-w-0 rounded-2xl border p-4 transition-colors duration-200 ${
         isExecuted
-          ? 'border-emerald-400/40 bg-[#0D1E26]/90 shadow-[inset_0_1px_0_rgba(52,211,153,0.18)]'
-          : 'border-slate-400/20 bg-[#0F1A2E]/90 shadow-[0_14px_34px_-24px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] hover:border-[#F97316]/50'
+          ? 'border-emerald-500/35 bg-[#14161B] shadow-[inset_0_1px_0_rgba(52,211,153,0.12)]'
+          : 'border-white/[0.11] bg-[#14161B] shadow-[0_14px_34px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.04)] hover:border-white/20 hover:bg-[#191C22]'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -37,25 +37,25 @@ export function WorkflowActionCard({
           >
             {action.category}
           </span>
-          <span className="rounded border border-slate-400/20 bg-[#08101E] px-2 py-0.5 text-[11px] font-medium text-slate-300">
+          <span className="rounded border border-white/[0.08] bg-[#0D0F13] px-2 py-0.5 text-[11px] font-medium text-[#D4D4D8]">
             {action.source}
           </span>
         </div>
 
-        <span className="shrink-0 text-[16px] font-bold tracking-tight text-white tabular-nums">
+        <span className="shrink-0 text-[16px] font-bold tracking-tight text-[#F8FAFC] tabular-nums">
           +{formatCurrency(action.dollarImpactUsd)}
         </span>
       </div>
 
-      <h3 className="mt-2.5 text-[15px] font-semibold leading-snug text-white">
+      <h3 className="mt-2.5 text-[15px] font-semibold leading-snug text-[#F8FAFC]">
         {action.title}
       </h3>
-      <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">
+      <p className="mt-1.5 text-[13px] leading-relaxed text-[#D4D4D8]">
         {isExecuted ? action.executionDetail : action.summary}
       </p>
 
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-400/15 pt-3">
-        <span className="min-w-0 truncate rounded bg-[#08101E] px-2 py-1 font-mono text-[11px] text-[#7DD3FC]">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
+        <span className="min-w-0 truncate rounded border border-white/[0.08] bg-[#0D0F13] px-2 py-1 font-mono text-[11px] text-[#D4D4D8]">
           KEY: {action.idempotencyKey}
         </span>
 

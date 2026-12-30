@@ -18,14 +18,14 @@ export function OverviewPage(): React.ReactElement {
   usePageMeta(PAGE_TITLE, PAGE_DESCRIPTION)
 
   return (
-    <div className="overview-page min-h-screen overflow-x-clip bg-[#070D19] text-slate-100">
-      {/* Subtle architectural backdrop */}
+    <div className="overview-page min-h-screen overflow-x-clip bg-[#090A0C] text-[#F8FAFC]">
+      {/* Subtle neutral & burnt-orange architectural backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 opacity-70 print:hidden"
+        className="pointer-events-none fixed inset-0 -z-10 opacity-80 print:hidden"
         style={{
           background:
-            'radial-gradient(60% 42% at 22% 0%, rgba(56, 189, 248, 0.08) 0%, rgba(7, 13, 25, 0) 65%), radial-gradient(50% 38% at 88% 8%, rgba(234, 88, 12, 0.09) 0%, rgba(7, 13, 25, 0) 65%)',
+            'radial-gradient(58% 42% at 20% 0%, rgba(255, 255, 255, 0.03) 0%, rgba(9, 10, 12, 0) 65%), radial-gradient(48% 38% at 88% 8%, rgba(234, 88, 12, 0.08) 0%, rgba(9, 10, 12, 0) 65%)',
         }}
       />
 
@@ -54,11 +54,11 @@ export function OverviewPage(): React.ReactElement {
             </p>
             <h1
               id="overview-hero-heading"
-              className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
+              className="mt-3 text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]"
             >
               One Operating System for Every Core Business Process.
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#D4D4D8] sm:text-lg">
               Loose Ends OS is a unified, single-database business operations OS consolidating
               field capture, purchasing, inventory control, quoting, live job costing, client
               portals, CRM, and billing—built from hands-on operations experience across SAP, IFS,
@@ -73,28 +73,24 @@ export function OverviewPage(): React.ReactElement {
             {HERO_KPIS.map(kpi => (
               <div
                 key={kpi.value}
-                className="overview-print-card rounded-xl border border-[#1F2F4A] bg-[#0E1729]/95 p-4 sm:p-5"
+                className="overview-print-card rounded-xl border border-white/[0.11] bg-[#14161B] p-4 transition hover:border-white/20 hover:bg-[#191C22] sm:p-5"
               >
                 <p
                   className={`font-mono text-2xl font-bold tracking-tight tabular-nums ${
-                    kpi.accent === 'orange'
-                      ? 'text-[#F97316]'
-                      : kpi.accent === 'cyan'
-                        ? 'text-[#38BDF8]'
-                        : 'text-white'
+                    kpi.accent === 'orange' ? 'text-[#F97316]' : 'text-[#F8FAFC]'
                   }`}
                 >
                   {kpi.value}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-white">{kpi.label}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{kpi.detail}</p>
+                <p className="mt-1.5 text-sm font-semibold text-[#F8FAFC]">{kpi.label}</p>
+                <p className="mt-0.5 text-xs text-[#A1A1AA]">{kpi.detail}</p>
               </div>
             ))}
           </div>
         </section>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6" aria-hidden="true">
-          <div className="h-px w-full bg-[#1F2F4A]" />
+          <div className="h-px w-full bg-white/[0.11]" />
         </div>
 
         {/* ACT 2 — Touch-to-Believe Interactive Modules */}
@@ -104,17 +100,17 @@ export function OverviewPage(): React.ReactElement {
           className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20 lg:scroll-mt-20"
         >
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#38BDF8]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F97316]">
               02 · Interactive Modules
             </p>
             <h2
               id="modules-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl"
+              className="mt-2 text-2xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl"
             >
               Inspect the Workflows{' '}
               <span className="whitespace-nowrap">Directly—Not</span> Slide Promises.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#D4D4D8] sm:text-base">
               Test three core mechanisms live in your browser: field-to-ledger capture,
               policy-capped autonomy with instant rollback, and flat-rate licensing economics.
             </p>
@@ -128,14 +124,14 @@ export function OverviewPage(): React.ReactElement {
         </section>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6" aria-hidden="true">
-          <div className="h-px w-full bg-[#1F2F4A]" />
+          <div className="h-px w-full bg-white/[0.11]" />
         </div>
 
         {/* ACT 3 — Live Engineering & Protocol Verification */}
         <EngineeringProofSection />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6" aria-hidden="true">
-          <div className="h-px w-full bg-[#1F2F4A]" />
+          <div className="h-px w-full bg-white/[0.11]" />
         </div>
 
         {/* ACT 4 — Commercial Model & Live Surface Launchpad */}

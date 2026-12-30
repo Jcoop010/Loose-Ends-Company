@@ -26,7 +26,7 @@ export function LiveMcpConsole(): React.ReactElement {
   const getButtonClassName = (action: McpConsoleAction) =>
     activeAction === action
       ? 'inline-flex items-center gap-1.5 rounded-lg border border-[#EA580C] bg-[#EA580C] px-3.5 py-2 font-mono text-xs font-semibold text-white transition hover:bg-[#F97316] disabled:opacity-60'
-      : 'inline-flex items-center gap-1.5 rounded-lg border border-[#38BDF8]/50 bg-[#132038] px-3.5 py-2 font-mono text-xs font-semibold text-[#7DD3FC] transition hover:bg-[#38BDF8]/20 hover:text-white disabled:opacity-60'
+      : 'inline-flex items-center gap-1.5 rounded-lg border border-white/[0.11] bg-[#0D0F13] px-3.5 py-2 font-mono text-xs font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC] disabled:opacity-60'
 
   const runLiveCall = async (action: McpConsoleAction) => {
     setLoadingAction(action)
@@ -113,20 +113,20 @@ export function LiveMcpConsole(): React.ReactElement {
   }
 
   return (
-    <div className="overview-print-card overflow-hidden rounded-2xl border border-[#1F2F4A] bg-[#0E1729]/95">
-      <div className="flex flex-col gap-3 border-b border-[#1F2F4A] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <div className="overview-print-card overflow-hidden rounded-2xl border border-white/[0.11] bg-[#14161B]">
+      <div className="flex flex-col gap-3 border-b border-white/[0.11] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F97316]">
               <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
               Run Live MCP Call
             </span>
-            <span className="rounded border border-[#1F2F4A] bg-[#070D19] px-2 py-0.5 font-mono text-[10px] text-slate-300">
+            <span className="rounded border border-white/[0.11] bg-[#0D0F13] px-2 py-0.5 font-mono text-[10px] text-[#D4D4D8]">
               POST {MCP_ENDPOINT_PATH} · JSON-RPC 2.0
             </span>
           </div>
-          <p className="mt-1.5 text-xs text-slate-300">
-            Executes a real browser <code className="font-mono text-[#7DD3FC]">fetch()</code>{' '}
+          <p className="mt-1.5 text-xs text-[#D4D4D8]">
+            Executes a real browser <code className="font-mono text-[#FDBA74]">fetch()</code>{' '}
             against the public read-only MCP endpoint and prints the live response.
           </p>
         </div>
@@ -164,7 +164,7 @@ export function LiveMcpConsole(): React.ReactElement {
       </div>
 
       {/* Dark Terminal Viewer */}
-      <div className="bg-[#050A14] p-4 sm:p-5">
+      <div className="bg-[#0D0F13] p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {result ? (
@@ -178,15 +178,15 @@ export function LiveMcpConsole(): React.ReactElement {
                 >
                   {result.status !== null ? `HTTP ${result.status}` : 'Network Error'}
                 </span>
-                <span className="rounded-full border border-[#1F2F4A] bg-[#0E1729] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#38BDF8] tabular-nums">
+                <span className="rounded-full border border-white/[0.11] bg-[#14161B] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#D4D4D8] tabular-nums">
                   {result.latencyMs} ms
                 </span>
-                <span className="font-mono text-[10px] text-slate-400">
+                <span className="font-mono text-[10px] text-[#A1A1AA]">
                   {result.action} · {result.timestamp}
                 </span>
               </>
             ) : (
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-[#A1A1AA]">
                 Ready — select a JSON-RPC method above to verify the live endpoint.
               </span>
             )}
@@ -198,7 +198,7 @@ export function LiveMcpConsole(): React.ReactElement {
               onClick={() => {
                 void handleCopy()
               }}
-              className="inline-flex items-center gap-1 rounded-md border border-[#1F2F4A] bg-[#0E1729] px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-300 transition hover:text-white"
+              className="inline-flex items-center gap-1 rounded-md border border-white/[0.11] bg-[#14161B] px-2.5 py-1 font-mono text-[10px] font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]"
             >
               {copied ? (
                 <>
@@ -221,7 +221,7 @@ export function LiveMcpConsole(): React.ReactElement {
           </p>
         ) : null}
 
-        <pre className="max-h-80 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words rounded-xl border border-[#1F2F4A]/80 bg-[#070D19] p-4 font-mono text-[11.5px] leading-relaxed text-slate-200">
+        <pre className="max-h-80 overflow-y-auto overflow-x-hidden whitespace-pre-wrap break-words rounded-xl border border-white/[0.08] bg-[#090A0C] p-4 font-mono text-[11.5px] leading-relaxed text-[#D4D4D8]">
           {result
             ? result.rawJson
             : JSON.stringify(

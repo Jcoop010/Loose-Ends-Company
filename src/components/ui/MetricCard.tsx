@@ -12,13 +12,13 @@ export type BadgeTone =
   | 'obsidian'
 
 const BADGE_CLASSES: Record<BadgeTone, string> = {
-  neutral: 'bg-slate-800/90 text-slate-200 border border-slate-700',
+  neutral: 'bg-[#191C22] text-[#D4D4D8] border border-white/[0.11]',
   brand: 'pill-brand',
   emerald: 'pill-emerald',
   amber: 'pill-amber',
   rose: 'pill-rose',
   sky: 'pill-brand',
-  obsidian: 'bg-slate-900 text-white border border-slate-800',
+  obsidian: 'bg-[#0D0F13] text-[#F8FAFC] border border-white/[0.08]',
 }
 
 export function Badge({
@@ -89,23 +89,23 @@ export function MetricCard({
       <CardFilaments />
       <div className="relative z-10 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
-          <span className="min-w-0 text-xs font-semibold uppercase tracking-wider leading-snug text-slate-400">
+          <span className="min-w-0 text-xs font-semibold uppercase tracking-wider leading-snug text-[#A1A1AA]">
             {label}
           </span>
           {icon ? (
-            <span className="shrink-0 ml-1 text-slate-400" aria-hidden="true">
+            <span className="shrink-0 ml-1 text-[#A1A1AA]" aria-hidden="true">
               {icon}
             </span>
           ) : null}
         </div>
         <div className="mt-2 flex items-baseline justify-between gap-2">
-          <span className="text-3xl font-black tracking-tight text-white tabular-nums">
+          <span className="text-3xl font-black tracking-tight text-[#F8FAFC] tabular-nums">
             {value}
           </span>
           {badge ? <Badge tone={badge.tone}>{badge.text}</Badge> : null}
         </div>
         {subtitle ? (
-          <div className="mt-1.5 text-xs leading-snug text-slate-300">{subtitle}</div>
+          <div className="mt-1.5 text-xs leading-snug text-[#D4D4D8]">{subtitle}</div>
         ) : null}
       </div>
     </>
@@ -203,7 +203,7 @@ export function EmptyState({
     <div className="os-recessed-panel flex flex-col items-center justify-center border-dashed px-6 py-10 text-center">
       {icon ? (
         <div
-          className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-[#F97316]/25 bg-[#0E1A2F] text-[#FFB089]"
+          className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.11] bg-[#14161B] text-[#FDBA74]"
           aria-hidden="true"
         >
           {icon}

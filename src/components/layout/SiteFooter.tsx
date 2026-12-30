@@ -55,12 +55,12 @@ export function SiteFooter(): React.ReactElement {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#070C15]">
+    <footer className="relative border-t border-white/[0.11] bg-[#090A0C]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <BrandLogo variant="lockup" surface="dark" height={48} />
-            <p className="mt-3 max-w-sm text-xs leading-relaxed text-slate-400">
+            <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#A1A1AA]">
               Field-to-books operations OS for trades owners and bookkeeping firms. Read-only
               first, human approval before every customer write.
             </p>
@@ -81,7 +81,7 @@ export function SiteFooter(): React.ReactElement {
                   <a
                     href={link.path}
                     onClick={event => handleLink(event, link.path, navigate)}
-                    className="text-xs text-slate-400 transition hover:text-white"
+                    className="text-xs text-[#A1A1AA] transition hover:text-[#F8FAFC]"
                   >
                     {link.label}
                   </a>
@@ -107,7 +107,7 @@ export function SiteFooter(): React.ReactElement {
                   <a
                     href={link.path}
                     onClick={event => handleLink(event, link.path, navigate)}
-                    className="text-xs text-slate-400 transition hover:text-white"
+                    className="text-xs text-[#A1A1AA] transition hover:text-[#F8FAFC]"
                   >
                     {link.label}
                   </a>
@@ -118,7 +118,7 @@ export function SiteFooter(): React.ReactElement {
 
           <div className="md:col-span-3">
             <p className="tac-eyebrow">CONTACT</p>
-            <ul className="mt-2.5 space-y-2 text-xs text-slate-400">
+            <ul className="mt-2.5 space-y-2 text-xs text-[#A1A1AA]">
               <li>
                 <a
                   href="mailto:justin@looseendsos.app"
@@ -145,7 +145,7 @@ export function SiteFooter(): React.ReactElement {
                 <a
                   href="/dashboard"
                   onClick={event => handleLink(event, '/dashboard', navigate)}
-                  className="inline-flex items-center gap-1 font-semibold text-slate-300 transition hover:text-white"
+                  className="inline-flex items-center gap-1 font-semibold text-[#D4D4D8] transition hover:text-[#F8FAFC]"
                 >
                   Open the Command Center
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -155,13 +155,13 @@ export function SiteFooter(): React.ReactElement {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-4 text-[10px] leading-relaxed text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2 border-t border-white/[0.11] pt-4 text-[10px] leading-relaxed text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p>© {year} Loose Ends OS. All rights reserved.</p>
-            <span aria-hidden="true" className="text-slate-700">·</span>
+            <span aria-hidden="true" className="text-zinc-600">·</span>
             <a
               href="/.well-known/mcp"
-              className="font-medium text-slate-400 transition hover:text-[#F97316]"
+              className="font-medium text-[#D4D4D8] transition hover:text-[#F97316]"
             >
               Agent-Ready · MCP
             </a>

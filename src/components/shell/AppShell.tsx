@@ -193,7 +193,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-[#060B14] text-slate-100">
+    <div className="min-h-screen flex flex-col md:flex-row bg-[#090A0C] text-[#F8FAFC]">
       <a href="#main-workspace-content" className="skip-link">
         Skip to main content
       </a>
@@ -206,7 +206,7 @@ export function AppShell({
       {/* Desktop Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-[#F97316]/35 bg-[#070E1A]/82 backdrop-blur-xl"
+        className="relative z-10 hidden md:flex md:sticky md:top-0 md:h-screen md:overflow-y-auto md:w-64 lg:w-72 shrink-0 flex-col justify-between border-r border-white/[0.11] bg-[#090A0C]"
       >
         <span aria-hidden="true" className="os-sidebar-etch" />
         <div className="relative z-10 p-4 lg:p-5 space-y-5">
@@ -217,17 +217,17 @@ export function AppShell({
               <span className="text-sm font-bold tracking-tight text-white">Loose Ends OS</span>
             </div>
             {role ? (
-              <span className="inline-flex rounded-md border border-slate-700 bg-[#0D1B2A] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-200">
+              <span className="inline-flex rounded-md border border-white/[0.11] bg-[#14161B] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#D4D4D8]">
                 {role}
               </span>
             ) : null}
           </div>
 
           {/* Workspace Switcher */}
-          <div className="rounded-xl border border-[#F97316]/45 bg-[#0B1424]/78 p-3 backdrop-blur-xl transition hover:border-[#F97316]/80">
+          <div className="rounded-xl border border-white/[0.11] bg-[#14161B] p-3 transition hover:border-white/20 hover:bg-[#191C22]">
             <label
               htmlFor="rail-workspace-switcher"
-              className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400"
+              className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]"
             >
               <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
               Active Workspace
@@ -237,7 +237,7 @@ export function AppShell({
                 id="rail-workspace-switcher"
                 value={workspace?.id ?? ''}
                 onChange={e => void switchWorkspace(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-2 text-xs font-semibold text-white"
+                className="mt-1.5 w-full rounded-lg border border-white/[0.08] bg-[#0D0F13] px-2.5 py-2 text-xs font-semibold text-[#F8FAFC]"
               >
                 {availableWorkspaces.map(entry => (
                   <option key={entry.workspace.id} value={entry.workspace.id}>
@@ -433,7 +433,7 @@ export function AppShell({
               <span className="truncate">Operations OS</span>
             </button>
 
-            <div className="pt-2 mt-2 border-t border-slate-800/80 space-y-1">
+            <div className="pt-2 mt-2 border-t border-white/[0.08] space-y-1">
               {modules.projects ? (
                 <button
                   type="button"
@@ -487,16 +487,16 @@ export function AppShell({
         </div>
 
         {/* Account Footer & Synchronous Sign Out */}
-        <div className="relative z-10 border-t border-[#F97316]/20 p-4">
-          <div className="space-y-3 rounded-xl border border-[#F97316]/45 bg-[#0B1424]/78 p-3 backdrop-blur-xl transition hover:border-[#F97316]/80">
+        <div className="relative z-10 border-t border-white/[0.11] p-4">
+          <div className="space-y-3 rounded-xl border border-white/[0.11] bg-[#14161B] p-3 transition hover:border-white/20">
             <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-slate-200">{user?.email}</p>
-              <p className="text-[11px] text-slate-400">Zero browser storage cache</p>
+              <p className="truncate text-xs font-medium text-[#D4D4D8]">{user?.email}</p>
+              <p className="text-[11px] text-[#A1A1AA]">Zero browser storage cache</p>
             </div>
             <button
               type="button"
               onClick={() => void handleSignOut()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#F97316]/45 bg-[#08101E]/72 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-[#F97316]/80 hover:text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/[0.11] bg-[#0D0F13] px-3 py-2 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               Sign Out
@@ -507,13 +507,13 @@ export function AppShell({
 
       {/* Main Content Area */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
-        {/* Ambient orange / steel glow behind the executive header */}
+        {/* Ambient subtle burnt-orange glow behind the executive header */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(249,115,22,0.12),rgba(56,139,189,0.07)_45%,transparent_80%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(234,88,12,0.09),rgba(255,255,255,0.02)_45%,transparent_80%)]"
         />
         {/* Sticky Executive Top Header */}
-        <header className="sticky top-0 z-30 border-b border-white/10 bg-[#060B14]/85 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-white/[0.11] bg-[#090A0C]/92 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">
               <span className="md:hidden shrink-0">
@@ -538,21 +538,21 @@ export function AppShell({
             </div>
 
             <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
-              <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-[#F97316]/30 bg-[#0E1A2F]/95 px-2 py-1.5">
-                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#FF7849]" aria-hidden="true" />
+              <div className="hidden sm:flex items-center gap-1.5 rounded-xl border border-white/[0.11] bg-[#14161B] px-2 py-1.5">
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#F97316]" aria-hidden="true" />
                 <select
                   id="header-entity-switcher"
                   aria-label="Multi-Entity Switcher"
                   value={activeEntityId}
                   onChange={e => switchEntity(e.target.value)}
                   style={{ colorScheme: 'dark' }}
-                  className="max-w-[150px] truncate rounded-md bg-[#0e1726] pr-1 text-xs font-semibold text-slate-100 focus:outline-none"
+                  className="max-w-[150px] truncate rounded-md bg-[#0D0F13] pr-1 text-xs font-semibold text-[#F8FAFC] focus:outline-none"
                 >
-                  <option value="consolidated" className="bg-[#0e1726] text-slate-100">
+                  <option value="consolidated" className="bg-[#14161B] text-[#F8FAFC]">
                     Consolidated View
                   </option>
                   {entities.map(ent => (
-                    <option key={ent.id} value={ent.id} className="bg-[#0e1726] text-slate-100">
+                    <option key={ent.id} value={ent.id} className="bg-[#14161B] text-[#F8FAFC]">
                       {ent.legal_name}
                       {ent.ein_last4 ? ` (···${ent.ein_last4})` : ' (EIN Unverified)'}
                     </option>
@@ -566,7 +566,7 @@ export function AppShell({
                       setEntityModalOpen(true)
                     }}
                     aria-label="Add legal entity"
-                    className="ml-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-700 bg-[#131f33] px-1.5 py-0.5 text-[11px] font-semibold text-[#FF9F7A] hover:border-[#FF7849]/50"
+                    className="ml-0.5 inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/[0.11] bg-[#0D0F13] px-1.5 py-0.5 text-[11px] font-semibold text-[#FDBA74] hover:border-[#F97316]/60 hover:bg-[#191C22]"
                   >
                     <Plus className="h-3 w-3" aria-hidden="true" />
                     Entity
@@ -586,7 +586,7 @@ export function AppShell({
                 type="button"
                 onClick={() => void handleSignOut()}
                 aria-label="Sign out"
-                className="md:hidden touch-target inline-flex shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 p-2.5 text-slate-200 hover:bg-slate-800"
+                className="md:hidden touch-target inline-flex shrink-0 items-center justify-center rounded-xl border border-white/[0.11] bg-[#14161B] p-2.5 text-[#D4D4D8] hover:bg-[#191C22]"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -595,15 +595,15 @@ export function AppShell({
         </header>
 
         {modules.inventory || modules.bookkeeping || modules.vault ? (
-          <div className="md:hidden border-b border-slate-800 bg-[#0e1726] px-4 py-2 flex flex-wrap gap-2">
+          <div className="md:hidden border-b border-white/[0.11] bg-[#0D0F13] px-4 py-2 flex flex-wrap gap-2">
             {modules.inventory ? (
               <button
                 type="button"
                 onClick={() => navigateSection('inventory')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                   section === 'inventory'
-                    ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
-                    : 'border-slate-700 bg-slate-900 text-slate-300'
+                    ? 'border-[#F97316]/50 bg-[#EA580C]/15 text-[#FDBA74]'
+                    : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8]'
                 }`}
               >
                 <Boxes className="h-3.5 w-3.5" aria-hidden="true" />
@@ -616,8 +616,8 @@ export function AppShell({
                 onClick={() => navigateSection('bookkeeping')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                   section === 'bookkeeping'
-                    ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
-                    : 'border-slate-700 bg-slate-900 text-slate-300'
+                    ? 'border-[#F97316]/50 bg-[#EA580C]/15 text-[#FDBA74]'
+                    : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8]'
                 }`}
               >
                 <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -631,8 +631,8 @@ export function AppShell({
                   onClick={() => navigateSection('vault')}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                     section === 'vault'
-                      ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
-                      : 'border-slate-700 bg-slate-900 text-slate-300'
+                      ? 'border-[#F97316]/50 bg-[#EA580C]/15 text-[#FDBA74]'
+                      : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8]'
                   }`}
                 >
                   <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -643,8 +643,8 @@ export function AppShell({
                   onClick={() => navigateSection('sops')}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                     section === 'sops'
-                      ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
-                      : 'border-slate-700 bg-slate-900 text-slate-300'
+                      ? 'border-[#F97316]/50 bg-[#EA580C]/15 text-[#FDBA74]'
+                      : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8]'
                   }`}
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -657,8 +657,8 @@ export function AppShell({
               onClick={() => navigateSection('shadow')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border transition ${
                 section === 'shadow'
-                  ? 'border-[#FF7849]/40 bg-[rgba(242, 84, 27,0.16)] text-[#FF9F7A]'
-                  : 'border-slate-700 bg-slate-900 text-slate-300'
+                  ? 'border-[#F97316]/50 bg-[#EA580C]/15 text-[#FDBA74]'
+                  : 'border-white/[0.11] bg-[#14161B] text-[#D4D4D8]'
               }`}
             >
               <Radar className="h-3.5 w-3.5" aria-hidden="true" />
@@ -690,7 +690,7 @@ export function AppShell({
       {/* Mobile 5-Tab Bottom Navigation Bar (44x44px minimum tap targets) */}
       <nav
         aria-label="Mobile workspace navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800 bg-[#0D1B2A]/98 backdrop-blur-xs md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.11] bg-[#090A0C]/98 backdrop-blur-xs md:hidden"
       >
         <div className="grid grid-cols-5">
           {WORKSPACE_NAV_ITEMS.map(item => {
@@ -745,20 +745,20 @@ export function AppShell({
               value={newEntityName}
               onChange={e => setNewEntityName(e.target.value)}
               placeholder="e.g., Mid-Ohio Mechanical LLC"
-              className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 text-sm text-white placeholder:text-slate-500"
+              className="w-full rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="new-entity-type" className="block text-xs font-semibold text-slate-200">
+              <label htmlFor="new-entity-type" className="block text-xs font-semibold text-[#D4D4D8]">
                 Entity Structure
               </label>
               <select
                 id="new-entity-type"
                 value={newEntityType}
                 onChange={e => setNewEntityType(e.target.value as WorkspaceEntityType)}
-                className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 text-sm text-white"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-2 text-sm text-[#F8FAFC]"
               >
                 <option value="llc">LLC</option>
                 <option value="scorp">S-Corp</option>
@@ -768,7 +768,7 @@ export function AppShell({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="new-entity-ein-last4" className="block text-xs font-semibold text-slate-200">
+              <label htmlFor="new-entity-ein-last4" className="block text-xs font-semibold text-[#D4D4D8]">
                 EIN Last 4 Digits (Optional)
               </label>
               <input
@@ -779,7 +779,7 @@ export function AppShell({
                 value={newEntityEin}
                 onChange={e => setNewEntityEin(e.target.value.replace(/\D/g, '').slice(0, 4))}
                 placeholder="Blank until verified"
-                className="w-full rounded-xl border border-slate-700 bg-[#0D1B2A] px-3 py-2 font-mono text-sm text-white placeholder:text-slate-500"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#0D0F13] px-3 py-2 font-mono text-sm text-[#F8FAFC] placeholder:text-[#A1A1AA]"
               />
             </div>
           </div>

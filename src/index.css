@@ -27,35 +27,35 @@
   --brand-surface-light: #FFFFFF;
   --brand-border-light: #E2E8F0;
   --brand-dark-text: #FFFFFF;
-  /* Refined navy surface system — one family from Midnight Navy + Slate tints */
-  --surface-canvas: #0D1B2A;
-  --surface-card: #152536;
-  --surface-subtle: #1A2E42;
-  --surface-raised: #1E354C;
-  --surface-rail: #0D1B2A;
-  --surface-rail-elevated: #15283D;
-  --border-hairline: rgba(226, 232, 240, 0.10);
-  --border-strong: rgba(226, 232, 240, 0.18);
-  --ink-primary: #FFFFFF;
-  --ink-secondary: #C9D4E0;
-  --ink-muted: #A8B6C5;
-  --accent-primary: #F2541B;
-  --accent-hover: #D9430E;
-  --accent-active: #B8360A;
-  --accent-highlight: #FF7849;
-  --accent-soft-bg: rgba(242, 84, 27, 0.12);
-  --accent-soft-border: rgba(242, 84, 27, 0.32);
-  --accent-soft-ink: #FFB089;
-  --accent-dark-bg: rgba(242, 84, 27, 0.12);
-  --accent-dark-border: rgba(242, 84, 27, 0.32);
-  --accent-dark-ink: #FFB089;
-  --focus-ring: #F2541B;
+  /* Layered neutral carbon/graphite surface system — zero blue-on-blue soup */
+  --surface-canvas: #090A0C;
+  --surface-card: #14161B;
+  --surface-subtle: #0D0F13;
+  --surface-raised: #191C22;
+  --surface-rail: #090A0C;
+  --surface-rail-elevated: #14161B;
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.20);
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #D4D4D8;
+  --ink-muted: #A1A1AA;
+  --accent-primary: #EA580C;
+  --accent-hover: #F97316;
+  --accent-active: #C2410C;
+  --accent-highlight: #FB923C;
+  --accent-soft-bg: rgba(234, 88, 12, 0.14);
+  --accent-soft-border: rgba(249, 115, 22, 0.36);
+  --accent-soft-ink: #FDBA74;
+  --accent-dark-bg: rgba(234, 88, 12, 0.14);
+  --accent-dark-border: rgba(249, 115, 22, 0.36);
+  --accent-dark-ink: #FDBA74;
+  --focus-ring: #F97316;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --shadow-xs: 0 1px 0 rgba(226, 232, 240, 0.04);
-  --shadow-card: 0 1px 0 rgba(226, 232, 240, 0.04), 0 8px 24px rgba(8, 16, 26, 0.28);
+  --shadow-xs: 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 32px rgba(0, 0, 0, 0.45);
   --page-max: 1200px;
   --status-amber-bg: rgba(245, 158, 11, 0.14);
   --status-amber-ink: #fcd34d;
@@ -158,22 +158,23 @@
     text-wrap: balance;
   }
 
-  /* Cockpit glass: every workspace surface carries the Convergence tint. */
+  /* Elevated neutral graphite surface with subtle burnt-orange specular sheen. */
   .exec-surface {
-    background-color: rgba(11, 20, 36, 0.78);
+    background-color: #14161B;
     background-image:
       radial-gradient(
         240px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(249, 115, 22, 0.1),
+        rgba(249, 115, 22, 0.09),
         transparent 65%
-      ),
-      radial-gradient(120% 90% at 100% 0%, rgba(249, 115, 22, 0.1), transparent 44%),
-      radial-gradient(90% 70% at 0% 100%, rgba(249, 115, 22, 0.07), transparent 46%);
-    border: 1px solid rgba(249, 115, 22, 0.5);
+      );
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card), 0 0 20px rgba(249, 115, 22, 0.06);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-card);
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .exec-surface:hover {
+    border-color: rgba(255, 255, 255, 0.20);
   }
 
   .exec-rail {
@@ -304,8 +305,8 @@
   }
 
   select option {
-    background-color: #0f172a;
-    color: #f8fafc;
+    background-color: #14161B;
+    color: #F8FAFC;
   }
 
   .pill-brand {
@@ -424,7 +425,7 @@
 
   .bg-white\/95,
   .bg-white\/98 {
-    background-color: rgba(13, 27, 42, 0.94);
+    background-color: rgba(9, 10, 12, 0.94);
   }
 
   .bg-slate-50 {
@@ -435,7 +436,7 @@
   .bg-slate-50\/70,
   .bg-slate-50\/80,
   .bg-slate-50\/90 {
-    background-color: rgba(26, 46, 66, 0.88);
+    background-color: rgba(13, 15, 19, 0.92);
   }
 
   .bg-slate-100 {
@@ -444,7 +445,7 @@
 
   .bg-slate-100\/70,
   .bg-slate-100\/80 {
-    background-color: rgba(30, 53, 76, 0.86);
+    background-color: rgba(25, 28, 34, 0.92);
   }
 
   .bg-slate-200,
@@ -672,51 +673,56 @@
 
   .le-hero-glow {
     background:
-      radial-gradient(60% 50% at 50% 0%, rgba(30, 53, 76, 0.9) 0%, rgba(13, 27, 42, 0) 70%),
-      #0D1B2A;
+      radial-gradient(60% 50% at 50% 0%, rgba(234, 88, 12, 0.14) 0%, rgba(9, 10, 12, 0) 70%),
+      #090A0C;
   }
 
   .le-product-frame {
-    border: 1px solid rgba(226, 232, 240, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     border-radius: 18px;
-    background: #101F30;
-    box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(13, 27, 42, 0.6);
+    background: #14161B;
+    box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04);
   }
 }
 
 /* Launch-film captions sit above the unmute pill and the end-card CTA. */
 .launch-film-video::cue {
-  background-color: rgba(7, 13, 23, 0.78);
+  background-color: rgba(9, 10, 12, 0.85);
   color: #fefefe;
 }
 
 /* ---------------------------------------------------------------------------
  * Tactical studio system
- * Deep obsidian canvas, machined slate panels, signal orange, telemetry
- * emerald/amber. Used by the homepage, /check, and the trust routes.
+ * True carbon obsidian canvas, neutral matte graphite panels, signal orange,
+ * telemetry emerald/amber.
  * ------------------------------------------------------------------------- */
 @layer components {
   .tac-canvas {
-    background-color: #090E1A;
-    color: #E7EDF5;
+    background-color: #090A0C;
+    color: #F8FAFC;
   }
 
   .tac-panel {
     position: relative;
     border-radius: 14px;
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    background:
-      linear-gradient(180deg, rgba(21, 32, 50, 0.94) 0%, rgba(16, 24, 41, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #14161B;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
       0 24px 60px -38px rgba(0, 0, 0, 0.9);
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .tac-panel:hover {
+    background: #191C22;
+    border-color: rgba(255, 255, 255, 0.20);
   }
 
   .tac-panel-flat {
     border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    background: rgba(16, 24, 41, 0.72);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0D0F13;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   .tac-spotlight {
@@ -756,7 +762,7 @@
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #93A4B8;
+    color: #A1A1AA;
   }
 
   .tac-eyebrow-lg {
@@ -792,7 +798,7 @@
   }
 
   .tac-hairline {
-    border-color: rgba(148, 163, 184, 0.16);
+    border-color: rgba(255, 255, 255, 0.11);
   }
 
   .tac-chip {
@@ -800,15 +806,15 @@
     align-items: center;
     gap: 0.35rem;
     border-radius: 999px;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #0D0F13;
     padding: 0.2rem 0.55rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #C7D2E0;
+    color: #D4D4D8;
     white-space: nowrap;
   }
 
@@ -844,19 +850,19 @@
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: #93A4B8;
+    color: #A1A1AA;
     transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   }
 
   .tac-tab:hover {
-    color: #E7EDF5;
-    background: rgba(148, 163, 184, 0.08);
+    color: #F8FAFC;
+    background: rgba(255, 255, 255, 0.06);
   }
 
   .tac-tab[aria-selected='true'] {
-    color: #FFB089;
-    background: rgba(249, 115, 22, 0.13);
-    border-color: rgba(249, 115, 22, 0.32);
+    color: #FDBA74;
+    background: rgba(234, 88, 12, 0.14);
+    border-color: rgba(249, 115, 22, 0.38);
   }
 
   .tac-slider {
@@ -872,7 +878,7 @@
   .tac-slider::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #F97316 var(--tac-fill, 50%), rgba(148, 163, 184, 0.22) var(--tac-fill, 50%));
+    background: linear-gradient(90deg, #F97316 var(--tac-fill, 50%), rgba(255, 255, 255, 0.16) var(--tac-fill, 50%));
   }
 
   .tac-slider::-webkit-slider-thumb {
@@ -882,15 +888,15 @@
     height: 18px;
     width: 18px;
     border-radius: 999px;
-    border: 2px solid #FFB089;
-    background: #0B1220;
+    border: 2px solid #FDBA74;
+    background: #0D0F13;
     box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.16);
   }
 
   .tac-slider::-moz-range-track {
     height: 4px;
     border-radius: 999px;
-    background: rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.16);
   }
 
   .tac-slider::-moz-range-progress {
@@ -903,35 +909,34 @@
     height: 16px;
     width: 16px;
     border-radius: 999px;
-    border: 2px solid #FFB089;
-    background: #0B1220;
+    border: 2px solid #FDBA74;
+    background: #0D0F13;
   }
 }
 
 
 /* ---------------------------------------------------------------------------
- * Workspace cockpit glass: frosted navy cards with woven Convergence
- * filaments and a pointer-tracked specular sheen.
+ * Workspace cockpit surfaces: neutral matte graphite cards with crisp white
+ * hairline rims and subtle burnt-orange pointer sheen.
  * ------------------------------------------------------------------------- */
 @layer components {
   .os-cockpit-card {
     position: relative;
     overflow: hidden;
     border-radius: 14px;
-    border: 1px solid rgba(249, 115, 22, 0.55);
-    background-color: rgba(11, 20, 36, 0.78);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 0 20px rgba(249, 115, 22, 0.06);
-    transition: border-color 200ms ease, box-shadow 200ms ease;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background-color: #14161B;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
   }
 
   .os-cockpit-card:hover {
-    border-color: #f97316;
-    box-shadow: 0 0 26px rgba(249, 115, 22, 0.14);
+    background-color: #191C22;
+    border-color: rgba(255, 255, 255, 0.20);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   }
 
-  /* Cursor-tracked warm specular sheen inside the glass. */
+  /* Cursor-tracked warm specular sheen inside the card. */
   .os-cockpit-card::before {
     content: '';
     position: absolute;
@@ -940,7 +945,7 @@
     pointer-events: none;
     background: radial-gradient(
       240px circle at var(--mx, 50%) var(--my, 0%),
-      rgba(249, 115, 22, 0.16),
+      rgba(249, 115, 22, 0.12),
       transparent 66%
     );
     opacity: 0;
@@ -951,25 +956,23 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.14;
+    opacity: 0.12;
     background:
-      linear-gradient(200deg, rgba(249, 115, 22, 0.35), transparent 38%),
-      linear-gradient(20deg, rgba(249, 115, 22, 0.25), transparent 34%);
+      linear-gradient(200deg, rgba(249, 115, 22, 0.28), transparent 36%),
+      linear-gradient(20deg, rgba(255, 255, 255, 0.08), transparent 30%);
   }
 
-  /* Recessed glass for nested panels and empty states inside cockpit cards. */
+  /* Recessed graphite wells for nested panels and empty states inside cards. */
   .os-recessed-panel {
     position: relative;
     border-radius: 12px;
-    border: 1px solid rgba(249, 115, 22, 0.25);
-    background:
-      radial-gradient(120% 100% at 100% 0%, rgba(249, 115, 22, 0.07), transparent 46%),
-      rgba(8, 16, 30, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #0D0F13;
     transition: border-color 200ms ease;
   }
 
   .os-recessed-panel:hover {
-    border-color: rgba(249, 115, 22, 0.5);
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
   /* Filament etching forged into the frosted left rail. */
@@ -1014,22 +1017,23 @@
     opacity: 0.12;
   }
 
-  /* One-accent discipline: quiet cards keep an obsidian glass hairline. */
+  /* One-accent discipline: quiet cards keep a subtle neutral graphite hairline. */
   .os-cockpit-card--quiet {
-    border-color: rgba(255, 255, 255, 0.06);
-    background-color: rgba(11, 21, 38, 0.9);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+    background-color: #14161B;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   .os-cockpit-card--quiet:hover {
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: #191C22;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   .os-cockpit-card--quiet::before {
     background: radial-gradient(
       240px circle at var(--mx, 50%) var(--my, 0%),
-      rgba(148, 163, 184, 0.08),
+      rgba(255, 255, 255, 0.06),
       transparent 65%
     );
   }
@@ -1317,15 +1321,15 @@
     transform: translateX(-50%);
     border-radius: 999px;
     background:
-      radial-gradient(45% 55% at 28% 58%, rgba(56, 139, 189, 0.22), transparent 72%),
-      radial-gradient(52% 62% at 72% 44%, rgba(249, 115, 22, 0.3), transparent 74%),
+      radial-gradient(45% 55% at 28% 58%, rgba(255, 255, 255, 0.05), transparent 72%),
+      radial-gradient(52% 62% at 72% 44%, rgba(249, 115, 22, 0.28), transparent 74%),
       linear-gradient(
         180deg,
         rgba(249, 115, 22, 0) 0%,
-        rgba(249, 115, 22, 0.3) 26%,
-        rgba(251, 146, 60, 0.2) 52%,
-        rgba(56, 139, 189, 0.16) 76%,
-        rgba(15, 23, 42, 0) 100%
+        rgba(249, 115, 22, 0.26) 26%,
+        rgba(251, 146, 60, 0.16) 52%,
+        rgba(255, 255, 255, 0.04) 76%,
+        rgba(9, 10, 12, 0) 100%
       );
     filter: blur(26px);
     opacity: 0.9;

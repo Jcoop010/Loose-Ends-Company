@@ -18,9 +18,9 @@ const AUTONOMY_OPTIONS: ReadonlyArray<{ id: AutonomyMode; label: string }> = [
 ]
 
 const SOURCE_STATUS_CLASSES: Record<'read-only' | 'connected' | 'ready', string> = {
-  'read-only': 'border-[#38BDF8]/35 bg-[#38BDF8]/10 text-[#7DD3FC]',
+  'read-only': 'border-amber-400/35 bg-amber-500/10 text-amber-300',
   connected: 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300',
-  ready: 'border-slate-400/25 bg-slate-500/10 text-slate-300',
+  ready: 'border-white/[0.11] bg-[#0D0F13] text-[#D4D4D8]',
 }
 
 export function CashRecoveryGauge({
@@ -46,13 +46,13 @@ export function CashRecoveryGauge({
       {/* Radial Monthly Cash Gauge */}
       <section
         aria-label={kpis.cashPeriodLabel}
-        className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/90 p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
+        className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)]"
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7DD3FC]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
             {kpis.cashPeriodLabel}
           </p>
-          <span className="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#7DD3FC] tabular-nums">
+          <span className="rounded-full border border-[#F97316]/35 bg-[#EA580C]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#FDBA74] tabular-nums">
             {rawPct}%
           </span>
         </div>
@@ -68,7 +68,7 @@ export function CashRecoveryGauge({
               <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#EA580C" />
                 <stop offset="55%" stopColor="#F97316" />
-                <stop offset="100%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#FB923C" />
               </linearGradient>
             </defs>
             <circle
@@ -76,7 +76,7 @@ export function CashRecoveryGauge({
               cy="110"
               r={radius}
               fill="none"
-              stroke="rgba(148,163,184,0.16)"
+              stroke="rgba(255,255,255,0.10)"
               strokeWidth="15"
             />
             <circle
@@ -94,16 +94,16 @@ export function CashRecoveryGauge({
           </svg>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-3 text-center">
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA]">
               Collected
             </span>
             <span
               data-testid="gauge-cash-value"
-              className="mt-1 text-[26px] font-bold leading-none tracking-tight text-white tabular-nums"
+              className="mt-1 text-[26px] font-bold leading-none tracking-tight text-[#F8FAFC] tabular-nums"
             >
               {formatCurrency(liveCashUsd)}
             </span>
-            <span className="mt-1.5 text-[12px] font-medium text-slate-400 tabular-nums">
+            <span className="mt-1.5 text-[12px] font-medium text-[#A1A1AA] tabular-nums">
               / {formatCurrency(targetUsd)} goal
             </span>
             {approvedDeltaUsd > 0 ? (
@@ -115,23 +115,23 @@ export function CashRecoveryGauge({
         </div>
 
         {/* Recovered This Week Counter */}
-        <div className="mt-3 rounded-xl border border-emerald-400/25 bg-[#08101E]/85 p-3.5">
+        <div className="mt-3 rounded-xl border border-emerald-500/30 bg-[#0D0F13] p-3.5">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[12px] font-semibold text-emerald-300">
               <TrendingUp className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               Recovered This Week
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A1A1AA]">
               Live
             </span>
           </div>
           <p
             data-testid="recovered-week-value"
-            className="mt-1.5 text-[24px] font-bold tracking-tight text-white tabular-nums"
+            className="mt-1.5 text-[24px] font-bold tracking-tight text-[#F8FAFC] tabular-nums"
           >
             {formatCurrency(liveRecoveredUsd)}
           </p>
-          <p className="mt-1 text-[12px] leading-snug text-slate-400">
+          <p className="mt-1 text-[12px] leading-snug text-[#A1A1AA]">
             At-risk still open:{' '}
             <span className="font-semibold text-[#FDBA74] tabular-nums">
               {formatCurrency(Math.max(0, kpis.atRiskLeakUsd - approvedDeltaUsd))}
@@ -143,10 +143,10 @@ export function CashRecoveryGauge({
       {/* Autonomy Dial */}
       <section
         aria-label="Autonomy mode dial"
-        className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/90 p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
+        className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)]"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-[13px] font-semibold text-white">
+          <h2 className="flex items-center gap-2 text-[13px] font-semibold text-[#F8FAFC]">
             <Sliders className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
             Autonomy Dial
           </h2>
@@ -158,7 +158,7 @@ export function CashRecoveryGauge({
         <div
           role="radiogroup"
           aria-label="Choose workflow autonomy level"
-          className="mt-3 grid grid-cols-1 gap-1.5 rounded-xl border border-slate-400/15 bg-[#08101E] p-1"
+          className="mt-3 grid grid-cols-1 gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D0F13] p-1"
         >
           {AUTONOMY_OPTIONS.map((option) => {
             const selected = autonomyMode === option.id
@@ -172,14 +172,14 @@ export function CashRecoveryGauge({
                 className={`flex min-h-[38px] w-full items-center justify-between rounded-lg px-3 text-left text-[12px] font-semibold transition-colors ${
                   selected
                     ? 'bg-[#EA580C] text-white shadow-[0_4px_14px_rgba(234,88,12,0.35)]'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                    : 'text-[#D4D4D8] hover:bg-[#191C22] hover:text-[#F8FAFC]'
                 }`}
               >
                 <span>{option.label}</span>
                 <span
                   aria-hidden="true"
                   className={`h-2 w-2 rounded-full ${
-                    selected ? 'bg-white' : 'bg-slate-600'
+                    selected ? 'bg-white' : 'bg-zinc-600'
                   }`}
                 />
               </button>
@@ -187,7 +187,7 @@ export function CashRecoveryGauge({
           })}
         </div>
 
-        <p className="mt-3 text-[13px] leading-relaxed text-slate-300">
+        <p className="mt-3 text-[13px] leading-relaxed text-[#D4D4D8]">
           {config.autonomyNotes[autonomyMode]}
         </p>
       </section>
@@ -195,11 +195,11 @@ export function CashRecoveryGauge({
       {/* Read-Only Data Sources */}
       <section
         aria-label="Connected data sources"
-        className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/90 p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md"
+        className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-5 shadow-[0_18px_48px_-28px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.05)]"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-[13px] font-semibold text-white">
-            <Database className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+          <h2 className="flex items-center gap-2 text-[13px] font-semibold text-[#F8FAFC]">
+            <Database className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
             Data Sources
           </h2>
           <Lock className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
@@ -218,8 +218,8 @@ export function CashRecoveryGauge({
                   source.status === 'connected'
                     ? 'bg-emerald-400'
                     : source.status === 'read-only'
-                      ? 'bg-[#38BDF8]'
-                      : 'bg-slate-400'
+                      ? 'bg-amber-400'
+                      : 'bg-zinc-400'
                 }`}
               />
               {source.label}
@@ -227,7 +227,7 @@ export function CashRecoveryGauge({
           ))}
         </div>
 
-        <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-slate-400">
+        <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-[#A1A1AA]">
           <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
           <span>Zero accounting passwords · Read-only CSV start · Drop-in adapter contract.</span>
         </p>

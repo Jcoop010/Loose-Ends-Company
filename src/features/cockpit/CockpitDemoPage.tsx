@@ -258,12 +258,12 @@ export function CockpitDemoPage(): React.ReactElement {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#08101E] text-[#F8FAFC]">
+    <div className="min-h-screen overflow-x-clip bg-[#090A0C] text-[#F8FAFC]">
       <a href="#cockpit-main" className="skip-link">
         Skip to cockpit workspace
       </a>
 
-      {/* Ambient obsidian radial glow */}
+      {/* Ambient subtle neutral + burnt-orange glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden"
@@ -272,13 +272,13 @@ export function CockpitDemoPage(): React.ReactElement {
           className="absolute -top-40 left-1/2 h-[420px] w-[960px] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
           style={{
             background:
-              'radial-gradient(circle, rgba(56,189,248,0.35) 0%, rgba(234,88,12,0.22) 50%, rgba(8,16,30,0) 75%)',
+              'radial-gradient(circle, rgba(234,88,12,0.28) 0%, rgba(255,255,255,0.04) 48%, rgba(9,10,12,0) 75%)',
           }}
         />
       </div>
 
       {/* Top Command Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-400/20 bg-[#08101E]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/[0.11] bg-[#090A0C]/95 backdrop-blur-md">
         <div className="mx-auto max-w-[1440px] px-4 py-2.5 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Brand + Title */}
@@ -298,11 +298,11 @@ export function CockpitDemoPage(): React.ReactElement {
                 </span>
               </button>
 
-              <div className="min-w-0 border-l border-slate-400/20 pl-3">
-                <p className="truncate font-mono text-[11px] font-bold tracking-[0.1em] text-white">
+              <div className="min-w-0 border-l border-white/[0.11] pl-3">
+                <p className="truncate font-mono text-[11px] font-bold tracking-[0.1em] text-[#F8FAFC]">
                   LOOSE ENDS OS · COCKPIT DEMO
                 </p>
-                <p className="font-mono text-[11px] font-medium text-[#7DD3FC]">
+                <p className="font-mono text-[11px] font-medium text-[#F97316]">
                   INTERACTIVE SAMPLE DATA
                 </p>
               </div>
@@ -328,11 +328,11 @@ export function CockpitDemoPage(): React.ReactElement {
           </div>
 
           {/* Adapter Segmented Toggle + Mobile Badges */}
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-400/15 pt-2.5">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.08] pt-2.5">
             <div
               role="group"
               aria-label="Switch sample cockpit adapter"
-              className="grid w-full grid-cols-2 gap-1 rounded-xl border border-slate-400/20 bg-[#0F1A2E] p-1 sm:inline-flex sm:w-auto"
+              className="grid w-full grid-cols-2 gap-1 rounded-xl border border-white/[0.11] bg-[#0D0F13] p-1 sm:inline-flex sm:w-auto"
             >
               {ADAPTER_ORDER.map((id) => {
                 const candidate = COCKPIT_ADAPTERS[id]
@@ -346,7 +346,7 @@ export function CockpitDemoPage(): React.ReactElement {
                     className={`min-h-[36px] rounded-lg px-3.5 text-[12px] font-semibold transition sm:text-[13px] ${
                       active
                         ? 'bg-[#EA580C] text-white shadow-[0_4px_12px_rgba(234,88,12,0.35)]'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                        : 'text-[#D4D4D8] hover:bg-[#191C22] hover:text-[#F8FAFC]'
                     }`}
                   >
                     {candidate.config.toggleLabel}
@@ -364,8 +364,8 @@ export function CockpitDemoPage(): React.ReactElement {
               </span>
             </div>
 
-            <p className="hidden text-[12px] text-slate-400 lg:block">
-              <span className="font-semibold text-white">{adapter.config.workspaceName}</span> ·{' '}
+            <p className="hidden text-[12px] text-[#A1A1AA] lg:block">
+              <span className="font-semibold text-[#F8FAFC]">{adapter.config.workspaceName}</span> ·{' '}
               {adapter.config.subtitle}
             </p>
           </div>
@@ -375,17 +375,17 @@ export function CockpitDemoPage(): React.ReactElement {
       {/* Main Content */}
       <main id="cockpit-main" className="relative mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
         {/* Compact Workspace Header & Live Feedback */}
-        <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/75 px-4 py-3.5 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-white/[0.11] bg-[#14161B] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[19px] font-bold tracking-tight text-white sm:text-[22px]">
+              <h1 className="text-[19px] font-bold tracking-tight text-[#F8FAFC] sm:text-[22px]">
                 {adapter.config.workspaceName}
               </h1>
-              <span className="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#7DD3FC]">
+              <span className="rounded-full border border-white/[0.11] bg-[#0D0F13] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#D4D4D8]">
                 {adapter.config.industryBadge}
               </span>
             </div>
-            <p className="mt-1 text-[13px] text-slate-300">
+            <p className="mt-1 text-[13px] text-[#D4D4D8]">
               Decoupled adapter preview · Zero signup · Toggle adapters above or run 1-Tap Approve
               and 1-Click Undo live.
             </p>
@@ -437,7 +437,7 @@ export function CockpitDemoPage(): React.ReactElement {
                   <h2 className="text-[16px] font-bold tracking-tight text-white">
                     1-Tap Approve Queue ({adapter.pendingActions.length})
                   </h2>
-                  <p className="text-[12px] text-slate-400">
+                  <p className="text-[12px] text-[#A1A1AA]">
                     Each action carries a unique idempotency key and clean 1-Click Undo reversal.
                   </p>
                 </div>
@@ -477,32 +477,32 @@ export function CockpitDemoPage(): React.ReactElement {
           aria-label="Architecture and engagement guardrails"
           className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3"
         >
-          <div className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/85 p-4">
-            <p className="flex items-center gap-2 text-[13px] font-semibold text-white">
-              <Users className="h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+          <div className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-4 transition hover:border-white/20 hover:bg-[#191C22]">
+            <p className="flex items-center gap-2 text-[13px] font-semibold text-[#F8FAFC]">
+              <Users className="h-4 w-4 shrink-0 text-[#F97316]" aria-hidden="true" />
               Zero Per-Seat Fees
             </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#D4D4D8]">
               Add your dispatchers, bookkeepers, and field leads without per-user seat charges.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/85 p-4">
-            <p className="flex items-center gap-2 text-[13px] font-semibold text-white">
+          <div className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-4 transition hover:border-white/20 hover:bg-[#191C22]">
+            <p className="flex items-center gap-2 text-[13px] font-semibold text-[#F8FAFC]">
               <Database className="h-4 w-4 shrink-0 text-[#F97316]" aria-hidden="true" />
               Read-Only CSV Start
             </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#D4D4D8]">
               Zero accounting passwords required—and no uncertified ServiceTitan connector promises.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-400/20 bg-[#0F1A2E]/85 p-4">
-            <p className="flex items-center gap-2 text-[13px] font-semibold text-white">
+          <div className="rounded-2xl border border-white/[0.11] bg-[#14161B] p-4 transition hover:border-white/20 hover:bg-[#191C22]">
+            <p className="flex items-center gap-2 text-[13px] font-semibold text-[#F8FAFC]">
               <Layers className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               Paid Discovery First
             </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[#D4D4D8]">
               Every build swaps real CSV, Stripe, Sheets, or webhook adapters in after inspecting
               your real data.
             </p>
@@ -513,7 +513,7 @@ export function CockpitDemoPage(): React.ReactElement {
         <section
           id="cockpit-pricing"
           aria-labelledby="cockpit-pricing-heading"
-          className="mt-10 scroll-mt-24 rounded-3xl border border-slate-400/20 bg-[#0F1A2E]/90 p-5 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.95)] sm:p-8"
+          className="mt-10 scroll-mt-24 rounded-3xl border border-white/[0.11] bg-[#14161B] p-5 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.85)] sm:p-8"
         >
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
@@ -522,11 +522,11 @@ export function CockpitDemoPage(): React.ReactElement {
               </p>
               <h2
                 id="cockpit-pricing-heading"
-                className="mt-1.5 text-[24px] font-bold tracking-tight text-white sm:text-[30px]"
+                className="mt-1.5 text-[24px] font-bold tracking-tight text-[#F8FAFC] sm:text-[30px]"
               >
                 Start with Paid Discovery. Ship a Fixed V1.
               </h2>
-              <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-slate-300">
+              <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-[#D4D4D8]">
                 Real operations data comes before any fixed milestone quote. Your sample cockpit
                 runs on the exact decoupled adapter contract used in client builds.
               </p>
@@ -541,24 +541,28 @@ export function CockpitDemoPage(): React.ReactElement {
             {OFFER_TIERS.map((tier) => (
               <article
                 key={tier.id}
-                className={`flex min-w-0 flex-col rounded-2xl border p-5 ${
+                className={`flex min-w-0 flex-col rounded-2xl border p-5 transition ${
                   tier.featured
-                    ? 'border-[#F97316]/60 bg-[#131F36] shadow-[0_14px_40px_-24px_rgba(234,88,12,0.5)]'
-                    : 'border-slate-400/20 bg-[#08101E]/85'
+                    ? 'border-[#F97316]/60 bg-[#191C22] shadow-[0_14px_40px_-24px_rgba(234,88,12,0.45)]'
+                    : 'border-white/[0.11] bg-[#0D0F13] hover:border-white/20 hover:bg-[#191C22]'
                 }`}
               >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7DD3FC]">
+                <p
+                  className={`font-mono text-[11px] font-semibold uppercase tracking-[0.08em] ${
+                    tier.featured ? 'text-[#FDBA74]' : 'text-[#A1A1AA]'
+                  }`}
+                >
                   {tier.eyebrow}
                 </p>
-                <h3 className="mt-2 text-[17px] font-bold leading-snug text-white">
+                <h3 className="mt-2 text-[17px] font-bold leading-snug text-[#F8FAFC]">
                   {tier.name}
                 </h3>
-                <p className="mt-3 text-[28px] font-bold tracking-tight text-white tabular-nums">
+                <p className="mt-3 text-[28px] font-bold tracking-tight text-[#F8FAFC] tabular-nums">
                   {tier.price}
                 </p>
-                <p className="mt-1 text-[12px] text-slate-400">{tier.terms}</p>
+                <p className="mt-1 text-[12px] text-[#A1A1AA]">{tier.terms}</p>
 
-                <ul className="mt-4 flex-1 space-y-2 text-[13px] leading-relaxed text-slate-200">
+                <ul className="mt-4 flex-1 space-y-2 text-[13px] leading-relaxed text-[#D4D4D8]">
                   {tier.points.map((point) => (
                     <li key={point} className="flex items-start gap-2">
                       <CheckCircle2
@@ -575,7 +579,7 @@ export function CockpitDemoPage(): React.ReactElement {
                   className={`mt-5 inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-4 text-[13px] font-bold transition ${
                     tier.featured
                       ? 'bg-[#EA580C] text-white hover:bg-[#F97316]'
-                      : 'border border-slate-400/30 bg-[#0F1A2E] text-white hover:border-[#F97316]/70 hover:bg-[#EA580C]/20'
+                      : 'border border-white/[0.11] bg-[#14161B] text-[#F8FAFC] hover:border-[#F97316]/70 hover:bg-[#EA580C]/20'
                   }`}
                 >
                   {tier.ctaLabel}
@@ -586,9 +590,9 @@ export function CockpitDemoPage(): React.ReactElement {
           </div>
 
           {/* Direct Contact Strip */}
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-400/15 bg-[#08101E]/85 px-5 py-4 text-[13px] text-slate-300 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#0D0F13] px-5 py-4 text-[13px] text-[#D4D4D8] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              <span className="font-semibold text-white">Justin Cooper</span>
+              <span className="font-semibold text-[#F8FAFC]">Justin Cooper</span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
                 Parkersburg, WV
@@ -598,16 +602,16 @@ export function CockpitDemoPage(): React.ReactElement {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="tel:+13044832253"
-                className="inline-flex items-center gap-1.5 font-semibold text-white transition hover:text-[#FDBA74]"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#F8FAFC] transition hover:text-[#FDBA74]"
               >
                 <Phone className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
                 (304) 483-2253
               </a>
               <a
                 href="mailto:justin@looseendsos.app"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#7DD3FC] transition hover:text-white"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#D4D4D8] transition hover:text-[#F8FAFC]"
               >
-                <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-[#F97316]" aria-hidden="true" />
                 justin@looseendsos.app
               </a>
             </div>
@@ -616,11 +620,11 @@ export function CockpitDemoPage(): React.ReactElement {
       </main>
 
       {/* Dedicated Cockpit Footer (strict >= 11px font floor) */}
-      <footer className="mt-8 border-t border-slate-400/15 bg-[#060C18]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-5 text-[12px] text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <footer className="mt-8 border-t border-white/[0.11] bg-[#090A0C]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-5 text-[12px] text-[#A1A1AA] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="font-medium text-slate-300">© 2026 Loose Ends OS</span>
-            <span className="font-mono text-[11px] text-[#7DD3FC]">
+            <span className="font-medium text-[#D4D4D8]">© 2026 Loose Ends OS</span>
+            <span className="font-mono text-[11px] text-[#F97316]">
               INTERACTIVE SAMPLE DATA · ZERO EXTERNAL API CALLS
             </span>
           </div>

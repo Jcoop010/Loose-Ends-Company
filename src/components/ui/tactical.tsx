@@ -23,7 +23,7 @@ export function StudioGlow({
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
       <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] max-w-[140vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(249,115,22,0.16),transparent)]" />
-      <div className="absolute -bottom-48 right-[-10%] h-[460px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(30,58,95,0.5),transparent)]" />
+      <div className="absolute -bottom-48 right-[-10%] h-[460px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.03),transparent)]" />
       <div className="absolute -left-32 top-24 h-[320px] w-[320px] rounded-full bg-[radial-gradient(closest-side,rgba(16,185,129,0.07),transparent)]" />
     </div>
   )
@@ -94,7 +94,7 @@ export function SignalMeter({
         <span
           key={index}
           className={`w-[3px] rounded-sm ${
-            index < active ? 'bg-[#F97316]' : 'bg-slate-600/50'
+            index < active ? 'bg-[#F97316]' : 'bg-zinc-700'
           }`}
           style={{ height: `${5 + ((index * 5) % 13)}px` }}
         />

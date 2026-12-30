@@ -117,7 +117,7 @@ export function OverviewTopBar(): React.ReactElement {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#1F2F4A] bg-[#070D19]/92 backdrop-blur-md print:hidden">
+    <header className="sticky top-0 z-40 border-b border-white/[0.11] bg-[#090A0C]/92 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <a
           href="/"
@@ -130,7 +130,7 @@ export function OverviewTopBar(): React.ReactElement {
 
         <nav
           aria-label="Executive briefing chapters"
-          className="hidden items-center gap-1 rounded-full border border-[#1F2F4A] bg-[#0E1729]/85 p-1 lg:flex"
+          className="hidden items-center gap-1 rounded-full border border-white/[0.11] bg-[#14161B] p-1 lg:flex"
         >
           {OVERVIEW_CHAPTERS.map(chapter => {
             const isActive = activeChapterId === chapter.id
@@ -141,13 +141,13 @@ export function OverviewTopBar(): React.ReactElement {
                 onClick={() => scrollToChapter(chapter.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition ${
                   isActive
-                    ? 'bg-[#132038] text-white shadow-[inset_0_0_0_1px_#1F2F4A]'
-                    : 'text-slate-400 hover:text-slate-100'
+                    ? 'bg-[#191C22] text-[#F8FAFC] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]'
+                    : 'text-[#A1A1AA] hover:text-[#F8FAFC]'
                 }`}
               >
                 <span
                   className={`font-mono text-[10px] tabular-nums ${
-                    isActive ? 'text-[#F97316]' : 'text-slate-500'
+                    isActive ? 'text-[#F97316]' : 'text-[#A1A1AA]'
                   }`}
                 >
                   {chapter.num}
@@ -162,10 +162,10 @@ export function OverviewTopBar(): React.ReactElement {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1F2F4A] bg-[#0E1729] px-3 text-xs font-semibold text-slate-200 transition hover:border-[#38BDF8]/50 hover:text-white"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.11] bg-[#14161B] px-3 text-xs font-semibold text-[#D4D4D8] transition hover:border-white/20 hover:bg-[#191C22] hover:text-[#F8FAFC]"
             aria-label="Save executive overview as PDF"
           >
-            <Printer className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+            <Printer className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
             <span>Save PDF</span>
           </button>
           <a
@@ -182,7 +182,7 @@ export function OverviewTopBar(): React.ReactElement {
       {/* Compact mobile chapter rail */}
       <nav
         aria-label="Mobile executive briefing chapters"
-        className="flex items-center gap-1.5 overflow-x-auto border-t border-[#1F2F4A]/80 px-4 py-2 lg:hidden"
+        className="flex items-center gap-1.5 overflow-x-auto border-t border-white/[0.08] px-4 py-2 lg:hidden"
         style={{ scrollbarWidth: 'none' }}
       >
         {OVERVIEW_CHAPTERS.map(chapter => {
@@ -194,8 +194,8 @@ export function OverviewTopBar(): React.ReactElement {
               onClick={() => scrollToChapter(chapter.id)}
               className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                 isActive
-                  ? 'border-[#F97316]/60 bg-[#132038] text-white'
-                  : 'border-[#1F2F4A] bg-[#0E1729] text-slate-400'
+                  ? 'border-[#F97316]/60 bg-[#191C22] text-[#F8FAFC]'
+                  : 'border-white/[0.11] bg-[#14161B] text-[#A1A1AA]'
               }`}
             >
               <span className="font-mono text-[10px] text-[#F97316] tabular-nums">
@@ -208,9 +208,9 @@ export function OverviewTopBar(): React.ReactElement {
       </nav>
 
       {/* Scroll progress hairline */}
-      <div className="h-[2px] w-full bg-[#0E1729]" aria-hidden="true">
+      <div className="h-[2px] w-full bg-[#14161B]" aria-hidden="true">
         <div
-          className="h-full origin-left bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#38BDF8] transition-transform duration-75"
+          className="h-full origin-left bg-gradient-to-r from-[#EA580C] to-[#F97316] transition-transform duration-75"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
