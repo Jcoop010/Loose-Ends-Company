@@ -27,6 +27,10 @@ import { usePageMeta } from '../../lib/usePageMeta'
 import { useAppRouter } from '../../state/RouterContext'
 import {
   createStagedItem,
+  DUPLEX_HIDDEN_DISCONNECT_MS,
+  DUPLEX_IDLE_TIMEOUT_SECONDS,
+  DUPLEX_MAX_SESSION_SECONDS,
+  DUPLEX_WARNING_REMAINING_SECONDS,
   FIELD_LIVE_MODEL,
   FIELD_SIMULATION_SCRIPT,
   FIELD_STANDARD_MODEL,
@@ -176,9 +180,14 @@ export function FieldCopilot(): React.ReactElement {
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const sessionRef = useRef<FieldLiveSession | null>(null)
   const captionsRef = useRef<HTMLDivElement | null>(null)
+  const lastActivityAtRef = useRef<number>(Date.now())
+  const hiddenTimerRef = useRef<number | null>(null)
+  const modeRef = useRef<FieldMode>('idle')
+  const copilotModeRef = useRef<FieldCopilotMode>('standard')
 
   const [mode, setMode] = useState<FieldMode>('idle')
   const [notice, setNotice] = useState<string | null>(null)
+  const [offerStandardFallback, setOfferStandardFallback] = useState(false)
   const [captions, setCaptions] = useState<CaptionLine[]>([])
   const [interim, setInterim] = useState('')
   const [staged, setStaged] = useState<StagedFieldItem[]>([])
@@ -191,10 +200,23 @@ export function FieldCopilot(): React.ReactElement {
   const [copilotMode, setCopilotMode] = useState<FieldCopilotMode>('standard')
   const [fallbackText, setFallbackText] = useState('')
 
+  modeRef.current = mode
+  copilotModeRef.current = copilotMode
+
   const sessionActive = mode === 'live' || mode === 'simulated'
   const cameraVisible = mode === 'live' && copilotMode === 'duplex'
   // Duplex audio+video runs ~$0.105/min; shown live so a tech can watch spend.
   const runningCostUsd = (elapsedSeconds / 60) * 0.105
+  const duplexRemainingSeconds = Math.max(0, DUPLEX_MAX_SESSION_SECONDS - elapsedSeconds)
+  const showDuplexWarning =
+    mode === 'live' &&
+    copilotMode === 'duplex' &&
+    duplexRemainingSeconds > 0 &&
+    duplexRemainingSeconds <= DUPLEX_WARNING_REMAINING_SECONDS
+
+  const markActivity = useCallback(() => {
+    lastActivityAtRef.current = Date.now()
+  }, [])
 
   useEffect(() => {
     if (!sessionActive) return undefined
@@ -240,6 +262,10 @@ export function FieldCopilot(): React.ReactElement {
   }, [])
 
   const stopSession = useCallback(() => {
+    if (hiddenTimerRef.current !== null) {
+      window.clearTimeout(hiddenTimerRef.current)
+      hiddenTimerRef.current = null
+    }
     sessionRef.current?.stop()
     sessionRef.current = null
     setMuted(false)
@@ -247,7 +273,34 @@ export function FieldCopilot(): React.ReactElement {
     setInterim('')
   }, [])
 
-  /** Switching models ends any running session first so no media keeps billing. */
+  /** Hard per-session timer (240s) + 60s idle auto-end for duplex Live Camera only. */
+  useEffect(() => {
+    if (mode !== 'live' || copilotMode !== 'duplex') return undefined
+    if (elapsedSeconds >= DUPLEX_MAX_SESSION_SECONDS) {
+      stopSession()
+      closeCaptionTurn()
+      setMode('ended')
+      setOfferStandardFallback(true)
+      setNotice(
+        'Live Camera session reached the 4-minute cap and ended automatically. Continue in standard gemini-live-1 voice/text mode.',
+      )
+      return undefined
+    }
+    const idleMs = Date.now() - lastActivityAtRef.current
+    if (idleMs >= DUPLEX_IDLE_TIMEOUT_SECONDS * 1000) {
+      stopSession()
+      closeCaptionTurn()
+      setMode('ended')
+      setOfferStandardFallback(true)
+      setNotice('Session ended to save credits.')
+      return undefined
+    }
+    return undefined
+  }, [mode, copilotMode, elapsedSeconds, stopSession, closeCaptionTurn])
+
+  /**
+   * Switching models ends any running session first so no media keeps billing.
+   */
   const switchCopilotMode = (next: FieldCopilotMode): void => {
     if (next === copilotMode) return
     if (mode === 'connecting' || mode === 'live' || mode === 'simulated') {
@@ -256,7 +309,14 @@ export function FieldCopilot(): React.ReactElement {
       setMode('ended')
       setNotice('Session ended so you can switch modes. Start again when ready.')
     }
+    setOfferStandardFallback(false)
     setCopilotMode(next)
+  }
+
+  const handleContinueInStandard = (): void => {
+    setOfferStandardFallback(false)
+    setCopilotMode('standard')
+    setNotice('Switched to standard gemini-live-1 voice/text mode.')
   }
 
   /**
@@ -281,32 +341,95 @@ export function FieldCopilot(): React.ReactElement {
     setFallbackText('')
   }
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const terminateForLifecycle = (message?: string): void => {
+      if (!sessionRef.current && modeRef.current !== 'live' && modeRef.current !== 'connecting') {
+        return
+      }
       sessionRef.current?.stop()
       sessionRef.current = null
-    },
-    [],
-  )
+      setMuted(false)
+      setCameraPaused(false)
+      setInterim('')
+      setMode('ended')
+      if (message) {
+        setOfferStandardFallback(copilotModeRef.current === 'duplex')
+        setNotice(message)
+      }
+    }
+
+    const handlePageExit = (): void => {
+      terminateForLifecycle()
+    }
+
+    const handleVisibilityChange = (): void => {
+      if (document.visibilityState === 'hidden') {
+        if (!sessionRef.current) return
+        if (hiddenTimerRef.current !== null) return
+        hiddenTimerRef.current = window.setTimeout(() => {
+          hiddenTimerRef.current = null
+          if (document.visibilityState === 'hidden') {
+            terminateForLifecycle('Session ended to save credits.')
+          }
+        }, DUPLEX_HIDDEN_DISCONNECT_MS)
+      } else if (hiddenTimerRef.current !== null) {
+        window.clearTimeout(hiddenTimerRef.current)
+        hiddenTimerRef.current = null
+      }
+    }
+
+    window.addEventListener('pagehide', handlePageExit)
+    window.addEventListener('beforeunload', handlePageExit)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+
+    return () => {
+      window.removeEventListener('pagehide', handlePageExit)
+      window.removeEventListener('beforeunload', handlePageExit)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      if (hiddenTimerRef.current !== null) {
+        window.clearTimeout(hiddenTimerRef.current)
+        hiddenTimerRef.current = null
+      }
+      sessionRef.current?.stop()
+      sessionRef.current = null
+    }
+  }, [])
 
   const handleStartLive = async (): Promise<void> => {
     if (mode === 'connecting' || mode === 'live') return
     stopSession()
     setMode('connecting')
     setNotice(null)
+    setOfferStandardFallback(false)
     setCaptions([])
     setInterim('')
     setElapsedSeconds(0)
+    lastActivityAtRef.current = Date.now()
 
     const session = new FieldLiveSession()
     sessionRef.current = session
     try {
       await session.start(videoRef.current, {
-        onCaption: pushCaption,
-        onInterim: setInterim,
-        onTurnComplete: closeCaptionTurn,
-        onToolCalls: addStagedItems,
-        onInterrupted: () => setInterim(''),
+        onCaption: (speaker, text) => {
+          markActivity()
+          pushCaption(speaker, text)
+        },
+        onInterim: text => {
+          markActivity()
+          setInterim(text)
+        },
+        onTurnComplete: () => {
+          markActivity()
+          closeCaptionTurn()
+        },
+        onToolCalls: items => {
+          markActivity()
+          addStagedItems(items)
+        },
+        onInterrupted: () => {
+          markActivity()
+          setInterim('')
+        },
         onNotice: setNotice,
         onClosed: reason => {
           setNotice(reason)
@@ -320,12 +443,19 @@ export function FieldCopilot(): React.ReactElement {
         session.stop()
         return
       }
+      lastActivityAtRef.current = Date.now()
       setMode('live')
     } catch (error) {
       session.stop()
       if (sessionRef.current !== session) return
       sessionRef.current = null
       setMode('idle')
+      if (error instanceof FieldSessionError && error.code === 'quota') {
+        setCopilotMode(error.fallbackMode ?? 'standard')
+        setOfferStandardFallback(false)
+        setNotice(error.message)
+        return
+      }
       setNotice(
         error instanceof FieldSessionError
           ? error.message
@@ -401,18 +531,21 @@ export function FieldCopilot(): React.ReactElement {
   }
 
   const handleToggleMute = (): void => {
+    markActivity()
     const next = !muted
     setMuted(next)
     sessionRef.current?.setMuted(next)
   }
 
   const handleToggleCamera = (): void => {
+    markActivity()
     const next = !cameraPaused
     setCameraPaused(next)
     sessionRef.current?.setCameraPaused(next)
   }
 
   const handleFlipCamera = async (): Promise<void> => {
+    markActivity()
     const session = sessionRef.current
     if (!session) {
       setFacing(previous => (previous === 'environment' ? 'user' : 'environment'))
@@ -562,21 +695,47 @@ export function FieldCopilot(): React.ReactElement {
           </button>
         </div>
 
+        {showDuplexWarning ? (
+          <div
+            role="alert"
+            className="flex items-center justify-between gap-2 rounded-xl border border-rose-400/40 bg-rose-500/15 px-4 py-2.5 text-xs font-semibold text-rose-100"
+          >
+            <span className="flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
+              <span>
+                Live Camera session ends in {duplexRemainingSeconds}s (4-minute cap). Continue in
+                standard voice/text mode afterward.
+              </span>
+            </span>
+          </div>
+        ) : null}
+
         {notice ? (
           <div className="flex flex-col gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs text-amber-100 sm:flex-row sm:items-center sm:justify-between">
             <span className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
               <span role="status">{notice}</span>
             </span>
-            {mode === 'idle' || mode === 'ended' ? (
-              <button
-                type="button"
-                onClick={startSimulation}
-                className="shrink-0 self-start rounded-lg border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-[11px] font-bold text-amber-100 transition hover:bg-amber-300/20 sm:self-auto"
-              >
-                Run simulated walkthrough
-              </button>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              {offerStandardFallback && (mode === 'idle' || mode === 'ended') ? (
+                <button
+                  type="button"
+                  onClick={handleContinueInStandard}
+                  className="shrink-0 rounded-lg border border-emerald-300/40 bg-emerald-400/15 px-3 py-1.5 text-[11px] font-bold text-emerald-100 transition hover:bg-emerald-400/25"
+                >
+                  Continue in Standard Voice / Text
+                </button>
+              ) : null}
+              {mode === 'idle' || mode === 'ended' ? (
+                <button
+                  type="button"
+                  onClick={startSimulation}
+                  className="shrink-0 rounded-lg border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-[11px] font-bold text-amber-100 transition hover:bg-amber-300/20"
+                >
+                  Run simulated walkthrough
+                </button>
+              ) : null}
+            </div>
           </div>
         ) : null}
 
@@ -645,8 +804,16 @@ export function FieldCopilot(): React.ReactElement {
                 </div>
                 {sessionActive ? (
                   <div className="flex flex-col items-end gap-1">
-                    <span className="rounded border border-white/15 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-200 tabular-nums">
-                      {formatElapsed(elapsedSeconds)}
+                    <span
+                      className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
+                        showDuplexWarning
+                          ? 'border-rose-400/60 bg-rose-500/25 text-rose-100'
+                          : 'border-white/15 bg-black/50 text-slate-200'
+                      }`}
+                    >
+                      {copilotMode === 'duplex'
+                        ? `${formatElapsed(duplexRemainingSeconds)} left / ${formatElapsed(DUPLEX_MAX_SESSION_SECONDS)}`
+                        : formatElapsed(elapsedSeconds)}
                     </span>
                     {copilotMode === 'duplex' ? (
                       <span className="rounded border border-[#F97316]/35 bg-black/50 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FFB089] tabular-nums">
@@ -782,7 +949,7 @@ export function FieldCopilot(): React.ReactElement {
                     className="exec-btn-primary touch-target col-span-2 !text-xs"
                   >
                     <Camera className="h-4 w-4" aria-hidden="true" />
-                    Start Live Session
+                    {copilotMode === 'duplex' ? 'Start Live Camera' : 'Start Live Session'}
                   </button>
                   <button
                     type="button"

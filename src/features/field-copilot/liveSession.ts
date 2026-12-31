@@ -11,6 +11,7 @@ import {
   type InteractionWebRTCConnection,
   type ServerEvent,
 } from '@google/genai'
+import { isSupabaseConfigured, supabase } from '../../lib/supabase'
 import { createStagedItem, FIELD_LIVE_MODEL, type FieldCopilotMode } from './fieldTools'
 import type { CaptionSpeaker, StagedFieldItem } from './types'
 
@@ -30,15 +31,17 @@ export interface FieldSessionCallbacks {
   onClosed: (reason: string) => void
 }
 
-export type FieldSessionErrorCode = 'permission' | 'unavailable' | 'connect'
+export type FieldSessionErrorCode = 'permission' | 'unavailable' | 'connect' | 'quota'
 
 export class FieldSessionError extends Error {
   readonly code: FieldSessionErrorCode
+  readonly fallbackMode?: FieldCopilotMode
 
-  constructor(code: FieldSessionErrorCode, message: string) {
+  constructor(code: FieldSessionErrorCode, message: string, fallbackMode?: FieldCopilotMode) {
     super(message)
     this.name = 'FieldSessionError'
     this.code = code
+    this.fallbackMode = fallbackMode
   }
 }
 
@@ -48,19 +51,72 @@ interface LiveTokenResponse {
   model?: string
   expiresAt?: string
   error?: string
+  code?: string
+  fallbackMode?: FieldCopilotMode
   demoFallback?: boolean
+}
+
+async function getSupabaseAccessToken(): Promise<string | null> {
+  if (!isSupabaseConfigured) return null
+  try {
+    const { data } = await supabase.auth.getSession()
+    return data.session?.access_token ?? null
+  } catch {
+    return null
+  }
+}
+
+function reportDuplexSessionStop(
+  sessionId: string,
+  durationSeconds: number,
+  accessToken: string | null,
+): void {
+  if (!sessionId || !accessToken) return
+  const payload = JSON.stringify({
+    action: 'stop',
+    mode: 'duplex',
+    sessionId,
+    durationSeconds: Math.max(0, Math.floor(durationSeconds)),
+  })
+  try {
+    void fetch('/api/live-token', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: payload,
+      keepalive: true,
+    })
+  } catch {
+    // Best-effort accounting during tab close/unmount.
+  }
 }
 
 async function fetchLiveToken(mode: FieldCopilotMode): Promise<{
   interactionId: string
   authToken: string
   model: string
+  accessToken: string
 }> {
+  const accessToken = await getSupabaseAccessToken()
+  if (!accessToken) {
+    throw new FieldSessionError(
+      'unavailable',
+      'Sign in to your Loose Ends OS workspace to start a live Field Co-Pilot session, or run the simulated field walkthrough instead.',
+    )
+  }
+
   let response: Response
   try {
     response = await fetch('/api/live-token', {
       method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
       body: JSON.stringify({ mode }),
     })
   } catch {
@@ -77,6 +133,22 @@ async function fetchLiveToken(mode: FieldCopilotMode): Promise<{
     // Non-JSON upstream response; handled below.
   }
 
+  if (response.status === 401) {
+    throw new FieldSessionError(
+      'unavailable',
+      'Your session expired. Sign in again to start a live Field Co-Pilot session, or run the simulated field walkthrough instead.',
+    )
+  }
+
+  if (response.status === 429 && (body.code === 'DUPLEX_MONTHLY_CAP_REACHED' || body.fallbackMode === 'standard')) {
+    throw new FieldSessionError(
+      'quota',
+      body.error ??
+        'Monthly Live Camera allowance reached for this workspace. Switching to standard gemini-live-1 voice/text mode.',
+      'standard',
+    )
+  }
+
   if (!response.ok || !body.interactionId || !body.authToken) {
     throw new FieldSessionError(
       'unavailable',
@@ -88,6 +160,7 @@ async function fetchLiveToken(mode: FieldCopilotMode): Promise<{
     interactionId: body.interactionId,
     authToken: body.authToken,
     model: body.model ?? FIELD_LIVE_MODEL,
+    accessToken,
   }
 }
 
@@ -123,6 +196,10 @@ export class FieldLiveSession {
   private copilotMode: FieldCopilotMode = 'standard'
   private stopped = false
   private closedNotified = false
+  private stopReported = false
+  private interactionId: string | null = null
+  private accessToken: string | null = null
+  private startedAtMs: number | null = null
   private callbacks: FieldSessionCallbacks | null = null
   private readonly transcriptSources = new Map<string, CaptionSpeaker>()
 
@@ -176,6 +253,9 @@ export class FieldLiveSession {
     try {
       const token = await fetchLiveToken(this.copilotMode)
       this.ensureActive()
+      this.interactionId = token.interactionId
+      this.accessToken = token.accessToken
+      this.startedAtMs = Date.now()
 
       this.ai = new GoogleGenAI({
         apiKey: token.authToken,
@@ -503,8 +583,23 @@ export class FieldLiveSession {
 
   /** Releases every media track, the peer connection, and the interaction. */
   stop(): void {
+    const alreadyStopped = this.stopped
     this.stopped = true
     this.stopFrameLoop()
+
+    if (
+      !this.stopReported &&
+      this.copilotMode === 'duplex' &&
+      this.interactionId &&
+      this.startedAtMs !== null
+    ) {
+      this.stopReported = true
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - this.startedAtMs) / 1000))
+      reportDuplexSessionStop(this.interactionId, elapsedSeconds, this.accessToken)
+    }
+    this.accessToken = null
+
+    if (alreadyStopped && !this.connection && !this.transport) return
 
     try {
       // Sends a best-effort interaction.disconnect frame, then closes the

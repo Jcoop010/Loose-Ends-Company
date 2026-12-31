@@ -17,6 +17,12 @@ export const FIELD_STANDARD_MODEL = 'gemini-live-1'
 /** Standard = voice only; duplex = voice plus 1 FPS live camera. */
 export type FieldCopilotMode = 'standard' | 'duplex'
 
+/** Hard cost/session guardrails for duplex Live Camera Assist (`gemini-live-duplex-1`). */
+export const DUPLEX_MAX_SESSION_SECONDS = 240
+export const DUPLEX_WARNING_REMAINING_SECONDS = 30
+export const DUPLEX_IDLE_TIMEOUT_SECONDS = 60
+export const DUPLEX_HIDDEN_DISCONNECT_MS = 15_000
+
 let idSequence = 0
 
 /** Stable id generator that also works outside secure contexts. */
