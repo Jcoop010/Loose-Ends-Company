@@ -41,6 +41,20 @@ const WORKSPACE_QUICK_JUMPS: Array<{
 }> = [
   {
     section: 'command',
+    route: '/cockpit-demo',
+    title: 'Spatial Exception Cockpit Demo',
+    subtitle: 'Live 7:5 exception queue, 1-Tap Approve & append-only 1-Click Undo',
+    icon: <Sparkles className="h-4 w-4" />,
+  },
+  {
+    section: 'shadow',
+    route: '/check',
+    title: 'Free Self-Serve Check (/check)',
+    subtitle: 'Browser-local 3-column CSV leak scan · 0 server uploads',
+    icon: <Radar className="h-4 w-4" />,
+  },
+  {
+    section: 'command',
     route: '/dashboard',
     title: 'Command Center',
     subtitle: 'Executive KPIs, verified collections & operational alerts',
@@ -225,7 +239,8 @@ export function CommandBarModal({
       item =>
         item.title.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q) ||
-        item.section.toLowerCase().includes(q),
+        item.section.toLowerCase().includes(q) ||
+        item.route.toLowerCase().includes(q),
     )
   }, [query])
 
@@ -497,7 +512,7 @@ export function CommandBarModal({
                 <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                   {matchingWorkspaces.map(item => (
                     <button
-                      key={item.section}
+                      key={item.route}
                       type="button"
                       onClick={() => {
                         onClose()
